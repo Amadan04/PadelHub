@@ -12,7 +12,7 @@ export interface CourtStageProps extends CourtSceneProps {
 }
 
 /**
- * The WebGL part (lazy chunk with three / R3F / drei). DPR is capped at 1.75; PerformanceMonitor drops to
+ * The WebGL part (lazy chunk with three / R3F / drei). Phones start on the light tier. DPR is capped at 1.75; PerformanceMonitor drops to
  * DPR 1, no shadows and simple glass when FPS falls, and gives up (poster) if it keeps flip-flopping.
  * A lost WebGL context also falls back to the poster.
  */
@@ -23,7 +23,11 @@ export default function CourtStage({
   preserveDrawingBuffer,
   ...scene
 }: CourtStageProps) {
-  const [low, setLow] = useState(false)
+  // phones (coarse pointer) start on the light tier: DPR 1, no shadow maps, simple glass. Soft-shadow shader
+  // compilation and 1.75x fill were most of the main-thread cost on slow mobile CPUs (Lighthouse, P8)
+  const [low, setLow] = useState(
+    () => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches,
+  )
   return (
     <Canvas
       aria-hidden="true"
