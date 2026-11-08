@@ -127,7 +127,10 @@ export default function AlertsPage() {
                     {!n.read && <span className="sr-only">Unread: </span>}
                     {n.title}
                   </h2>
-                  <time dateTime={n.createdAt} className="flex-none text-xs font-medium text-muted">
+                  <time
+                    dateTime={new Date(n.createdAt).toISOString()}
+                    className="flex-none text-xs font-medium text-muted"
+                  >
                     {relative(n.createdAt)}
                   </time>
                 </div>
