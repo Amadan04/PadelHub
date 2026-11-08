@@ -45,6 +45,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `f894d99` | feat(UC6): waitlist join/leave/list with full-slot rules, plus booking flow tests | Abdulla | owned | UC6 waitlist + flow tests |
 | 2026-11-08 | `943603d` | Manager club settings API: profile, hours, pricing, special days, courts, blocks (UC9) | Ziyad | owned | backend: manager settings API |
 | 2026-11-08 | `4858f4f` | Seed v2: deterministic demo dataset from the design, plus app.cli (setup-db, seed) | Abdulla | owned | database: seed v2 + cli |
+| 2026-11-08 | `1d14310` | k6 race and read-load scripts with a load-fixture command | Ziyad | owned | load: k6 race + load |
 
 ## Totals by owner
 
