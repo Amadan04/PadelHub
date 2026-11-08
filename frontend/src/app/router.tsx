@@ -2,7 +2,6 @@
 import { lazy, Suspense, type ReactNode } from 'react'
 import { createBrowserRouter, type RouteObject } from 'react-router-dom'
 import { NotFound, RouteError } from '@/pages/NotFound'
-import { Placeholder } from '@/pages/Placeholder'
 import { GuestOnly, RequireRole } from './guards'
 import { AppShell } from './shell/AppShell'
 
@@ -31,6 +30,7 @@ const Privacy = lazy(() => import('@/pages/legal/Legal').then((m) => ({ default:
 const Terms = lazy(() => import('@/pages/legal/Legal').then((m) => ({ default: m.Terms })))
 const TodayPage = lazy(() => import('@/pages/manager/TodayPage'))
 const ReportsPage = lazy(() => import('@/pages/manager/ReportsPage'))
+const AdminPage = lazy(() => import('@/pages/admin/AdminPage'))
 const ClubSettingsPage = lazy(() => import('@/pages/manager/club/ClubSettingsPage'))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
 const DevCourt = lazy(() => import('@/dev/DevCourt'))
@@ -235,8 +235,22 @@ export const routes: RouteObject[] = [
           </L>,
         ),
       },
-      { path: '/admin', element: admin(<Placeholder title="Admin" phase="P7" />) },
-      { path: '/admin/:tab', element: admin(<Placeholder title="Admin" phase="P7" />) },
+      {
+        path: '/admin',
+        element: admin(
+          <L>
+            <AdminPage />
+          </L>,
+        ),
+      },
+      {
+        path: '/admin/:tab',
+        element: admin(
+          <L>
+            <AdminPage />
+          </L>,
+        ),
+      },
       ...(showGallery
         ? [
             {
