@@ -51,6 +51,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `13a65ee` | Trust X-Forwarded-For only from configured proxies | Abdulla | owned | security: client IP behind proxies |
 | 2026-11-08 | `0b45411` | P1 done: tick build plan, fill traceability | Abdulla | shared | plan: P1 close-out |
 | 2026-11-08 | `0eb1390` | Merge P1: backend core | Abdulla | shared | merge: P1 backend core |
+| 2026-11-08 | `c977c2c` | Design tokens, self-hosted fonts and text styles | Hussain | owned | frontend: tokens, fonts, base styles |
 
 ## Totals by owner
 
