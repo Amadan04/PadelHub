@@ -12,6 +12,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `22a1508` | Add PadelHub design handoff (reference only) | Abdulla | shared | Design |
 | 2026-11-08 | `aa39fa7` | docs(spec): add build spec and team workflow | Abdulla | shared | Spec |
 | 2026-11-08 | `cacb645` | docs: switch to single-identity commits with an ownership log | Abdulla | shared | Spec |
+| 2026-11-08 | `b44a4fa` | docs: keep commit ownership in the log only | Abdulla | shared | Spec |
 
 ## Totals by owner
 
@@ -19,6 +20,6 @@ Update when reports are written.
 
 | Owner | Owned | Backup | Shared |
 |---|---|---|---|
-| Abdulla | — | — | 4 |
+| Abdulla | — | — | 5 |
 | Ziyad | — | — | — |
 | Hussain | — | — | — |

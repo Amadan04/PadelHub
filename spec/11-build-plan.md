@@ -117,6 +117,18 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 - [ ] [A] README (setup, versions, run order, demo accounts, maintenance), CHANGELOG, tag `v1.0`.
 - [ ] [A] Fill [12](12-traceability.md) and `docs/03-requirements.md` "Implemented in / Tested by"; compile reports.
 
+## Review checkpoints (multi-agent workflows)
+
+The build itself runs as one continuous thread, phase by phase, committing after each item. Multi-agent review workflows run **only at these checkpoints**, and each one is proposed and run only after Abdulla says yes:
+
+| When | Workflow | Purpose |
+|---|---|---|
+| End of each phase (P1, P4, P5, P6, P7) | Bug review of that phase's changes, findings adversarially verified | Catch what a single pass misses before building on top |
+| Before 19 Nov (412 PR2) and before the final reports | Security audit (RBAC, injection, auth, card data, headers) | NFR04 + 412 security evidence |
+| Before the final reports | Requirements coverage check against [12](12-traceability.md) | 485 B2 traceability, nothing missing |
+
+Confirmed findings are fixed and committed like any other work.
+
 ## Working rules
 
 - Commits, the ownership log, branches and PRs follow [14](14-team-workflow.md). No Claude co-author lines.
