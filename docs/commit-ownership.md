@@ -130,12 +130,13 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `162f49d` | docs(load): k6 race re-check on the release code | Ziyad | owned | k6 race recheck |
 | 2026-11-08 | `9c57e21` | fix(security): refuse backslash and control characters in post-login return paths | Abdulla | owned | safeNext fix |
 | 2026-11-08 | `c151cd5` | feat(security): security headers on API responses, production headers on preview; ZAP, audits and headers evidence | Abdulla | owned | security headers + scans |
-| 2026-11-08 | `511f3f4` | fix(a11y): pass W3C validation and record axe/W3C evidence | Hussain | fix | Lighthouse, axe, WAVE, W3C runs + fixes |
-| 2026-11-08 | `2a5ebf5` | docs(a11y): record W3C CSS validation result | Hussain | docs | Lighthouse, axe, WAVE, W3C runs + fixes |
-| 2026-11-08 | `040baca` | docs(usability): add NFR06 test protocol, SUS form and results sheet | Hussain | docs | Usability test (3+ users, SUS) |
-| 2026-11-08 | `de78bf6` | test(privacy): prove phones only reach the booking club and admins | Ziyad | test | k6 load (NFR02) + integration coverage to target |
-| 2026-11-08 | `44de742` | docs(trace): fill requirement traceability and record P8 decisions | Abdulla | docs | Fill 12 and 03-requirements traceability |
-| 2026-11-08 | `6d8948a` | docs: point README and changelog at the P8 evidence | Abdulla | docs | README, CHANGELOG |
+| 2026-11-08 | `511f3f4` | fix(a11y): pass W3C validation and record axe/W3C evidence | Hussain | owned | Lighthouse, axe, WAVE, W3C runs + fixes |
+| 2026-11-08 | `2a5ebf5` | docs(a11y): record W3C CSS validation result | Hussain | owned | Lighthouse, axe, WAVE, W3C runs + fixes |
+| 2026-11-08 | `040baca` | docs(usability): add NFR06 test protocol, SUS form and results sheet | Hussain | owned | Usability test (3+ users, SUS) |
+| 2026-11-08 | `de78bf6` | test(privacy): prove phones only reach the booking club and admins | Ziyad | owned | k6 load (NFR02) + integration coverage to target |
+| 2026-11-08 | `44de742` | docs(trace): fill requirement traceability and record P8 decisions | Abdulla | owned | Fill 12 and 03-requirements traceability |
+| 2026-11-08 | `6d8948a` | docs: point README and changelog at the P8 evidence | Abdulla | owned | README, CHANGELOG |
+| 2026-11-09 | `de8ab1a` | fix(motion): stop page transitions widening the page on phones | Abdulla | backup | page transitions |
 
 ## Totals by owner
 
