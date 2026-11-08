@@ -17,6 +17,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `77f7110` | chore: add repo-wide gitignore, editorconfig and prettierignore | Abdulla | shared | P0 repo hygiene |
 | 2026-11-08 | `ac73961` | build(frontend): scaffold Vite React TypeScript app with Tailwind, tests and E2E setup | Hussain | owned | P0 frontend scaffold |
 | 2026-11-08 | `69f9c8e` | build(backend): scaffold FastAPI app with settings, error envelope, JSON logging and health checks | Ziyad | owned | P0 backend scaffold |
+| 2026-11-08 | `cf2e69a` | feat(security): reject JSON keys starting with $ or containing a dot before routing | Hussain | owned | P0 input validation (injection guard) |
 
 ## Totals by owner
 
