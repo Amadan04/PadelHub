@@ -56,10 +56,10 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 
 ## P2 · Tokens and UI kit (11–15 Nov)
 
-- [ ] [H] `tokens.css`, fonts, base styles, text classes.
-- [ ] [H] Primitives ([06](06-frontend.md#components-componentsui)) + `/dev/ui` gallery compared side by side with the prototype. [A·b] Sheet, Toast, CardInput.
-- [ ] [H] AppShell (top nav ↔ bottom tabs at 900 px), guards. [A·b] Motion presets, page transitions, reduced-motion fallback.
-- [ ] [H] API client, auth context (silent refresh), query keys, error handling.
+- [x] [H] `tokens.css`, fonts, base styles, text classes.
+- [x] [H] Primitives ([06](06-frontend.md#components-componentsui)) + `/dev/ui` gallery compared side by side with the prototype. [A·b] Sheet, Toast, CardInput.
+- [x] [H] AppShell (top nav ↔ bottom tabs at 900 px), guards. [A·b] Motion presets, page transitions, reduced-motion fallback.
+- [x] [H] API client, auth context (silent refresh), query keys, error handling.
 - **Done when:** gallery matches the prototype at 390 and 1280; axe clean.
 
 ## P3 · 3D court (14–18 Nov, time-boxed)

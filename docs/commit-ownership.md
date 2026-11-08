@@ -59,6 +59,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `1ccf741` | Page transitions and the reduce-motion preference | Abdulla | backup | backup for Hussain: page transitions, reduced motion |
 | 2026-11-08 | `eeb4876` | App shell: top nav and bottom tabs, guards, routes, 404 and UI gallery | Hussain | owned | frontend: AppShell, guards, router, gallery |
 | 2026-11-08 | `89f0785` | Record toast colour decision and UI-kit challenges | Abdulla | shared | docs: decisions + challenges |
+| 2026-11-08 | `005694c` | Keep the button label accessible while loading | Hussain | owned | frontend: a11y fix from axe |
 
 ## Totals by owner
 
