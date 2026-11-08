@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { api } from '@/api/client'
+import { qk } from '@/api/keys'
 import { toTokenRequest, type CardValue } from '@/lib/card'
 import type { Booking, PayMode } from './types'
 
@@ -83,4 +84,26 @@ export const isEmail = (s: string) => EMAIL.test(s.trim())
 
 export function emailInitials(email: string): string {
   return email.trim().slice(0, 2).toUpperCase()
+}
+
+export function useBooking(id: string) {
+  return useQuery({
+    queryKey: qk.booking(id),
+    queryFn: ({ signal }) => api<Booking>(`/bookings/${id}`, { signal }),
+  })
+}
+
+/** "PadelHub-PH-3XR8.ics": GET /bookings/{id}/calendar.ics saved through a temporary link. */
+export async function downloadIcs(b: Pick<Booking, 'id' | 'code'>): Promise<string> {
+  const res = await api<Response>(`/bookings/${b.id}/calendar.ics`, { raw: true })
+  const url = URL.createObjectURL(await res.blob())
+  const name = `PadelHub-${b.code}.ics`
+  const a = document.createElement('a')
+  a.href = url
+  a.download = name
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  return name
 }
