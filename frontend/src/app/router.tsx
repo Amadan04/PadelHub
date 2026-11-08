@@ -18,6 +18,7 @@ const VerifyEmail = lazy(() => import('@/pages/auth/AccountLinks').then((m) => (
 const Play = lazy(() => import('@/pages/play/Play'))
 const ClubPage = lazy(() => import('@/pages/club/ClubPage'))
 const BookPage = lazy(() => import('@/pages/book/BookPage'))
+const ConfirmedPage = lazy(() => import('@/pages/book/ConfirmedPage'))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
 const DevCourt = lazy(() => import('@/dev/DevCourt'))
 
@@ -132,7 +133,11 @@ export const routes: RouteObject[] = [
       { path: '/bookings', element: player(<Placeholder title="My bookings" phase="P4" />) },
       {
         path: '/bookings/:id/confirmed',
-        element: player(<Placeholder title="Booking confirmed" phase="P4" />),
+        element: player(
+          <L>
+            <ConfirmedPage />
+          </L>,
+        ),
       },
       { path: '/bookings/:id/review', element: player(<Placeholder title="Review" phase="P5" />) },
       { path: '/alerts', element: loggedIn(<Placeholder title="Alerts" phase="P5" />) },
