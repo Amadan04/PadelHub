@@ -61,6 +61,13 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `89f0785` | Record toast colour decision and UI-kit challenges | Abdulla | shared | docs: decisions + challenges |
 | 2026-11-08 | `005694c` | Keep the button label accessible while loading | Hussain | owned | frontend: a11y fix from axe |
 | 2026-11-08 | `8463931` | P2 done: tick build plan | Abdulla | shared | plan: P2 close-out |
+| 2026-11-08 | `6a5612a` | Merge P2: tokens and UI kit | Abdulla | shared | merge: P2 UI kit |
+| 2026-11-08 | `3860719` | 3D court: real-dimension court, textures, studio light, players and rally, camera rig | Hussain | owned | 3D: court, players, rally, camera |
+| 2026-11-08 | `4095970` | 3D picker and celebration modes | Abdulla | backup | backup for Hussain: picker + celebrate |
+| 2026-11-08 | `a74badd` | CourtScene: hero, picker and celebrate in one component | Hussain | owned | 3D: CourtScene + hero mode |
+| 2026-11-08 | `942976e` | CourtCanvas: lazy WebGL with poster, fallbacks, DPR cap and visibility pause | Abdulla | backup | backup for Hussain: CourtCanvas perf/fallback layer |
+| 2026-11-08 | `5b02723` | Court poster rendered from the hero scene | Hussain | owned | 3D: poster |
+| 2026-11-08 | `f08cad4` | P3 done: decisions, challenges, tick build plan | Abdulla | shared | plan: P3 close-out |
 
 ## Totals by owner
 

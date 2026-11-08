@@ -7,6 +7,7 @@ import { GuestOnly, RequireRole } from './guards'
 import { AppShell } from './shell/AppShell'
 
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
+const DevCourt = lazy(() => import('@/dev/DevCourt'))
 
 const showGallery = import.meta.env.DEV || import.meta.env.VITE_DEMO_MODE === 'true'
 
@@ -70,6 +71,14 @@ export const routes: RouteObject[] = [
               element: (
                 <L>
                   <UiGallery />
+                </L>
+              ),
+            },
+            {
+              path: '/dev/court',
+              element: (
+                <L>
+                  <DevCourt />
                 </L>
               ),
             },
