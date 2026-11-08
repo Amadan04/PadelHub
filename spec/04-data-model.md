@@ -182,7 +182,7 @@ Cross-document invariants checked by `padelhub_db/check_integrity.py`: Σ `share
 | Clubs (approved) | Saar Padel Club (Northern, Indoor, 4 courts, 12.000 / 14.000 from 20:30), Juffair Smash Arena (Capital, Indoor, 3, 10.500 / 12.500), Amwaj Beach Padel (Muharraq, Outdoor, 2, 9.000 / 11.000), Riffa Rally House (Southern, Indoor, 3, 9.500 / 11.500), Seef Glass Courts (Capital, Indoor, 2, 11.000 / 13.000; mostly full 19:00–22:00) with the design's amenities and hours |
 | Clubs (pending) | Sitra Padel Yard (Capital, 3 courts, manager Jaffar Ebrahim), Hamad Town Courts (Northern, 2, Latifa Saleh) |
 | Users | Players Hussain Humood (demo player), Ali Hasan, Fatima Al-Sayed, Yousif Jaber, Maryam Nasser, Khalid Ahmed (3 no-shows at Saar), Noor H., Sayed M.; manager Mariam Juma (Saar) + one manager per club; admin Ziyad Alhajri |
-| Bookings | ~120 across past 4 weeks and next 7 days, mix of statuses and pay modes; Hussain's upcoming Juffair booking `PH-3XR8` with 4 players; an invite from Ali at Riffa; a completed Amwaj game to review |
+| Bookings | ~150 across past 4 weeks and next 7 days, mix of statuses and pay modes; Hussain's upcoming Juffair booking `PH-3XR8` with 4 players; an invite from Ali at Riffa; a completed Amwaj game to review |
 | Other | Waitlist entries on Seef 20:30–22:00, notifications matching the design, one reported review at Juffair, audit entries |
 
 Demo passwords documented in the README (seed only; prod seed uses env-provided passwords).
