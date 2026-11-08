@@ -92,6 +92,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `0e2f8da` | Me API: edit profile, change password (other devices signed out, fresh session here), preferences | Hussain | owned | backend: /me profile, password, preferences |
 | 2026-11-08 | `913a944` | Delete account (BR-112): blocked by upcoming bookings as booker, otherwise anonymised in one transaction | Abdulla | backup | backend: delete account (BR-112) |
 | 2026-11-08 | `a5f31ae` | frontend: 1h My bookings with cash marks, pay remaining or my share, invite, leave, cancel sheet, waitlists, past ratings | Abdulla | owned | frontend: 1h My bookings + cancel sheet |
+| 2026-11-08 | `9fe6d24` | fix(notifications): freed-slot alerts link straight into checkout with the court number | Abdulla | owned | backend: slot_freed deep link |
 
 ## Totals by owner
 

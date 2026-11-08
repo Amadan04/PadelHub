@@ -5,6 +5,7 @@ import { cn } from '@/lib/cn'
 import { desktopTabs, hasChrome, isActive, mobileTabs } from './nav'
 import { PageTransition } from './PageTransition'
 import { useIsDesktop } from './useMediaQuery'
+import { UnreadToasts } from './UnreadToasts'
 import { useUnread } from './useUnread'
 
 function Logo({ onClick }: { onClick: () => void }) {
@@ -159,6 +160,7 @@ export function AppShell() {
   const { pathname } = useLocation()
   const desktop = useIsDesktop()
   const chrome = hasChrome(pathname)
+  const { user } = useAuth()
   return (
     <div className="flex min-h-svh flex-col bg-bg text-ink">
       <a
@@ -173,6 +175,7 @@ export function AppShell() {
         <PageTransition />
       </main>
       {chrome && !desktop && <TabBar />}
+      {user && <UnreadToasts />}
     </div>
   )
 }
