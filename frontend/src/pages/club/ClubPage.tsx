@@ -13,6 +13,7 @@ import { WaitlistSheet, type WaitlistTarget } from '@/features/booking/WaitlistS
 import { useAvailability, useClub, useClubReviews, type Availability } from '@/features/clubs/api'
 import { cn } from '@/lib/cn'
 import { formatBhd, parseBhd } from '@/lib/money'
+import { useRovingRadio } from '@/lib/useRovingRadio'
 import { addDays, bahrainYmd, dayLabel, dayTile, hhmm, range } from '@/lib/time'
 import { NotFound } from '@/pages/NotFound'
 import { AvailabilityGrid } from './AvailabilityGrid'
@@ -184,8 +185,6 @@ export default function ClubPage() {
     lastOk.current = free
   }, [a, slotI, rawCourt]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  if ((club.error as ApiError | null)?.status === 404) return <NotFound />
-
   const pickSlot = (i: number) => {
     if (!a) return
     const s = a.slots[i]!
@@ -230,6 +229,20 @@ export default function ClubPage() {
         waiting: a.slots[s]!.waiting,
       })
   }
+  // ARIA radio-group keys: one tab stop, arrows move and select (full slots and taken courts are skipped)
+  const timeRadio = useRovingRadio(
+    visible.length,
+    slotI !== null && visible.includes(slotI) ? visible.indexOf(slotI) : null,
+    (j) => pickSlot(visible[j]!),
+    (j) => a?.slots[visible[j]!]?.status === 'full',
+  )
+  const courtRadio = useRovingRadio(
+    a?.courts.length ?? 0,
+    court,
+    pickCourt,
+    (c) => slotI !== null && !cellFree(c, slotI),
+  )
+  if ((club.error as ApiError | null)?.status === 404) return <NotFound />
   const onContinue = () => {
     if (!ready || !a || slotI === null || court === null) return
     const to = `/clubs/${slug}/book?date=${date}&slot=${encodeURIComponent(a.slots[slotI]!.start)}&court=${a.courts[court]!.number}`
@@ -373,7 +386,7 @@ export default function ClubPage() {
               )}
               {a && visible.length > 0 && (
                 <div role="radiogroup" aria-label="Time" className="grid grid-cols-3 gap-2">
-                  {visible.map((i) => {
+                  {visible.map((i, j) => {
                     const s = a.slots[i]!
                     const on = slotI === i
                     const full = s.status === 'full'
@@ -385,6 +398,7 @@ export default function ClubPage() {
                         aria-checked={on}
                         aria-label={`${hhmm(s.start)}, ${full ? 'full, join the waitlist' : `${s.freeCourts} free, ${formatBhd(parseBhd(s.price))}`}${s.hot ? ', moving fast' : ''}`}
                         onClick={() => pickSlot(i)}
+                        {...timeRadio(j)}
                         className={cn(
                           'relative rounded-control border p-2.5 text-left',
                           on
@@ -432,6 +446,7 @@ export default function ClubPage() {
                         role="radio"
                         aria-checked={on}
                         onClick={() => pickCourt(i)}
+                        {...courtRadio(i)}
                         className={cn(
                           'rounded-control border px-4 py-[9px] text-[13px] whitespace-nowrap',
                           on
