@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { idempotencyKey, NETWORK_ERROR, type ApiError } from '@/api/client'
 import { qk } from '@/api/keys'
@@ -252,6 +252,14 @@ export default function BookingsPage() {
   }
 
   const items = q.data?.pages.flatMap((p) => p.items) ?? []
+  // /b/{code} sends players here with ?open={id}: bring that booking into view
+  const openId = params.get('open')
+  useEffect(() => {
+    if (!openId || !items.length) return
+    const el = document.getElementById(`booking-${openId}`)
+    el?.scrollIntoView?.({ block: 'start' })
+    el?.focus()
+  }, [openId, items.length])
 
   return (
     <div className="page flex flex-col gap-4 !pt-4" style={{ maxWidth: 960 }}>

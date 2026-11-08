@@ -168,7 +168,15 @@ function LoginForm({ next }: { next: string | null }) {
   )
 }
 
-function RegisterForm({ next, invite }: { next: string | null; invite: string | null }) {
+function RegisterForm({
+  next,
+  invite,
+  email,
+}: {
+  next: string | null
+  invite: string | null
+  email: string
+}) {
   const { register: signUp } = useAuth()
   const navigate = useNavigate()
   const toast = useToast()
@@ -179,7 +187,7 @@ function RegisterForm({ next, invite }: { next: string | null; invite: string | 
       role: 'player',
       name: '',
       username: '',
-      email: '',
+      email,
       phone: '',
       password: '',
     } as Partial<RegisterValues>,
@@ -366,12 +374,15 @@ function RegisterForm({ next, invite }: { next: string | null; invite: string | 
 
 /** 1c Auth: /login and /register (segmented switches route; `?next=` and `?invite=` are kept). */
 export default function AuthPage() {
-  const { pathname, search } = useLocation()
+  const location = useLocation()
+  const { pathname, search } = location
   const [params] = useSearchParams()
   const navigate = useNavigate()
   const isLogin = pathname.startsWith('/login')
   const next = safeNext(params.get('next'))
   const invite = params.get('invite')
+  // prefilled from an email invite (navigation state, never the URL)
+  const email = String((location.state as { email?: unknown } | null)?.email ?? '').slice(0, 254)
   usePageTitle(isLogin ? 'Log in' : 'Register')
   return (
     <AuthCard
@@ -392,7 +403,7 @@ export default function AuthPage() {
           { value: 'register', label: 'Register' },
         ]}
       />
-      {isLogin ? <LoginForm next={next} /> : <RegisterForm next={next} invite={invite} />}
+      {isLogin ? <LoginForm next={next} /> : <RegisterForm next={next} invite={invite} email={email} />}
     </AuthCard>
   )
 }

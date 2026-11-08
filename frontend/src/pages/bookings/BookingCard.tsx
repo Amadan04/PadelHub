@@ -69,7 +69,12 @@ export function BookingCard({ b, onAction }: { b: Booking; onAction: (a: CardAct
     ((!p.paid && p.owesFils > 0) || p.paidMethod === 'cash')
 
   return (
-    <article className="flex flex-col gap-3.5 rounded-card border border-border bg-surface p-[18px] shadow-card">
+    <article
+      id={`booking-${b.id}`}
+      tabIndex={-1}
+      aria-label={`${b.club.name}, ${b.code}`}
+      className="flex flex-col gap-3.5 rounded-card border border-border bg-surface p-[18px] shadow-card focus-visible:outline-2 focus-visible:outline-court"
+    >
       <div className="flex flex-wrap items-start justify-between gap-2.5">
         <div>
           <h2 className="t-section m-0">{b.club.name}</h2>
