@@ -114,7 +114,12 @@ export default function ReportsPage() {
               {r.peakHours.length === 0 ? (
                 <p className="m-0 text-sm text-muted">The club had no open slots in this period.</p>
               ) : (
-                <div className="relative overflow-x-auto [contain:inline-size]">
+                <div
+                  className="relative overflow-x-auto [contain:inline-size]"
+                  role="region"
+                  aria-label="Peak hours chart"
+                  tabIndex={0}
+                >
                   <div
                     className="flex h-[180px] items-end gap-2.5"
                     style={{ minWidth: r.peakHours.length * 42 }}

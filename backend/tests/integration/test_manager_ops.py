@@ -225,3 +225,29 @@ async def test_csv_neutralises_formulas(api: AsyncClient, frozen: None) -> None:
     assert r.status_code == 201, r.text
     text = (await api.get(f"{M}/reports.csv", headers=fresh(s["mgr"]))).text
     assert "'=HYPERLINK(1)" in text
+
+
+async def test_phones_only_reach_the_booking_club_and_admins(api: AsyncClient, frozen: None) -> None:
+    """D15 / NFR11: a player's phone shows to managers of the club they booked at and to admins, never to players."""
+    s = await setup("20:30")
+    bid = str(s["booking"]["_id"])
+    phone = s["player"]["doc"]["phone"]
+
+    own = (await api.get(f"/api/v1/bookings/{bid}", headers=fresh(s["player"]))).json()
+    assert all(p.get("phone") is None for p in own["players"])
+
+    other = await quick_user()
+    found = (
+        await api.get("/api/v1/users/search", params={"q": s["player"]["doc"]["email"]}, headers=fresh(other))
+    ).json()
+    assert found
+    assert all("phone" not in u and "email" not in u for u in found)
+
+    mgr = (await api.get(f"{M}/bookings/{bid}", headers=fresh(s["mgr"]))).json()
+    assert mgr["players"][0]["phone"] == phone
+    stranger = await setup(None)
+    assert (await api.get(f"{M}/bookings/{bid}", headers=fresh(stranger["mgr"]))).status_code == 404
+
+    admin = await quick_user(role="admin")
+    seen = (await api.get(f"/api/v1/bookings/{bid}", headers=fresh(admin))).json()
+    assert seen["players"][0]["phone"] == phone

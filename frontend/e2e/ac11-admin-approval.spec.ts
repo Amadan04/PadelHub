@@ -39,7 +39,10 @@ async function registerClub(request: APIRequestContext) {
   return { name, email, token }
 }
 
-test('AC11 reject with reason, resubmit, approve: the club becomes searchable', async ({ browser, request }) => {
+test('AC11 reject with reason, resubmit, approve: the club becomes searchable', async ({
+  browser,
+  request,
+}) => {
   test.setTimeout(120_000)
   const club = await registerClub(request)
   const tomorrow = bahrainYmd(1)
@@ -65,7 +68,9 @@ test('AC11 reject with reason, resubmit, approve: the club becomes searchable', 
   const mgr = await mgrCtx.newPage()
   await login(mgr, club.email, /\/manager/)
   await expect(
-    mgr.getByText('Changes needed: Address or location unclear. Add the building number.', { exact: false }).first(),
+    mgr
+      .getByText('Changes needed: Address or location unclear. Add the building number.', { exact: false })
+      .first(),
   ).toBeVisible()
   const notes = (await (
     await request.get('/api/v1/notifications', { headers: bearer(club.token) })

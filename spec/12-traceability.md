@@ -35,17 +35,17 @@ FR/NFR → rules → API → screens → tests. COSC 485 grades this (B2: "trace
 
 | NFR | Target | How it's met | Verified with | Result |
 |---|---|---|---|---|
-| NFR01 | Lighthouse ≥ 90 mobile, LCP ≤ 2.5 s | Poster-first 3D, code splitting, self-hosted fonts, budgets | Lighthouse CI | |
+| NFR01 | Lighthouse ≥ 90 mobile, LCP ≤ 2.5 s | Poster-first 3D, code splitting, self-hosted fonts, budgets | Lighthouse CI | Lighthouse 12.6 mobile 8 Nov: Accessibility 100 on all; Performance `/play` 87, `/login` 87 (repeats 87–92), 3D pages `/` 52 and club 49. **Gap documented** (`docs/evidence/lighthouse.md`, P-21, Q12): SwiftShader WebGL TBT and client-rendered LCP |
 | NFR02 | p95 ≤ 500 ms @ 50 users | Indexes ([04](04-data-model.md#indexes)), matrix in one query | k6 | k6 `load.js` 8 Nov (local): p95 112 ms, 0 % errors at 50 VUs |
 | NFR03 | 50 → exactly 1 | Unique partial index + T1 | Pytest + k6 | Pytest 50 concurrent → 1×201, 49×409; k6 `race.js` 8 Nov: 1 created, 49 SLOT_TAKEN |
-| NFR04 | 0 high findings | [09](09-security.md) | ZAP, audits, Dependabot | |
-| NFR05 | WCAG 2.1 AA, A11y ≥ 95 | [06](06-frontend.md#accessibility-checklist-nfr05), 3D DOM equivalents | axe, WAVE, keyboard, SR | |
-| NFR06 | ≤ 2 min, SUS ≥ 70 | Flow design | Usability test | |
-| NFR07 | Browsers, 360–1920 px | Responsive at 900 px, Playwright 3 engines | Playwright + devices | |
-| NFR08 | Up weeks 12–14 | Render + UptimeRobot | UptimeRobot | |
-| NFR09 | Coverage 60/40, lint, OpenAPI | CI gates | CI | |
-| NFR10 | W3C 0 errors | Semantic HTML | Validators | |
-| NFR11 | PDPL | D15, BR-112/113 | RBAC tests, checklist; `/privacy` + `/terms` (`pages/legal/Legal.tsx`); delete account (`services/account.py`) | `test_account.py`, `test_rbac_policy.py` |
+| NFR04 | 0 high findings | [09](09-security.md) | ZAP, audits, Dependabot | 0 high: ZAP baseline 0 warn / API scan 0 warn; pip-audit clean; pnpm audit 3 moderate (1 mitigated by `safeNext`, 2 not applicable) (`docs/evidence/security.md`) |
+| NFR05 | WCAG 2.1 AA, A11y ≥ 95 | [06](06-frontend.md#accessibility-checklist-nfr05), 3D DOM equivalents | axe, WAVE, keyboard, SR | axe 0 critical/serious on every route × 4 browsers (AC12 sweep); Lighthouse A11y 100; keyboard-only AC12 passes; WAVE not runnable locally, axe used (`docs/evidence/accessibility.md`) |
+| NFR06 | ≤ 2 min, SUS ≥ 70 | Flow design | Usability test | Protocol + SUS form ready (`docs/evidence/usability/`); sessions with 3+ participants **pending** (Q11) |
+| NFR07 | Browsers, 360–1920 px | Responsive at 900 px, Playwright 3 engines | Playwright + devices | Playwright 9 Nov, release code: 19/19 on Chromium desktop 1280, Chromium mobile 390, Firefox desktop 1280, WebKit (Safari engine) mobile 390, 76/76 (`docs/evidence/e2e.md`); hands-on Chrome walkthrough (`docs/evidence/manual-walkthrough.md`). Edge is Chromium; real-device checks pending deployment |
+| NFR08 | Up weeks 12–14 | Render + UptimeRobot | UptimeRobot | Pending deployment (Q9); `render.yaml` health check `/api/v1/health` is the UptimeRobot target |
+| NFR09 | Coverage 60/40, lint, OpenAPI | CI gates | CI | Backend 89 %, frontend 70 % statements (`docs/evidence/coverage.md`); Ruff, mypy, ESLint, `tsc` clean; OpenAPI at `/api/docs`; thresholds enforced in CI |
+| NFR10 | W3C 0 errors | Semantic HTML | Validators | W3C Nu: 0 errors, 0 warnings on 9 rendered pages; CSS: 0 real errors (56 validator-profile gaps: `@property`, `cqw`) (`docs/evidence/accessibility.md`) |
+| NFR11 | PDPL | D15, BR-112/113 | RBAC tests, checklist; `/privacy` + `/terms` (`pages/legal/Legal.tsx`); delete account (`services/account.py`) | `test_account.py`, `test_rbac_policy.py`, `test_manager_ops.py` ::test_phones_only_reach_the_booking_club_and_admins (D15) |
 
 ## Use cases → phases
 

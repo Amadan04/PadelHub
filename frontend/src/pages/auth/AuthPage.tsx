@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-do
 import { z } from 'zod'
 import type { ApiError } from '@/api/client'
 import type { Governorate } from '@/api/types'
+import { safeNext } from '@/lib/safeNext'
 import { usePageTitle } from '@/app/usePageTitle'
 import { homeFor, useAuth } from '@/auth/context'
 import { Button, Field, FieldShell, inputClass, Notice, PhoneInput, Segmented } from '@/components/ui'
@@ -76,10 +77,6 @@ function strength(pw: string): string {
   if (/[^A-Za-z0-9]/.test(pw)) s++
   if (pw.length >= 12) s++
   return ['Okay', 'Okay', 'Good', 'Strong', 'Very strong'][s] ?? 'Okay'
-}
-
-function safeNext(next: string | null): string | null {
-  return next && next.startsWith('/') && !next.startsWith('//') ? next : null
 }
 
 function lockoutMessage(err: ApiError): string {

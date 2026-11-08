@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
 import type { ApiError } from '@/api/client'
 import { Button, Notice, Skeleton, Stars } from '@/components/ui'
+import { StaggerItem } from '@/components/ui/Stagger'
 import { useToast } from '@/components/ui/toast-context'
 import { adminActions, useReportedReviews, type ReportedReview } from '@/features/admin/api'
 import { LoadMore } from './LoadMore'
@@ -93,8 +94,10 @@ export function ReviewsTab() {
           No reported reviews.
         </div>
       )}
-      {items.map((r) => (
-        <ReviewCard key={r.id} r={r} />
+      {items.map((r, i) => (
+        <StaggerItem key={r.id} i={i}>
+          <ReviewCard r={r} />
+        </StaggerItem>
       ))}
       <LoadMore q={q} />
     </section>

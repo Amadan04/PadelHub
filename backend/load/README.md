@@ -28,6 +28,8 @@ free future slot; it refuses to run in production.
 
 ## Last local run (8 Nov 2026, Docker Desktop on Windows 11)
 
+- Release re-check (v1.0 code, after P6–P8): `race.js` again 1 × 201, 49 × 409 `SLOT_TAKEN`, 0 other, 0 server errors.
+
 - `race.js`: `race_created` 1, `race_slot_taken` 49, `race_other` 0, no 5xx. All thresholds passed.
 - `load.js`: 3,705 requests over 90 s, p95 112 ms, p90 71 ms, 0 % errors. All thresholds passed.
 

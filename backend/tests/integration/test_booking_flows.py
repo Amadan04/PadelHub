@@ -222,6 +222,10 @@ async def test_cancel_on_time_refunds_and_notifies(api: AsyncClient) -> None:
     assert refund["gatewayRef"].startswith("sim_re_")
     ali = s["friends"][0]
     assert await C.notifications().count_documents({"userId": ali["oid"], "type": "booking_cancelled"}) == 1
+    after = (await api.get(f"/api/v1/bookings/{bid}", headers=auth(s["booker"]["token"]))).json()
+    assert [p["owesFils"] for p in after["players"]] == [0, 0]  # a cancelled booking owes nothing
+    assert sum(p["refundedFils"] for p in after["players"]) == 14000
+    assert after["owedTotalFils"] == 0
     again = await api.post(f"/api/v1/bookings/{bid}/cancel", json={}, headers=auth(s["booker"]["token"]))
     assert again.status_code == 409
     counter = await C.day_counters().find_one({})

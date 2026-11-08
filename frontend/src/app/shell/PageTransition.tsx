@@ -35,8 +35,10 @@ export function PageTransition() {
   prevPath.current = location.pathname
 
   const m = pageMotion(kind, reduced)
+  // overflow-x-clip: mid-transition the 3D page sticks out past the screen edges; on phones the browser would
+  // grow the layout viewport to fit and leave the whole page scrolled sideways. clip (not hidden) keeps sticky bars.
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col [perspective:1600px]">
+    <div className="relative flex min-h-0 flex-1 flex-col overflow-x-clip [perspective:1600px]">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={key}

@@ -352,11 +352,18 @@ async def booking_out(
         ids = [p["userId"] for p in b["players"] if p.get("userId")]
         async for u in C.users().find({"_id": {"$in": ids}}, {"phone": 1}):
             phones[u["_id"]] = u.get("phone")
+    # a cancelled booking owes nothing; show what each player got back instead (BR-52)
+    cancelled = b["status"] == "cancelled"
+    refunded: dict[int, int] = {}
+    if cancelled:
+        async for r in C.payments().find({"bookingId": b["_id"], "type": "refund"}, {"allocations": 1}):
+            for a in r.get("allocations") or []:
+                refunded[int(a["playerIndex"])] = refunded.get(int(a["playerIndex"]), 0) + int(a["amount"])
     players: list[PlayerOut] = []
     owed_total = 0
     for i, p in enumerate(b["players"]):
         active = p["inviteStatus"] in ("accepted", "pending")
-        o = owes(p["shareFils"], p["paidFils"], p["coveredByBooker"]) if active else 0
+        o = owes(p["shareFils"], p["paidFils"], p["coveredByBooker"]) if active and not cancelled else 0
         owed_total += o
         cash = int(p.get("cashFils", 0))
         method = None
@@ -376,10 +383,11 @@ async def booking_out(
                 shareFils=p["shareFils"],
                 paidFils=p["paidFils"],
                 owesFils=o,
-                paid=active and o == 0,
+                paid=active and not cancelled and o == 0,
                 paidMethod=method,
                 coveredByBooker=p["coveredByBooker"],
                 isMe=p.get("userId") == user.id,
+                refundedFils=refunded.get(i, 0),
                 phone=phones.get(p["userId"]) if show_phone and p.get("userId") else None,
             )
         )

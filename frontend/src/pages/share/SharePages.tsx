@@ -60,7 +60,7 @@ export function SharedBooking() {
   const [day = '', time = ''] = (b?.whenLabel ?? '').split(', ')
   return (
     <div className="page flex flex-col gap-4 !pt-6" style={{ maxWidth: 520 }}>
-      <div className="eyebrow text-court">Padel game · {code.toUpperCase()}</div>
+      <h1 className="eyebrow m-0 text-court">Padel game · {code.toUpperCase()}</h1>
       {(q.isPending || status === 'loading') && <Skeleton height={180} />}
       {q.isError && (
         <Notice tone="danger">
@@ -123,7 +123,7 @@ export function InviteClaim() {
   const next = encodeURIComponent(`/invite/${token}`)
   return (
     <div className="page flex flex-col gap-4 !pt-6" style={{ maxWidth: 520 }}>
-      <div className="eyebrow text-court">You're invited</div>
+      <h1 className="eyebrow m-0 text-court">You're invited</h1>
       {q.isPending && <Skeleton height={200} />}
       {q.isError && (
         <Notice tone="neutral">

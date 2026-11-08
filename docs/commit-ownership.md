@@ -119,6 +119,30 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `268aa24` | fix(manager): one full stop after the rejection reason | Ziyad | owned | rejection text |
 | 2026-11-08 | `bec5679` | test(e2e): admin reject, manager resubmit, approve makes the club searchable (AC11) | Hussain | owned | e2e AC11 |
 | 2026-11-08 | `d4d3ad8` | docs: P7 traceability, decisions and challenges | Abdulla | owned | docs P7 |
+| 2026-11-08 | `3a42a7b` | Merge P7: admin console | Abdulla | owned | merge P7 |
+| 2026-11-08 | `75241c9` | feat(3d): soft contact shadow under the hero and confirmation court | Hussain | owned | 3D polish |
+| 2026-11-08 | `a846e0a` | feat(ui): list stagger on bookings, alerts and admin cards; reduced-motion audit | Hussain | owned | motion set |
+| 2026-11-08 | `13a0cac` | fix(a11y): arrow-key radio groups for time and court, headings in every state, focusable scroll regions, audit contrast | Hussain | owned | a11y fixes |
+| 2026-11-08 | `e686af4` | test(e2e): keyboard-only booking and axe sweep of every route (AC12) | Hussain | owned | e2e AC12 + axe |
+| 2026-11-08 | `8865274` | docs: README with setup, versions, demo accounts and maintenance; changelog; Dependabot; E2E in CI without rate limits | Abdulla | owned | README/CHANGELOG |
+| 2026-11-08 | `5763b57` | perf(3d): phones start on the light tier; Lighthouse mobile evidence | Hussain | owned | Lighthouse |
+| 2026-11-08 | `a5b2565` | docs: coverage evidence (backend 89 %, frontend 70 %) | Ziyad | owned | coverage evidence |
+| 2026-11-08 | `162f49d` | docs(load): k6 race re-check on the release code | Ziyad | owned | k6 race recheck |
+| 2026-11-08 | `9c57e21` | fix(security): refuse backslash and control characters in post-login return paths | Abdulla | owned | safeNext fix |
+| 2026-11-08 | `c151cd5` | feat(security): security headers on API responses, production headers on preview; ZAP, audits and headers evidence | Abdulla | owned | security headers + scans |
+| 2026-11-08 | `511f3f4` | fix(a11y): pass W3C validation and record axe/W3C evidence | Hussain | owned | Lighthouse, axe, WAVE, W3C runs + fixes |
+| 2026-11-08 | `2a5ebf5` | docs(a11y): record W3C CSS validation result | Hussain | owned | Lighthouse, axe, WAVE, W3C runs + fixes |
+| 2026-11-08 | `040baca` | docs(usability): add NFR06 test protocol, SUS form and results sheet | Hussain | owned | Usability test (3+ users, SUS) |
+| 2026-11-08 | `de78bf6` | test(privacy): prove phones only reach the booking club and admins | Ziyad | owned | k6 load (NFR02) + integration coverage to target |
+| 2026-11-08 | `44de742` | docs(trace): fill requirement traceability and record P8 decisions | Abdulla | owned | Fill 12 and 03-requirements traceability |
+| 2026-11-08 | `6d8948a` | docs: point README and changelog at the P8 evidence | Abdulla | owned | README, CHANGELOG |
+| 2026-11-09 | `de8ab1a` | fix(motion): stop page transitions widening the page on phones | Abdulla | backup | page transitions |
+| 2026-11-09 | `eb8a9b3` | test(e2e): name each axe scan by route and record the release E2E run | Hussain | owned | Acceptance 12 (keyboard-only) + axe sweep |
+| 2026-11-09 | `850f027` | fix(bookings): a cancelled booking shows each player's refund instead of what they owe | Abdulla | owned | 1h My bookings (cancelled card) |
+| 2026-11-09 | `9777631` | fix(play): next game skips cancelled games; empty state says when nothing is open | Ziyad | owned | 1d Find a court |
+| 2026-11-09 | `51f6354` | fix(api): field validation errors read as plain sentences | Ziyad | owned | error envelope |
+| 2026-11-09 | `5d7db37` | docs: record the hands-on release walkthrough, its fixes and decision P-24 | Abdulla | shared | release walkthrough |
+| 2026-11-09 | `8c2722e` | docs: final E2E results, NFR07, P8 ticked | Abdulla | shared | P8 close-out |
 
 ## Totals by owner
 

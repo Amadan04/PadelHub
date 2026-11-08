@@ -11,6 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1 import admin, auth, bookings, clubs, health, invitations, manager, me, notifications, payments, reviews
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
+from app.core.headers import SecurityHeadersMiddleware
 from app.core.input_guard import InputGuardMiddleware
 from app.core.logging import RequestContextMiddleware, configure_logging
 from app.core.ratelimit import install_rate_limits
@@ -60,6 +61,7 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
     install_rate_limits(app)
     app.add_middleware(InputGuardMiddleware)
+    app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_production)
     app.add_middleware(RequestContextMiddleware)
     if not settings.is_production:
         app.add_middleware(

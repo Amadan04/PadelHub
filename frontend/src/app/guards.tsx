@@ -1,3 +1,4 @@
+import { safeNext } from '@/lib/safeNext'
 import { useIsPresent } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
@@ -41,7 +42,7 @@ export function GuestOnly({ children }: { children: ReactNode }) {
   if (user) {
     if (!present) return <>{children}</>
     const next = new URLSearchParams(location.search).get('next')
-    const safe = next && next.startsWith('/') && !next.startsWith('//') ? next : homeFor(user.role)
+    const safe = safeNext(next) ?? homeFor(user.role)
     return <Navigate to={safe} replace />
   }
   return <>{children}</>
