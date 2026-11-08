@@ -130,6 +130,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `162f49d` | docs(load): k6 race re-check on the release code | Ziyad | owned | k6 race recheck |
 | 2026-11-08 | `9c57e21` | fix(security): refuse backslash and control characters in post-login return paths | Abdulla | owned | safeNext fix |
 | 2026-11-08 | `c151cd5` | feat(security): security headers on API responses, production headers on preview; ZAP, audits and headers evidence | Abdulla | owned | security headers + scans |
+| 2026-11-08 | `511f3f4` | fix(a11y): pass W3C validation and record axe/W3C evidence | Hussain | fix | Lighthouse, axe, WAVE, W3C runs + fixes |
 
 ## Totals by owner
 
