@@ -22,7 +22,7 @@ export function ManagerHeader({ eyebrow, title, tab }: { eyebrow: ReactNode; tit
           { value: 'today', label: 'Today' },
           { value: 'reports', label: 'Reports' },
         ]}
-        className="hidden md:flex"
+        className="hidden desk:flex"
       />
     </div>
   )
