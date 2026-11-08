@@ -133,6 +133,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `511f3f4` | fix(a11y): pass W3C validation and record axe/W3C evidence | Hussain | fix | Lighthouse, axe, WAVE, W3C runs + fixes |
 | 2026-11-08 | `2a5ebf5` | docs(a11y): record W3C CSS validation result | Hussain | docs | Lighthouse, axe, WAVE, W3C runs + fixes |
 | 2026-11-08 | `040baca` | docs(usability): add NFR06 test protocol, SUS form and results sheet | Hussain | docs | Usability test (3+ users, SUS) |
+| 2026-11-08 | `de78bf6` | test(privacy): prove phones only reach the booking club and admins | Ziyad | test | k6 load (NFR02) + integration coverage to target |
 
 ## Totals by owner
 
