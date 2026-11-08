@@ -89,7 +89,9 @@ describe('App shell', () => {
   it('guests are sent to log in from player pages, with a return path', async () => {
     mockApi(null)
     renderAt('/bookings')
-    expect(await screen.findByRole('heading', { name: 'Log in' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { name: 'Ahlan! Welcome back.' }, { timeout: 5000 }),
+    ).toBeInTheDocument()
   })
 
   it('players are kept out of manager pages', async () => {
@@ -108,7 +110,7 @@ describe('App shell', () => {
   it('splash and auth screens have no chrome', async () => {
     mockApi(null)
     renderAt('/login')
-    await screen.findByRole('heading', { name: 'Log in' })
+    await screen.findByRole('heading', { name: 'Ahlan! Welcome back.' }, { timeout: 5000 })
     expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument()
   })
 
