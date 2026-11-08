@@ -16,20 +16,20 @@ FR/NFR → rules → API → screens → tests. COSC 485 grades this (B2: "trace
 | FR08 | Booking code + `.ics` | BR-34 | `/bookings/{id}/calendar.ics` | 1g, 1h | API: `bookings.ics`, `new_code`; UI: `ConfirmedPage.tsx` (ICS download), `WhatsAppSheet.tsx` | `test_bookings.py`, `confirmed.test.tsx`, `whatsapp.test.tsx` |
 | FR09 | Invite up to 3; accept/decline | BR-31, BR-44, D8 | `/bookings/{id}/invitees`, `/invitations/*`, `/users/search`, `/me/recent-players` | 1f, 1i, Invite claim | API: `services/invitations.py`; UI: `features/booking/InvitePicker.tsx` | `test_booking_flows.py` (invitations), `book.test.tsx` (max 4) |
 | FR10 | Equal shares; paid (card or at club) | BR-40–43, BR-45, D1a | `/bookings/{id}/payments`, `/players/{i}/cash` | 1f, 1h | API: `services/splits.py`, `booking_money.py`; UI: split + pay modes in `BookPage.tsx`, `lib/split.ts` | `test_splits.py`, `test_booking_flows.py`, `lib.test.ts`, `book.test.tsx`, E2E AC5 |
-| FR11 | Cancel own / club's / any | BR-50, BR-54 | `/bookings/{id}/cancel`, `/manager/…/cancel`, `/admin/…/cancel` | Cancel sheet, Manager status sheet | API: `services/cancellation.py`, manager blocks/schedule cancel | `test_booking_flows.py`, `test_manager_settings.py` |
-| FR12 | Cancellation deadline, late record, refunds | BR-51–53, D1b | same | Cancel sheet | API: `cancellation.is_late`, `refund_all` | `test_booking_flows.py` |
+| FR11 | Cancel own / club's / any | BR-50, BR-54 | `/bookings/{id}/cancel`, `/manager/…/cancel`, `/admin/…/cancel` | Cancel sheet, Manager status sheet | API: `services/cancellation.py`, manager blocks/schedule cancel; UI: `features/booking/CancelSheet.tsx`, 1h | `test_booking_flows.py`, `test_manager_settings.py`, E2E `ac07-08-cancel-waitlist.spec.ts` (AC7) |
+| FR12 | Cancellation deadline, late record, refunds | BR-51–53, D1b | same | Cancel sheet | API: `cancellation.is_late`, `refund_all`; UI: cancel sheet late / on-time copy | `test_booking_flows.py`, `bookings.test.tsx`, E2E AC7 |
 | FR13 | Join/leave waitlist | BR-60, BR-63 | `/waitlist` | Waitlist sheet, 1h | API: `services/waitlist.py`; UI: `features/booking/WaitlistSheet.tsx` (from 1d/1e and the race sheet) | `test_booking_flows.py` (waitlist), `play.test.tsx`, `club.test.tsx` |
-| FR14 | Notify whole waitlist on cancellation | BR-61, BR-62, D2 | (T2) | 1i, toast | API: `cancellation.notify_waitlist`, `manager_settings.remove_block` | `test_booking_flows.py`, `test_manager_settings.py` |
-| FR15 | In-app + email notifications; email opt-out | BR-70–72 | `/notifications/*`, `/me/preferences` | 1i, Me | API: `services/notifications.py`, `email.py` | `test_notifications.py` |
+| FR14 | Notify whole waitlist on cancellation | BR-61, BR-62, D2 | (T2) | 1i, toast | API: `cancellation.notify_waitlist`, `manager_settings.remove_block`; UI: `pages/alerts/AlertsPage.tsx`, `app/shell/UnreadToasts.tsx`; `notifications.freed_link` | `test_booking_flows.py`, `test_manager_settings.py`, `alerts.test.tsx`, E2E AC8 |
+| FR15 | In-app + email notifications; email opt-out | BR-70–72 | `/notifications/*`, `/me/preferences` | 1i, Me | API: `services/notifications.py`, `email.py`; UI: 1i Alerts, Me email switch; `services/templates.event` (per-event emails); jobs `payment_reminders` | `test_notifications.py`, `test_templates.py`, `test_jobs.py`, `me.test.tsx` |
 | FR16 | WhatsApp share | 05 message format | `/bookings/{id}/share` | WhatsApp sheet | API: `bookings.share_text` | `test_bookings.py` |
-| FR17 | Review after completed booking, once per player | BR-80–83, D7 | `/bookings/{id}/review`, `/reviews/*` | 1j, 1h, club reviews | | |
+| FR17 | Review after completed booking, once per player | BR-80–83, D7 | `/bookings/{id}/review`, `/reviews/*` | 1j, 1h, club reviews | API: `services/reviews.py`, `api/v1/reviews.py`; jobs `review_prompts`; UI: `pages/review/ReviewPage.tsx`, `features/clubs/ReportReviewSheet.tsx` | `test_reviews.py`, `review.test.tsx`, E2E `ac09-reviews.spec.ts` |
 | FR18 | Courts, weekly hours, pricing, deadline | BR-02, BR-03, BR-10, BR-51, BR-92, D4, D5 | `/manager/club*`, `/manager/courts*` | Club settings | API: `services/manager_settings.py`, `api/v1/manager.py` | `test_manager_settings.py` |
 | FR19 | Special schedules, maintenance blocks | BR-04, BR-07, BR-08 | `/manager/club/special-schedules`, `/manager/courts/{id}/blocks` | Club settings | API: `manager_settings.upsert_special`, `add_block` | `test_manager_settings.py` |
 | FR20 | Daily schedule: check in, completed, no-show, walk-ins | BR-93, BR-94, BR-36, BR-37 | `/manager/today`, `/manager/bookings*` | 1p, sheets | | |
 | FR21 | Reports + CSV | BR-95, BR-96 | `/manager/reports`, `.csv`, `/manager/flags` | 1q, 1p banner | | |
 | FR22 | Approve/reject/suspend clubs; roles; account status | BR-90, BR-100, BR-101 | `/admin/clubs*`, `/admin/users*` | 1s/1t, Reject + Role sheets | | |
 | FR23 | Audit log, admin-only | BR-102 | `/admin/audit` | 1t Audit | API: `services/audit.py` (written inside transactions); admin view P7 | `test_manager_settings.py` (audit rows) |
-| FR24 | Profile, notification prefs, history | BR-112, BR-113 | `/me*` | Me, 1h | | |
+| FR24 | Profile, notification prefs, history | BR-112, BR-113 | `/me*` | Me, 1h | API: `services/profile.py`, `services/account.py`, `api/v1/me.py`; UI: `pages/me/MePage.tsx`, `DeleteAccount.tsx`, 1h | `test_me.py`, `test_account.py`, `me.test.tsx` |
 
 ## Non-functional requirements
 
@@ -45,7 +45,7 @@ FR/NFR → rules → API → screens → tests. COSC 485 grades this (B2: "trace
 | NFR08 | Up weeks 12–14 | Render + UptimeRobot | UptimeRobot | |
 | NFR09 | Coverage 60/40, lint, OpenAPI | CI gates | CI | |
 | NFR10 | W3C 0 errors | Semantic HTML | Validators | |
-| NFR11 | PDPL | D15, BR-112/113 | RBAC tests, checklist | |
+| NFR11 | PDPL | D15, BR-112/113 | RBAC tests, checklist; `/privacy` + `/terms` (`pages/legal/Legal.tsx`); delete account (`services/account.py`) | `test_account.py`, `test_rbac_policy.py` |
 
 ## Use cases → phases
 
