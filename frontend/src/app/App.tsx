@@ -1,19 +1,52 @@
-import { useEffect, useState } from 'react'
+import { QueryClientProvider } from '@tanstack/react-query'
+import { MotionConfig } from 'framer-motion'
+import { useState, type ReactNode } from 'react'
+import { RouterProvider } from 'react-router-dom'
+import { makeQueryClient } from '@/api/queryClient'
+import { AuthProvider } from '@/auth/AuthProvider'
+import { useAuth } from '@/auth/context'
+import { ToastProvider } from '@/components/ui/Toast'
+import { useToast } from '@/components/ui/toast-context'
+import { makeRouter } from './router'
+
+/** Me → "Reduce motion" overrides the OS setting; null follows the OS (spec/07 Me). */
+function MotionPrefs({ children }: { children: ReactNode }) {
+  const { user } = useAuth()
+  const pref = user?.prefs.reduceMotion
+  return (
+    <MotionConfig reducedMotion={pref === true ? 'always' : pref === false ? 'never' : 'user'}>
+      {children}
+    </MotionConfig>
+  )
+}
+
+function Session({ children }: { children: ReactNode }) {
+  const toast = useToast()
+  return (
+    <AuthProvider
+      onSessionEnd={(reason) =>
+        toast(
+          reason === 'deactivated'
+            ? 'This account has been deactivated. Contact PadelHub if you think this is a mistake.'
+            : 'Your session ended. Log in again to continue.',
+        )
+      }
+    >
+      <MotionPrefs>{children}</MotionPrefs>
+    </AuthProvider>
+  )
+}
 
 export function App() {
-  const [status, setStatus] = useState<string>('checking')
-
-  useEffect(() => {
-    fetch('/api/v1/health')
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((h: { status: string }) => setStatus(h.status))
-      .catch(() => setStatus('unreachable'))
-  }, [])
-
+  const [queryClient] = useState(makeQueryClient)
+  const [router] = useState(makeRouter)
   return (
-    <main id="content" style={{ padding: 24, fontFamily: 'system-ui, sans-serif' }}>
-      <h1>PadelHub</h1>
-      <p>API: {status}</p>
-    </main>
+    <QueryClientProvider client={queryClient}>
+      <ToastProvider>
+        <Session>
+          <RouterProvider router={router} future={{ v7_startTransition: true }} />
+        </Session>
+      </ToastProvider>
+    </QueryClientProvider>
   )
 }

@@ -93,7 +93,7 @@ Fonts: self-hosted with Fontsource (`@fontsource-variable/archivo` **with the `w
 | `Chip` | `neutral`, `selected-ink`, `selected-lime`, `status-court`, `status-neutral`, `danger` | 13px, radius 4 |
 | `Segmented` | Radix ToggleGroup; track `fill`, selected `surface` + shadow | Log in/Register, Upcoming/Past, manager/admin tabs |
 | `Sheet` | Radix Dialog; bottom sheet ≤ 500px, radius 6, scrim, `sheet` motion; close on scrim/Escape; focus trap; returns focus | All sheets |
-| `Toast` | ink bg, lime dot, white text, optional action button; top center; 3.2 s / 8 s; `role="status"`, `aria-live="polite"`; pauses on hover/focus | Single toast at a time, newest wins |
+| `Toast` | court-deep bg (P-06), lime dot, white text, optional action button; top center; 3.2 s / 8 s; `role="status"`, `aria-live="polite"`; pauses on hover/focus | Single toast at a time, newest wins |
 | `Avatar` | initials, 10–13px 700, circle, `fill` or `court` bg | |
 | `Eyebrow`, `Display`, `Money`, `Code` | | |
 | `Card` | surface, 1px border, radius 6, `shadow-card` | |
