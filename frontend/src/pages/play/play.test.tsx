@@ -63,7 +63,7 @@ const result: SearchOut = {
   ],
 }
 
-function setup(path: string) {
+function setup(path: string, body: SearchOut = result) {
   const calls: string[] = []
   vi.stubGlobal(
     'fetch',
@@ -74,7 +74,7 @@ function setup(path: string) {
           new Response(JSON.stringify({ error: { code: 'UNAUTHORIZED', message: 'x' } }), { status: 401 }),
         )
       return Promise.resolve(
-        new Response(JSON.stringify(result), {
+        new Response(JSON.stringify(body), {
           status: 200,
           headers: { 'Content-Type': 'application/json' },
         }),
@@ -103,6 +103,59 @@ function setup(path: string) {
 
 describe('Find a court', () => {
   afterEach(() => vi.unstubAllGlobals())
+
+  it('Next game skips cancelled games', async () => {
+    const game = (id: string, status: string, whenLabel: string) => ({
+      id,
+      status,
+      whenLabel,
+      club: { name: id === 'x' ? 'Juffair Smash Arena' : 'Saar Padel Club' },
+    })
+    const json = (b: unknown) =>
+      Promise.resolve(
+        new Response(JSON.stringify(b), { status: 200, headers: { 'Content-Type': 'application/json' } }),
+      )
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((url: string) => {
+        if (url.endsWith('/auth/refresh'))
+          return json({ user: { name: 'Layla Test', role: 'player' }, accessToken: 't' })
+        if (url.includes('/bookings?'))
+          return json({
+            items: [game('x', 'cancelled', 'Mon 9 Nov, 19:00'), game('y', 'confirmed', 'Tue 10 Nov, 20:30')],
+            nextCursor: null,
+          })
+        return json(result)
+      }),
+    )
+    const router = createMemoryRouter([{ path: '/play', element: <Play /> }], { initialEntries: ['/play'] })
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <ToastProvider>
+          <AuthProvider>
+            <RouterProvider router={router} />
+          </AuthProvider>
+        </ToastProvider>
+      </QueryClientProvider>,
+    )
+    expect(await screen.findByText('Tue 10 Nov, 20:30 · Saar Padel Club')).toBeInTheDocument()
+    expect(screen.queryByText(/Juffair Smash Arena/)).not.toBeInTheDocument()
+  })
+
+  it('the empty state fits the filters: nothing open, or filters too narrow', async () => {
+    const none: SearchOut = {
+      summary: { clubs: 0, freeCourts: 0, time: '06:00', date: '2026-11-12' },
+      items: [],
+    }
+    setup('/play?date=2026-11-12&time=06:00', none)
+    expect(
+      await screen.findByText('No club is open at 06:00 that day. Try a later time.'),
+    ).toBeInTheDocument()
+    vi.unstubAllGlobals()
+    document.body.innerHTML = ''
+    setup('/play?date=2026-11-12&time=20:30&gov=Southern', none)
+    expect(await screen.findByText(/No clubs match that/)).toBeInTheDocument()
+  })
 
   it('reads filters from the URL, renders results and writes filter changes back', async () => {
     const user = userEvent.setup()

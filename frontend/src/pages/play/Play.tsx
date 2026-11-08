@@ -75,10 +75,11 @@ function NextGame() {
   const next = useQuery({
     queryKey: ['bookings', 'upcoming', 'next'],
     queryFn: ({ signal }) =>
-      api<BookingPage>('/bookings', { signal, query: { scope: 'upcoming', limit: 1 } }),
+      api<BookingPage>('/bookings', { signal, query: { scope: 'upcoming', limit: 10 } }),
     enabled: user?.role === 'player',
   })
-  const b = next.data?.items[0]
+  // "upcoming" also lists cancelled games (My bookings shows them with a chip); the next game is a confirmed one
+  const b = next.data?.items.find((x) => x.status === 'confirmed')
   if (!b) return null
   return (
     <button
@@ -416,7 +417,9 @@ export default function Play() {
       )}
       {data && data.items.length === 0 && (
         <div className="rounded-card bg-lime-tint p-[22px] text-[15px] font-medium">
-          No clubs match that. Try “All” governorates or clear the search.
+          {f.gov === 'All' && f.type === 'Any' && !f.q
+            ? `No club is open at ${f.time} that day. Try a later time.`
+            : 'No clubs match that. Try “All” governorates or clear the search.'}
         </div>
       )}
       <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4 [perspective:1200px]">
