@@ -46,6 +46,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `943603d` | Manager club settings API: profile, hours, pricing, special days, courts, blocks (UC9) | Ziyad | owned | backend: manager settings API |
 | 2026-11-08 | `4858f4f` | Seed v2: deterministic demo dataset from the design, plus app.cli (setup-db, seed) | Abdulla | owned | database: seed v2 + cli |
 | 2026-11-08 | `1d14310` | k6 race and read-load scripts with a load-fixture command | Ziyad | owned | load: k6 race + load |
+| 2026-11-08 | `24206fc` | Ledger rebuild and integrity check, encrypted hourly backup workflow | Abdulla | backup | backup for Hussain: backup.yml + ledger rebuild |
 
 ## Totals by owner
 
