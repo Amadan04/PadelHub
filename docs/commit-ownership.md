@@ -79,6 +79,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `ed7f01a` | frontend: 1f Who's playing with invites, exact split, pay modes, payment and slot-taken sheets | Abdulla | owned | frontend: 1f Who's playing + Payment / Slot just taken sheets |
 | 2026-11-08 | `13c3ea2` | frontend: WhatsApp share sheet | Hussain | owned | frontend: WhatsApp sheet |
 | 2026-11-08 | `b1349f2` | frontend: 1g Booking confirmed with celebration, ticket, calendar download and share | Abdulla | owned | frontend: 1g Confirmation |
+| 2026-11-08 | `40c111e` | CourtCanvas keeps the caller's position class; poster fetchpriority reaches the DOM | Abdulla | backup | backup for Hussain: CourtCanvas sizing and poster priority |
 
 ## Totals by owner
 
