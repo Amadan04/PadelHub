@@ -1,6 +1,6 @@
 # Database Design (as submitted in COSC 412)
 
-Sources: COSC 412 Project Proposal (11 Oct) §3–5 and Progress Report 1 (27 Oct). This is the schema as submitted. For fields the COSC 485 SRS also needs, see [02-cross-course-alignment.md](02-cross-course-alignment.md#2-schema-additions-the-srs-needs-not-in-the-412-seven-collection-model).
+Sources: COSC 412 Project Proposal (11 Oct) §3–5 and Progress Report 1 (27 Oct). This is the schema as submitted. For fields the COSC 485 SRS also needs, see [cross-course alignment](../shared/cross-course-alignment.md#2-schema-additions-the-srs-needs-not-in-the-412-seven-collection-model).
 
 ## Setup
 

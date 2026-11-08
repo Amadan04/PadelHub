@@ -35,7 +35,7 @@ The SRS version is simpler and reuses the unique-index guard. PR1 doesn't restat
 Keeping the geo index costs little. But the SRS needs a `governorate` field on clubs, which the 412 schema doesn't have.
 
 ### 🟢 D4: Team roles
-The two courses list different owners (see [overview](00-project-overview.md#team-ownership)). For example, Abdulla leads data modeling in 412, while Ziyad is the database lead in 485. Both are fine as submitted. Just make sure each member can present the parts **each course** credits them with.
+The two courses list different owners (see [overview](project-overview.md#team-ownership)). For example, Abdulla leads data modeling in 412, while Ziyad is the database lead in 485. Both are fine as submitted. Just make sure each member can present the parts **each course** credits them with.
 
 ### 🟢 D5: Backend framework
 The COSC 412 brief says Node.js/Express. We use FastAPI, and PR1 already says so. Keep stating it in PR2 and the final report.
