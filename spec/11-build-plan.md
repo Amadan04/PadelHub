@@ -64,10 +64,10 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 
 ## P3 · 3D court (14–18 Nov, time-boxed)
 
-- [ ] [H] `courtSpec`, textures, environment, `Court` (instanced steel), ball, players + rally, camera rig, hero mode with views 0–3.
-- [ ] [A·b] Picker mode (states, hover, outline, labels, pick callback) and celebrate mode.
-- [ ] [A·b] `CourtCanvas`: lazy load, poster, WebGL/low-power fallback, DPR, demand frameloop, visibility pause, reduced motion.
-- [ ] [H] Poster image rendered from the hero scene.
+- [x] [H] `courtSpec`, textures, environment, `Court` (instanced steel), ball, players + rally, camera rig, hero mode with views 0–3.
+- [x] [A·b] Picker mode (states, hover, outline, labels, pick callback) and celebrate mode.
+- [x] [A·b] `CourtCanvas`: lazy load, poster, WebGL/low-power fallback, DPR, demand frameloop, visibility pause, reduced motion.
+- [x] [H] Poster image rendered from the hero scene.
 - **Done when:** ≥ 50 fps on a mid phone for hero, splash LCP ≤ 2.5 s (poster), no WebGL context leaks across 20 route changes.
 - If over time-box: ship hero + picker without articulated players (simple capsules) and continue in P8.
 
