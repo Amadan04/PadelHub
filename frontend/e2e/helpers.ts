@@ -32,12 +32,12 @@ export function projectDate(info: TestInfo): string {
   return bahrainYmd(DAY_OFFSET[info.project.name] ?? 2)
 }
 
-export async function login(page: Page, email: string) {
+export async function login(page: Page, email: string, landing: RegExp = /\/play/) {
   await page.goto('/login')
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD)
   await page.getByRole('button', { name: /^Log in$/ }).click()
-  await expect(page).toHaveURL(/\/play/)
+  await expect(page).toHaveURL(landing)
 }
 
 interface Cell {
