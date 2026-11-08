@@ -14,6 +14,7 @@ from fastapi import Depends, Request
 
 from app.core.errors import AppError
 from app.core.logging import user_id_var
+from app.core.net import client_ip as client_ip  # re-exported for the routers
 from app.core.security import decode_access_token
 from app.db import collections as C
 
@@ -32,13 +33,6 @@ class CurrentUser:
     @property
     def is_admin(self) -> bool:
         return self.role == "admin"
-
-
-def client_ip(request: Request) -> str | None:
-    fwd = request.headers.get("x-forwarded-for")
-    if fwd:
-        return fwd.split(",")[0].strip()[:64]
-    return request.client.host if request.client else None
 
 
 def _bearer(request: Request) -> str | None:

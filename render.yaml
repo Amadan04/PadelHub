@@ -39,3 +39,5 @@ services:
         value: "true"
       - key: LOG_LEVEL
         value: INFO
+      - key: TRUSTED_PROXY_HOPS   # Vercel rewrite -> Render proxy -> app (P-03)
+        value: "2"

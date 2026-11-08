@@ -57,3 +57,6 @@ Marked provisional: made by the implementer when the spec didn't settle a detail
 |---|---|---|
 | P-01 | A newly registered club starts with every day open 08:00-23:30, first slot 08:00, and one price band of BHD 10.000 for all slots; the manager edits these before approval | A pending club needs a valid grid and prices for the settings previews; values are obviously placeholders |
 | P-02 | Bcrypt hashing and checks run in a worker thread (asyncio.to_thread) | Keeps the event loop free so login bursts don't slow availability/booking (NFR02) |
+| P-03 | The client IP (rate limits, audit, sessions) comes from `X-Forwarded-For` only when `TRUSTED_PROXY_HOPS` > 0, taking the entry that many places from the right; production uses 2 (Vercel rewrite, then Render) | The left side of the header is client-controlled; trusting it let anyone bypass the login rate limit with a fake header |
+| P-04 | Seeded club ratings come from real seeded reviews (3–10 per club, averages 4.4–4.8) instead of the design's review counts (212, 148, …) | Keeps the invariant "club rating = sum of visible reviews" true; averages stay close to the design |
+| P-05 | Every seeded account uses the demo password `PadelHub2026`; `seed` refuses to run in production without `--password` / `SEED_PASSWORD` | Demo logins are documented; shared environments never get a known password |
