@@ -54,6 +54,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `c977c2c` | Design tokens, self-hosted fonts and text styles | Hussain | owned | frontend: tokens, fonts, base styles |
 | 2026-11-08 | `81b5c22` | Motion presets with a reduced-motion fade | Abdulla | backup | backup for Hussain: motion presets |
 | 2026-11-08 | `0fff326` | UI primitives: buttons, chips, segmented, fields, stars, KPI tiles, bars | Hussain | owned | frontend: UI primitives |
+| 2026-11-08 | `9a7600d` | Sheet, Toast and CardInput | Abdulla | backup | backup for Hussain: Sheet, Toast, CardInput |
 
 ## Totals by owner
 
