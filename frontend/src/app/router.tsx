@@ -15,6 +15,7 @@ const ResetPassword = lazy(() =>
   import('@/pages/auth/AccountLinks').then((m) => ({ default: m.ResetPassword })),
 )
 const VerifyEmail = lazy(() => import('@/pages/auth/AccountLinks').then((m) => ({ default: m.VerifyEmail })))
+const Play = lazy(() => import('@/pages/play/Play'))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
 const DevCourt = lazy(() => import('@/dev/DevCourt'))
 
@@ -102,7 +103,14 @@ export const routes: RouteObject[] = [
       { path: '/privacy', element: <Placeholder title="Privacy notice" phase="P5" /> },
       { path: '/invite/:token', element: <Placeholder title="You're invited" phase="P5" /> },
       { path: '/b/:code', element: <Placeholder title="Shared booking" phase="P5" /> },
-      { path: '/play', element: <Placeholder title="Find a court" phase="P4" /> },
+      {
+        path: '/play',
+        element: (
+          <L>
+            <Play />
+          </L>
+        ),
+      },
       { path: '/clubs/:slug', element: <Placeholder title="Club" phase="P4" /> },
       { path: '/clubs/:slug/book', element: player(<Placeholder title="Who's playing" phase="P4" />) },
       { path: '/bookings', element: player(<Placeholder title="My bookings" phase="P4" />) },
