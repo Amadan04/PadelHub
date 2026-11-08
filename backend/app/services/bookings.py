@@ -16,7 +16,7 @@ from app.db import collections as C
 from app.db.transactions import Session, run_txn
 from app.models.bookings import BookingIn, BookingOut, ClubRef, CourtRef, PlayerOut, ShareOut
 from app.payments import gateway
-from app.services import audit, notifications, templates
+from app.services import audit, notifications, reviews, templates
 from app.services.clubs import alternatives
 from app.services.pricing import slot_price
 from app.services.slots import effective_schedule, find_slot
@@ -397,6 +397,11 @@ async def booking_out(
         net = await net_card_paid(b["_id"])
         refund_preview = 0 if (role == "booker" and late) else net
     me = players[my_index] if my_index is not None else None
+    reviewable, reviewed = (
+        await reviews.flags_for(b, user.id, now)
+        if b["status"] == "completed" and my_index is not None
+        else (False, False)
+    )
     return BookingOut(
         id=str(b["_id"]),
         code=b["code"],
@@ -438,6 +443,8 @@ async def booking_out(
         lateCancellation=b.get("lateCancellation"),
         cancelledByRole=b.get("cancelledByRole"),
         createdAt=iso_z(b["createdAt"]),
+        reviewable=reviewable,
+        reviewed=reviewed,
     )
 
 
