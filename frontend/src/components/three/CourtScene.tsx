@@ -1,3 +1,4 @@
+import { ContactShadows } from '@react-three/drei'
 import { useThree } from '@react-three/fiber'
 import { useEffect, useMemo, useRef } from 'react'
 import * as THREE from 'three'
@@ -158,7 +159,21 @@ export default function CourtScene({
           shadows={shadows}
         />
       ) : (
-        <Court textures={X} quality={quality} shadows={shadows} />
+        <>
+          <Court textures={X} quality={quality} shadows={shadows} />
+          {/* polish (08-3d #1): soft contact shadow under the slab, rendered once (the court never moves) */}
+          {quality === 'high' && (
+            <ContactShadows
+              frames={1}
+              position={[0, 0.005, 0]}
+              scale={[COURT.slab.w + 6, COURT.slab.l + 6]}
+              opacity={0.35}
+              blur={2.4}
+              far={4}
+              resolution={512}
+            />
+          )}
+        </>
       )}
       {mode === 'hero' && <Rally ballMap={X.ball} handle={rally} reducedMotion={reducedMotion} />}
       {mode === 'celebrate' && <Celebration ballMap={X.ball} handle={party} reducedMotion={reducedMotion} />}
