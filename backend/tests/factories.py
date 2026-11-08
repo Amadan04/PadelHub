@@ -51,9 +51,7 @@ def manager_payload(**over: Any) -> dict[str, Any]:
     return base
 
 
-async def register(
-    api: AsyncClient, payload: dict[str, Any] | None = None, verified: bool = True
-) -> dict[str, Any]:
+async def register(api: AsyncClient, payload: dict[str, Any] | None = None, verified: bool = True) -> dict[str, Any]:
     payload = payload or player_payload()
     r = await api.post("/api/v1/auth/register", json=payload)
     assert r.status_code == 201, r.text

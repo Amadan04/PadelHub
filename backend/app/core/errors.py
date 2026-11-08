@@ -11,9 +11,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 class AppError(Exception):
     """A business or request error with a stable machine-readable code."""
 
-    def __init__(
-        self, code: str, message: str, status: int = 400, details: dict[str, Any] | None = None
-    ) -> None:
+    def __init__(self, code: str, message: str, status: int = 400, details: dict[str, Any] | None = None) -> None:
         super().__init__(message)
         self.code = code
         self.message = message
@@ -40,9 +38,7 @@ def _field_errors(exc: RequestValidationError) -> list[dict[str, Any]]:
     out = []
     for err in exc.errors():
         loc = [str(p) for p in err.get("loc", ()) if p not in ("body", "query", "path")]
-        out.append(
-            {"field": ".".join(loc), "message": err.get("msg", "Invalid value"), "type": err.get("type")}
-        )
+        out.append({"field": ".".join(loc), "message": err.get("msg", "Invalid value"), "type": err.get("type")})
     return out
 
 

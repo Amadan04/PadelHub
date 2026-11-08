@@ -30,9 +30,7 @@ def url(path: str) -> str:
 
 def verify_email(name: str, token: str) -> tuple[str, str, str]:
     link = url(f"/verify-email?token={token}")
-    text = (
-        f"Hi {name},\n\nConfirm your email to start booking courts:\n{link}\n\nThe link works for 24 hours."
-    )
+    text = f"Hi {name},\n\nConfirm your email to start booking courts:\n{link}\n\nThe link works for 24 hours."
     return (
         "Verify your email",
         text,

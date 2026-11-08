@@ -67,18 +67,12 @@ async def deliver(ids: list[ObjectId]) -> None:
         return
     async for n in C.notifications().find({"_id": {"$in": ids}, "emailStatus": "pending"}):
         user = await C.users().find_one({"_id": n["userId"]}, {"email": 1, "prefs": 1, "status": 1})
-        if (
-            not user
-            or user.get("status") != "active"
-            or not (user.get("prefs") or {}).get("emailNotifications", True)
-        ):
+        if not user or user.get("status") != "active" or not (user.get("prefs") or {}).get("emailNotifications", True):
             await C.notifications().update_one({"_id": n["_id"]}, {"$set": {"emailStatus": "skipped"}})
             continue
         subject, text, html = templates.notification(n["title"], n["body"], (n.get("data") or {}).get("path"))
         ok = await email.send_email(user["email"], subject, text, html)
-        await C.notifications().update_one(
-            {"_id": n["_id"]}, {"$set": {"emailStatus": "sent" if ok else "failed"}}
-        )
+        await C.notifications().update_one({"_id": n["_id"]}, {"$set": {"emailStatus": "sent" if ok else "failed"}})
 
 
 async def email_address(address: str, title: str, body: str, path: str | None) -> bool:

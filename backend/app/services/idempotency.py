@@ -39,12 +39,8 @@ async def run(
     existing = await C.idempotency().find_one({"_id": doc_id})
     if existing:
         if existing["requestHash"] != rh:
-            raise AppError(
-                "BAD_REQUEST", "This Idempotency-Key was already used for a different request.", 422
-            )
-        return JSONResponse(
-            existing["body"], status_code=existing["status"], headers={"Idempotent-Replay": "true"}
-        )
+            raise AppError("BAD_REQUEST", "This Idempotency-Key was already used for a different request.", 422)
+        return JSONResponse(existing["body"], status_code=existing["status"], headers={"Idempotent-Replay": "true"})
     try:
         status, body = await fn()
     except AppError as exc:

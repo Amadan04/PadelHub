@@ -52,9 +52,7 @@ async def test_book_pay_at_club(api: AsyncClient) -> None:
     club = await make_club(name="Juffair Smash Arena", courts=3)
     u = await quick_user(name="Hussain Humood")
     court = club["courts"][1]
-    r = await book(
-        api, u["token"], {"courtId": str(court["_id"]), "slotStart": bh("19:00"), "payMode": "at_club"}
-    )
+    r = await book(api, u["token"], {"courtId": str(court["_id"]), "slotStart": bh("19:00"), "payMode": "at_club"})
     assert r.status_code == 201, r.text
     b = r.json()
     assert b["code"].startswith("PH-")
@@ -69,9 +67,7 @@ async def test_book_pay_at_club(api: AsyncClient) -> None:
     notes = [n async for n in C.notifications().find({"userId": u["oid"]})]
     assert [n["type"] for n in notes] == ["booking_confirmed"]
     assert await C.audit_logs().count_documents({"action": "booking.create"}) == 1
-    avail = (
-        await api.get(f"/api/v1/clubs/{club['slug']}/availability?date={THU}", headers=auth(u["token"]))
-    ).json()
+    avail = (await api.get(f"/api/v1/clubs/{club['slug']}/availability?date={THU}", headers=auth(u["token"]))).json()
     assert avail["cells"][1][2]["status"] == "mine"
 
 
@@ -210,8 +206,7 @@ async def test_not_bookable_reasons(api: AsyncClient, start: str, reason: str) -
     club = await make_club(
         courts=1,
         schedule=[
-            {"day": d, "closed": False, "open": "07:00", "close": "01:00", "firstSlot": "07:00"}
-            for d in range(7)
+            {"day": d, "closed": False, "open": "07:00", "close": "01:00", "firstSlot": "07:00"} for d in range(7)
         ],
     )
     u = await quick_user()

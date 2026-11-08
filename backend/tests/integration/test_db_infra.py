@@ -15,9 +15,7 @@ async def test_transaction_rolls_back_every_write(db: Any) -> None:
         pass
 
     async def work(s: Any) -> None:
-        await audit.record(
-            s, actor_id="system", actor_role="system", action="test.a", collection="x", document_id=None
-        )
+        await audit.record(s, actor_id="system", actor_role="system", action="test.a", collection="x", document_id=None)
         raise Boom
 
     with pytest.raises(Boom):
@@ -27,9 +25,7 @@ async def test_transaction_rolls_back_every_write(db: Any) -> None:
 
 async def test_transaction_commits(db: Any) -> None:
     async def work(s: Any) -> str:
-        await audit.record(
-            s, actor_id="system", actor_role="system", action="test.b", collection="x", document_id=None
-        )
+        await audit.record(s, actor_id="system", actor_role="system", action="test.b", collection="x", document_id=None)
         return "ok"
 
     assert await run_txn(work) == "ok"

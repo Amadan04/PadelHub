@@ -93,13 +93,9 @@ async def test_login_by_email_or_username_and_me(api: AsyncClient) -> None:
 
 async def test_login_wrong_password_is_generic(api: AsyncClient) -> None:
     u = await register(api)
-    r = await api.post(
-        "/api/v1/auth/login", json={"identifier": u["payload"]["email"], "password": "wrong-pass-1"}
-    )
+    r = await api.post("/api/v1/auth/login", json={"identifier": u["payload"]["email"], "password": "wrong-pass-1"})
     assert r.status_code == 401
-    r2 = await api.post(
-        "/api/v1/auth/login", json={"identifier": "ghost@example.com", "password": "wrong-pass-1"}
-    )
+    r2 = await api.post("/api/v1/auth/login", json={"identifier": "ghost@example.com", "password": "wrong-pass-1"})
     assert r2.status_code == 401
     assert r.json()["error"]["message"] == r2.json()["error"]["message"]
 

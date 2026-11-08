@@ -27,9 +27,7 @@ def match_slot(start_mins: Sequence[int], wanted_min: int) -> int | None:
     return best
 
 
-def nearest_free(
-    starts: Sequence[datetime], free: Sequence[bool], target: datetime, limit: int = 3
-) -> list[int]:
+def nearest_free(starts: Sequence[datetime], free: Sequence[bool], target: datetime, limit: int = 3) -> list[int]:
     """Indexes of free slots ordered by distance to target (ties go to the later slot), excluding target."""
     candidates = [
         (abs((s - target).total_seconds()), -s.timestamp(), i)

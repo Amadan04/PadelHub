@@ -59,6 +59,4 @@ def create_access_token(user: dict[str, Any]) -> str:
 
 def decode_access_token(token: str) -> dict[str, Any]:
     """Raises jwt.ExpiredSignatureError / jwt.InvalidTokenError."""
-    return jwt.decode(
-        token, get_settings().jwt_secret, algorithms=[JWT_ALG], options={"require": ["exp", "sub"]}
-    )
+    return jwt.decode(token, get_settings().jwt_secret, algorithms=[JWT_ALG], options={"require": ["exp", "sub"]})

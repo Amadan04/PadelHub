@@ -47,9 +47,7 @@ def configure_logging(level: str = "INFO") -> None:
 class RequestContextMiddleware(BaseHTTPMiddleware):
     """Adds X-Request-ID and logs one line per request (route, status, latency)."""
 
-    async def dispatch(
-        self, request: Request, call_next: Callable[[Request], Awaitable[Response]]
-    ) -> Response:
+    async def dispatch(self, request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
         rid = request.headers.get("x-request-id") or uuid.uuid4().hex[:16]
         token = request_id_var.set(rid)
         start = time.perf_counter()

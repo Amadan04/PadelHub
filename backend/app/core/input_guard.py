@@ -94,9 +94,7 @@ class InputGuardMiddleware:
         await self.app(scope, replay, send)
 
 
-async def _reject(
-    send: Send, status: int, code: str, message: str, details: dict[str, Any] | None = None
-) -> None:
+async def _reject(send: Send, status: int, code: str, message: str, details: dict[str, Any] | None = None) -> None:
     body = json.dumps(error_body(code, message, details)).encode()
     await send(
         {

@@ -402,9 +402,7 @@ INDEXES: dict[str, list[IndexModel]] = {
         ),
         IndexModel([("bookerId", ASCENDING), ("slotStart", DESCENDING)], name="booker_newest"),
         IndexModel([("players.userId", ASCENDING), ("slotStart", DESCENDING)], name="player_newest"),
-        IndexModel(
-            [("clubId", ASCENDING), ("businessDate", ASCENDING), ("status", ASCENDING)], name="club_day"
-        ),
+        IndexModel([("clubId", ASCENDING), ("businessDate", ASCENDING), ("status", ASCENDING)], name="club_day"),
         IndexModel([("code", ASCENDING)], name="uniq_code", unique=True),
         IndexModel([("status", ASCENDING), ("slotEnd", ASCENDING)], name="status_end"),
     ],
@@ -451,9 +449,7 @@ INDEXES: dict[str, list[IndexModel]] = {
     ],
     "reviews": [
         IndexModel([("bookingId", ASCENDING), ("userId", ASCENDING)], name="uniq_booking_user", unique=True),
-        IndexModel(
-            [("clubId", ASCENDING), ("status", ASCENDING), ("createdAt", DESCENDING)], name="club_reviews"
-        ),
+        IndexModel([("clubId", ASCENDING), ("status", ASCENDING), ("createdAt", DESCENDING)], name="club_reviews"),
         IndexModel(
             [("reportCount", DESCENDING), ("createdAt", DESCENDING)],
             name="reported_queue",
@@ -466,12 +462,8 @@ INDEXES: dict[str, list[IndexModel]] = {
         IndexModel([("collection", ASCENDING), ("documentId", ASCENDING)], name="target"),
         IndexModel([("action", ASCENDING), ("timestamp", DESCENDING)], name="action_time"),
     ],
-    "booking_day_counters": [
-        IndexModel([("expiresAt", ASCENDING)], name="ttl_expires", expireAfterSeconds=0)
-    ],
-    "idempotency_keys": [
-        IndexModel([("createdAt", ASCENDING)], name="ttl_24h", expireAfterSeconds=24 * 3600)
-    ],
+    "booking_day_counters": [IndexModel([("expiresAt", ASCENDING)], name="ttl_expires", expireAfterSeconds=0)],
+    "idempotency_keys": [IndexModel([("createdAt", ASCENDING)], name="ttl_24h", expireAfterSeconds=24 * 3600)],
 }
 
 COLLECTIONS = list(VALIDATORS)
@@ -486,13 +478,9 @@ async def apply_schema(db: Any) -> dict[str, int]:
     report: dict[str, int] = {}
     for name, validator in VALIDATORS.items():
         if name not in existing:
-            await db.create_collection(
-                name, validator=validator, validationLevel="strict", validationAction="error"
-            )
+            await db.create_collection(name, validator=validator, validationLevel="strict", validationAction="error")
         else:
-            await db.command(
-                "collMod", name, validator=validator, validationLevel="strict", validationAction="error"
-            )
+            await db.command("collMod", name, validator=validator, validationLevel="strict", validationAction="error")
         models = INDEXES.get(name, [])
         if models:
             await db[name].create_indexes(models)
