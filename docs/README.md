@@ -17,6 +17,7 @@ Team: **Abdulla Madan** (S2400025) · **Ziyad Alhajri** (F2300078) · **Hussain 
 4. [Requirements and traceability](03-requirements.md): use cases, FR01–FR24 and NFR01–NFR11 from the SRS
 5. [Database design](04-database-design.md): collections, indexes, transactions (from COSC 412 Progress Report 1)
 6. **[Build spec](../spec/README.md)**: the implementation source of truth (decisions, architecture, API, screens, plan)
+7. [Commit ownership log](commit-ownership.md): every commit and whose assigned work it is
 
 ## Per-course material
 

@@ -81,5 +81,5 @@ The two courses' submitted documents assign roles differently. Both are recorded
 - GitHub Projects board, with each task tagged by use case ID
 - **Definition of done:** reviewed by another member, CI passes, works in the preview deployment, passes the accessibility check
 - Conventional commits, semantic version tags (v0.1 at prototype, v1.0 at final), CHANGELOG
-- Commit attribution: each member's assigned work is committed under that member's name; Abdulla's backup work in Ziyad's and Hussain's areas is committed under his own name (agreed with the instructors; see [spec/14-team-workflow.md](../spec/14-team-workflow.md))
+- Commits: all made under Abdulla's account; each commit's owner (whose assigned work it is, including Abdulla's backup work for Ziyad and Hussain) is recorded in an `Owner:` trailer and in [commit-ownership.md](commit-ownership.md) (see [spec/14-team-workflow.md](../spec/14-team-workflow.md))
 - Communication: WhatsApp (reply within 12h on working days), Microsoft Teams meetings with minutes, Figma team file, shared OneDrive
