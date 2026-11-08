@@ -10,6 +10,7 @@ from app.core.errors import AppError
 from app.db import collections as C
 from app.db.collections import oid
 from app.models.common import Out
+from app.services import jobs
 from app.services.notifications import out
 
 router = APIRouter(prefix="/notifications", tags=["notifications"])
@@ -57,6 +58,7 @@ async def list_notifications(
 
 @router.get("/unread-count", response_model=UnreadOut)
 async def unread_count(user: CurrentUser = Depends(logged_in)) -> UnreadOut:
+    jobs.maybe_run()  # polled every 30 s by every open app: reminders and prompts go out on time
     count = await C.notifications().count_documents({"userId": user.id, "read": False})
     latest = await C.notifications().find_one({"userId": user.id, "read": False}, sort=[("createdAt", -1)])
     return UnreadOut(count=count, latest=NotificationOut(**out(latest)) if latest else None)

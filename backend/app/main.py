@@ -1,5 +1,7 @@
 """FastAPI application factory."""
 
+import asyncio
+import contextlib
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -13,6 +15,7 @@ from app.core.input_guard import InputGuardMiddleware
 from app.core.logging import RequestContextMiddleware, configure_logging
 from app.core.ratelimit import install_rate_limits
 from app.db.client import close_client
+from app.services import jobs
 
 API_PREFIX = "/api/v1"
 
@@ -32,7 +35,12 @@ ROUTERS = [
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    task = asyncio.create_task(jobs.loop()) if get_settings().jobs_enabled else None
     yield
+    if task:
+        task.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await task
     await close_client()
 
 

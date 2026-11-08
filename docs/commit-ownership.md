@@ -85,6 +85,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `2e2d634` | Club page review fixes: grid keeps one tab stop when it shrinks; reviews sheet pages with the cursor | Ziyad | owned | frontend: 1e self-review fixes |
 | 2026-11-08 | `bc3f99c` | Checkout: the idempotency key follows the request body, so a changed retry never reuses it | Abdulla | owned | frontend: 1f self-review fix |
 | 2026-11-08 | `e35e872` | Bundle check measures what index.html loads, not every lazy chunk | Abdulla | owned | CI: bundle budget check |
+| 2026-11-08 | `73291ba` | Merge P4: player booking flow (find, club page, checkout, confirmation, E2E 1-6) | Abdulla | owned | merge P4 |
 
 ## Totals by owner
 
