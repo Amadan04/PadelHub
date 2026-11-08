@@ -127,6 +127,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `8865274` | docs: README with setup, versions, demo accounts and maintenance; changelog; Dependabot; E2E in CI without rate limits | Abdulla | owned | README/CHANGELOG |
 | 2026-11-08 | `5763b57` | perf(3d): phones start on the light tier; Lighthouse mobile evidence | Hussain | owned | Lighthouse |
 | 2026-11-08 | `a5b2565` | docs: coverage evidence (backend 89 %, frontend 70 %) | Ziyad | owned | coverage evidence |
+| 2026-11-08 | `162f49d` | docs(load): k6 race re-check on the release code | Ziyad | owned | k6 race recheck |
 
 ## Totals by owner
 
