@@ -57,6 +57,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `9a7600d` | Sheet, Toast and CardInput | Abdulla | backup | backup for Hussain: Sheet, Toast, CardInput |
 | 2026-11-08 | `3b43f30` | API client with silent refresh, auth context and query keys | Hussain | owned | frontend: API client, auth context |
 | 2026-11-08 | `1ccf741` | Page transitions and the reduce-motion preference | Abdulla | backup | backup for Hussain: page transitions, reduced motion |
+| 2026-11-08 | `eeb4876` | App shell: top nav and bottom tabs, guards, routes, 404 and UI gallery | Hussain | owned | frontend: AppShell, guards, router, gallery |
 
 ## Totals by owner
 
