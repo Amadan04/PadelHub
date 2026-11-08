@@ -1,11 +1,13 @@
 import {
   forwardRef,
   useId,
+  type ChangeEvent,
   type InputHTMLAttributes,
   type ReactNode,
   type TextareaHTMLAttributes,
 } from 'react'
 import { cn } from '@/lib/cn'
+import { localPhone } from '@/lib/phone'
 import { inputClass } from './styles'
 
 interface FieldShellProps {
@@ -98,9 +100,16 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
 
 /** Bahrain mobile: fixed +973 prefix + 8 digits. `value`/`onChange` carry the 8 digits only. */
 export const PhoneInput = forwardRef<HTMLInputElement, Omit<FieldProps, 'type'>>(function PhoneInput(
-  { label, hint, error, hideLabel, className, ...rest },
+  { label, hint, error, hideLabel, className, onChange, ...rest },
   ref,
 ) {
+  // autocomplete="tel" (the only phone token the HTML validator accepts here) may fill "+973 3333 4444":
+  // keep digits, drop the country code, so the field always holds the 8-digit local number.
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const el = e.currentTarget
+    if (/\D/.test(el.value) || el.value.length > 8) el.value = localPhone(el.value)
+    onChange?.(e)
+  }
   return (
     <FieldShell label={label} hint={hint} error={error} hideLabel={hideLabel}>
       {({ id, describedBy, invalid }) => (
@@ -116,13 +125,13 @@ export const PhoneInput = forwardRef<HTMLInputElement, Omit<FieldProps, 'type'>>
             id={id}
             type="tel"
             inputMode="numeric"
-            autoComplete="tel-national"
-            maxLength={8}
+            autoComplete="tel"
             pattern="[0-9]{8}"
             aria-describedby={describedBy}
             aria-invalid={invalid || undefined}
             className={cn(inputClass, 'min-w-0 flex-1', className)}
             {...rest}
+            onChange={handleChange}
           />
         </div>
       )}

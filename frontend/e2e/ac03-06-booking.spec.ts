@@ -129,8 +129,9 @@ test('AC6 card: invalid Luhn is caught before submit, 4000…0002 is declined, 4
   await sheet.getByLabel('Card number').fill('4000 0000 0000 0002')
   await sheet.getByRole('button', { name: /^Pay BHD/ }).click()
   await expect(sheet.getByRole('alert')).toHaveText('Your card was declined. Try another card.')
-  // Firefox's content process crashes while axe walks the page in this exact state (docs/challenges.md);
-  // the flow itself passes there, and this state is axe-checked on Chromium and WebKit.
+  // Firefox's content process crashes once axe has run on this page with the card sheet open (any single rule,
+  // docs/challenges.md). The flow passes there; the book page is axe-checked on Firefox by the route sweep in
+  // ac12-keyboard-a11y.spec.ts, and this state on Chromium and WebKit.
   if (info.project.name !== 'firefox-desktop') await axeClean(page)
 
   await sheet.getByLabel('Card number').fill('4242 4242 4242 4242')

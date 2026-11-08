@@ -51,6 +51,20 @@ function setup(reply: (url: string, body: Record<string, unknown>) => [number, u
 describe('Me', () => {
   afterEach(() => vi.unstubAllGlobals())
 
+  it('Reduce motion saves the preference and turns on reduced motion', async () => {
+    const user = userEvent.setup()
+    const calls = setup((url, body) =>
+      url.endsWith('/preferences') ? [200, { ...me, prefs: { ...me.prefs, ...body } }] : [200, me],
+    )
+    const sw = await screen.findByRole('switch', { name: 'Reduce motion' })
+    await user.click(sw)
+    expect(await screen.findByRole('switch', { name: 'Reduce motion' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+    expect(calls.find((c) => c.url.endsWith('/me/preferences'))?.body).toEqual({ reduceMotion: true })
+  })
+
   it('shows the profile, toggles email notifications and saves the profile', async () => {
     const user = userEvent.setup()
     const calls = setup((url, body) =>

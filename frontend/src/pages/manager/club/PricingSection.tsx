@@ -47,7 +47,12 @@ export function PricingSection() {
       <BandsEditor idPrefix="club" bands={bands} onChange={setBands} />
       <div className="flex flex-col gap-2">
         <h3 className="m-0 text-[13px] font-semibold">Preview</h3>
-        <div className="relative overflow-x-auto [contain:inline-size]">
+        <div
+          className="relative overflow-x-auto [contain:inline-size]"
+          role="region"
+          aria-label="Price preview"
+          tabIndex={0}
+        >
           <table className="border-separate text-[11px] font-semibold" style={{ borderSpacing: 3 }}>
             <caption className="sr-only">Price per slot for each day of the week</caption>
             <tbody>

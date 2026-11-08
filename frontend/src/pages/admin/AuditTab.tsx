@@ -24,7 +24,11 @@ function Json({ label, value }: { label: string; value: unknown }) {
   return (
     <div className="flex flex-col gap-1">
       <div className="text-xs font-semibold text-muted">{label}</div>
-      <pre className="m-0 max-h-[30vh] overflow-auto rounded-control bg-court-deep p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-white">
+      <pre
+        tabIndex={0}
+        aria-label={label}
+        className="m-0 max-h-[30vh] overflow-auto rounded-control bg-court-deep p-3 font-mono text-xs leading-relaxed whitespace-pre-wrap text-white"
+      >
         {value ? JSON.stringify(value, null, 2) : '—'}
       </pre>
     </div>
@@ -116,7 +120,9 @@ export function AuditTab() {
                 onClick={() => setOpen(a)}
                 className="flex w-full flex-wrap gap-x-3.5 gap-y-1 py-3 text-left font-mono text-[13px] font-medium hover:bg-white/5"
               >
-                <span className="w-[104px] opacity-60">{a.time ? STAMP.format(new Date(a.time)) : '—'}</span>
+                <span className="w-[104px] text-white/80">
+                  {a.time ? STAMP.format(new Date(a.time)) : '—'}
+                </span>
                 <span className="w-[120px] truncate text-lime">{a.actor.name}</span>
                 <span className="min-w-[200px] flex-1 break-words">
                   {a.action}

@@ -34,11 +34,22 @@ _HTTP_CODES = {
 }
 
 
+def _friendly(field: str, err: dict[str, Any]) -> str:
+    """Field messages are shown under inputs, so they read as plain sentences, not validator internals."""
+    msg = str(err.get("msg", "Invalid value"))
+    if field.split(".")[-1].lower().endswith("email") and err.get("type") == "value_error":
+        return "Enter a valid email address."
+    msg = msg.removeprefix("Value error, ")
+    msg = msg[:1].upper() + msg[1:]
+    return msg if msg.endswith((".", "?", "!")) else msg + "."
+
+
 def _field_errors(exc: RequestValidationError) -> list[dict[str, Any]]:
     out = []
     for err in exc.errors():
         loc = [str(p) for p in err.get("loc", ()) if p not in ("body", "query", "path")]
-        out.append({"field": ".".join(loc), "message": err.get("msg", "Invalid value"), "type": err.get("type")})
+        field = ".".join(loc)
+        out.append({"field": field, "message": _friendly(field, err), "type": err.get("type")})
     return out
 
 

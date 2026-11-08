@@ -162,3 +162,11 @@ async def test_deactivated_user_blocked(api: AsyncClient) -> None:
 async def test_me_requires_auth(api: AsyncClient) -> None:
     assert (await api.get("/api/v1/me")).status_code == 401
     assert (await api.get("/api/v1/me", headers=auth("garbage"))).status_code == 401
+
+
+async def test_field_errors_read_as_plain_sentences(api: AsyncClient) -> None:
+    """A reserved domain is refused with a message fit to show under the input, not validator internals."""
+    r = await api.post("/api/v1/auth/register", json=player_payload(email="layla@example.test"))
+    assert r.status_code == 422
+    fields = {f["field"]: f["message"] for f in r.json()["error"]["details"]["fields"]}
+    assert fields["email"] == "Enter a valid email address."

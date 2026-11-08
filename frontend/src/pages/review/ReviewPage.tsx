@@ -90,7 +90,12 @@ export default function ReviewPage() {
         ← My bookings
       </Link>
       {q.isPending && <Skeleton height={300} />}
-      {q.isError && <Notice tone="danger">{(q.error as ApiError).message}</Notice>}
+      {q.isError && (
+        <>
+          <h1 className="t-h1 m-0">Rate your game</h1>
+          <Notice tone="danger">{(q.error as ApiError).message}</Notice>
+        </>
+      )}
 
       {s && done && (
         <>
@@ -172,7 +177,10 @@ export default function ReviewPage() {
       )}
 
       {s && !done && !s.eligible && !editing && s.reason && (
-        <Notice tone="neutral">{REASON[s.reason]}</Notice>
+        <>
+          <h1 className="t-h1 m-0">Rate {s.club.name}</h1>
+          <Notice tone="neutral">{REASON[s.reason]}</Notice>
+        </>
       )}
 
       <Sheet

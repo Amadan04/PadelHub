@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { motion, useReducedMotionConfig } from 'framer-motion'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { ApiError } from '@/api/client'
@@ -15,6 +16,7 @@ import {
 } from '@/features/alerts/api'
 import { PaymentSheet } from '@/features/booking/PaymentSheet'
 import { cn } from '@/lib/cn'
+import { listItemMotion } from '@/lib/motion'
 import { relative } from '@/lib/time'
 
 const first = (n: string) => n.split(' ')[0] ?? n
@@ -22,6 +24,7 @@ const first = (n: string) => n.split(' ')[0] ?? n
 /** 1i Alerts: newest first; invites accept/decline (share_card asks how to pay), freed slots, prompts. */
 export default function AlertsPage() {
   const q = useNotifications()
+  const reduced = useReducedMotionConfig() ?? false
   const qc = useQueryClient()
   const toast = useToast()
   const navigate = useNavigate()
@@ -106,10 +109,14 @@ export default function AlertsPage() {
       {q.isSuccess && items.length === 0 && <EmptyState title="You're all caught up." />}
 
       <ul className="m-0 flex list-none flex-col gap-3 p-0">
-        {items.map((n) => {
+        {items.map((n, idx) => {
           const invite = n.type === 'invite_received'
           return (
-            <li key={n.id} className="flex gap-3 rounded-card border border-border bg-surface p-4">
+            <motion.li
+              key={n.id}
+              {...listItemMotion(Math.min(idx, 8), reduced)}
+              className="flex gap-3 rounded-card border border-border bg-surface p-4"
+            >
               <span
                 aria-hidden="true"
                 className={cn('mt-1.5 size-2.5 flex-none rounded-full', n.read ? 'bg-border' : 'bg-lime')}
@@ -120,7 +127,10 @@ export default function AlertsPage() {
                     {!n.read && <span className="sr-only">Unread: </span>}
                     {n.title}
                   </h2>
-                  <time dateTime={n.createdAt} className="flex-none text-xs font-medium text-muted">
+                  <time
+                    dateTime={new Date(n.createdAt).toISOString()}
+                    className="flex-none text-xs font-medium text-muted"
+                  >
                     {relative(n.createdAt)}
                   </time>
                 </div>
@@ -182,7 +192,7 @@ export default function AlertsPage() {
                   </Notice>
                 )}
               </div>
-            </li>
+            </motion.li>
           )
         })}
       </ul>
