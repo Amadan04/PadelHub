@@ -104,12 +104,14 @@ async def payment_reminders(now: datetime) -> int:
             if not claimed.modified_count:
                 return
             t = f"{to_local(b['slotStart']):%H:%M}"
+            today = to_local(now).date().isoformat() == b["businessDate"]
+            when = "tonight" if today else fmt_day(date.fromisoformat(b["businessDate"]))
             ids.append(
                 await notifications.create(
                     s,
                     b["bookerId"],
                     "payment_reminder",
-                    f"{fmt_bhd(total)} still owed for {t}",
+                    f"{fmt_bhd(total)} still owed for {when}",
                     f"{fmt_bhd(total)} still owed on your {t} game. Pay now or mark it paid at the club.",
                     path="/bookings",
                     data={"bookingId": b["_id"]},

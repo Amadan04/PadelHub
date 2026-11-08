@@ -5,6 +5,7 @@ from httpx import AsyncClient
 from app.db import collections as C
 from app.services import email, notifications
 from tests.factories import auth, register
+from tests.integration.test_booking_flows import _invite_booking, frozen  # noqa: F401  (fixture)
 
 pytestmark = pytest.mark.db
 
@@ -61,3 +62,13 @@ async def test_deliver_respects_email_preference(api: AsyncClient) -> None:
     assert [m.to for m in email.outbox] == [on["payload"]["email"]]
     statuses = {d["_id"]: d["emailStatus"] async for d in C.notifications().find({})}
     assert statuses == {n1: "sent", n2: "skipped"}
+
+
+@pytest.mark.usefixtures("frozen")
+async def test_booking_confirmation_email_has_the_code_in_the_subject(api: AsyncClient) -> None:
+    email.outbox.clear()
+    ctx = await _invite_booking(api, mode="at_club", n_invitees=0)
+    code = ctx["booking"]["code"]
+    mine = [m for m in email.outbox if m.to == ctx["booker"]["doc"]["email"]]
+    assert [m.subject for m in mine] == [f"Booking confirmed · {code}"]
+    assert "View your booking: http" in mine[0].text

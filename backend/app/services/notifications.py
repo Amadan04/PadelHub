@@ -44,6 +44,7 @@ def freed_link(
     data = {
         "clubId": club["_id"],
         "clubSlug": club["slug"],
+        "clubName": club["name"],
         "courtId": court["_id"],
         "courtNumber": court["number"],
         "slotStart": slot,
@@ -89,14 +90,14 @@ async def deliver(ids: list[ObjectId]) -> None:
         if not user or user.get("status") != "active" or not (user.get("prefs") or {}).get("emailNotifications", True):
             await C.notifications().update_one({"_id": n["_id"]}, {"$set": {"emailStatus": "skipped"}})
             continue
-        subject, text, html = templates.notification(n["title"], n["body"], (n.get("data") or {}).get("path"))
+        subject, text, html = templates.event(n["type"], n["title"], n["body"], n.get("data") or {})
         ok = await email.send_email(user["email"], subject, text, html)
         await C.notifications().update_one({"_id": n["_id"]}, {"$set": {"emailStatus": "sent" if ok else "failed"}})
 
 
 async def email_address(address: str, title: str, body: str, path: str | None) -> bool:
     """Email someone without an account (e.g. an invite by email)."""
-    subject, text, html = templates.notification(title, body, path)
+    subject, text, html = templates.event("invite_email", title, body, {"path": path})
     return await email.send_email(address, subject, text, html)
 
 
