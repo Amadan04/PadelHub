@@ -126,6 +126,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `e686af4` | test(e2e): keyboard-only booking and axe sweep of every route (AC12) | Hussain | owned | e2e AC12 + axe |
 | 2026-11-08 | `8865274` | docs: README with setup, versions, demo accounts and maintenance; changelog; Dependabot; E2E in CI without rate limits | Abdulla | owned | README/CHANGELOG |
 | 2026-11-08 | `5763b57` | perf(3d): phones start on the light tier; Lighthouse mobile evidence | Hussain | owned | Lighthouse |
+| 2026-11-08 | `a5b2565` | docs: coverage evidence (backend 89 %, frontend 70 %) | Ziyad | owned | coverage evidence |
 
 ## Totals by owner
 
