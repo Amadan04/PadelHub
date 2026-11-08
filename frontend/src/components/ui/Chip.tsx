@@ -36,7 +36,7 @@ export function ChipButton({
     <button
       type={type ?? 'button'}
       aria-pressed={pressed}
-      className={cn(BASE, 'min-h-11 disabled:cursor-not-allowed disabled:opacity-60', TONE[tone], className)}
+      className={cn(BASE, 'disabled:cursor-not-allowed disabled:opacity-60', TONE[tone], className)}
       {...rest}
     >
       {tone === 'selected-lime' && <span aria-hidden="true">✓</span>}

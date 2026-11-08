@@ -39,6 +39,7 @@ describe('CourtCanvas fallback', () => {
     expect(canUseWebGL()).toBe(false) // jsdom has no WebGL
     const { container } = render(<CourtCanvas mode="hero" summary="Padel court, four players rallying." />)
     expect(container.querySelector('picture img')).toHaveAttribute('src', '/court-poster.webp')
+    expect(container.querySelector('picture img')).toHaveAttribute('fetchpriority', 'high')
     expect(container.querySelector('source')).toHaveAttribute('type', 'image/avif')
     expect(container.querySelector('canvas')).toBeNull()
     expect(screen.getByText('Padel court, four players rallying.')).toHaveAttribute('aria-live', 'polite')
@@ -46,5 +47,13 @@ describe('CourtCanvas fallback', () => {
   it('picker mode has no poster (the DOM chips and grid are the fallback)', () => {
     const { container } = render(<CourtCanvas mode="picker" courtStates={['free', 'booked']} />)
     expect(container.querySelector('img')).toBeNull()
+  })
+  it("keeps the caller's position class (relative would override absolute and collapse the box)", () => {
+    const { container, rerender } = render(<CourtCanvas mode="hero" className="absolute inset-0" />)
+    const root = container.firstElementChild!
+    expect(root.className.split(' ')).toContain('absolute')
+    expect(root.className.split(' ')).not.toContain('relative')
+    rerender(<CourtCanvas mode="hero" className="h-40" />)
+    expect(container.firstElementChild!.className.split(' ')).toContain('relative')
   })
 })

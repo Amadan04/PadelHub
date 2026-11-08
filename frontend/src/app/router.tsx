@@ -6,6 +6,19 @@ import { Placeholder } from '@/pages/Placeholder'
 import { GuestOnly, RequireRole } from './guards'
 import { AppShell } from './shell/AppShell'
 
+const Intro = lazy(() => import('@/pages/intro/Intro'))
+const AuthPage = lazy(() => import('@/pages/auth/AuthPage'))
+const ForgotPassword = lazy(() =>
+  import('@/pages/auth/AccountLinks').then((m) => ({ default: m.ForgotPassword })),
+)
+const ResetPassword = lazy(() =>
+  import('@/pages/auth/AccountLinks').then((m) => ({ default: m.ResetPassword })),
+)
+const VerifyEmail = lazy(() => import('@/pages/auth/AccountLinks').then((m) => ({ default: m.VerifyEmail })))
+const Play = lazy(() => import('@/pages/play/Play'))
+const ClubPage = lazy(() => import('@/pages/club/ClubPage'))
+const BookPage = lazy(() => import('@/pages/book/BookPage'))
+const ConfirmedPage = lazy(() => import('@/pages/book/ConfirmedPage'))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
 const DevCourt = lazy(() => import('@/dev/DevCourt'))
 
@@ -25,36 +38,106 @@ export const routes: RouteObject[] = [
     element: <AppShell />,
     errorElement: <RouteError />,
     children: [
-      { path: '/', element: <Placeholder title="Book the court. Bring the four." phase="P4" /> },
-      { path: '/welcome', element: <Placeholder title="Welcome" phase="P4" /> },
+      {
+        path: '/',
+        handle: { screen: 'intro' },
+        element: (
+          <L>
+            <Intro />
+          </L>
+        ),
+      },
+      {
+        path: '/welcome',
+        handle: { screen: 'intro' },
+        element: (
+          <L>
+            <Intro />
+          </L>
+        ),
+      },
       {
         path: '/login',
+        handle: { screen: 'auth' },
         element: (
           <GuestOnly>
-            <Placeholder title="Log in" phase="P4" />
+            <L>
+              <AuthPage />
+            </L>
           </GuestOnly>
         ),
       },
       {
         path: '/register',
+        handle: { screen: 'auth' },
         element: (
           <GuestOnly>
-            <Placeholder title="Register" phase="P4" />
+            <L>
+              <AuthPage />
+            </L>
           </GuestOnly>
         ),
       },
-      { path: '/forgot-password', element: <Placeholder title="Forgot password" phase="P4" /> },
-      { path: '/reset-password', element: <Placeholder title="Reset password" phase="P4" /> },
-      { path: '/verify-email', element: <Placeholder title="Verify email" phase="P4" /> },
+      {
+        path: '/forgot-password',
+        element: (
+          <L>
+            <ForgotPassword />
+          </L>
+        ),
+      },
+      {
+        path: '/reset-password',
+        element: (
+          <L>
+            <ResetPassword />
+          </L>
+        ),
+      },
+      {
+        path: '/verify-email',
+        element: (
+          <L>
+            <VerifyEmail />
+          </L>
+        ),
+      },
+      { path: '/terms', element: <Placeholder title="Terms" phase="P5" /> },
+      { path: '/privacy', element: <Placeholder title="Privacy notice" phase="P5" /> },
       { path: '/invite/:token', element: <Placeholder title="You're invited" phase="P5" /> },
       { path: '/b/:code', element: <Placeholder title="Shared booking" phase="P5" /> },
-      { path: '/play', element: <Placeholder title="Find a court" phase="P4" /> },
-      { path: '/clubs/:slug', element: <Placeholder title="Club" phase="P4" /> },
-      { path: '/clubs/:slug/book', element: player(<Placeholder title="Who's playing" phase="P4" />) },
+      {
+        path: '/play',
+        element: (
+          <L>
+            <Play />
+          </L>
+        ),
+      },
+      {
+        path: '/clubs/:slug',
+        element: (
+          <L>
+            <ClubPage />
+          </L>
+        ),
+      },
+      {
+        path: '/clubs/:slug/book',
+        element: player(
+          <L>
+            <BookPage />
+          </L>,
+        ),
+      },
       { path: '/bookings', element: player(<Placeholder title="My bookings" phase="P4" />) },
       {
         path: '/bookings/:id/confirmed',
-        element: player(<Placeholder title="Booking confirmed" phase="P4" />),
+        element: player(
+          <L>
+            <ConfirmedPage />
+          </L>,
+        ),
       },
       { path: '/bookings/:id/review', element: player(<Placeholder title="Review" phase="P5" />) },
       { path: '/alerts', element: loggedIn(<Placeholder title="Alerts" phase="P5" />) },

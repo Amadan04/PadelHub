@@ -8,7 +8,7 @@ from app.auth.deps import CurrentUser, public
 from app.core.errors import AppError
 from app.core.time import ensure_utc
 from app.db.collections import oid
-from app.models.clubs import AlternativesOut, AvailabilityOut, ClubDetail, SearchOut
+from app.models.clubs import AlternativesOut, AvailabilityOut, ClubDetail, ReviewPage, SearchOut, StatsOut
 from app.services import clubs as svc
 
 router = APIRouter(tags=["clubs"])
@@ -26,6 +26,20 @@ async def search_clubs(
     return await svc.search(
         day=svc.parse_date(date), time=time, gov=gov, ctype=type, q=q, user_id=user.id if user else None
     )
+
+
+@router.get("/clubs/stats", response_model=StatsOut)
+async def club_stats(_: object = Depends(public)) -> StatsOut:
+    return await svc.stats()
+
+
+@router.get("/clubs/{slug}/reviews", response_model=ReviewPage)
+async def club_reviews(
+    slug: str,
+    cursor: str | None = Query(default=None, max_length=40),
+    user: CurrentUser | None = Depends(public),
+) -> ReviewPage:
+    return await svc.reviews(slug, user.id if user else None, cursor)
 
 
 @router.get("/clubs/{slug}", response_model=ClubDetail)
