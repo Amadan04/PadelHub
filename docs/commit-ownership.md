@@ -105,6 +105,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `71d4885` | feat(manager): today grid, check-in and status changes, walk-ins, no-show flags, club cancel | Ziyad | owned | manager today API |
 | 2026-11-08 | `3229eb0` | feat(manager): weekly reports with deltas, peak hours, occupancy by court and CSV export | Abdulla | backup | manager reports API |
 | 2026-11-08 | `868e03d` | feat(manager): Today screen with live 3D floor, KPIs, no-show flags, schedule, status and walk-in sheets | Ziyad | owned | 1p Today |
+| 2026-11-08 | `fc070a8` | feat(manager): Reports screen with week selector, KPI deltas, peak hours, occupancy bars and CSV export | Ziyad | owned | 1q Reports |
 
 ## Totals by owner
 
