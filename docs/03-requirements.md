@@ -1,0 +1,154 @@
+# Requirements and Traceability
+
+Source: COSC 485 Project Proposal & SRS (submitted 24 Oct), §2. The COSC 485 final report must **trace every requirement to the feature that implements it**, so the "Implemented in" and "Tested by" columns are there to fill in as you build.
+
+Priorities use MoSCoW. **Must** items are built first. **Should** items are planned but can be cut if time runs out.
+
+## Use cases
+
+| ID | Use case | Primary actor | Priority | Owner (485) | FRs |
+|---|---|---|---|---|---|
+| UC1 | Register and log in | Guest, all users | Must | Hussain | FR01, FR02, FR03, FR24 |
+| UC2 | Search clubs and view live availability | Guest, Player | Must | Ziyad | FR04, FR05 |
+| UC3 | Book a court slot | Player | Must | Abdulla | FR06, FR07, FR08 |
+| UC4 | Invite friends and split the cost | Player | Should | Abdulla | FR09, FR10 |
+| UC5 | Cancel a booking | Player, Club Manager | Must | Abdulla | FR11, FR12 |
+| UC6 | Join a waitlist | Player | Should | Abdulla | FR13, FR14 |
+| UC7 | Notifications and share to WhatsApp | Player, Club Manager | Should | Hussain | FR15, FR16 |
+| UC8 | Review a club | Player | Should | Hussain | FR17 |
+| UC9 | Manage courts, pricing and opening hours | Club Manager | Must | Ziyad | FR18, FR19 |
+| UC10 | Run the daily schedule and view reports | Club Manager | Must | Ziyad | FR20, FR21 |
+| UC11 | Approve clubs and manage users | Administrator | Must | Hussain | FR22, FR23 |
+
+### Key flow details to implement
+
+**UC1: Register and log in**
+- Register as a Player or a Club Manager. A manager also enters the club's name, location and contact details, and the club is saved as `pending approval`.
+- Fields: name, email, Bahraini mobile (+973), password (≥ 8 chars). Email and mobile must be unique. bcrypt hash. A verification email is sent.
+- Login returns a 15-minute access token + a 7-day refresh token in an HttpOnly cookie, then redirects to the home page for that role.
+- 5 failed logins in a row → locked for 15 min. Password reset is a single-use link that expires in 30 min.
+
+**UC2: Search**
+- Filters: date, preferred time, governorate, indoor/outdoor (+ keyword, FR04).
+- Returns approved clubs with free **90-minute** slots, slot price in BHD, and times in Bahrain time.
+- Club page: photos, amenities, opening hours, rating, and a slot grid per court.
+- A guest who picks a slot is asked to log in, and the chosen slot is kept.
+- No free slots → show the nearest free times at this club and others, and offer the waitlist.
+
+**UC3: Book**
+- Summary (club, court, date, time, price) → optionally add up to 3 players → confirm.
+- The unique DB index on court + slot rejects a duplicate → show "This slot was just taken" and offer the next free slot or the waitlist.
+- Max active bookings per player per day: default 2.
+- Confirmation shows a booking code, an "Add to calendar" `.ics` file and a Share to WhatsApp button, and sends notifications.
+
+**UC4: Invite and split**
+- Invite up to 3 players by email or username. They get an in-app + email invitation and can accept or decline.
+- Equal shares in BHD (3 decimals); leftover fils go to the booker's share. Shares always add up exactly to the price.
+- The booker ticks each player "paid at club". If someone declines → invite another and shares are recalculated. An invitee with no account gets a sign-up link that returns them to the invitation.
+
+**UC5: Cancel**
+- Shows the club's deadline (default: free until 6h before start). Cancelling after it is allowed but recorded as a late cancellation.
+- Cancellations by a manager (e.g. a court repair) never count as late.
+- Releases the slot and notifies everyone on the booking + everyone on the waitlist.
+
+**UC6: Waitlist**
+- One entry per player per slot. Players can leave at any time.
+- On cancellation, notify everyone at the same time; the first to complete booking wins.
+- Once the slot has started, the waitlist is closed and no notifications are sent.
+
+**UC7: Notifications + WhatsApp**
+- Events: booking confirmed, invitation received, booking cancelled, waitlist slot freed.
+- An in-app notification (bell) is always saved, plus email unless the user has turned it off. If the email fails, the in-app notification still shows and the failure is logged.
+- WhatsApp: a `wa.me` link prefilled with the club, court, date, time and booking link.
+
+**UC8: Reviews**
+- Only after a booking marked completed, one per booking. 1–5 stars, comment ≤ 500 chars.
+- Players can edit or delete their own review. Admins can remove reviews. The club rating updates.
+
+**UC9: Club settings**
+- Courts: name, indoor/outdoor, surface, photos. Weekly hours, time-band pricing, special schedules (Ramadan, holidays), maintenance blocks, cancellation deadline.
+- Version conflict between two managers → show the latest settings and ask the manager to reapply their change.
+- A maintenance block that overlaps bookings → list the affected bookings so the manager can cancel them (players are notified).
+- Every change is written to the audit log.
+
+**UC10: Schedule and reports**
+- "Today" timeline of all courts with each booking and players' names. Mark checked in / completed / no-show. Add walk-in or phone bookings.
+- Reports: occupancy per court, booking count, no-show rate, peak hours, estimated revenue from completed bookings, CSV export.
+- 3 no-shows in 60 days → flag the player to that club's managers.
+
+**UC11: Admin**
+- Approve or reject pending clubs with a reason (a rejected club can be edited and resubmitted). Search users, change roles, deactivate or reactivate accounts. Moderate reported reviews. Audit log filtered by user, action and date.
+
+## Functional requirements
+
+| ID | Requirement | Pri | UC | Implemented in | Tested by |
+|---|---|---|---|---|---|
+| FR01 | Register as Player or Club Manager with name, email, Bahraini mobile, password | Must | UC1 | | |
+| FR02 | Email+password auth, 15-min JWT access, 7-day refresh in HttpOnly cookie, logout, email password reset | Must | UC1 | | |
+| FR03 | Restrict every page and endpoint by role (Guest/Player/Manager/Admin); **deny by default** | Must | All | | |
+| FR04 | Search approved clubs by date, time, governorate, court type, keyword | Must | UC2 | | |
+| FR05 | Per-court availability as 90-min slots with prices, computed live from hours, pricing, blocks, bookings | Must | UC2 | | |
+| FR06 | Book a free slot instantly; payment at the venue | Must | UC3 | | |
+| FR07 | Reject a second booking for the same court+slot and offer an alternative | Must | UC3 | | |
+| FR08 | Booking code + downloadable `.ics` | Should | UC3 | | |
+| FR09 | Booker invites up to 3 players who accept or decline | Should | UC4 | | |
+| FR10 | Show each player's equal share; booker marks "paid at club" | Should | UC4 | | |
+| FR11 | Players cancel own, managers cancel own club's, admins cancel any | Must | UC5 | | |
+| FR12 | Apply club cancellation deadline; record late cancellations | Must | UC5 | | |
+| FR13 | Join and leave a waitlist for a full slot | Should | UC6 | | |
+| FR14 | On cancellation, notify the whole waitlist at once | Should | UC6 | | |
+| FR15 | In-app + email notifications for confirmations, invitations, cancellations, freed slots; users can turn email off | Should | UC7 | | |
+| FR16 | Share to WhatsApp button with details prefilled | Should | UC7 | | |
+| FR17 | Review only after a completed booking, one per booking | Should | UC8 | | |
+| FR18 | Managers create, edit, deactivate courts; weekly hours, time-band pricing, cancellation deadline | Must | UC9 | | |
+| FR19 | Special schedules (Ramadan, holidays) and maintenance blocks | Should | UC9 | | |
+| FR20 | Daily schedule: check in, completed, no-show, walk-in bookings | Must | UC10 | | |
+| FR21 | Occupancy, booking, no-show, estimated revenue reports per court with CSV export | Should | UC10 | | |
+| FR22 | Admins approve, reject, suspend clubs; manage roles and account status | Must | UC11 | | |
+| FR23 | Audit log of every create/update/delete on users, clubs, courts, bookings; admin-only | Must | UC11 | | |
+| FR24 | Users view and edit profile, notification preferences, booking history | Must | UC1 | | |
+
+## Non-functional requirements
+
+| ID | Category | Target | Verified with | Result |
+|---|---|---|---|---|
+| NFR01 | Page performance | Lighthouse Performance ≥ 90 (mobile), LCP ≤ 2.5 s | Lighthouse | |
+| NFR02 | API performance | p95 ≤ 500 ms with 50 concurrent users (availability + booking) | k6 | |
+| NFR03 | Data integrity | 50 simultaneous requests for one slot → **exactly 1** succeeds | k6 + Pytest integration test | |
+| NFR04 | Security | 0 high-risk findings | OWASP ZAP baseline, npm audit, Dependabot | |
+| NFR05 | Accessibility | WCAG 2.1 AA; Lighthouse Accessibility ≥ 95; 0 critical/serious axe issues | axe DevTools, WAVE, keyboard-only test | |
+| NFR06 | Usability | Find and book in ≤ 2 min; SUS ≥ 70 | Task-based test with ≥ 3 users | |
+| NFR07 | Compatibility | Latest Chrome, Safari (incl. iOS), Firefox, Edge; 360–1920 px | Playwright (Chromium, Firefox, WebKit) + real devices | |
+| NFR08 | Availability | Site responds during Weeks 12–14 | UptimeRobot | |
+| NFR09 | Maintainability | Backend coverage ≥ 60%, frontend ≥ 40%, lint passes, OpenAPI docs | CI fails below thresholds | |
+| NFR10 | Standards | 0 errors | W3C Nu HTML Checker, CSS Validator | |
+| NFR11 | Privacy (Bahrain PDPL, Law 30/2018) | Phone visible only to the club of a booking; users can delete their account | Role-based tests, privacy checklist | |
+
+## Project objectives (measurable, SRS §1.4)
+
+1. A guest finds a free court across all clubs within **1 minute**.
+2. A slot is never sold twice: **50 simultaneous requests → exactly 1 succeeds**.
+3. Invitations with automatic cost shares + a waitlist that notifies when a slot frees up.
+4. In-app + email notifications for confirmations, invitations, cancellations, freed slots + one-tap WhatsApp share.
+5. JWT auth, RBAC for every role, server-side validation on every request.
+6. Lighthouse ≥ 90, 0 critical a11y issues (axe, WAVE), valid HTML (W3C), current Chrome/Safari/Firefox/Edge.
+7. Public deploy via CI/CD with automated tests (≥ 60% backend coverage) and a README.
+
+## Anticipated challenges (SRS §3)
+
+| # | Challenge | Plan |
+|---|---|---|
+| C1 | Double booking under concurrent requests | Fixed 90-min grid + unique index on court+slotStart; proven with a 50-request k6 test |
+| C2 | No online payments | Pay at venue; PadelHub only calculates shares and records "paid at club" |
+| C3 | No WhatsApp/SMS business messaging | In-app + Gmail SMTP email + `wa.me` share link |
+| C4 | Render free-tier cold starts | UptimeRobot pings during evaluation weeks; open the site before the demo |
+| C5 | Auth across two hosts | Vercel rewrite proxy (one origin), strict CORS allowlist, SameSite cookies |
+| C6 | Dates and time zones | Store UTC; build the slot grid on the server only; display in Asia/Bahrain (UTC+3, no DST) |
+| C7 | Performance and a11y on data-heavy pages | Code splitting, lazy-loaded WebP images, paginated API, accessible grid (ARIA roles, keyboard nav) |
+| C8 | Scope and time | MoSCoW, Must first, weekly replanning, a backup member for every area |
+
+## Out of scope (future work)
+
+Online payments (card, BenefitPay, app wallet) · automated WhatsApp/SMS via business APIs · location-based "near me" search and maps · native iOS/Android apps · tournaments, coaching, live scoring, skill matchmaking.
+
+The demo uses sample clubs, courts and accounts created by the team.
