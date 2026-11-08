@@ -88,6 +88,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `73291ba` | Merge P4: player booking flow (find, club page, checkout, confirmation, E2E 1-6) | Abdulla | owned | merge P4 |
 | 2026-11-08 | `3e7e3a4` | Jobs loop: auto-complete, payment reminders, invite expiry, waitlist close; lifespan task plus lazy runs | Abdulla | owned | backend: jobs loop |
 | 2026-11-08 | `d6a3d1d` | Review prompts: each player on a completed booking is asked once, within 30 days | Hussain | owned | backend: review prompts job |
+| 2026-11-08 | `72e4611` | Reviews API: eligibility, once per player, rating updated in the same transaction, edit, delete, report | Hussain | owned | backend: reviews (UC8) |
 
 ## Totals by owner
 

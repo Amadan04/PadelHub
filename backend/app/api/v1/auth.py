@@ -16,7 +16,7 @@ COOKIE = "ph_rt"
 COOKIE_PATH = "/api/v1/auth"
 
 
-def _set_cookie(response: Response, raw: str) -> None:
+def set_refresh_cookie(response: Response, raw: str) -> None:
     s = get_settings()
     response.set_cookie(
         COOKIE,
@@ -45,8 +45,8 @@ def _check_csrf(request: Request) -> None:
             raise AppError("FORBIDDEN", "Untrusted origin.", 403)
 
 
-async def _auth_out(issued: svc.Issued, response: Response) -> AuthOut:
-    _set_cookie(response, issued.refresh_token)
+async def auth_out(issued: svc.Issued, response: Response) -> AuthOut:
+    set_refresh_cookie(response, issued.refresh_token)
     return AuthOut(user=await user_out(issued.user), accessToken=issued.access_token)
 
 
@@ -54,7 +54,7 @@ async def _auth_out(issued: svc.Issued, response: Response) -> AuthOut:
 @limiter.limit(AUTH_LIMIT)
 async def register(body: RegisterIn, request: Request, response: Response, _: object = Depends(public)) -> AuthOut:
     issued = await svc.register(body, user_agent=request.headers.get("user-agent"), ip=client_ip(request))
-    return await _auth_out(issued, response)
+    return await auth_out(issued, response)
 
 
 @router.post("/login", response_model=AuthOut)
@@ -63,7 +63,7 @@ async def login(body: LoginIn, request: Request, response: Response, _: object =
     issued = await svc.login(
         body.identifier, body.password, user_agent=request.headers.get("user-agent"), ip=client_ip(request)
     )
-    return await _auth_out(issued, response)
+    return await auth_out(issued, response)
 
 
 @router.post("/refresh", response_model=AuthOut)
@@ -76,7 +76,7 @@ async def refresh(request: Request, response: Response, _: object = Depends(publ
     except AppError:
         _clear_cookie(response)
         raise
-    return await _auth_out(issued, response)
+    return await auth_out(issued, response)
 
 
 @router.post("/logout", status_code=204)
