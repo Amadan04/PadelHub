@@ -81,6 +81,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `b1349f2` | frontend: 1g Booking confirmed with celebration, ticket, calendar download and share | Abdulla | owned | frontend: 1g Confirmation |
 | 2026-11-08 | `40c111e` | CourtCanvas keeps the caller's position class; poster fetchpriority reaches the DOM | Abdulla | backup | backup for Hussain: CourtCanvas sizing and poster priority |
 | 2026-11-08 | `e19ef7c` | E2E: reseeding global setup, helpers, acceptance 3-6 with axe on club and checkout | Abdulla | backup | E2E acceptance 3-6 + harness |
+| 2026-11-08 | `dcf3f5a` | E2E acceptance 1-2: splash poster and one tap to play, filters in the URL | Hussain | owned | E2E acceptance 1-2 |
 
 ## Totals by owner
 

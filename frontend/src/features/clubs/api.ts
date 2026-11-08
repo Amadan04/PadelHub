@@ -1,4 +1,4 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { api } from '@/api/client'
 import { qk, REFRESH } from '@/api/keys'
 
@@ -148,10 +148,14 @@ export function useAvailability(slug: string, date: string) {
   })
 }
 
+/** Reviews, newest first, cursor-paged (the club page shows 3; the sheet loads more). */
 export function useClubReviews(slug: string) {
-  return useQuery({
+  return useInfiniteQuery({
     queryKey: ['reviews', slug],
-    queryFn: ({ signal }) => api<ReviewPage>(`/clubs/${encodeURIComponent(slug)}/reviews`, { signal }),
+    queryFn: ({ signal, pageParam }) =>
+      api<ReviewPage>(`/clubs/${encodeURIComponent(slug)}/reviews`, { signal, query: { cursor: pageParam } }),
+    initialPageParam: null as string | null,
+    getNextPageParam: (last) => last.nextCursor,
     staleTime: 60_000,
   })
 }

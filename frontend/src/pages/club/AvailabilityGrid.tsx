@@ -25,6 +25,9 @@ export function AvailabilityGrid({
   const cells = useRef<Map<string, HTMLButtonElement>>(new Map())
   const rows = data.courts.length
   const cols = slotIdx.length
+  // the grid can shrink (another date, slots passing); keep the single tab stop inside it
+  const fr = Math.min(focus.r, Math.max(0, rows - 1))
+  const fc = Math.min(focus.c, Math.max(0, cols - 1))
 
   const move = (r: number, c: number) => {
     const nr = Math.max(0, Math.min(rows - 1, r))
@@ -94,7 +97,7 @@ export function AvailabilityGrid({
                       else cells.current.delete(`${r}:${c}`)
                     }}
                     type="button"
-                    tabIndex={focus.r === r && focus.c === c ? 0 : -1}
+                    tabIndex={fr === r && fc === c ? 0 : -1}
                     aria-label={label}
                     onFocus={() => setFocus({ r, c })}
                     onKeyDown={(e) => onKey(e, r, c)}
