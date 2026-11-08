@@ -35,7 +35,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         role="status"
         aria-live="polite"
-        className="pointer-events-none fixed inset-x-0 top-[clamp(58px,9svh,84px)] z-[60] flex justify-center px-[14px]"
+        // overflow-x-clip: the toast's 3D tilt-in must never widen the page (mobile browsers grow the layout
+        // viewport to fit it, and the whole page then scrolls sideways)
+        className="pointer-events-none fixed inset-x-0 top-[clamp(58px,9svh,84px)] z-[60] flex justify-center overflow-x-clip px-[14px]"
       >
         <AnimatePresence>
           {toast && (
@@ -46,10 +48,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               onMouseLeave={() => setPaused(false)}
               onFocus={() => setPaused(true)}
               onBlur={() => setPaused(false)}
-              className="pointer-events-auto flex max-w-[520px] items-center gap-3 rounded-card bg-court-deep py-3 pr-3 pl-[18px] text-white shadow-toast"
+              className="pointer-events-auto flex max-w-[min(520px,100%)] min-w-0 items-center gap-3 rounded-card bg-court-deep py-3 pr-3 pl-[18px] text-white shadow-toast"
             >
               <span aria-hidden="true" className="size-[9px] flex-none rounded-full bg-lime" />
-              <span className="flex-1 text-sm leading-[1.35] font-semibold">{toast.text}</span>
+              <span className="min-w-0 flex-1 text-sm leading-[1.35] font-semibold break-words">
+                {toast.text}
+              </span>
               {toast.action && (
                 <button
                   type="button"

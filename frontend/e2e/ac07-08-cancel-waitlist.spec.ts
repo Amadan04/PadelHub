@@ -146,6 +146,12 @@ test('AC8 a cancellation alerts every waitlisted player; the first to book wins,
   await alert.getByRole('button', { name: 'Book it now' }).click()
   for (const p of [p1, p2]) {
     await expect(p.getByRole('heading', { name: "Who's playing?" })).toBeVisible()
+    // the 3D page transition must not leave the page wider than the screen (it used to on phones)
+    await expect
+      .poll(() =>
+        p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+      )
+      .toBe(0)
     await p.getByRole('radio', { name: /Pay at the club/ }).click()
   }
   await p1.getByRole('button', { name: /^Confirm booking/ }).click()
