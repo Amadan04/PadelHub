@@ -13,6 +13,7 @@ First complete release: every phase P0–P8 of the build plan.
 - W3C HTML validation clean on every checked page (phone autocomplete, alert timestamps, review headings fixed); CSS checked, with validator gaps documented.
 - Security headers on the API and the SPA; open-redirect guard on `?next=`; ZAP, `pip-audit` and `pnpm audit` evidence.
 - Usability-test protocol and SUS form (sessions pending).
+- Release fixes from the final E2E run and a hands-on walkthrough: page transitions no longer widen the page on phones; cancelled bookings show refunds instead of debts; Next game skips cancelled games; a clearer empty state when nothing is open; plain-sentence form errors.
 - README with setup, versions, demo accounts and maintenance notes; Dependabot; E2E in CI runs without rate limits.
 
 ### P7 · Admin console
