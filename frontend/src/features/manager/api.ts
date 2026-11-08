@@ -97,7 +97,8 @@ export const REJECTION_TEXT: Record<string, string> = {
 export function rejectionText(r: Rejection | null | undefined): string {
   if (!r) return 'see the admin note'
   const base = REJECTION_TEXT[r.reasonCode] ?? r.reasonCode
-  return r.note ? `${base}. ${r.note}` : base
+  // no trailing full stop: callers end the sentence
+  return (r.note ? `${base}. ${r.note}` : base).replace(/[.\s]+$/, '')
 }
 
 export function useToday(date: string) {
