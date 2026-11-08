@@ -97,6 +97,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `2229753` | frontend: 1j Review (post, edit, delete) and Report on club reviews; star words match the design | Hussain | owned | frontend: 1j Review + report |
 | 2026-11-08 | `a7c5984` | frontend: Me screen with profile, password, email and motion switches, log out | Hussain | owned | frontend: Me screen |
 | 2026-11-08 | `122b8bc` | frontend: delete account sheet (BR-112), privacy notice and terms pages | Abdulla | backup | frontend: delete account + privacy/terms |
+| 2026-11-08 | `8fd3341` | frontend: /b/:code shared booking and /invite/:token claim; invite email prefilled via navigation state | Abdulla | owned | frontend: shared booking + invite claim |
 
 ## Totals by owner
 

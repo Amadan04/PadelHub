@@ -220,7 +220,7 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
                 "Booking confirmed",
                 f"{label} · {booking['code']}",
                 path=f"/b/{booking['code']}",
-                data={"bookingId": booking["_id"]},
+                data={"bookingId": booking["_id"], "code": booking["code"]},
             )
         )
         for idx, p in enumerate(booking["players"][1:], start=1):
