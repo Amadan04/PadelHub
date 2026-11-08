@@ -57,7 +57,7 @@ const recent = [
   { userId: 'u5', name: 'Omar Faisal', initials: 'OF', username: 'omar' },
 ]
 
-type Reply = { status: number; body: unknown }
+type Reply = { status: number; body: unknown } | 'network'
 function setup(bookingReplies: Reply[] = []) {
   const posts: Array<{ url: string; body: unknown; key: string | null }> = []
   vi.stubGlobal(
@@ -79,6 +79,7 @@ function setup(bookingReplies: Reply[] = []) {
         const headers = new Headers(init?.headers)
         posts.push({ url, body: JSON.parse(String(init?.body)), key: headers.get('Idempotency-Key') })
         const r = bookingReplies.shift() ?? { status: 201, body: { id: 'b1', code: 'PH-1' } }
+        if (r === 'network') return Promise.reject(new TypeError('Failed to fetch'))
         return json(r.body, r.status)
       }
       return json(club)
@@ -165,6 +166,22 @@ describe("Who's playing", () => {
     await user.click(screen.getByRole('button', { name: /Confirm booking/ }))
     await screen.findByRole('heading', { name: 'Confirmed page' })
     expect(posts[1]!.key).not.toBe(posts[0]!.key)
+  })
+
+  it('a network retry of the same request reuses the key; a changed request gets a new one', async () => {
+    const user = userEvent.setup()
+    const { posts } = setup(['network', 'network'])
+    await user.click(await screen.findByRole('radio', { name: /Pay at the club/ }))
+    await user.click(screen.getByRole('button', { name: /Confirm booking/ }))
+    expect(await screen.findByRole('alert')).toHaveTextContent(/connection/)
+    await user.click(screen.getByRole('button', { name: /Confirm booking/ }))
+    await screen.findByRole('alert')
+    expect(posts[1]!.key).toBe(posts[0]!.key)
+    await user.click(screen.getByRole('button', { name: /Ali/ })) // the request changes
+    await user.click(screen.getByRole('radio', { name: /Pay at the club/ }))
+    await user.click(screen.getByRole('button', { name: /Confirm booking/ }))
+    await screen.findByRole('heading', { name: 'Confirmed page' })
+    expect(posts[2]!.key).not.toBe(posts[0]!.key)
   })
 
   it('SLOT_TAKEN opens the race sheet with the nearest alternative', async () => {

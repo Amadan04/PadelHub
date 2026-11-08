@@ -61,8 +61,9 @@ export default function BookPage() {
   const [race, setRace] = useState<{ courtNumber: number; start: string; courtId: string } | null>(null)
   const [alts, setAlts] = useState<Alternatives | null>(null)
   const [wait, setWait] = useState<WaitlistTarget | null>(null)
-  // One key per attempt: the server replays a stored 4xx for a reused key, so only a network retry reuses it.
-  const keyRef = useRef<string | null>(null)
+  // One key per attempt: the server replays a stored 4xx for a reused key, so only a network retry of the
+  // same request reuses it. `sig` is the body as the server hashes it (card token left out).
+  const keyRef = useRef<{ key: string; sig: string } | null>(null)
 
   const a = avail.data
   const c = club.data
@@ -89,10 +90,11 @@ export default function BookPage() {
       ...(cardToken ? { cardToken } : {}),
       invitees: invitees.map((i) => (i.userId ? { userId: i.userId } : { email: i.email! })),
     }
-    keyRef.current ??= idempotencyKey()
+    const sig = JSON.stringify({ ...body, cardToken: undefined, hasCard: Boolean(cardToken) })
+    if (keyRef.current?.sig !== sig) keyRef.current = { key: idempotencyKey(), sig }
     let b: Booking
     try {
-      b = await createBooking(body, keyRef.current)
+      b = await createBooking(body, keyRef.current.key)
     } catch (err) {
       const ae = err as ApiError
       if (ae.code !== NETWORK_ERROR) keyRef.current = null
