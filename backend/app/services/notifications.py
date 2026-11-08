@@ -4,11 +4,13 @@
 `deliver()` runs after commit: it emails users who allow it, and never fails the request.
 """
 
+from datetime import datetime
 from typing import Any
+from urllib.parse import quote
 
 from bson import ObjectId
 
-from app.core.time import utcnow
+from app.core.time import iso_z, utcnow
 from app.db import collections as C
 from app.db.transactions import Session
 from app.services import email, templates
@@ -31,6 +33,23 @@ TYPES = {
     "review_removed",
 }
 ACTIONABLE = {"invite_received"}
+
+
+def freed_link(
+    club: dict[str, Any], court: dict[str, Any], start: datetime, business_date: str
+) -> tuple[str, dict[str, Any]]:
+    """`slot_freed` deep link straight into checkout (1f: court *number*, slot as UTC "Z"), plus its data."""
+    slot = iso_z(start)
+    path = f"/clubs/{club['slug']}/book?date={business_date}&slot={quote(slot)}&court={court['number']}"
+    data = {
+        "clubId": club["_id"],
+        "clubSlug": club["slug"],
+        "courtId": court["_id"],
+        "courtNumber": court["number"],
+        "slotStart": slot,
+        "businessDate": business_date,
+    }
+    return path, data
 
 
 async def create(

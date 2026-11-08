@@ -91,6 +91,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `72e4611` | Reviews API: eligibility, once per player, rating updated in the same transaction, edit, delete, report | Hussain | owned | backend: reviews (UC8) |
 | 2026-11-08 | `0e2f8da` | Me API: edit profile, change password (other devices signed out, fresh session here), preferences | Hussain | owned | backend: /me profile, password, preferences |
 | 2026-11-08 | `913a944` | Delete account (BR-112): blocked by upcoming bookings as booker, otherwise anonymised in one transaction | Abdulla | backup | backend: delete account (BR-112) |
+| 2026-11-08 | `a5f31ae` | frontend: 1h My bookings with cash marks, pay remaining or my share, invite, leave, cancel sheet, waitlists, past ratings | Abdulla | owned | frontend: 1h My bookings + cancel sheet |
 
 ## Totals by owner
 
