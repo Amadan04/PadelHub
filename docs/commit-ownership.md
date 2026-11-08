@@ -24,6 +24,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `4e42249` | docs: mark P0 done, start challenges log, add hosting question | Abdulla | shared | P0 status / challenges log |
 | 2026-11-08 | `bb8d923` | Merge P0 scaffold | Abdulla | shared | P0 merge |
 | 2026-11-08 | `4e0729d` | feat(UC2): slot grid and time-band pricing services | Ziyad | owned | UC2/UC9 slot grid + pricing |
+| 2026-11-08 | `04e187e` | feat(UC3): money helpers in fils with Decimal128 conversion | Abdulla | owned | UC3 money helpers |
 
 ## Totals by owner
 
