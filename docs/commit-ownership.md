@@ -62,6 +62,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `005694c` | Keep the button label accessible while loading | Hussain | owned | frontend: a11y fix from axe |
 | 2026-11-08 | `8463931` | P2 done: tick build plan | Abdulla | shared | plan: P2 close-out |
 | 2026-11-08 | `6a5612a` | Merge P2: tokens and UI kit | Abdulla | shared | merge: P2 UI kit |
+| 2026-11-08 | `3860719` | 3D court: real-dimension court, textures, studio light, players and rally, camera rig | Hussain | owned | 3D: court, players, rally, camera |
 
 ## Totals by owner
 
