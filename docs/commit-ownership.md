@@ -120,6 +120,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `bec5679` | test(e2e): admin reject, manager resubmit, approve makes the club searchable (AC11) | Hussain | owned | e2e AC11 |
 | 2026-11-08 | `d4d3ad8` | docs: P7 traceability, decisions and challenges | Abdulla | owned | docs P7 |
 | 2026-11-08 | `3a42a7b` | Merge P7: admin console | Abdulla | owned | merge P7 |
+| 2026-11-08 | `75241c9` | feat(3d): soft contact shadow under the hero and confirmation court | Hussain | owned | 3D polish |
 
 ## Totals by owner
 

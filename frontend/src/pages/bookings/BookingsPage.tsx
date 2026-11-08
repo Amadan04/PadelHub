@@ -5,6 +5,7 @@ import { idempotencyKey, NETWORK_ERROR, type ApiError } from '@/api/client'
 import { qk } from '@/api/keys'
 import { usePageTitle } from '@/app/usePageTitle'
 import { Button, EmptyState, Notice, Segmented, Skeleton } from '@/components/ui'
+import { StaggerItem } from '@/components/ui/Stagger'
 import { Sheet } from '@/components/ui/Sheet'
 import { useToast } from '@/components/ui/toast-context'
 import { bookingActions, downloadIcs, useBookings, useMyWaitlist, type Invitee } from '@/features/booking/api'
@@ -305,17 +306,18 @@ export default function BookingsPage() {
       )}
 
       <div className="flex flex-col gap-3">
-        {items.map((b) =>
-          tab === 'upcoming' ? (
-            <BookingCard key={b.id} b={b} onAction={onAction} />
-          ) : (
-            <PastCard
-              key={b.id}
-              b={b}
-              onRate={(x) => navigate(`/bookings/${x.id}/review`, { state: { t: 'rise' } })}
-            />
-          ),
-        )}
+        {items.map((b, i) => (
+          <StaggerItem key={`${tab}-${b.id}`} i={i}>
+            {tab === 'upcoming' ? (
+              <BookingCard b={b} onAction={onAction} />
+            ) : (
+              <PastCard
+                b={b}
+                onRate={(x) => navigate(`/bookings/${x.id}/review`, { state: { t: 'rise' } })}
+              />
+            )}
+          </StaggerItem>
+        ))}
       </div>
       {q.hasNextPage && (
         <Button
