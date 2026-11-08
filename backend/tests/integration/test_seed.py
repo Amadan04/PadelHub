@@ -1,7 +1,9 @@
 """Seed v2 (D13): loads cleanly through the validators and keeps every cross-document invariant."""
 
+import sys
 from collections import defaultdict
 from datetime import timedelta
+from pathlib import Path
 
 import pytest
 from httpx import AsyncClient
@@ -9,7 +11,11 @@ from httpx import AsyncClient
 from app.core.money import fils_from_decimal
 from app.core.time import local_today
 from app.db import collections as C
+from app.db.client import get_db
 from app.seed import DEMO_PASSWORD, Seeder, seed
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "padelhub_db"))
+from check_integrity import check as check_integrity
 
 pytestmark = pytest.mark.db
 
@@ -59,6 +65,9 @@ async def test_seed_loads_and_keeps_invariants(api: AsyncClient) -> None:
     tomorrow = (local_today() + timedelta(days=1)).isoformat()
     seef = await api.get("/api/v1/clubs/seef-glass-courts/availability", params={"date": tomorrow})
     assert seef.status_code == 200
+
+    problems = await check_integrity(get_db())
+    assert problems == []
 
     with pytest.raises(RuntimeError):
         await seed(reset=False)
