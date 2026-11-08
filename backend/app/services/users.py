@@ -25,9 +25,7 @@ def first_name(name: str) -> str:
 async def user_out(user: dict[str, Any], session: Session | None = None) -> UserOut:
     club = None
     if user.get("clubId"):
-        c = await C.clubs().find_one(
-            {"_id": user["clubId"]}, {"name": 1, "slug": 1, "status": 1}, session=session
-        )
+        c = await C.clubs().find_one({"_id": user["clubId"]}, {"name": 1, "slug": 1, "status": 1}, session=session)
         if c:
             club = ClubSummary(id=str(c["_id"]), name=c["name"], slug=c["slug"], status=c["status"])
     return UserOut(

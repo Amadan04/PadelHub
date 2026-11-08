@@ -144,9 +144,7 @@ def build_matrix(
         else:
             st = "open"
         prices = [c.price for c in column] or [0]
-        summaries.append(
-            SlotSummary(slot, free, is_hot(free, len(courts), waiting), st, min(prices), waiting)
-        )
+        summaries.append(SlotSummary(slot, free, is_hot(free, len(courts), waiting), st, min(prices), waiting))
     return Matrix(club, business_date, schedule, courts, summaries, cells)
 
 

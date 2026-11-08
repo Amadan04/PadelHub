@@ -52,9 +52,7 @@ async def _auth_out(issued: svc.Issued, response: Response) -> AuthOut:
 
 @router.post("/register", status_code=201, response_model=AuthOut)
 @limiter.limit(AUTH_LIMIT)
-async def register(
-    body: RegisterIn, request: Request, response: Response, _: object = Depends(public)
-) -> AuthOut:
+async def register(body: RegisterIn, request: Request, response: Response, _: object = Depends(public)) -> AuthOut:
     issued = await svc.register(body, user_agent=request.headers.get("user-agent"), ip=client_ip(request))
     return await _auth_out(issued, response)
 

@@ -38,6 +38,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `be6c2d8` | feat(UC7): in-app notifications with after-commit email delivery and preferences | Hussain | owned | UC7 notifications API |
 | 2026-11-08 | `035fc01` | feat(UC4): cost split in fils with leftover to the booker and roster recalculation | Abdulla | owned | UC4 cost split |
 | 2026-11-08 | `dc838d8` | feat(UC3): booking transaction with double-booking guard, daily limit, card charge, idempotency, ICS and share link | Abdulla | owned | UC3 booking transaction (T1) |
+| 2026-11-08 | `f1f91cd` | test(UC3): 50 concurrent booking requests for one slot, exactly one succeeds | Abdulla | backup | Backup for Ziyad: booking-race Pytest (NFR03) |
 
 ## Totals by owner
 

@@ -71,9 +71,7 @@ def peak_text(club: dict[str, Any], day: date) -> str | None:
 
 
 def court_out(c: dict[str, Any]) -> CourtOut:
-    return CourtOut(
-        id=str(c["_id"]), number=c["number"], name=c["name"], type=c["type"], surface=c["surface"]
-    )
+    return CourtOut(id=str(c["_id"]), number=c["number"], name=c["name"], type=c["type"], surface=c["surface"])
 
 
 async def get_public_club(slug_or_id: str) -> dict[str, Any]:
@@ -176,11 +174,7 @@ async def search(
     matrices: list[Matrix] = []
     for club in clubs:
         courts = data.courts.get(club["_id"], [])
-        if (
-            ctype
-            and ctype.lower() in ("indoor", "outdoor")
-            and not any(c["type"] == ctype.lower() for c in courts)
-        ):
+        if ctype and ctype.lower() in ("indoor", "outdoor") and not any(c["type"] == ctype.lower() for c in courts):
             continue
         if not courts:
             continue
@@ -208,9 +202,9 @@ async def search(
                 otherClub=other,
             )
         quick = sorted(nearest_free(starts, open_flags, s.slot.start, limit=3 if s.free_courts == 0 else 2))
-        quick_times = sorted(
-            {iso_z(starts[i]) for i in quick} | ({iso_z(s.slot.start)} if s.free_courts else set())
-        )[:3]
+        quick_times = sorted({iso_z(starts[i]) for i in quick} | ({iso_z(s.slot.start)} if s.free_courts else set()))[
+            :3
+        ]
         photos = m.club.get("photos") or []
         cards.append(
             ClubCard(
@@ -237,9 +231,7 @@ async def search(
         )
     cards.sort(key=lambda c: (c.matchedSlot.freeCourts == 0, -(c.rating or 0), c.name))
     return SearchOut(
-        summary=SearchSummary(
-            clubs=len(cards), freeCourts=total_free, time=fmt_hhmm(wanted), date=day.isoformat()
-        ),
+        summary=SearchSummary(clubs=len(cards), freeCourts=total_free, time=fmt_hhmm(wanted), date=day.isoformat()),
         items=cards,
     )
 
@@ -254,12 +246,8 @@ def _default_time(day: date, now: datetime) -> int:
     return min(m, 23 * 60 + 30)
 
 
-def _other_club_same_time(
-    matched: list[tuple[Matrix, int]], current: Matrix, wanted: int
-) -> OtherClubTime | None:
-    options = [
-        (m, i) for m, i in matched if m.club["_id"] != current.club["_id"] and m.slots[i].free_courts > 0
-    ]
+def _other_club_same_time(matched: list[tuple[Matrix, int]], current: Matrix, wanted: int) -> OtherClubTime | None:
+    options = [(m, i) for m, i in matched if m.club["_id"] != current.club["_id"] and m.slots[i].free_courts > 0]
     options.sort(key=lambda x: (-(rating(x[0].club) or 0), x[0].club["name"]))
     if not options:
         return None

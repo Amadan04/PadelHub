@@ -74,9 +74,7 @@ def _sign(payload: bytes) -> str:
     return base64.urlsafe_b64encode(hmac.new(key, payload, hashlib.sha256).digest()).decode().rstrip("=")
 
 
-def tokenize(
-    *, number: str, exp_month: int, exp_year: int, cvc: str, name: str, owner: ObjectId
-) -> CardToken:
+def tokenize(*, number: str, exp_month: int, exp_year: int, cvc: str, name: str, owner: ObjectId) -> CardToken:
     digits = re.sub(r"[\s-]", "", number)
     if not re.fullmatch(r"\d{12,19}", digits) or not luhn_ok(digits):
         raise _invalid("number", "That card number isn't valid.")

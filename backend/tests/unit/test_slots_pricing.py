@@ -47,9 +47,7 @@ def test_grid_crosses_midnight() -> None:
 
 
 def test_first_slot_defaults_to_open_and_last_slot_must_fit() -> None:
-    club = {
-        "weeklySchedule": [{"day": weekday_sun0(THU), "closed": False, "open": "08:00", "close": "12:00"}]
-    }
+    club = {"weeklySchedule": [{"day": weekday_sun0(THU), "closed": False, "open": "08:00", "close": "12:00"}]}
     assert [fmt_hhmm(s.start_min) for s in club_slots(club, THU)] == ["08:00", "09:30"]
 
 
@@ -80,9 +78,7 @@ def test_special_schedule_overrides_weekly() -> None:
 
 def test_special_closed_day() -> None:
     club = dict(SAAR)
-    club["specialSchedules"] = [
-        {"label": "Eid", "fromDate": "2026-11-12", "toDate": "2026-11-12", "closed": True}
-    ]
+    club["specialSchedules"] = [{"label": "Eid", "fromDate": "2026-11-12", "toDate": "2026-11-12", "closed": True}]
     assert slots_for(effective_schedule(club, THU)) == []
 
 

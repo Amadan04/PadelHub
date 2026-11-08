@@ -13,12 +13,8 @@ async def test_create_list_read_and_unread_count(api: AsyncClient) -> None:
     u = await register(api)
     uid = ObjectId(u["id"])
     ids = [
-        await notifications.create(
-            None, uid, "booking_confirmed", "Booking confirmed", "Saar · Court 1", path="/b/X"
-        ),
-        await notifications.create(
-            None, uid, "invite_received", "Ali invited you to play", "Riffa · Court 1"
-        ),
+        await notifications.create(None, uid, "booking_confirmed", "Booking confirmed", "Saar · Court 1", path="/b/X"),
+        await notifications.create(None, uid, "invite_received", "Ali invited you to play", "Riffa · Court 1"),
     ]
     h = auth(u["token"])
     page = (await api.get("/api/v1/notifications", headers=h)).json()
@@ -58,12 +54,8 @@ async def test_deliver_respects_email_preference(api: AsyncClient) -> None:
     on = await register(api)
     off = await register(api)
     await C.users().update_one({"_id": ObjectId(off["id"])}, {"$set": {"prefs.emailNotifications": False}})
-    n1 = await notifications.create(
-        None, ObjectId(on["id"]), "slot_freed", "A court just freed up!", "Saar 22:00"
-    )
-    n2 = await notifications.create(
-        None, ObjectId(off["id"]), "slot_freed", "A court just freed up!", "Saar 22:00"
-    )
+    n1 = await notifications.create(None, ObjectId(on["id"]), "slot_freed", "A court just freed up!", "Saar 22:00")
+    n2 = await notifications.create(None, ObjectId(off["id"]), "slot_freed", "A court just freed up!", "Saar 22:00")
     email.outbox.clear()
     await notifications.deliver([n1, n2])
     assert [m.to for m in email.outbox] == [on["payload"]["email"]]

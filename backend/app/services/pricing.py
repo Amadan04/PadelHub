@@ -24,9 +24,7 @@ def band_price(bands: list[dict[str, Any]], weekday: int, start_min: int) -> int
     return price
 
 
-def effective_bands(
-    club: dict[str, Any], court: dict[str, Any] | None, schedule: DaySchedule
-) -> list[dict[str, Any]]:
+def effective_bands(club: dict[str, Any], court: dict[str, Any] | None, schedule: DaySchedule) -> list[dict[str, Any]]:
     """Special-schedule prices > court override > club bands."""
     if schedule.price_bands:
         return schedule.price_bands

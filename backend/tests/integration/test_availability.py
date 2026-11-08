@@ -64,9 +64,7 @@ async def test_availability_matrix_statuses_and_prices(api: AsyncClient) -> None
     c1, c2, c3 = club["courts"]
     me = await register(api)
     await make_booking(club, c1, bh("20:30"), business_date=THU)
-    await make_booking(
-        club, c2, bh("20:30"), business_date=THU, booker_id=__import__("bson").ObjectId(me["id"])
-    )
+    await make_booking(club, c2, bh("20:30"), business_date=THU, booker_id=__import__("bson").ObjectId(me["id"]))
     await C.courts().update_one(
         {"_id": c3["_id"]},
         {
@@ -148,9 +146,7 @@ async def test_club_detail(api: AsyncClient) -> None:
 @pytest.mark.usefixtures("frozen")
 async def test_search_filters_matching_and_nearest(api: AsyncClient) -> None:
     saar = await make_club(name="Saar Padel Club", courts=2, governorate="Northern", rating=(48, 10))
-    riffa = await make_club(
-        name="Riffa Rally House", courts=3, governorate="Southern", area="Riffa", rating=(45, 10)
-    )
+    riffa = await make_club(name="Riffa Rally House", courts=3, governorate="Southern", area="Riffa", rating=(45, 10))
     await make_club(
         name="Amwaj Beach Padel",
         courts=2,

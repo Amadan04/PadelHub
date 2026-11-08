@@ -86,17 +86,13 @@ async def resolve_invitees(user: CurrentUser, invitees: list[Any]) -> list[dict[
                 raise AppError("VALIDATION_ERROR", f"{target['name']} can't be invited to play.", 422)
             key = str(target["_id"])
             if key in seen or target["email"] in seen:
-                raise AppError(
-                    "VALIDATION_ERROR", "Each player can only be invited once (not yourself).", 422
-                )
+                raise AppError("VALIDATION_ERROR", "Each player can only be invited once (not yourself).", 422)
             seen |= {key, target["email"]}
             out.append({"userId": target["_id"], "email": None, "name": target["name"]})
         else:
             addr = str(inv.email).lower()
             if addr in seen:
-                raise AppError(
-                    "VALIDATION_ERROR", "Each player can only be invited once (not yourself).", 422
-                )
+                raise AppError("VALIDATION_ERROR", "Each player can only be invited once (not yourself).", 422)
             seen.add(addr)
             out.append({"userId": None, "email": addr, "name": addr.split("@")[0]})
     return out
@@ -134,9 +130,7 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
     invitees = await resolve_invitees(user, data.invitees)
     shares = equal_split(price, 1 + len(invitees))
 
-    booker = player_doc(
-        user_id=user.id, email=None, name=user.name, role="booker", status="accepted", share=shares[0]
-    )
+    booker = player_doc(user_id=user.id, email=None, name=user.name, role="booker", status="accepted", share=shares[0])
     players = [booker] + [
         player_doc(
             user_id=i["userId"],
@@ -231,9 +225,7 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
         )
         for idx, p in enumerate(booking["players"][1:], start=1):
             share_txt = (
-                "paid by " + first_name(user.name)
-                if p["coveredByBooker"]
-                else f"your share {fmt_bhd(p['shareFils'])}"
+                "paid by " + first_name(user.name) if p["coveredByBooker"] else f"your share {fmt_bhd(p['shareFils'])}"
             )
             if p["userId"]:
                 notif_ids.append(
@@ -253,9 +245,7 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
                 )
             else:
                 email_invites.append((p["email"], idx))
-        await C.waitlist().delete_many(
-            {"clubId": club["_id"], "slotStart": slot.start, "userId": user.id}, session=s
-        )
+        await C.waitlist().delete_many({"clubId": club["_id"], "slotStart": slot.start, "userId": user.id}, session=s)
         await audit.record(
             s,
             actor_id=user.id,
@@ -283,9 +273,7 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
                     {"alternatives": alts.model_dump()},
                 ) from exc
             if "_id_" in text and "booking_day_counters" in text:
-                raise AppError(
-                    "DAILY_LIMIT", f"You already have {DAILY_LIMIT} bookings that day.", 409
-                ) from exc
+                raise AppError("DAILY_LIMIT", f"You already have {DAILY_LIMIT} bookings that day.", 409) from exc
             if "uniq_code" in text and attempt < 4:
                 continue
             raise
@@ -306,15 +294,9 @@ async def send_email_invite(
 ) -> None:
     from app.services.auth import _create_token
 
-    raw = await _create_token(
-        "invite", timedelta(days=15), email_addr=addr, bookingId=booking["_id"], playerIndex=idx
-    )
+    raw = await _create_token("invite", timedelta(days=15), email_addr=addr, bookingId=booking["_id"], playerIndex=idx)
     p = booking["players"][idx]
-    share = (
-        "paid by " + first_name(booker_name)
-        if p["coveredByBooker"]
-        else f"Your share: {fmt_bhd(p['shareFils'])}"
-    )
+    share = "paid by " + first_name(booker_name) if p["coveredByBooker"] else f"Your share: {fmt_bhd(p['shareFils'])}"
     await notifications.email_address(
         addr,
         f"{first_name(booker_name)} invited you to play padel",
@@ -466,9 +448,7 @@ async def get_for_viewer(booking_id: ObjectId, user: CurrentUser) -> dict[str, A
     return b
 
 
-async def list_mine(
-    user: CurrentUser, scope: str, before: datetime | None, limit: int
-) -> list[dict[str, Any]]:
+async def list_mine(user: CurrentUser, scope: str, before: datetime | None, limit: int) -> list[dict[str, Any]]:
     now = utcnow()
     mine = {
         "$or": [
@@ -499,9 +479,7 @@ async def list_mine(
 # ------------------------------------------------------------------------------------- share / calendar
 
 
-def share_text(
-    b: dict[str, Any], club: dict[str, Any], court: dict[str, Any], viewer_index: int | None
-) -> ShareOut:
+def share_text(b: dict[str, Any], club: dict[str, Any], court: dict[str, Any], viewer_index: int | None) -> ShareOut:
     url = templates.url(f"/b/{b['code']}")
     players = b["players"]
     idx = viewer_index if viewer_index is not None else 0
