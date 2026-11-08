@@ -74,6 +74,8 @@ Record decisions here as the team makes them.
 
 | # | Decision | Date | Agreed by | Mentioned in |
 |---|---|---|---|---|
-| D1 | | | | |
-| D2 | | | | |
-| D3 | | | | |
+| D1 | Simulated card payments (only test card 4242… approved) **plus** pay at club; booker pays full, own share, or nothing now; append-only `payments` ledger replaces the wallet. Full details: [spec/00-decisions.md](../spec/00-decisions.md) | 8 Nov 2026 | Abdulla (team to confirm) | 412 PR2, 485 final |
+| D2 | Notify the whole waitlist; first to book wins (SRS version) | 8 Nov 2026 | Abdulla (team to confirm) | 412 PR2 |
+| D3 | Governorate filter; keep `location` + 2dsphere index but no "near me" UI | 8 Nov 2026 | Abdulla (team to confirm) | 412 PR2 |
+
+All later decisions (slot grid, pricing, reviews per player, lockout value, etc.) are logged in [spec/00-decisions.md](../spec/00-decisions.md).

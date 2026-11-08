@@ -2,6 +2,8 @@
 
 PadelHub is a multi-club padel court booking web app for Bahrain. It's **one codebase submitted to two AUBH courses**: COSC 412 (Databases: MongoDB design, transactions, security, backup) and COSC 485 (Web Engineering: full app, UI/UX, testing, deployment).
 
+**Building the app? Start with `spec/README.md`.** `spec/` is the build source of truth (decisions, architecture, business rules, data model, API, screens, 3D, security, testing, phased plan). `spec/00-decisions.md` overrides everything else; if something is unclear or sources disagree, ask and record the answer there. The design reference is `design_handoff_padelhub/` (never import from it or edit it).
+
 Read before working:
 - `docs/README.md`: index of everything
 - `docs/01-deadlines.md`: what's due next
@@ -16,5 +18,7 @@ Invariants:
 - The unique partial index `{courtId, slotStart}` where `status: "confirmed"` is the double-booking guard. The API must also refuse slots that have already started.
 - RBAC is deny-by-default and enforced on the API. Frontend guards are only for UX.
 - Pydantic `extra="forbid"`. Reject keys starting with `$` or containing `.`.
+
+Git: commit messages and PR descriptions must **not** include Claude co-author or "Generated with Claude Code" lines. Commits for a teammate's assigned area are authored as that teammate only with their agreement; the committer field is never changed.
 
 Don't edit the files in `docs/course-briefs/` or `docs/*/submitted/`. They are the instructors' briefs and what the team submitted.

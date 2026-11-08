@@ -1,0 +1,125 @@
+# 11 · Build Plan
+
+Built by Abdulla with Claude Code. Each item is tagged with its **owner**, who is the commit author ([14](14-team-workflow.md)): **[A]** Abdulla · **[Z]** Ziyad · **[H]** Hussain. **[A·b]** = Abdulla's backup work in a teammate's area, committed under Abdulla's own name.
+
+Order follows the agreed sequence (tokens → 3D → player flow → bookings/alerts/review → manager → admin → polish), with the **backend running ahead**, because COSC 412 Progress Report 2 (**19 Nov**) grades a working API, transactions, concurrency, security and backup on real code.
+
+## Calendar
+
+| Dates (2026) | Phase | Course checkpoint |
+|---|---|---|
+| 9–10 Nov | P0 Scaffold | — |
+| 10–17 Nov | P1 Backend core · P2 Tokens & UI kit (parallel) | 412 PR2 evidence by 17 Nov |
+| 14–18 Nov | P3 3D court (time-boxed 4 days) | |
+| **19 Nov** | | **412 PR2 due** |
+| 17–24 Nov | P4 Player booking flow | |
+| 24–28 Nov | P5 Bookings, alerts, invites, waitlist, review, email | |
+| 28 Nov–2 Dec | P6 Manager | **1 Dec 412 poster + demo** |
+| 2–4 Dec | P7 Admin | |
+| **6 Dec** | | **412 final report + code zip** |
+| 4–12 Dec | P8 Polish, audits, usability test | |
+| 13 Dec | v1.0 release | **485 final report + code (weeks 13–14)** |
+| 14–20 Dec | Demo rehearsal | **485 demo + poster** |
+
+485 Progress Report 2 (prototype) is not posted yet; if it lands, P2 + P3 + the designed screens with mock data are the "coded front-end skeleton".
+
+## P0 · Scaffold (9–10 Nov)
+
+- [ ] [A] Spec folder, repo hygiene, `.gitattributes`, `.prettierignore`.
+- [ ] [H] `frontend/`: Vite React TS (strict), Tailwind v4, React Router, TanStack Query, RHF + Zod, Framer Motion, Radix, Fontsource; ESLint + Prettier; Vitest + RTL + MSW; Playwright.
+- [ ] [Z] `backend/`: FastAPI app factory, settings, `/health`, error envelope, JSON logging; uv + Ruff + mypy + Pytest.
+- [ ] [H] `$`/`.` key-rejection middleware (input validation).
+- [ ] [A] `docker-compose.yml` (mongo:8 single-node replica set, mailpit, api), Dockerfile.
+- [ ] [A] `padelhub_db/setup_db.py` v2: validators + indexes ([04](04-data-model.md)).
+- [ ] [A] CI workflow; Vercel project with `/api` rewrite; Render service; Atlas users + IP list; `.env.example`.
+- **Done when:** `docker compose up` + `pnpm dev` shows a page calling `/api/v1/health`; CI green; preview URL live.
+
+## P1 · Backend core (10–17 Nov)
+
+- [ ] [H] Auth: register (player / manager + club), login, logout, verify email, forgot/reset.
+- [ ] [A·b] Auth hardening: refresh rotation + reuse detection, lockout, `tokenVersion`.
+- [ ] [H] RBAC dependencies. [A·b] Route-policy test (every route has a policy).
+- [ ] [A·b] Email service (SMTP, after-commit, failure logging).
+- [ ] [Z] Services: slot grid, pricing, hot, nearest (pure + unit tests).
+- [ ] [A·b] Availability matrix aggregation + supporting indexes.
+- [ ] [Z] Clubs search + detail + availability endpoints.
+- [ ] [Z] Manager club / courts / schedule / pricing / special days / blocks API (versioned).
+- [ ] [A] Simulated gateway + `/payments/tokens`; payments ledger.
+- [ ] [A] Bookings: T1 create (guard, day counter, charge, idempotency), T2 cancel (late, refunds, waitlist notify), share payments, cash marks, invitations, ICS, share text.
+- [ ] [A] Waitlist endpoints. [H] Notifications endpoints.
+- [ ] [A·b] Audit logging inside transactions.
+- [ ] [A] `seed.py` v2 (D13).
+- [ ] [Z] k6 race + load scripts. [A·b] Pytest booking-race test.
+- [ ] [H] `restore.sh` + restore drill. [A·b] `backup.yml` + encryption; ledger rebuild check.
+- **412 PR2 evidence:** architecture diagram ([02](02-architecture.md)), endpoint list ([05](05-api.md)), RBAC test run, injection tests, k6 screenshot (1 of 50), transaction rollback demo, restore drill screenshots, security checklist ([09](09-security.md)), and the Δ list from [04](04-data-model.md) + decisions D1–D3/D7/D12 explained.
+
+## P2 · Tokens and UI kit (11–15 Nov)
+
+- [ ] [H] `tokens.css`, fonts, base styles, text classes.
+- [ ] [H] Primitives ([06](06-frontend.md#components-componentsui)) + `/dev/ui` gallery compared side by side with the prototype. [A·b] Sheet, Toast, CardInput.
+- [ ] [H] AppShell (top nav ↔ bottom tabs at 900 px), guards. [A·b] Motion presets, page transitions, reduced-motion fallback.
+- [ ] [H] API client, auth context (silent refresh), query keys, error handling.
+- **Done when:** gallery matches the prototype at 390 and 1280; axe clean.
+
+## P3 · 3D court (14–18 Nov, time-boxed)
+
+- [ ] [H] `courtSpec`, textures, environment, `Court` (instanced steel), ball, players + rally, camera rig, hero mode with views 0–3.
+- [ ] [A·b] Picker mode (states, hover, outline, labels, pick callback) and celebrate mode.
+- [ ] [A·b] `CourtCanvas`: lazy load, poster, WebGL/low-power fallback, DPR, demand frameloop, visibility pause, reduced motion.
+- [ ] [H] Poster image rendered from the hero scene.
+- **Done when:** ≥ 50 fps on a mid phone for hero, splash LCP ≤ 2.5 s (poster), no WebGL context leaks across 20 route changes.
+- If over time-box: ship hero + picker without articulated players (simple capsules) and continue in P8.
+
+## P4 · Player booking flow (17–24 Nov)
+
+- [ ] [H] 1a Splash, 1b Onboarding, 1c Auth + forgot/reset/verify screens.
+- [ ] [Z] 1d Find a court (filters in URL, 30-min chips, cards, nearest).
+- [ ] [Z] 1e Club page (picker sync with tiles/chips/grid, polling, sticky bar, reviews list).
+- [ ] [A] Waitlist sheet + join from 1d/1e.
+- [ ] [A] 1f Who's playing (recent players, invites, split, pay mode), Payment sheet, Slot just taken sheet, daily-limit and unverified states.
+- [ ] [A] 1g Confirmation (ticket, ICS). [H] WhatsApp sheet.
+- [ ] [A·b] E2E acceptance 3–6 (booking flows). [H] E2E acceptance 1–2.
+
+## P5 · Bookings, alerts, review (24–28 Nov)
+
+- [ ] [A] 1h My bookings (paid/owes, cash marks, pay remaining / my share, cancel sheet, leave, invite more, waitlists, past).
+- [ ] [H] 1i Alerts (accept with pay sheet, decline, book freed slot, rate, pay reminder), unread polling + toasts, mark read.
+- [ ] [H] 1j Review (create / edit / delete / report). [A] `/b/:code`, `/invite/:token`.
+- [ ] [H] Me (profile, password, email pref, reduce motion). [A·b] Delete account + privacy pages.
+- [ ] [A] Jobs loop: auto-complete, payment reminders, waitlist close. [H] Review prompts.
+- [ ] [H] Email templates for all events.
+- [ ] [A·b] E2E acceptance 7–8. [H] E2E acceptance 9.
+
+## P6 · Manager (28 Nov–2 Dec)
+
+- [ ] [Z] 1p Today (3D floor in-play, KPIs, flags, schedule grid, status + walk-in + cancel sheets).
+- [ ] [Z] 1q Reports (week selector, KPIs + deltas, bars, CSV). [A·b] Reports aggregations.
+- [ ] [Z] Club settings: Profile, Courts, Special days, Maintenance, Policies; version-conflict sheet; status banners; resubmit.
+- [ ] [A·b] Club settings: Hours & slots (preview + conflict sheet) and Pricing (preview).
+- [ ] [Z] E2E acceptance 10.
+
+## P7 · Admin (2–4 Dec)
+
+- [ ] [H] Clubs (filters, approve, reject sheet, suspend/reinstate).
+- [ ] [H] Users (search, filters, role-change sheet, activate/deactivate).
+- [ ] [H] Reported reviews (remove/keep).
+- [ ] [H] Audit log (filters, detail sheet).
+- [ ] [H] E2E acceptance 11.
+
+## P8 · Polish and audits (4–12 Dec)
+
+- [ ] [H] Full motion set, list stagger, card tilt, bars; reduced-motion audit.
+- [ ] [H] 3D polish: HDRI + ContactShadows, optional postprocessing on desktop. [A·b] Fallback still/video.
+- [ ] [H] Lighthouse, axe, WAVE, W3C runs + fixes; evidence saved. [H] Acceptance 12 (keyboard-only).
+- [ ] [A] ZAP, `pnpm audit`, `pip-audit`, headers check; evidence saved.
+- [ ] [Z] k6 load (NFR02) + integration coverage to target.
+- [ ] [H] Usability test (3+ users, SUS); fixes.
+- [ ] [A] README (setup, versions, run order, demo accounts, maintenance), CHANGELOG, tag `v1.0`.
+- [ ] [A] Fill [12](12-traceability.md) and `docs/03-requirements.md` "Implemented in / Tested by"; compile reports.
+
+## Working rules
+
+- Commit attribution, branches and PR reviews follow [14](14-team-workflow.md). No Claude co-author lines.
+- Never edit `docs/course-briefs/`, `docs/*/submitted/` or `design_handoff_padelhub/`.
+- Keep a running **challenges log** (`docs/challenges.md`): graded in 3 of the 4 COSC 485 deliverables.
+- When a decision changes, update [00](00-decisions.md) first, then code.
