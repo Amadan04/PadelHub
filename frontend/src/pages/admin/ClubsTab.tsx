@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import type { ApiError } from '@/api/client'
 import { Button, ChipButton, EmptyState, Field, Notice, Skeleton, TextArea } from '@/components/ui'
+import { StaggerItem } from '@/components/ui/Stagger'
 import { Sheet } from '@/components/ui/Sheet'
 import { useToast } from '@/components/ui/toast-context'
 import {
@@ -309,8 +310,10 @@ export function ClubsTab() {
         className="grid gap-3.5"
         style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))' }}
       >
-        {items.map((c) => (
-          <ClubCard key={c.id} c={c} onReject={() => setRejecting(c)} onSuspend={() => setSuspending(c)} />
+        {items.map((c, i) => (
+          <StaggerItem key={c.id} i={i} className="flex *:flex-1">
+            <ClubCard c={c} onReject={() => setRejecting(c)} onSuspend={() => setSuspending(c)} />
+          </StaggerItem>
         ))}
       </div>
       <LoadMore q={q} />
