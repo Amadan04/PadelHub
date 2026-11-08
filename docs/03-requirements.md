@@ -83,30 +83,30 @@ Priorities use MoSCoW. **Must** items are built first. **Should** items are plan
 
 | ID | Requirement | Pri | UC | Implemented in | Tested by |
 |---|---|---|---|---|---|
-| FR01 | Register as Player or Club Manager with name, email, Bahraini mobile, password | Must | UC1 | | |
-| FR02 | Email+password auth, 15-min JWT access, 7-day refresh in HttpOnly cookie, logout, email password reset | Must | UC1 | | |
-| FR03 | Restrict every page and endpoint by role (Guest/Player/Manager/Admin); **deny by default** | Must | All | | |
-| FR04 | Search approved clubs by date, time, governorate, court type, keyword | Must | UC2 | | |
-| FR05 | Per-court availability as 90-min slots with prices, computed live from hours, pricing, blocks, bookings | Must | UC2 | | |
-| FR06 | Book a free slot instantly; payment at the venue | Must | UC3 | | |
-| FR07 | Reject a second booking for the same court+slot and offer an alternative | Must | UC3 | | |
-| FR08 | Booking code + downloadable `.ics` | Should | UC3 | | |
-| FR09 | Booker invites up to 3 players who accept or decline | Should | UC4 | | |
-| FR10 | Show each player's equal share; booker marks "paid at club" | Should | UC4 | | |
-| FR11 | Players cancel own, managers cancel own club's, admins cancel any | Must | UC5 | | |
-| FR12 | Apply club cancellation deadline; record late cancellations | Must | UC5 | | |
-| FR13 | Join and leave a waitlist for a full slot | Should | UC6 | | |
-| FR14 | On cancellation, notify the whole waitlist at once | Should | UC6 | | |
-| FR15 | In-app + email notifications for confirmations, invitations, cancellations, freed slots; users can turn email off | Should | UC7 | | |
-| FR16 | Share to WhatsApp button with details prefilled | Should | UC7 | | |
-| FR17 | Review only after a completed booking, one per booking | Should | UC8 | | |
-| FR18 | Managers create, edit, deactivate courts; weekly hours, time-band pricing, cancellation deadline | Must | UC9 | | |
-| FR19 | Special schedules (Ramadan, holidays) and maintenance blocks | Should | UC9 | | |
-| FR20 | Daily schedule: check in, completed, no-show, walk-in bookings | Must | UC10 | | |
-| FR21 | Occupancy, booking, no-show, estimated revenue reports per court with CSV export | Should | UC10 | | |
-| FR22 | Admins approve, reject, suspend clubs; manage roles and account status | Must | UC11 | | |
-| FR23 | Audit log of every create/update/delete on users, clubs, courts, bookings; admin-only | Must | UC11 | | |
-| FR24 | Users view and edit profile, notification preferences, booking history | Must | UC1 | | |
+| FR01 | Register as Player or Club Manager with name, email, Bahraini mobile, password | Must | UC1 | API: `services/auth.py`, `api/v1/auth.py` | `test_auth.py` |
+| FR02 | Email+password auth, 15-min JWT access, 7-day refresh in HttpOnly cookie, logout, email password reset | Must | UC1 | API: `services/auth.py`, `core/security.py` | `test_auth.py`, `test_auth_hardening.py` |
+| FR03 | Restrict every page and endpoint by role (Guest/Player/Manager/Admin); **deny by default** | Must | All | API: `auth/deps.py` (policies on every route) | `test_rbac_policy.py`, `test_manager_settings.py::test_players_and_other_managers_are_refused` |
+| FR04 | Search approved clubs by date, time, governorate, court type, keyword | Must | UC2 | API: `services/clubs.py` search; UI: `pages/play/Play.tsx` | `test_availability.py`, `play.test.tsx`, E2E `ac01-02-discovery.spec.ts` (AC2) |
+| FR05 | Per-court availability as 90-min slots with prices, computed live from hours, pricing, blocks, bookings | Must | UC2 | API: `services/availability.py`, `slots.py`, `pricing.py`; UI: `pages/club/ClubPage.tsx`, `AvailabilityGrid.tsx`, 3D picker | `test_slots_pricing.py`, `test_availability.py`, `club.test.tsx`, E2E `ac03-06-booking.spec.ts` (AC3) |
+| FR06 | Book a free slot instantly; payment at the venue | Must | UC3 | API: `services/bookings.py` (T1), `payments/gateway.py`; UI: `pages/book/BookPage.tsx`, `features/booking/PaymentSheet.tsx`, `ConfirmedPage.tsx` | `test_bookings.py`, `test_gateway.py`, `book.test.tsx`, E2E AC6 |
+| FR07 | Reject a second booking for the same court+slot and offer an alternative | Must | UC3 | API: unique index `uniq_confirmed_slot`, `clubs.alternatives`; UI: `features/booking/SlotTakenSheet.tsx` | `test_booking_race.py`, k6 `backend/load/race.js`, `book.test.tsx` (SLOT_TAKEN), E2E AC4 |
+| FR08 | Booking code + downloadable `.ics` | Should | UC3 | API: `bookings.ics`, `new_code`; UI: `ConfirmedPage.tsx` (ICS download), `WhatsAppSheet.tsx` | `test_bookings.py`, `confirmed.test.tsx`, `whatsapp.test.tsx` |
+| FR09 | Booker invites up to 3 players who accept or decline | Should | UC4 | API: `services/invitations.py`; UI: `features/booking/InvitePicker.tsx` | `test_booking_flows.py` (invitations), `book.test.tsx` (max 4) |
+| FR10 | Show each player's equal share; booker marks "paid at club" | Should | UC4 | API: `services/splits.py`, `booking_money.py`; UI: split + pay modes in `BookPage.tsx`, `lib/split.ts` | `test_splits.py`, `test_booking_flows.py`, `lib.test.ts`, `book.test.tsx`, E2E AC5 |
+| FR11 | Players cancel own, managers cancel own club's, admins cancel any | Must | UC5 | API: `services/cancellation.py`, manager blocks/schedule cancel; UI: `features/booking/CancelSheet.tsx`, 1h | `test_booking_flows.py`, `test_manager_settings.py`, E2E `ac07-08-cancel-waitlist.spec.ts` (AC7) |
+| FR12 | Apply club cancellation deadline; record late cancellations | Must | UC5 | API: `cancellation.is_late`, `refund_all`; UI: cancel sheet late / on-time copy | `test_booking_flows.py`, `bookings.test.tsx`, E2E AC7 |
+| FR13 | Join and leave a waitlist for a full slot | Should | UC6 | API: `services/waitlist.py`; UI: `features/booking/WaitlistSheet.tsx` (from 1d/1e and the race sheet) | `test_booking_flows.py` (waitlist), `play.test.tsx`, `club.test.tsx` |
+| FR14 | On cancellation, notify the whole waitlist at once | Should | UC6 | API: `cancellation.notify_waitlist`, `manager_settings.remove_block`; UI: `pages/alerts/AlertsPage.tsx`, `app/shell/UnreadToasts.tsx`; `notifications.freed_link` | `test_booking_flows.py`, `test_manager_settings.py`, `alerts.test.tsx`, E2E AC8 |
+| FR15 | In-app + email notifications for confirmations, invitations, cancellations, freed slots; users can turn email off | Should | UC7 | API: `services/notifications.py`, `email.py`; UI: 1i Alerts, Me email switch; `services/templates.event` (per-event emails); jobs `payment_reminders` | `test_notifications.py`, `test_templates.py`, `test_jobs.py`, `me.test.tsx` |
+| FR16 | Share to WhatsApp button with details prefilled | Should | UC7 | API: `bookings.share_text` | `test_bookings.py` |
+| FR17 | Review only after a completed booking, one per booking | Should | UC8 | API: `services/reviews.py`, `api/v1/reviews.py`; jobs `review_prompts`; UI: `pages/review/ReviewPage.tsx`, `features/clubs/ReportReviewSheet.tsx` | `test_reviews.py`, `review.test.tsx`, E2E `ac09-reviews.spec.ts` |
+| FR18 | Managers create, edit, deactivate courts; weekly hours, time-band pricing, cancellation deadline | Must | UC9 | API: `services/manager_settings.py`, `api/v1/manager.py`; UI: `pages/manager/club/*` (Profile, Courts, Hours & slots, Pricing, Policies), `features/manager/slots.ts` | `test_manager_settings.py`, `settings.test.tsx`, E2E `ac10-manager-hours.spec.ts` (AC10) |
+| FR19 | Special schedules (Ramadan, holidays) and maintenance blocks | Should | UC9 | API: `manager_settings.upsert_special`, `add_block`; UI: `SpecialSection.tsx`, `MaintenanceSection.tsx` | `test_manager_settings.py`, `settings.test.tsx` (conflict sheet) |
+| FR20 | Daily schedule: check in, completed, no-show, walk-in bookings | Must | UC10 | API: `services/manager_ops.py` (today, set_status, add_walk_in), `api/v1/manager.py`; UI: `pages/manager/TodayPage.tsx`, `StatusSheet.tsx`, `WalkInSheet.tsx` | `test_manager_ops.py`, `manager.test.tsx` |
+| FR21 | Occupancy, booking, no-show, estimated revenue reports per court with CSV export | Should | UC10 | API: `manager_ops.reports`, `report_csv`, `flags`; UI: `pages/manager/ReportsPage.tsx` | `test_manager_ops.py::test_reports_week_kpis_deltas_and_csv`, `test_csv_neutralises_formulas`, `manager.test.tsx` |
+| FR22 | Admins approve, reject, suspend clubs; manage roles and account status | Must | UC11 | API: `services/admin.py` (club_action, patch_user), `api/v1/admin.py`; UI: `pages/admin/ClubsTab.tsx`, `UsersTab.tsx` | `test_admin.py`, `admin.test.tsx`, E2E `ac11-admin-approval.spec.ts` (AC11) |
+| FR23 | Audit log of every create/update/delete on users, clubs, courts, bookings; admin-only | Must | UC11 | API: `services/audit.py` (written inside transactions), `admin.list_audit`; UI: `pages/admin/AuditTab.tsx` | `test_admin.py::test_audit_filters_and_redaction`, `admin.test.tsx` |
+| FR24 | Users view and edit profile, notification preferences, booking history | Must | UC1 | API: `services/profile.py`, `services/account.py`, `api/v1/me.py`; UI: `pages/me/MePage.tsx`, `DeleteAccount.tsx`, 1h | `test_me.py`, `test_account.py`, `me.test.tsx` |
 
 ## Non-functional requirements
 
