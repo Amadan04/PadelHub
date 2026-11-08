@@ -13,6 +13,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `aa39fa7` | docs(spec): add build spec and team workflow | Abdulla | shared | Spec |
 | 2026-11-08 | `cacb645` | docs: switch to single-identity commits with an ownership log | Abdulla | shared | Spec |
 | 2026-11-08 | `b44a4fa` | docs: keep commit ownership in the log only | Abdulla | shared | Spec |
+| 2026-11-08 | `0ac44fb` | docs(spec): add review checkpoints to the build plan | Abdulla | shared | Spec |
 
 ## Totals by owner
 
@@ -20,6 +21,6 @@ Update when reports are written.
 
 | Owner | Owned | Backup | Shared |
 |---|---|---|---|
-| Abdulla | — | — | 5 |
+| Abdulla | — | — | 6 |
 | Ziyad | — | — | — |
 | Hussain | — | — | — |
