@@ -21,9 +21,12 @@ from app.models.clubs import (
     MatchedSlot,
     Nearest,
     OtherClubTime,
+    ReviewItem,
+    ReviewPage,
     SearchOut,
     SearchSummary,
     SlotOut,
+    StatsOut,
 )
 from app.services.avail_rules import match_slot, nearest_free
 from app.services.availability import Matrix, build_matrix, club_matrix, load_day
@@ -309,4 +312,61 @@ def _alt(club: dict[str, Any], court: dict[str, Any], start: datetime, price: in
         courtNumber=court["number"],
         start=iso_z(start),
         price=to_str(price),
+    )
+
+
+TONIGHT_FROM = 18 * 60
+
+
+async def stats(now: datetime | None = None) -> StatsOut:
+    """Splash numbers: approved clubs, and free court-slots today from 18:00 that haven't started."""
+    now = now or utcnow()
+    clubs = [c async for c in C.clubs().find({"status": "approved"})]
+    day = local_today()
+    data = await load_day([c["_id"] for c in clubs], day)
+    free = 0
+    for club in clubs:
+        m = build_matrix(club, day, data, now=now)
+        for j, s in enumerate(m.slots):
+            if s.slot.start_min >= TONIGHT_FROM:
+                free += sum(1 for row in m.cells if row[j].status == "free")
+    return StatsOut(clubsLive=len(clubs), courtsFreeTonight=free)
+
+
+def _first_name_initial(name: str) -> str:
+    """ "Noor Hasan" -> "Noor H." (public review byline, no full surnames)."""
+    parts = name.split()
+    if len(parts) < 2:
+        return parts[0] if parts else "Player"
+    return f"{parts[0]} {parts[-1][0]}."
+
+
+async def reviews(slug: str, viewer: ObjectId | None, cursor: str | None, limit: int = 10) -> ReviewPage:
+    club = await get_public_club(slug)
+    q: dict[str, Any] = {"clubId": club["_id"], "status": "visible"}
+    if cursor:
+        try:
+            q["_id"] = {"$lt": ObjectId(cursor)}
+        except Exception as exc:
+            raise AppError("VALIDATION_ERROR", "Bad cursor.", 422) from exc
+    rows = [r async for r in C.reviews().find(q).sort("_id", -1).limit(limit + 1)]
+    names = {
+        u["_id"]: u["name"] async for u in C.users().find({"_id": {"$in": [r["userId"] for r in rows]}}, {"name": 1})
+    }
+    items = [
+        ReviewItem(
+            id=str(r["_id"]),
+            rating=r["rating"],
+            comment=r.get("comment") or "",
+            authorName=_first_name_initial(names.get(r["userId"], "Player")),
+            createdAt=iso_z(r["createdAt"]),
+            mine=viewer is not None and r["userId"] == viewer,
+        )
+        for r in rows[:limit]
+    ]
+    return ReviewPage(
+        avg=rating(club),
+        count=int(club.get("ratingCount", 0)),
+        items=items,
+        nextCursor=str(rows[limit - 1]["_id"]) if len(rows) > limit else None,
     )
