@@ -19,6 +19,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `69f9c8e` | build(backend): scaffold FastAPI app with settings, error envelope, JSON logging and health checks | Ziyad | owned | P0 backend scaffold |
 | 2026-11-08 | `cf2e69a` | feat(security): reject JSON keys starting with $ or containing a dot before routing | Hussain | owned | P0 input validation (injection guard) |
 | 2026-11-08 | `677d54b` | build: add docker compose stack (MongoDB 8 replica set, Mailpit, API) and API Dockerfile | Abdulla | owned | P0 Docker / local stack |
+| 2026-11-08 | `54b01fa` | feat(db): add v2 schema validators and indexes with an idempotent setup script | Abdulla | owned | P0 data model / setup_db v2 |
 
 ## Totals by owner
 
