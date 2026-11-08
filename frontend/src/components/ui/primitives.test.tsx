@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { Avatar, Button, ChipButton, Field, KpiTile, Money, PhoneInput, Segmented, StarInput, Stars } from '.'
@@ -73,11 +73,14 @@ describe('Field', () => {
     expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true')
     expect(screen.getByLabelText('Email')).toHaveAccessibleDescription('Enter a valid email.')
   })
-  it('PhoneInput has a fixed +973 prefix and the national autocomplete hint', () => {
-    render(<PhoneInput label="Mobile number" />)
+  it('PhoneInput has a fixed +973 prefix and keeps an autofilled number to its 8 local digits', () => {
+    const seen: string[] = []
+    render(<PhoneInput label="Mobile number" onChange={(e) => seen.push(e.target.value)} />)
     const input = screen.getByLabelText('Mobile number')
-    expect(input).toHaveAttribute('autocomplete', 'tel-national')
-    expect(input).toHaveAttribute('maxlength', '8')
+    expect(input).toHaveAttribute('autocomplete', 'tel')
+    fireEvent.change(input, { target: { value: '+973 3333 4444' } })
+    expect(input).toHaveValue('33334444')
+    expect(seen.at(-1)).toBe('33334444')
     expect(screen.getByText('+973')).toBeInTheDocument()
   })
 })

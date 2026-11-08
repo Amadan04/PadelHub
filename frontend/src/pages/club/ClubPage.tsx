@@ -58,6 +58,7 @@ function Reviews({ slug, count }: { slug: string; count: number }) {
   }
   const card = (rv: (typeof items)[number]) => (
     <article key={rv.id} className="flex flex-col gap-1.5 rounded-card border border-border bg-surface p-4">
+      <h3 className="sr-only">Review by {rv.authorName}</h3>
       <Stars value={rv.rating} className="text-[13px] font-bold" />
       {rv.comment && <p className="m-0 text-sm leading-[1.45] font-medium">{rv.comment}</p>}
       <div className="flex items-center justify-between gap-2 text-xs font-medium text-muted">
