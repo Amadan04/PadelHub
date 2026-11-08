@@ -16,6 +16,9 @@ from app.db.client import close_client
 
 API_PREFIX = "/api/v1"
 
+# Every v1 router; tests/unit/test_rbac_policy.py checks each route in them has an access policy.
+ROUTERS = [health.router, auth.router, me.router]
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
@@ -48,9 +51,8 @@ def create_app() -> FastAPI:
         )
 
     v1 = APIRouter(prefix=API_PREFIX)
-    v1.include_router(health.router)
-    v1.include_router(auth.router)
-    v1.include_router(me.router)
+    for router in ROUTERS:
+        v1.include_router(router)
     app.include_router(v1)
     return app
 

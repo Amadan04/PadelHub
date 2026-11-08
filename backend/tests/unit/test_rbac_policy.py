@@ -5,7 +5,7 @@ from fastapi.dependencies.models import Dependant
 from fastapi.routing import APIRoute
 
 from app.auth.deps import POLICY_ATTR
-from app.main import create_app
+from app.main import ROUTERS
 
 
 def _policies(dep: Dependant) -> set[str]:
@@ -19,10 +19,13 @@ def _policies(dep: Dependant) -> set[str]:
     return found
 
 
+def _routes() -> list[APIRoute]:
+    return [r for router in ROUTERS for r in router.routes if isinstance(r, APIRoute)]
+
+
 def test_every_route_declares_a_policy() -> None:
-    app = create_app()
     missing: list[str] = []
-    routes = [r for r in app.routes if isinstance(r, APIRoute) and r.path.startswith("/api/v1")]
+    routes = _routes()
     assert routes, "no API routes found"
     for route in routes:
         if not _policies(route.dependant):
@@ -31,8 +34,6 @@ def test_every_route_declares_a_policy() -> None:
 
 
 def test_policy_names_are_known() -> None:
-    app = create_app()
-    for route in app.routes:
-        if isinstance(route, APIRoute) and route.path.startswith("/api/v1"):
-            for policy in _policies(route.dependant):
-                assert policy in {"public", "logged_in"} or policy.startswith("roles:"), policy
+    for route in _routes():
+        for policy in _policies(route.dependant):
+            assert policy in {"public", "logged_in"} or policy.startswith("roles:"), policy
