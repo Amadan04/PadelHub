@@ -10,6 +10,9 @@ First complete release: every phase P0–P8 of the build plan.
 - Soft contact shadow under the 3D court; list stagger on bookings, alerts and admin lists; reduced-motion audit (`docs/evidence/reduced-motion-audit.md`).
 - Keyboard: the time and court pickers follow the ARIA radio-group pattern (one tab stop, arrow keys select). Acceptance 12 runs keyboard-only from search to cancel.
 - axe sweep of every route for guests, players, managers and admins: 0 critical/serious issues. Fixes: missing `<h1>` on invite, shared-booking and review states; focusable scroll regions; audit-log contrast.
+- W3C HTML validation clean on every checked page (phone autocomplete, alert timestamps, review headings fixed); CSS checked, with validator gaps documented.
+- Security headers on the API and the SPA; open-redirect guard on `?next=`; ZAP, `pip-audit` and `pnpm audit` evidence.
+- Usability-test protocol and SUS form (sessions pending).
 - README with setup, versions, demo accounts and maintenance notes; Dependabot; E2E in CI runs without rate limits.
 
 ### P7 · Admin console

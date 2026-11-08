@@ -93,7 +93,7 @@ npx playwright test --project=firefox-desktop
 npx playwright test --project=webkit-mobile
 ```
 
-The 50-request booking race and the browse load test use k6; see [`backend/load/README.md`](backend/load/README.md). Evidence (axe, Lighthouse, reduced motion, security scans) is in [`docs/evidence/`](docs/evidence/).
+The 50-request booking race and the browse load test use k6; see [`backend/load/README.md`](backend/load/README.md). Evidence (axe and W3C validation, Lighthouse, coverage, reduced motion, security scans, the usability-test kit) is in [`docs/evidence/`](docs/evidence/).
 
 ## Deploy (prepared, needs accounts)
 

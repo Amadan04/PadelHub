@@ -134,6 +134,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `2a5ebf5` | docs(a11y): record W3C CSS validation result | Hussain | docs | Lighthouse, axe, WAVE, W3C runs + fixes |
 | 2026-11-08 | `040baca` | docs(usability): add NFR06 test protocol, SUS form and results sheet | Hussain | docs | Usability test (3+ users, SUS) |
 | 2026-11-08 | `de78bf6` | test(privacy): prove phones only reach the booking club and admins | Ziyad | test | k6 load (NFR02) + integration coverage to target |
+| 2026-11-08 | `44de742` | docs(trace): fill requirement traceability and record P8 decisions | Abdulla | docs | Fill 12 and 03-requirements traceability |
 
 ## Totals by owner
 
