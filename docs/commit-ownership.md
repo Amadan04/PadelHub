@@ -21,6 +21,35 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `677d54b` | build: add docker compose stack (MongoDB 8 replica set, Mailpit, API) and API Dockerfile | Abdulla | owned | P0 Docker / local stack |
 | 2026-11-08 | `54b01fa` | feat(db): add v2 schema validators and indexes with an idempotent setup script | Abdulla | owned | P0 data model / setup_db v2 |
 | 2026-11-08 | `1802dfa` | ci: add GitHub Actions pipeline, Vercel and Render config, and env template | Abdulla | owned | P0 CI / deploy config |
+| 2026-11-08 | `4e42249` | docs: mark P0 done, start challenges log, add hosting question | Abdulla | shared | P0 status / challenges log |
+| 2026-11-08 | `bb8d923` | Merge P0 scaffold | Abdulla | shared | P0 merge |
+| 2026-11-08 | `4e0729d` | feat(UC2): slot grid and time-band pricing services | Ziyad | owned | UC2/UC9 slot grid + pricing |
+| 2026-11-08 | `04e187e` | feat(UC3): money helpers in fils with Decimal128 conversion | Abdulla | owned | UC3 money helpers |
+| 2026-11-08 | `7f251c5` | feat(db): transaction helper, collection accessors and integration test fixtures | Abdulla | owned | Data model / transactions infra |
+| 2026-11-08 | `c41ede7` | feat(UC11): audit logging inside transactions and the email service | Abdulla | backup | Backup for Hussain: audit logging + email service (UC11/UC7) |
+| 2026-11-08 | `9b303da` | feat(UC1): registration, login, refresh sessions, email verification and password reset | Hussain | owned | UC1 auth API |
+| 2026-11-08 | `d19ab96` | docs(spec): record provisional decisions P-01 and P-02 | Abdulla | shared | Decisions log |
+| 2026-11-08 | `f248ff5` | feat(security): login lockout, refresh-token reuse detection, token versioning and auth rate limits | Abdulla | backup | Backup for Hussain: auth hardening (UC1) |
+| 2026-11-08 | `7c416ed` | test(security): route policy test enforcing deny-by-default RBAC | Abdulla | backup | Backup for Hussain: RBAC route-policy test |
+| 2026-11-08 | `e462c84` | fix(security): enumerate routes per router so the policy test sees every endpoint | Abdulla | backup | Backup for Hussain: RBAC route-policy test |
+| 2026-11-08 | `c0a4240` | feat(UC2): batched availability matrix aggregation (courts x slots per business day) | Abdulla | backup | Backup for Ziyad: availability matrix aggregation (UC2) |
+| 2026-11-08 | `8ea230d` | feat(UC2): club search, details, availability endpoints, Hot rule and nearest-time alternatives | Ziyad | owned | UC2 search + availability API |
+| 2026-11-08 | `51920a1` | feat(UC3): simulated card gateway with signed card tokens (only the test card is approved) | Abdulla | owned | UC3 simulated payments gateway |
+| 2026-11-08 | `be6c2d8` | feat(UC7): in-app notifications with after-commit email delivery and preferences | Hussain | owned | UC7 notifications API |
+| 2026-11-08 | `035fc01` | feat(UC4): cost split in fils with leftover to the booker and roster recalculation | Abdulla | owned | UC4 cost split |
+| 2026-11-08 | `dc838d8` | feat(UC3): booking transaction with double-booking guard, daily limit, card charge, idempotency, ICS and share link | Abdulla | owned | UC3 booking transaction (T1) |
+| 2026-11-08 | `f1f91cd` | test(UC3): 50 concurrent booking requests for one slot, exactly one succeeds | Abdulla | backup | Backup for Ziyad: booking-race Pytest (NFR03) |
+| 2026-11-08 | `fe3cc20` | style(backend): reformat to a 120-character line length | Abdulla | shared | Backend formatting |
+| 2026-11-08 | `7130b89` | feat(UC4): invitations, share payments, paid-at-club marks, email invites and invite search | Abdulla | owned | UC4 invitations + split payments |
+| 2026-11-08 | `cea873a` | feat(UC5): cancellation with deadline, late flag, refunds and waitlist alerts | Abdulla | owned | UC5 cancellation + refunds |
+| 2026-11-08 | `f894d99` | feat(UC6): waitlist join/leave/list with full-slot rules, plus booking flow tests | Abdulla | owned | UC6 waitlist + flow tests |
+| 2026-11-08 | `943603d` | Manager club settings API: profile, hours, pricing, special days, courts, blocks (UC9) | Ziyad | owned | backend: manager settings API |
+| 2026-11-08 | `4858f4f` | Seed v2: deterministic demo dataset from the design, plus app.cli (setup-db, seed) | Abdulla | owned | database: seed v2 + cli |
+| 2026-11-08 | `1d14310` | k6 race and read-load scripts with a load-fixture command | Ziyad | owned | load: k6 race + load |
+| 2026-11-08 | `24206fc` | Ledger rebuild and integrity check, encrypted hourly backup workflow | Abdulla | backup | backup for Hussain: backup.yml + ledger rebuild |
+| 2026-11-08 | `8d3aee9` | Backup and restore scripts with a verified restore drill | Hussain | owned | database: backup.sh, restore.sh, drill |
+| 2026-11-08 | `13a65ee` | Trust X-Forwarded-For only from configured proxies | Abdulla | owned | security: client IP behind proxies |
+| 2026-11-08 | `0b45411` | P1 done: tick build plan, fill traceability | Abdulla | shared | plan: P1 close-out |
 
 ## Totals by owner
 

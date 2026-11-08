@@ -6,14 +6,28 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import health
+from app.api.v1 import auth, bookings, clubs, health, invitations, manager, me, notifications, payments
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.core.input_guard import InputGuardMiddleware
 from app.core.logging import RequestContextMiddleware, configure_logging
+from app.core.ratelimit import install_rate_limits
 from app.db.client import close_client
 
 API_PREFIX = "/api/v1"
+
+# Every v1 router; tests/unit/test_rbac_policy.py checks each route in them has an access policy.
+ROUTERS = [
+    health.router,
+    auth.router,
+    me.router,
+    clubs.router,
+    payments.router,
+    notifications.router,
+    bookings.router,
+    invitations.router,
+    manager.router,
+]
 
 
 @asynccontextmanager
@@ -34,6 +48,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
     install_error_handlers(app)
+    install_rate_limits(app)
     app.add_middleware(InputGuardMiddleware)
     app.add_middleware(RequestContextMiddleware)
     if not settings.is_production:
@@ -46,7 +61,8 @@ def create_app() -> FastAPI:
         )
 
     v1 = APIRouter(prefix=API_PREFIX)
-    v1.include_router(health.router)
+    for router in ROUTERS:
+        v1.include_router(router)
     app.include_router(v1)
     return app
 
