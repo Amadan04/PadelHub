@@ -95,6 +95,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `9fe6d24` | fix(notifications): freed-slot alerts link straight into checkout with the court number | Abdulla | owned | backend: slot_freed deep link |
 | 2026-11-08 | `83e06a7` | frontend: 1i Alerts with invite accept/decline, freed slots, prompts, mark read, and polling toasts | Hussain | owned | frontend: 1i Alerts + unread toasts |
 | 2026-11-08 | `2229753` | frontend: 1j Review (post, edit, delete) and Report on club reviews; star words match the design | Hussain | owned | frontend: 1j Review + report |
+| 2026-11-08 | `a7c5984` | frontend: Me screen with profile, password, email and motion switches, log out | Hussain | owned | frontend: Me screen |
 
 ## Totals by owner
 

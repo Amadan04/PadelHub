@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useMutation } from '@tanstack/react-query'
 import { useForm } from 'react-hook-form'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { z } from 'zod'
 import { api, setAccessToken, type ApiError } from '@/api/client'
 import type { AuthResponse, User } from '@/api/types'
@@ -9,6 +9,7 @@ import { usePageTitle } from '@/app/usePageTitle'
 import { ROLE_LABEL, useAuth } from '@/auth/context'
 import { Avatar, Button, Field, Notice, PhoneInput, SwitchRow } from '@/components/ui'
 import { useToast } from '@/components/ui/toast-context'
+import { DeleteAccount } from './DeleteAccount'
 
 const profileSchema = z.object({
   name: z.string().trim().min(2, 'Enter your full name.').max(60),
@@ -217,6 +218,10 @@ export default function MePage() {
       <PrefsCard user={user} />
       <ProfileCard user={user} />
       <PasswordCard />
+      {user.role === 'player' && <DeleteAccount />}
+      <p className="m-0 text-xs font-medium text-muted">
+        <Link to="/privacy">Privacy notice</Link> · <Link to="/terms">Terms</Link>
+      </p>
       <Button
         variant="danger-text"
         className="self-start !px-0"

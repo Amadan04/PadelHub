@@ -23,6 +23,8 @@ const BookingsPage = lazy(() => import('@/pages/bookings/BookingsPage'))
 const AlertsPage = lazy(() => import('@/pages/alerts/AlertsPage'))
 const ReviewPage = lazy(() => import('@/pages/review/ReviewPage'))
 const MePage = lazy(() => import('@/pages/me/MePage'))
+const Privacy = lazy(() => import('@/pages/legal/Legal').then((m) => ({ default: m.Privacy })))
+const Terms = lazy(() => import('@/pages/legal/Legal').then((m) => ({ default: m.Terms })))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
 const DevCourt = lazy(() => import('@/dev/DevCourt'))
 
@@ -106,8 +108,22 @@ export const routes: RouteObject[] = [
           </L>
         ),
       },
-      { path: '/terms', element: <Placeholder title="Terms" phase="P5" /> },
-      { path: '/privacy', element: <Placeholder title="Privacy notice" phase="P5" /> },
+      {
+        path: '/terms',
+        element: (
+          <L>
+            <Terms />
+          </L>
+        ),
+      },
+      {
+        path: '/privacy',
+        element: (
+          <L>
+            <Privacy />
+          </L>
+        ),
+      },
       { path: '/invite/:token', element: <Placeholder title="You're invited" phase="P5" /> },
       { path: '/b/:code', element: <Placeholder title="Shared booking" phase="P5" /> },
       {

@@ -119,3 +119,32 @@ describe('Me', () => {
     expect(await within(pw).findByText("That's not your current password.")).toBeInTheDocument()
   })
 })
+
+describe('Delete account', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  it('upcoming bookings block it with a link to My bookings', async () => {
+    const user = userEvent.setup()
+    const calls = setup(() => [
+      409,
+      {
+        error: {
+          code: 'HAS_UPCOMING_BOOKINGS',
+          message: 'Cancel your 2 upcoming bookings first.',
+          details: { count: 2 },
+        },
+      },
+    ])
+    await user.click(await screen.findByRole('button', { name: 'Delete my account' }))
+    const sheet = await screen.findByRole('dialog', { name: 'Delete your account?' })
+    await user.type(within(sheet).getByLabelText('Your password'), 'court-time-90')
+    await user.click(within(sheet).getByRole('button', { name: 'Delete my account' }))
+    const alert = await within(sheet).findByRole('alert')
+    expect(alert).toHaveTextContent('Cancel your 2 upcoming bookings first.')
+    expect(within(alert).getByRole('link', { name: 'Go to My bookings' })).toHaveAttribute(
+      'href',
+      '/bookings',
+    )
+    expect(calls.find((c) => c.url.endsWith('/api/v1/me'))?.body).toEqual({ password: 'court-time-90' })
+  })
+})
