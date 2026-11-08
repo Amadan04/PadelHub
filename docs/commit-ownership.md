@@ -121,6 +121,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `d4d3ad8` | docs: P7 traceability, decisions and challenges | Abdulla | owned | docs P7 |
 | 2026-11-08 | `3a42a7b` | Merge P7: admin console | Abdulla | owned | merge P7 |
 | 2026-11-08 | `75241c9` | feat(3d): soft contact shadow under the hero and confirmation court | Hussain | owned | 3D polish |
+| 2026-11-08 | `a846e0a` | feat(ui): list stagger on bookings, alerts and admin cards; reduced-motion audit | Hussain | owned | motion set |
 
 ## Totals by owner
 
