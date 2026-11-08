@@ -25,6 +25,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `bb8d923` | Merge P0 scaffold | Abdulla | shared | P0 merge |
 | 2026-11-08 | `4e0729d` | feat(UC2): slot grid and time-band pricing services | Ziyad | owned | UC2/UC9 slot grid + pricing |
 | 2026-11-08 | `04e187e` | feat(UC3): money helpers in fils with Decimal128 conversion | Abdulla | owned | UC3 money helpers |
+| 2026-11-08 | `7f251c5` | feat(db): transaction helper, collection accessors and integration test fixtures | Abdulla | owned | Data model / transactions infra |
 
 ## Totals by owner
 

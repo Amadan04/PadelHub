@@ -28,6 +28,8 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_starttls: bool = False
     mail_from: str = "PadelHub <no-reply@padelhub.local>"
+    email_backend: Literal["smtp", "memory"] = "smtp"
+    rate_limit_enabled: bool = True
 
     demo_mode: bool = True
     cors_origins: list[str] = ["http://localhost:5173", "http://localhost:4173"]
