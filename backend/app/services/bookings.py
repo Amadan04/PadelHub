@@ -397,10 +397,10 @@ async def booking_out(
         net = await net_card_paid(b["_id"])
         refund_preview = 0 if (role == "booker" and late) else net
     me = players[my_index] if my_index is not None else None
-    reviewable, reviewed = (
+    reviewable, my_rating = (
         await reviews.flags_for(b, user.id, now)
         if b["status"] == "completed" and my_index is not None
-        else (False, False)
+        else (False, None)
     )
     return BookingOut(
         id=str(b["_id"]),
@@ -444,7 +444,8 @@ async def booking_out(
         cancelledByRole=b.get("cancelledByRole"),
         createdAt=iso_z(b["createdAt"]),
         reviewable=reviewable,
-        reviewed=reviewed,
+        reviewed=my_rating is not None,
+        myRating=my_rating,
     )
 
 
