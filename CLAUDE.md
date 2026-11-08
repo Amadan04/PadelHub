@@ -19,6 +19,10 @@ Invariants:
 - RBAC is deny-by-default and enforced on the API. Frontend guards are only for UX.
 - Pydantic `extra="forbid"`. Reject keys starting with `$` or containing `.`.
 
-Git: commit messages and PR descriptions must **not** include Claude co-author or "Generated with Claude Code" lines. Commits for a teammate's assigned area are authored as that teammate only with their agreement; the committer field is never changed.
+Git (see `spec/14-team-workflow.md`):
+- All commits are made as Abdulla (repo-local git config). Never use teammates' names as author or committer.
+- Every commit message ends with an `Owner:` trailer (e.g. `Owner: Hussain (UC1)`, `Owner: Abdulla (backup for Ziyad)`) and adds a row to `docs/commit-ownership.md` in the same commit (fill the previous row's hash).
+- One owner per commit; commit after each completed build-plan item or coherent step.
+- No Claude co-author or "Generated with Claude Code" lines in commits or PRs. Push only when Abdulla asks.
 
 Don't edit the files in `docs/course-briefs/` or `docs/*/submitted/`. They are the instructors' briefs and what the team submitted.

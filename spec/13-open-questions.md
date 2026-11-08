@@ -7,7 +7,6 @@ Everything needed to start building is decided ([00](00-decisions.md)). These it
 | # | Question | Needed by | Default if no answer |
 |---|---|---|---|
 | Q1 | **Team buy-in.** Do Ziyad and Hussain agree to D1 (simulated card payments), D4 (manager-set slot grid) and D7 (review per player)? | Before 412 PR2 (19 Nov) | Proceed; explain in PR2 |
-| Q1b | **Commit identities.** Ziyad's and Hussain's GitHub commit emails (noreply) and their OK to commit under their names ([14](14-team-workflow.md)). Which path: they commit prepared work themselves, or author-only? | Before the first commit in their areas (P0) | Nothing is committed under their names until answered |
 | Q2 | **Figma.** 485 PR2 brief and rubric explicitly ask for an interactive Figma prototype. This design is HTML from Claude Design. Has the instructor accepted it, or should key screens be rebuilt/imported into Figma? | 485 PR2 (not posted yet) | Ask the instructor; worst case import screenshots + flows into Figma |
 | Q3 | **Instructor OK with simulated payments** given the SRS said "no online payments"? | 485 final | Present as a scope extension with a clear "simulated, no real money" label |
 | Q4 | **Domain / URLs.** The share message in the design uses `padelhub.bh/b/CODE`. Real host = Vercel URL unless you buy a domain | P5 | Vercel URL from `APP_BASE_URL` |
