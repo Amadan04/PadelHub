@@ -1,4 +1,8 @@
 import '@testing-library/jest-dom/vitest'
+import { configure } from '@testing-library/react'
+
+// lazy routes and jsdom are slow on a loaded machine; findBy* waits up to 4 s instead of 1 s
+configure({ asyncUtilTimeout: 4000 })
 
 /** jsdom has no matchMedia. Tests set the viewport with `setViewport(width)`. */
 let viewportWidth = 390

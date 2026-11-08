@@ -108,7 +108,9 @@ async def club_out(club: dict[str, Any]) -> dict[str, Any]:
         "cancellationDeadlineHours": club.get("cancellationDeadlineHours", 6),
         "bookingHorizonDays": club.get("bookingHorizonDays", 14),
         "status": club["status"],
-        "rejection": club.get("rejection"),
+        "rejection": (
+            {"reasonCode": rej.get("reasonCode"), "note": rej.get("note")} if (rej := club.get("rejection")) else None
+        ),
         "version": club["version"],
         "courts": [court_out(c) for c in courts],
     }
