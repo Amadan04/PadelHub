@@ -13,6 +13,8 @@ export interface BookingPlayer {
   paid: boolean
   paidMethod: 'card' | 'cash' | null
   coveredByBooker: boolean
+  /** card money given back to this player when the booking was cancelled */
+  refundedFils?: number
   isMe: boolean
   phone?: string | null
 }
