@@ -75,6 +75,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `f8db386` | Chips at the design height | Hussain | owned | frontend: chip size fidelity |
 | 2026-11-08 | `97fb092` | Find a court: URL filters, 30-minute time chips, club cards, nearest times | Ziyad | owned | frontend: 1d Find a court |
 | 2026-11-08 | `d69aa9e` | Club page: one selection shared by the 3D picker, slot tiles, court chips and the availability grid; 15 s polling; sticky bar; reviews | Ziyad | owned | frontend: 1e Club page |
+| 2026-11-08 | `49a0d75` | Session fixes: guards stop redirecting from exiting pages; single-flight start-up refresh; trust loopback dev origins | Hussain | owned | frontend: guards, session refresh; backend dev origins |
 
 ## Totals by owner
 

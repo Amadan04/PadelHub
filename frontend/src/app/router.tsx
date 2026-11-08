@@ -17,6 +17,7 @@ const ResetPassword = lazy(() =>
 const VerifyEmail = lazy(() => import('@/pages/auth/AccountLinks').then((m) => ({ default: m.VerifyEmail })))
 const Play = lazy(() => import('@/pages/play/Play'))
 const ClubPage = lazy(() => import('@/pages/club/ClubPage'))
+const BookPage = lazy(() => import('@/pages/book/BookPage'))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
 const DevCourt = lazy(() => import('@/dev/DevCourt'))
 
@@ -120,7 +121,14 @@ export const routes: RouteObject[] = [
           </L>
         ),
       },
-      { path: '/clubs/:slug/book', element: player(<Placeholder title="Who's playing" phase="P4" />) },
+      {
+        path: '/clubs/:slug/book',
+        element: player(
+          <L>
+            <BookPage />
+          </L>,
+        ),
+      },
       { path: '/bookings', element: player(<Placeholder title="My bookings" phase="P4" />) },
       {
         path: '/bookings/:id/confirmed',
