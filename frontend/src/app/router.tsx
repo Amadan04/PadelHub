@@ -22,6 +22,7 @@ const ConfirmedPage = lazy(() => import('@/pages/book/ConfirmedPage'))
 const BookingsPage = lazy(() => import('@/pages/bookings/BookingsPage'))
 const AlertsPage = lazy(() => import('@/pages/alerts/AlertsPage'))
 const ReviewPage = lazy(() => import('@/pages/review/ReviewPage'))
+const MePage = lazy(() => import('@/pages/me/MePage'))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
 const DevCourt = lazy(() => import('@/dev/DevCourt'))
 
@@ -165,7 +166,14 @@ export const routes: RouteObject[] = [
           </L>,
         ),
       },
-      { path: '/me', element: loggedIn(<Placeholder title="Me" phase="P5" />) },
+      {
+        path: '/me',
+        element: loggedIn(
+          <L>
+            <MePage />
+          </L>,
+        ),
+      },
       { path: '/manager', element: manager(<Placeholder title="Today" phase="P6" />) },
       { path: '/manager/reports', element: manager(<Placeholder title="Reports" phase="P6" />) },
       { path: '/manager/club/*', element: manager(<Placeholder title="Club settings" phase="P6" />) },
