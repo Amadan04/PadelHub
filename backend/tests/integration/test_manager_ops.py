@@ -160,3 +160,68 @@ async def test_club_cancel_needs_a_reason_and_is_never_late(api: AsyncClient) ->
         "club_manager",
         "Court lights broken",
     )
+
+
+async def test_reports_week_kpis_deltas_and_csv(api: AsyncClient, frozen: None) -> None:
+    s = await setup(None)
+    c1, c2 = s["club"]["courts"]
+    # this week (Sun 8 - Sat 14 Nov): 2 completed, 1 no-show, 1 cancelled; last week: 1 completed
+    for court, hhmm, status in ((c1, "20:30", "completed"), (c1, "22:00", "completed"), (c2, "20:30", "no_show")):
+        start = at(hhmm) - timedelta(days=2)
+        await make_booking(s["club"], court, start, business_date="2026-11-10", status=status, price=14000)
+    await make_booking(s["club"], c2, at("22:00"), business_date=THU, status="cancelled")
+    await make_booking(
+        s["club"], c1, at("20:30") - timedelta(days=7), business_date="2026-11-05", status="completed", price=12000
+    )
+    r = await api.get(f"{M}/reports", headers=fresh(s["mgr"]))
+    assert r.status_code == 200, r.text
+    rep = r.json()
+    assert (rep["from"], rep["to"], rep["isWeek"]) == ("2026-11-08", "2026-11-14", True)
+    assert rep["label"] == "Week 46 · 8–14 Nov"
+    assert rep["kpis"]["bookings"] == 3
+    assert rep["kpis"]["noShowRate"] == 33.3
+    assert rep["kpis"]["revenue"] == "28.000"
+    assert rep["deltas"]["bookings"] == 2
+    assert rep["deltas"]["revenue"] == "16.000"
+    peak = {p["time"]: p for p in rep["peakHours"]}
+    assert peak["20:30"]["bookings"] == 2
+    assert [c["label"] for c in rep["occupancyByCourt"]] == ["Court 1", "Court 2"]
+    assert rep["occupancyByCourt"][0]["pct"] > rep["occupancyByCourt"][1]["pct"]
+    assert rep["csvName"] == f"{s['club']['slug']}-report-week-46.csv"
+
+    r = await api.get(f"{M}/reports.csv", headers=fresh(s["mgr"]))
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("text/csv")
+    assert "week-46.csv" in r.headers["content-disposition"]
+    lines = r.text.strip().split("\n")
+    assert lines[0].startswith("code,date,start,end,court,status")
+    assert len(lines) == 1 + 4  # every booking of the week, cancelled included
+
+
+async def test_reports_validate_range(api: AsyncClient, frozen: None) -> None:
+    s = await setup(None)
+    h = fresh(s["mgr"])
+    assert (
+        await api.get(f"{M}/reports", params={"from": "2026-11-10", "to": "2026-11-01"}, headers=h)
+    ).status_code == 422
+    assert (
+        await api.get(f"{M}/reports", params={"from": "2026-01-01", "to": "2026-11-01"}, headers=h)
+    ).status_code == 422
+    r = await api.get(f"{M}/reports", params={"from": "2026-11-01", "to": "2026-11-03"}, headers=h)
+    assert r.json()["csvName"].endswith("-report-2026-11-01_2026-11-03.csv")
+
+
+async def test_csv_neutralises_formulas(api: AsyncClient, frozen: None) -> None:
+    s = await setup(None)
+    r = await api.post(
+        f"{M}/bookings",
+        json={
+            "courtId": str(s["club"]["courts"][0]["_id"]),
+            "slotStart": at("22:00").isoformat().replace("+00:00", "Z"),
+            "walkIn": {"name": "=HYPERLINK(1)"},
+        },
+        headers=fresh(s["mgr"]),
+    )
+    assert r.status_code == 201, r.text
+    text = (await api.get(f"{M}/reports.csv", headers=fresh(s["mgr"]))).text
+    assert "'=HYPERLINK(1)" in text

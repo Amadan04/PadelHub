@@ -147,3 +147,26 @@ async def club_cancel(
     await svc.load_club(user)
     r = await cancellation.cancel(oid(booking_id), user, reason=body.reason, ip=client_ip(request), as_club=True)
     return {"id": booking_id, "late": r.late, "refundedFils": r.refunded, "waitlistNotified": r.waitlist_notified}
+
+
+@router.get("/reports")
+async def reports(
+    from_: str | None = Query(default=None, alias="from"),
+    to: str | None = Query(default=None),
+    user: CurrentUser = Depends(manager),
+) -> dict[str, Any]:
+    return await manager_ops.reports(user, from_, to)
+
+
+@router.get("/reports.csv")
+async def reports_csv(
+    from_: str | None = Query(default=None, alias="from"),
+    to: str | None = Query(default=None),
+    user: CurrentUser = Depends(manager),
+) -> Response:
+    name, body = await manager_ops.report_csv(user, from_, to)
+    return Response(
+        content=body,
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": f'attachment; filename="{name}"', "Cache-Control": "no-store"},
+    )
