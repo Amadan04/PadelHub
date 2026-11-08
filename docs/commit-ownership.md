@@ -43,6 +43,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `7130b89` | feat(UC4): invitations, share payments, paid-at-club marks, email invites and invite search | Abdulla | owned | UC4 invitations + split payments |
 | 2026-11-08 | `cea873a` | feat(UC5): cancellation with deadline, late flag, refunds and waitlist alerts | Abdulla | owned | UC5 cancellation + refunds |
 | 2026-11-08 | `f894d99` | feat(UC6): waitlist join/leave/list with full-slot rules, plus booking flow tests | Abdulla | owned | UC6 waitlist + flow tests |
+| 2026-11-08 | `943603d` | Manager club settings API: profile, hours, pricing, special days, courts, blocks (UC9) | Ziyad | owned | backend: manager settings API |
 
 ## Totals by owner
 
