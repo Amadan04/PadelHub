@@ -1,6 +1,9 @@
 """Club manager day-to-day operations (UC10, FR20-FR22): Today, booking status, walk-ins, no-show flags,
 reports and CSV export (BR-36, BR-37, BR-93..BR-96)."""
 
+import csv
+import io
+from collections import defaultdict
 from datetime import date, datetime, timedelta
 from typing import Any
 
@@ -368,3 +371,179 @@ async def add_walk_in(user: CurrentUser, data: WalkInIn, ip: str | None) -> dict
                 continue
             raise
     return await booking_detail(user, booking["_id"])
+
+
+# ---------- reports (BR-96) ----------
+
+
+def week_bounds(day: date) -> tuple[date, date]:
+    """Sun..Sat week containing `day`."""
+    start = day - timedelta(days=(day.weekday() + 1) % 7)
+    return start, start + timedelta(days=6)
+
+
+def week_label(start: date, end: date) -> str:
+    """'Week 45 · 1–7 Nov' (ISO week of the Monday, matching the design)."""
+    week = (start + timedelta(days=1)).isocalendar().week
+    left = f"{start.day}" if start.month == end.month else f"{start.day} {fmt_day(start).split()[-1]}"
+    return f"Week {week} · {left}–{end.day} {fmt_day(end).split()[-1]}"
+
+
+def parse_range(from_: str | None, to: str | None) -> tuple[date, date]:
+    if not from_ and not to:
+        return week_bounds(local_today())
+    try:
+        a = parse_ymd(from_ or to or "")
+        b = parse_ymd(to or from_ or "")
+    except ValueError as exc:
+        raise AppError("VALIDATION_ERROR", "Dates are YYYY-MM-DD.", 422) from exc
+    if b < a:
+        raise AppError("VALIDATION_ERROR", "The end date is before the start date.", 422)
+    if (b - a).days > 92:
+        raise AppError("VALIDATION_ERROR", "Reports cover at most 93 days.", 422)
+    return a, b
+
+
+async def _period(club: dict[str, Any], courts: list[dict[str, Any]], a: date, b: date) -> dict[str, Any]:
+    bookable: dict[ObjectId, int] = defaultdict(int)
+    bookable_at: dict[str, int] = defaultdict(int)
+    d = a
+    while d <= b:
+        for slot in slots_for(effective_schedule(club, d)):
+            for c in courts:
+                if not _blocked(c, slot):
+                    bookable[c["_id"]] += 1
+                    bookable_at[f"{to_local(slot.start):%H:%M}"] += 1
+        d += timedelta(days=1)
+    rows = [
+        x
+        async for x in C.bookings().find(
+            {"clubId": club["_id"], "businessDate": {"$gte": a.isoformat(), "$lte": b.isoformat()}}
+        )
+    ]
+    held = [x for x in rows if x["status"] in HELD]
+    per_court: dict[ObjectId, int] = defaultdict(int)
+    per_time: dict[str, int] = defaultdict(int)
+    for x in held:
+        per_court[x["courtId"]] += 1
+        per_time[f"{to_local(x['slotStart']):%H:%M}"] += 1
+    completed = sum(1 for x in held if x["status"] == "completed")
+    no_shows = sum(1 for x in held if x["status"] == "no_show")
+    total_bookable = sum(bookable.values())
+    return {
+        "rows": rows,
+        "occupancy": round(100 * len(held) / total_bookable, 1) if total_bookable else 0.0,
+        "bookings": len(held),
+        "noShowRate": round(100 * no_shows / (completed + no_shows), 1) if completed + no_shows else 0.0,
+        "revenueFils": sum(fils_from_decimal(x["price"]) for x in held if x["status"] == "completed"),
+        "byCourt": [
+            {
+                "courtId": str(c["_id"]),
+                "number": c["number"],
+                "label": f"Court {c['number']}",
+                "pct": round(100 * per_court[c["_id"]] / bookable[c["_id"]]) if bookable[c["_id"]] else 0,
+            }
+            for c in courts
+        ],
+        "peak": [
+            {"time": t, "bookings": per_time[t], "pct": round(100 * per_time[t] / n) if n else 0}
+            for t, n in sorted(bookable_at.items(), key=lambda kv: (kv[0] < "06:00", kv[0]))
+        ],
+    }
+
+
+async def reports(user: CurrentUser, from_: str | None, to: str | None) -> dict[str, Any]:
+    club = await load_club(user)
+    a, b = parse_range(from_, to)
+    span = (b - a).days + 1
+    courts = [c async for c in C.courts().find({"clubId": club["_id"], "isActive": True}).sort("number", 1)]
+    cur = await _period(club, courts, a, b)
+    prev = await _period(club, courts, a - timedelta(days=span), a - timedelta(days=1))
+    is_week = span == 7 and week_bounds(a) == (a, b)
+    return {
+        "from": a.isoformat(),
+        "to": b.isoformat(),
+        "label": week_label(a, b) if is_week else f"{fmt_day(a)} – {fmt_day(b)}",
+        "isWeek": is_week,
+        "kpis": {
+            "occupancy": cur["occupancy"],
+            "bookings": cur["bookings"],
+            "noShowRate": cur["noShowRate"],
+            "revenue": to_str(cur["revenueFils"]),
+        },
+        "deltas": {
+            "occupancy": round(cur["occupancy"] - prev["occupancy"], 1),
+            "bookings": cur["bookings"] - prev["bookings"],
+            "noShowRate": round(cur["noShowRate"] - prev["noShowRate"], 1),
+            "revenue": to_str(cur["revenueFils"] - prev["revenueFils"]),
+        },
+        "peakHours": cur["peak"],
+        "occupancyByCourt": cur["byCourt"],
+        "csvName": csv_name(club["slug"], a, b, is_week),
+    }
+
+
+def csv_name(slug: str, a: date, b: date, is_week: bool) -> str:
+    if is_week:
+        return f"{slug}-report-week-{(a + timedelta(days=1)).isocalendar().week}.csv"
+    return f"{slug}-report-{a.isoformat()}_{b.isoformat()}.csv"
+
+
+CSV_COLUMNS = [
+    "code",
+    "date",
+    "start",
+    "end",
+    "court",
+    "status",
+    "checked_in",
+    "source",
+    "booked_by",
+    "players",
+    "pay_mode",
+    "price_bhd",
+    "paid_bhd",
+    "late_cancellation",
+]
+
+
+def _csv_safe(value: str) -> str:
+    """Spreadsheet formula injection guard (OWASP CSV injection)."""
+    return "'" + value if value[:1] in ("=", "+", "-", "@", "\t", "\r") else value
+
+
+async def report_csv(user: CurrentUser, from_: str | None, to: str | None) -> tuple[str, str]:
+    club = await load_club(user)
+    a, b = parse_range(from_, to)
+    is_week = (b - a).days == 6 and week_bounds(a) == (a, b)
+    numbers = {c["_id"]: c["number"] async for c in C.courts().find({"clubId": club["_id"]}, {"number": 1})}
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(CSV_COLUMNS)
+    cursor = (
+        C.bookings()
+        .find({"clubId": club["_id"], "businessDate": {"$gte": a.isoformat(), "$lte": b.isoformat()}})
+        .sort([("slotStart", 1), ("courtId", 1)])
+    )
+    async for x in cursor:
+        active = [p for p in x["players"] if p["inviteStatus"] in ("accepted", "pending")]
+        paid = sum(p["paidFils"] for p in x["players"])
+        w.writerow(
+            [
+                x["code"],
+                x["businessDate"],
+                f"{to_local(x['slotStart']):%H:%M}",
+                f"{to_local(x['slotEnd']):%H:%M}",
+                numbers.get(x["courtId"], ""),
+                x["status"],
+                "yes" if x.get("checkedInAt") else "no",
+                x.get("source", "app"),
+                _csv_safe(x["walkIn"]["name"] if x.get("walkIn") else x["players"][0]["name"]),
+                len(active),
+                x["payMode"],
+                to_str(fils_from_decimal(x["price"])),
+                to_str(paid),
+                "" if x["status"] != "cancelled" else ("yes" if x.get("lateCancellation") else "no"),
+            ]
+        )
+    return csv_name(club["slug"], a, b, is_week), buf.getvalue()

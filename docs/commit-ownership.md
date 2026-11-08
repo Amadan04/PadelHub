@@ -102,6 +102,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `2906a0e` | test(e2e): cancellation refunds and waitlist race (AC7, AC8) | Abdulla | backup | e2e cancel/waitlist |
 | 2026-11-08 | `a7cf09d` | test(e2e): reviews AC9 and robust splash poster timing | Hussain | owned | e2e reviews/splash |
 | 2026-11-08 | `9b855b9` | Merge P5: bookings, alerts, reviews, account | Abdulla | owned | merge P5 |
+| 2026-11-08 | `71d4885` | feat(manager): today grid, check-in and status changes, walk-ins, no-show flags, club cancel | Ziyad | owned | manager today API |
 
 ## Totals by owner
 
