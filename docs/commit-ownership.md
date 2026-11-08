@@ -64,6 +64,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `6a5612a` | Merge P2: tokens and UI kit | Abdulla | shared | merge: P2 UI kit |
 | 2026-11-08 | `3860719` | 3D court: real-dimension court, textures, studio light, players and rally, camera rig | Hussain | owned | 3D: court, players, rally, camera |
 | 2026-11-08 | `4095970` | 3D picker and celebration modes | Abdulla | backup | backup for Hussain: picker + celebrate |
+| 2026-11-08 | `a74badd` | CourtScene: hero, picker and celebrate in one component | Hussain | owned | 3D: CourtScene + hero mode |
 
 ## Totals by owner
 
