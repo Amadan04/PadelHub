@@ -21,7 +21,7 @@ Invariants:
 
 Git (see `spec/14-team-workflow.md`):
 - All commits are made as Abdulla (repo-local git config). Never use teammates' names as author or committer.
-- Every commit message ends with an `Owner:` trailer (e.g. `Owner: Hussain (UC1)`, `Owner: Abdulla (backup for Ziyad)`) and adds a row to `docs/commit-ownership.md` in the same commit (fill the previous row's hash).
+- Commit messages carry no owner lines or trailers. Ownership lives only in `docs/commit-ownership.md`: one row per commit (date, hash, subject, owner, kind, area). Each commit adds the rows for the commits made before it, with their hashes.
 - One owner per commit; commit after each completed build-plan item or coherent step.
 - No Claude co-author or "Generated with Claude Code" lines in commits or PRs. Push only when Abdulla asks.
 

@@ -1,6 +1,6 @@
 # 11 · Build Plan
 
-Built by Abdulla with Claude Code. Every commit is made under Abdulla's name; each item is tagged with its **owner**, recorded in the commit's `Owner:` trailer and in [docs/commit-ownership.md](../docs/commit-ownership.md) ([14](14-team-workflow.md)): **[A]** Abdulla · **[Z]** Ziyad · **[H]** Hussain · **[A·b]** Abdulla's backup work in a teammate's area. Commit after each completed item.
+Built by Abdulla with Claude Code. Every commit is made under Abdulla's name; each item is tagged with its **owner**, recorded per commit hash in [docs/commit-ownership.md](../docs/commit-ownership.md) ([14](14-team-workflow.md)): **[A]** Abdulla · **[Z]** Ziyad · **[H]** Hussain · **[A·b]** Abdulla's backup work in a teammate's area. Commit after each completed item.
 
 Order follows the agreed sequence (tokens → 3D → player flow → bookings/alerts/review → manager → admin → polish), with the **backend running ahead**, because COSC 412 Progress Report 2 (**19 Nov**) grades a working API, transactions, concurrency, security and backup on real code.
 
@@ -119,7 +119,7 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 
 ## Working rules
 
-- Commits, owner trailers, the ownership log, branches and PRs follow [14](14-team-workflow.md). No Claude co-author lines.
+- Commits, the ownership log, branches and PRs follow [14](14-team-workflow.md). No Claude co-author lines.
 - Never edit `docs/course-briefs/`, `docs/*/submitted/` or `design_handoff_padelhub/`.
 - Keep a running **challenges log** (`docs/challenges.md`): graded in 3 of the 4 COSC 485 deliverables.
 - When a decision changes, update [00](00-decisions.md) first, then code.

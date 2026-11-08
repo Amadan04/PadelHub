@@ -5,9 +5,7 @@ How the work is split, how commits are made, and how each commit's intended owne
 ## Commit rules
 
 1. **Every commit is made under Abdulla's identity** (`Abdulla Madan <209387384+Amadan04@users.noreply.github.com>`). Teammates' names are never used as author or committer.
-2. **Each commit has an owner:** the member whose assigned work it is (table below). The owner is recorded in two places:
-   - an `Owner:` trailer at the end of the commit message, e.g. `Owner: Hussain (UC1)`, `Owner: Ziyad (UC2)`, `Owner: Abdulla (UC3)`, `Owner: Abdulla (backup for Hussain)`
-   - a row in [docs/commit-ownership.md](../docs/commit-ownership.md), added in the same commit
+2. **Each commit has an owner:** the member whose assigned work it is (table below). The owner is recorded **only** in [docs/commit-ownership.md](../docs/commit-ownership.md): one row per commit with its hash. Commit messages contain no owner lines. Since a commit can't contain its own hash, each commit adds the log rows for the commits made before it.
 3. **One owner per commit.** If a change spans owners (e.g. an endpoint and its screen), split it into separate commits.
 4. **Commit as work progresses:** at the end of every completed checklist item or coherent step in [11](11-build-plan.md), with CI-relevant checks passing locally. No giant end-of-phase commits.
 5. **Backup work** (Abdulla helping in Ziyad's or Hussain's areas) is owned by Abdulla and marked `backup for <name>`.
@@ -15,12 +13,6 @@ How the work is split, how commits are made, and how each commit's intended owne
 7. **No Claude co-author or "Generated with Claude Code" lines** in commits or PRs.
 8. Conventional commit subjects with the use-case tag: `feat(UC2): club search filters`, `test(UC3): booking race`, `docs(spec): …`.
 9. Branch per phase or use case (`feat/p1-auth`, `feat/uc3-checkout`), merged into `main` through PRs with CI green. Pushing to GitHub only when Abdulla asks.
-
-List every commit with its owner:
-
-```
-git log --reverse --format="%h  %ad  %(trailers:key=Owner,valueonly,separator=)  %s" --date=short
-```
 
 ## Ownership
 
