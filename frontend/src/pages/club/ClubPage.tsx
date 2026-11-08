@@ -42,7 +42,7 @@ function VerifySheet({ open, onClose }: { open: boolean; onClose: () => void }) 
 function Reviews({ slug, count }: { slug: string; count: number }) {
   const reviews = useClubReviews(slug)
   const [all, setAll] = useState(false)
-  const items = reviews.data?.items ?? []
+  const items = reviews.data?.pages.flatMap((p) => p.items) ?? []
   if (!items.length) return null
   const card = (rv: (typeof items)[number]) => (
     <article key={rv.id} className="flex flex-col gap-1.5 rounded-card border border-border bg-surface p-4">
@@ -71,7 +71,18 @@ function Reviews({ slug, count }: { slug: string; count: number }) {
         {items.slice(0, 3).map(card)}
       </div>
       <Sheet open={all} onOpenChange={setAll} title={`${count} reviews`}>
-        <div className="flex flex-col gap-3">{items.map(card)}</div>
+        <div className="flex flex-col gap-3">
+          {items.map(card)}
+          {reviews.hasNextPage && (
+            <Button
+              variant="ghost"
+              loading={reviews.isFetchingNextPage}
+              onClick={() => void reviews.fetchNextPage()}
+            >
+              Show more reviews
+            </Button>
+          )}
+        </div>
       </Sheet>
     </section>
   )

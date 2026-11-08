@@ -5,6 +5,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { AuthProvider } from '@/auth/AuthProvider'
 import { ToastProvider } from '@/components/ui/Toast'
 import type { Availability, ClubDetail, ReviewPage } from '@/features/clubs/api'
+import { AvailabilityGrid } from './AvailabilityGrid'
 import ClubPage from './ClubPage'
 
 vi.mock('@/components/three/CourtCanvas', () => ({
@@ -97,14 +98,16 @@ function avail(c2s2: 'free' | 'booked'): Availability {
     ],
   }
 }
-const reviews: ReviewPage = {
-  avg: 4.8,
-  count: 4,
-  items: [
-    { id: 'r1', rating: 5, comment: 'Great glass.', authorName: 'Noor H.', createdAt: S1, mine: false },
-  ],
-  nextCursor: null,
-}
+const rv = (n: number) => ({
+  id: `r${n}`,
+  rating: 5,
+  comment: n === 1 ? 'Great glass.' : `Review ${n}`,
+  authorName: 'Noor H.',
+  createdAt: S1,
+  mine: false,
+})
+const reviews: ReviewPage = { avg: 4.8, count: 5, items: [1, 2, 3, 4].map(rv), nextCursor: 'c2' }
+const reviews2: ReviewPage = { avg: 4.8, count: 5, items: [rv(5)], nextCursor: null }
 
 function setup(path: string) {
   let a = avail('free')
@@ -117,7 +120,7 @@ function setup(path: string) {
         )
       if (url.endsWith('/auth/refresh')) return json({ error: { code: 'UNAUTHORIZED', message: 'x' } }, 401)
       if (url.includes('/availability')) return json(a)
-      if (url.includes('/reviews')) return json(reviews)
+      if (url.includes('/reviews')) return json(url.includes('cursor=c2') ? reviews2 : reviews)
       return json(club)
     }),
   )
@@ -201,9 +204,29 @@ describe('Club page', () => {
     expect(router.state.location.search).not.toContain('court=')
   })
 
-  it('shows reviews', async () => {
+  it('shows three reviews, and the sheet pages through the rest', async () => {
+    const user = userEvent.setup()
     setup('/clubs/saar-padel-club?date=2099-01-01')
     expect(await screen.findByText('Great glass.')).toBeInTheDocument()
-    expect(screen.getByText('Noor H. · played here')).toBeInTheDocument()
+    expect(screen.getAllByText('Noor H. · played here')).toHaveLength(3)
+    await user.click(screen.getByRole('button', { name: 'See all 4 reviews' }))
+    const sheet = await screen.findByRole('dialog')
+    expect(within(sheet).queryByText('Review 5')).not.toBeInTheDocument()
+    await user.click(within(sheet).getByRole('button', { name: 'Show more reviews' }))
+    expect(await within(sheet).findByText('Review 5')).toBeInTheDocument()
+    expect(within(sheet).queryByRole('button', { name: 'Show more reviews' })).not.toBeInTheDocument()
+  })
+
+  it('the grid keeps one tab stop when it shrinks', async () => {
+    const user = userEvent.setup()
+    const one: Availability = { ...avail('free'), slots: avail('free').slots, cells: avail('free').cells }
+    const { rerender } = render(
+      <AvailabilityGrid data={one} slotIdx={[0, 1]} selected={null} onPick={() => undefined} />,
+    )
+    const cells = () => screen.getAllByRole('gridcell').map((g) => g.querySelector('button')!)
+    cells()[0]!.focus()
+    await user.keyboard('{End}{ArrowDown}') // row 2, last column
+    rerender(<AvailabilityGrid data={one} slotIdx={[1]} selected={null} onPick={() => undefined} />)
+    expect(cells().filter((b) => b.tabIndex === 0)).toHaveLength(1)
   })
 })
