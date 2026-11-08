@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotionConfig } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toastMotion } from '@/lib/motion'
 import { ToastCtx, type ToastInput, type ToastState } from './toast-context'
@@ -11,7 +11,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastState | null>(null)
   const [paused, setPaused] = useState(false)
   const seq = useRef(0)
-  const reduced = useReducedMotion() ?? false
+  const reduced = useReducedMotionConfig() ?? false
 
   const show = useCallback((t: ToastInput | string) => {
     seq.current += 1

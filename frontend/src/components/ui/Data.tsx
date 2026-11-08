@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import { motion, useReducedMotionConfig } from 'framer-motion'
 import { barMotion } from '@/lib/motion'
 import { cn } from '@/lib/cn'
 
@@ -50,7 +50,7 @@ export function Bar({
   index?: number
   className?: string
 }) {
-  const reduced = useReducedMotion() ?? false
+  const reduced = useReducedMotionConfig() ?? false
   const pct = max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0
   const color = { court: 'bg-court', lime: 'bg-lime', ink: 'bg-ink' }[tone]
   const anim = barMotion(axis, reduced, index * 0.05)
