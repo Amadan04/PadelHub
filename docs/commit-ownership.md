@@ -73,6 +73,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `3f4fc70` | Splash, onboarding, log in, register, forgot/reset password and verify email | Hussain | owned | frontend: 1a-1c + account link screens |
 | 2026-11-08 | `a559555` | Waitlist sheet and booking types | Abdulla | owned | frontend: waitlist sheet |
 | 2026-11-08 | `f8db386` | Chips at the design height | Hussain | owned | frontend: chip size fidelity |
+| 2026-11-08 | `97fb092` | Find a court: URL filters, 30-minute time chips, club cards, nearest times | Ziyad | owned | frontend: 1d Find a court |
 
 ## Totals by owner
 
