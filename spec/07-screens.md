@@ -139,7 +139,7 @@ Sheet title "Pay BHD 3.500" · eyebrow "Card · secure test payment" · `CardInp
 | **Role change** (new) | "{name}" · role radio Player / Club manager (+ club select) / Administrator · **Save role** |
 | **Version conflict** (new) | "Someone else changed these settings." · "Here's the latest version. Reapply your change." · **Load latest** |
 
-Toast: top center, ink, lime dot, optional action; 3.2 s (8 s for court freed).
+Toast: top center, court-deep (P-06), lime dot, optional action; 3.2 s (8 s for court freed).
 
 ---
 
