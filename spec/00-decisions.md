@@ -48,3 +48,12 @@ Decided by Abdulla on 8 Nov 2026 unless noted. Items marked **(report)** must be
 | T14 | **One `<Canvas>` per page**, lazy-loaded; static poster first | NFR01 (LCP ≤ 2.5 s) |
 | T15 | **Package managers:** `pnpm` (frontend), `uv` (backend) | Fast, lockfiles |
 | T16 | **Single-identity commits with an ownership log** ([14](14-team-workflow.md)): every commit is made under Abdulla's name; `docs/commit-ownership.md` lists each commit hash and whose assigned work it is (owned / backup / shared); no owner lines in commit messages. Commit after each completed step | Clear record of who owns what without using teammates' identities |
+
+## Provisional decisions (made during build)
+
+Marked provisional: made by the implementer when the spec didn't settle a detail. Confirm or change them.
+
+| # | Decision | Why |
+|---|---|---|
+| P-01 | A newly registered club starts with every day open 08:00-23:30, first slot 08:00, and one price band of BHD 10.000 for all slots; the manager edits these before approval | A pending club needs a valid grid and prices for the settings previews; values are obviously placeholders |
+| P-02 | Bcrypt hashing and checks run in a worker thread (asyncio.to_thread) | Keeps the event loop free so login bursts don't slow availability/booking (NFR02) |
