@@ -21,6 +21,8 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `677d54b` | build: add docker compose stack (MongoDB 8 replica set, Mailpit, API) and API Dockerfile | Abdulla | owned | P0 Docker / local stack |
 | 2026-11-08 | `54b01fa` | feat(db): add v2 schema validators and indexes with an idempotent setup script | Abdulla | owned | P0 data model / setup_db v2 |
 | 2026-11-08 | `1802dfa` | ci: add GitHub Actions pipeline, Vercel and Render config, and env template | Abdulla | owned | P0 CI / deploy config |
+| 2026-11-08 | `4e42249` | docs: mark P0 done, start challenges log, add hosting question | Abdulla | shared | P0 status / challenges log |
+| 2026-11-08 | `bb8d923` | Merge P0 scaffold | Abdulla | shared | P0 merge |
 
 ## Totals by owner
 
