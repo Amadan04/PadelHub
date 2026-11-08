@@ -138,6 +138,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `6d8948a` | docs: point README and changelog at the P8 evidence | Abdulla | owned | README, CHANGELOG |
 | 2026-11-09 | `de8ab1a` | fix(motion): stop page transitions widening the page on phones | Abdulla | backup | page transitions |
 | 2026-11-09 | `eb8a9b3` | test(e2e): name each axe scan by route and record the release E2E run | Hussain | owned | Acceptance 12 (keyboard-only) + axe sweep |
+| 2026-11-09 | `850f027` | fix(bookings): a cancelled booking shows each player's refund instead of what they owe | Abdulla | owned | 1h My bookings (cancelled card) |
 
 ## Totals by owner
 
