@@ -62,8 +62,7 @@ def default_club_setup() -> dict[str, Any]:
     """Starting schedule and prices for a new club (provisional, see spec/00-decisions.md P-01)."""
     return {
         "weeklySchedule": [
-            {"day": d, "closed": False, "open": "08:00", "close": "23:30", "firstSlot": "08:00"}
-            for d in range(7)
+            {"day": d, "closed": False, "open": "08:00", "close": "23:30", "firstSlot": "08:00"} for d in range(7)
         ],
         "specialSchedules": [],
         "priceBands": [{"days": list(range(7)), "from": "08:00", "price": to_d128(10000)}],
@@ -80,9 +79,7 @@ def _duplicate(exc: DuplicateKeyError) -> AppError:
     return AppError("DUPLICATE", "That already exists.", 409)
 
 
-async def create_session(
-    user_id: ObjectId, *, family: str | None, user_agent: str | None, ip: str | None
-) -> str:
+async def create_session(user_id: ObjectId, *, family: str | None, user_agent: str | None, ip: str | None) -> str:
     raw = new_token(32)
     now = utcnow()
     await C.sessions().insert_one(
@@ -147,9 +144,7 @@ async def send_verification(user: dict[str, Any]) -> None:
 async def register(data: RegisterIn, *, user_agent: str | None, ip: str | None) -> Issued:
     problem = password_problem(data.password)
     if problem:
-        raise AppError(
-            "VALIDATION_ERROR", problem, 422, {"fields": [{"field": "password", "message": problem}]}
-        )
+        raise AppError("VALIDATION_ERROR", problem, 422, {"fields": [{"field": "password", "message": problem}]})
     now = utcnow()
     user: dict[str, Any] = {
         "_id": ObjectId(),
@@ -234,6 +229,10 @@ async def register(data: RegisterIn, *, user_agent: str | None, ip: str | None) 
     except DuplicateKeyError as exc:
         raise _duplicate(exc) from exc
     await send_verification(user)
+    if data.inviteToken and data.role == "player":
+        from app.services import invitations
+
+        await invitations.attach_invite_token(data.inviteToken, user)
     return await issue(user, user_agent=user_agent, ip=ip)
 
 
@@ -266,9 +265,7 @@ async def on_login_failure(user: dict[str, Any]) -> None:
 async def check_login_allowed(user: dict[str, Any]) -> None:
     lock = user.get("lockUntil")
     if lock and lock > utcnow():
-        raise AppError(
-            "ACCOUNT_LOCKED", "Too many attempts. Try again later.", 423, {"until": lock.isoformat()}
-        )
+        raise AppError("ACCOUNT_LOCKED", "Too many attempts. Try again later.", 423, {"until": lock.isoformat()})
 
 
 async def on_login_success(user: dict[str, Any]) -> None:
@@ -319,9 +316,7 @@ async def refresh(raw: str | None, *, user_agent: str | None, ip: str | None) ->
 
 async def on_refresh_reuse(sess: dict[str, Any]) -> None:
     """A rotated refresh token was presented again: assume theft and revoke the whole family."""
-    await C.sessions().update_many(
-        {"family": sess["family"], "revokedAt": None}, {"$set": {"revokedAt": utcnow()}}
-    )
+    await C.sessions().update_many({"family": sess["family"], "revokedAt": None}, {"$set": {"revokedAt": utcnow()}})
 
 
 async def revoke_all_sessions(user_id: ObjectId, session: Session | None = None) -> None:
@@ -359,9 +354,7 @@ async def forgot_password(email_addr: str) -> None:
 async def reset_password(raw: str, password: str, *, ip: str | None) -> None:
     problem = password_problem(password)
     if problem:
-        raise AppError(
-            "VALIDATION_ERROR", problem, 422, {"fields": [{"field": "password", "message": problem}]}
-        )
+        raise AppError("VALIDATION_ERROR", problem, 422, {"fields": [{"field": "password", "message": problem}]})
     tok = await _consume_token("reset_password", raw)
     now = utcnow()
     new_hash = await asyncio.to_thread(hash_password, password)
