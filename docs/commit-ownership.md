@@ -124,6 +124,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `a846e0a` | feat(ui): list stagger on bookings, alerts and admin cards; reduced-motion audit | Hussain | owned | motion set |
 | 2026-11-08 | `13a0cac` | fix(a11y): arrow-key radio groups for time and court, headings in every state, focusable scroll regions, audit contrast | Hussain | owned | a11y fixes |
 | 2026-11-08 | `e686af4` | test(e2e): keyboard-only booking and axe sweep of every route (AC12) | Hussain | owned | e2e AC12 + axe |
+| 2026-11-08 | `8865274` | docs: README with setup, versions, demo accounts and maintenance; changelog; Dependabot; E2E in CI without rate limits | Abdulla | owned | README/CHANGELOG |
 
 ## Totals by owner
 
