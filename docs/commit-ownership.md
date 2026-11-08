@@ -48,6 +48,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `1d14310` | k6 race and read-load scripts with a load-fixture command | Ziyad | owned | load: k6 race + load |
 | 2026-11-08 | `24206fc` | Ledger rebuild and integrity check, encrypted hourly backup workflow | Abdulla | backup | backup for Hussain: backup.yml + ledger rebuild |
 | 2026-11-08 | `8d3aee9` | Backup and restore scripts with a verified restore drill | Hussain | owned | database: backup.sh, restore.sh, drill |
+| 2026-11-08 | `13a65ee` | Trust X-Forwarded-For only from configured proxies | Abdulla | owned | security: client IP behind proxies |
 
 ## Totals by owner
 

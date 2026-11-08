@@ -37,21 +37,21 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 
 ## P1 · Backend core (10–17 Nov)
 
-- [ ] [H] Auth: register (player / manager + club), login, logout, verify email, forgot/reset.
-- [ ] [A·b] Auth hardening: refresh rotation + reuse detection, lockout, `tokenVersion`.
-- [ ] [H] RBAC dependencies. [A·b] Route-policy test (every route has a policy).
-- [ ] [A·b] Email service (SMTP, after-commit, failure logging).
-- [ ] [Z] Services: slot grid, pricing, hot, nearest (pure + unit tests).
-- [ ] [A·b] Availability matrix aggregation + supporting indexes.
-- [ ] [Z] Clubs search + detail + availability endpoints.
-- [ ] [Z] Manager club / courts / schedule / pricing / special days / blocks API (versioned).
-- [ ] [A] Simulated gateway + `/payments/tokens`; payments ledger.
-- [ ] [A] Bookings: T1 create (guard, day counter, charge, idempotency), T2 cancel (late, refunds, waitlist notify), share payments, cash marks, invitations, ICS, share text.
-- [ ] [A] Waitlist endpoints. [H] Notifications endpoints.
-- [ ] [A·b] Audit logging inside transactions.
-- [ ] [A] `seed.py` v2 (D13).
-- [ ] [Z] k6 race + load scripts. [A·b] Pytest booking-race test.
-- [ ] [H] `restore.sh` + restore drill. [A·b] `backup.yml` + encryption; ledger rebuild check.
+- [x] [H] Auth: register (player / manager + club), login, logout, verify email, forgot/reset.
+- [x] [A·b] Auth hardening: refresh rotation + reuse detection, lockout, `tokenVersion`.
+- [x] [H] RBAC dependencies. [A·b] Route-policy test (every route has a policy).
+- [x] [A·b] Email service (SMTP, after-commit, failure logging).
+- [x] [Z] Services: slot grid, pricing, hot, nearest (pure + unit tests).
+- [x] [A·b] Availability matrix aggregation + supporting indexes.
+- [x] [Z] Clubs search + detail + availability endpoints.
+- [x] [Z] Manager club / courts / schedule / pricing / special days / blocks API (versioned).
+- [x] [A] Simulated gateway + `/payments/tokens`; payments ledger.
+- [x] [A] Bookings: T1 create (guard, day counter, charge, idempotency), T2 cancel (late, refunds, waitlist notify), share payments, cash marks, invitations, ICS, share text.
+- [x] [A] Waitlist endpoints. [H] Notifications endpoints.
+- [x] [A·b] Audit logging inside transactions.
+- [x] [A] `seed.py` v2 (D13).
+- [x] [Z] k6 race + load scripts. [A·b] Pytest booking-race test.
+- [x] [H] `restore.sh` + restore drill. [A·b] `backup.yml` + encryption; ledger rebuild check.
 - **412 PR2 evidence:** architecture diagram ([02](02-architecture.md)), endpoint list ([05](05-api.md)), RBAC test run, injection tests, k6 screenshot (1 of 50), transaction rollback demo, restore drill screenshots, security checklist ([09](09-security.md)), and the Δ list from [04](04-data-model.md) + decisions D1–D3/D7/D12 explained.
 
 ## P2 · Tokens and UI kit (11–15 Nov)
