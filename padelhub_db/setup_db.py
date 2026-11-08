@@ -14,9 +14,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
 
-from app.core.config import get_settings  # noqa: E402
-from app.db.client import close_client, get_client  # noqa: E402
-from app.db.schema import apply_schema  # noqa: E402
+from app.core.config import get_settings
+from app.db.client import close_client, get_client
+from app.db.schema import apply_schema
 
 
 async def main(drop: bool) -> None:

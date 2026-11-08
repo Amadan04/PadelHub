@@ -6,29 +6,29 @@ FR/NFR → rules → API → screens → tests. COSC 485 grades this (B2: "trace
 
 | FR | Requirement | Rules | API | Screens | Implemented in | Tested by |
 |---|---|---|---|---|---|---|
-| FR01 | Register as Player or Club Manager | BR-110, BR-91, D9 | `POST /auth/register`, `/auth/verify-email` | 1c, Verify email | | |
-| FR02 | JWT auth, refresh cookie, logout, password reset | BR-111, D12, 09 | `/auth/*` | 1c, Forgot/Reset | | |
-| FR03 | Role restriction, deny by default | 09 RBAC | all (dependencies) | guards, shell | | |
-| FR04 | Search by date, time, governorate, type, keyword | BR-21, D3, D4a | `GET /clubs` | 1d | | |
-| FR05 | Live per-court 90-min availability with prices | BR-01–08, BR-10–13, BR-20, BR-23 | `GET /clubs/{slug}/availability` | 1e | | |
-| FR06 | Book a free slot instantly; pay (card/share/at club) | BR-30–36, BR-41, D1 | `POST /bookings`, `/payments/tokens` | 1f, Payment sheet, 1g | | |
-| FR07 | Reject a second booking for the same slot + alternative | BR-33, BR-22 | 409 `SLOT_TAKEN`, `/availability/alternatives` | Slot just taken sheet | | |
-| FR08 | Booking code + `.ics` | BR-34 | `/bookings/{id}/calendar.ics` | 1g, 1h | | |
-| FR09 | Invite up to 3; accept/decline | BR-31, BR-44, D8 | `/bookings/{id}/invitees`, `/invitations/*`, `/users/search`, `/me/recent-players` | 1f, 1i, Invite claim | | |
-| FR10 | Equal shares; paid (card or at club) | BR-40–43, BR-45, D1a | `/bookings/{id}/payments`, `/players/{i}/cash` | 1f, 1h | | |
-| FR11 | Cancel own / club's / any | BR-50, BR-54 | `/bookings/{id}/cancel`, `/manager/…/cancel`, `/admin/…/cancel` | Cancel sheet, Manager status sheet | | |
-| FR12 | Cancellation deadline, late record, refunds | BR-51–53, D1b | same | Cancel sheet | | |
-| FR13 | Join/leave waitlist | BR-60, BR-63 | `/waitlist` | Waitlist sheet, 1h | | |
-| FR14 | Notify whole waitlist on cancellation | BR-61, BR-62, D2 | (T2) | 1i, toast | | |
-| FR15 | In-app + email notifications; email opt-out | BR-70–72 | `/notifications/*`, `/me/preferences` | 1i, Me | | |
-| FR16 | WhatsApp share | 05 message format | `/bookings/{id}/share` | WhatsApp sheet | | |
+| FR01 | Register as Player or Club Manager | BR-110, BR-91, D9 | `POST /auth/register`, `/auth/verify-email` | 1c, Verify email | API: `services/auth.py`, `api/v1/auth.py` | `test_auth.py` |
+| FR02 | JWT auth, refresh cookie, logout, password reset | BR-111, D12, 09 | `/auth/*` | 1c, Forgot/Reset | API: `services/auth.py`, `core/security.py` | `test_auth.py`, `test_auth_hardening.py` |
+| FR03 | Role restriction, deny by default | 09 RBAC | all (dependencies) | guards, shell | API: `auth/deps.py` (policies on every route) | `test_rbac_policy.py`, `test_manager_settings.py::test_players_and_other_managers_are_refused` |
+| FR04 | Search by date, time, governorate, type, keyword | BR-21, D3, D4a | `GET /clubs` | 1d | API: `services/clubs.py` search | `test_availability.py` |
+| FR05 | Live per-court 90-min availability with prices | BR-01–08, BR-10–13, BR-20, BR-23 | `GET /clubs/{slug}/availability` | 1e | API: `services/availability.py`, `slots.py`, `pricing.py` | `test_slots_pricing.py`, `test_availability.py` |
+| FR06 | Book a free slot instantly; pay (card/share/at club) | BR-30–36, BR-41, D1 | `POST /bookings`, `/payments/tokens` | 1f, Payment sheet, 1g | API: `services/bookings.py` (T1), `payments/gateway.py` | `test_bookings.py`, `test_gateway.py` |
+| FR07 | Reject a second booking for the same slot + alternative | BR-33, BR-22 | 409 `SLOT_TAKEN`, `/availability/alternatives` | Slot just taken sheet | API: unique index `uniq_confirmed_slot`, `clubs.alternatives` | `test_booking_race.py`, k6 `backend/load/race.js` |
+| FR08 | Booking code + `.ics` | BR-34 | `/bookings/{id}/calendar.ics` | 1g, 1h | API: `bookings.ics`, `new_code` | `test_bookings.py` |
+| FR09 | Invite up to 3; accept/decline | BR-31, BR-44, D8 | `/bookings/{id}/invitees`, `/invitations/*`, `/users/search`, `/me/recent-players` | 1f, 1i, Invite claim | API: `services/invitations.py` | `test_booking_flows.py` (invitations) |
+| FR10 | Equal shares; paid (card or at club) | BR-40–43, BR-45, D1a | `/bookings/{id}/payments`, `/players/{i}/cash` | 1f, 1h | API: `services/splits.py`, `booking_money.py` | `test_splits.py`, `test_booking_flows.py` |
+| FR11 | Cancel own / club's / any | BR-50, BR-54 | `/bookings/{id}/cancel`, `/manager/…/cancel`, `/admin/…/cancel` | Cancel sheet, Manager status sheet | API: `services/cancellation.py`, manager blocks/schedule cancel | `test_booking_flows.py`, `test_manager_settings.py` |
+| FR12 | Cancellation deadline, late record, refunds | BR-51–53, D1b | same | Cancel sheet | API: `cancellation.is_late`, `refund_all` | `test_booking_flows.py` |
+| FR13 | Join/leave waitlist | BR-60, BR-63 | `/waitlist` | Waitlist sheet, 1h | API: `services/waitlist.py` | `test_booking_flows.py` (waitlist) |
+| FR14 | Notify whole waitlist on cancellation | BR-61, BR-62, D2 | (T2) | 1i, toast | API: `cancellation.notify_waitlist`, `manager_settings.remove_block` | `test_booking_flows.py`, `test_manager_settings.py` |
+| FR15 | In-app + email notifications; email opt-out | BR-70–72 | `/notifications/*`, `/me/preferences` | 1i, Me | API: `services/notifications.py`, `email.py` | `test_notifications.py` |
+| FR16 | WhatsApp share | 05 message format | `/bookings/{id}/share` | WhatsApp sheet | API: `bookings.share_text` | `test_bookings.py` |
 | FR17 | Review after completed booking, once per player | BR-80–83, D7 | `/bookings/{id}/review`, `/reviews/*` | 1j, 1h, club reviews | | |
-| FR18 | Courts, weekly hours, pricing, deadline | BR-02, BR-03, BR-10, BR-51, BR-92, D4, D5 | `/manager/club*`, `/manager/courts*` | Club settings | | |
-| FR19 | Special schedules, maintenance blocks | BR-04, BR-07, BR-08 | `/manager/club/special-schedules`, `/manager/courts/{id}/blocks` | Club settings | | |
+| FR18 | Courts, weekly hours, pricing, deadline | BR-02, BR-03, BR-10, BR-51, BR-92, D4, D5 | `/manager/club*`, `/manager/courts*` | Club settings | API: `services/manager_settings.py`, `api/v1/manager.py` | `test_manager_settings.py` |
+| FR19 | Special schedules, maintenance blocks | BR-04, BR-07, BR-08 | `/manager/club/special-schedules`, `/manager/courts/{id}/blocks` | Club settings | API: `manager_settings.upsert_special`, `add_block` | `test_manager_settings.py` |
 | FR20 | Daily schedule: check in, completed, no-show, walk-ins | BR-93, BR-94, BR-36, BR-37 | `/manager/today`, `/manager/bookings*` | 1p, sheets | | |
 | FR21 | Reports + CSV | BR-95, BR-96 | `/manager/reports`, `.csv`, `/manager/flags` | 1q, 1p banner | | |
 | FR22 | Approve/reject/suspend clubs; roles; account status | BR-90, BR-100, BR-101 | `/admin/clubs*`, `/admin/users*` | 1s/1t, Reject + Role sheets | | |
-| FR23 | Audit log, admin-only | BR-102 | `/admin/audit` | 1t Audit | | |
+| FR23 | Audit log, admin-only | BR-102 | `/admin/audit` | 1t Audit | API: `services/audit.py` (written inside transactions); admin view P7 | `test_manager_settings.py` (audit rows) |
 | FR24 | Profile, notification prefs, history | BR-112, BR-113 | `/me*` | Me, 1h | | |
 
 ## Non-functional requirements
@@ -36,8 +36,8 @@ FR/NFR → rules → API → screens → tests. COSC 485 grades this (B2: "trace
 | NFR | Target | How it's met | Verified with | Result |
 |---|---|---|---|---|
 | NFR01 | Lighthouse ≥ 90 mobile, LCP ≤ 2.5 s | Poster-first 3D, code splitting, self-hosted fonts, budgets | Lighthouse CI | |
-| NFR02 | p95 ≤ 500 ms @ 50 users | Indexes ([04](04-data-model.md#indexes)), matrix in one query | k6 | |
-| NFR03 | 50 → exactly 1 | Unique partial index + T1 | Pytest + k6 | |
+| NFR02 | p95 ≤ 500 ms @ 50 users | Indexes ([04](04-data-model.md#indexes)), matrix in one query | k6 | k6 `load.js` 8 Nov (local): p95 112 ms, 0 % errors at 50 VUs |
+| NFR03 | 50 → exactly 1 | Unique partial index + T1 | Pytest + k6 | Pytest 50 concurrent → 1×201, 49×409; k6 `race.js` 8 Nov: 1 created, 49 SLOT_TAKEN |
 | NFR04 | 0 high findings | [09](09-security.md) | ZAP, audits, Dependabot | |
 | NFR05 | WCAG 2.1 AA, A11y ≥ 95 | [06](06-frontend.md#accessibility-checklist-nfr05), 3D DOM equivalents | axe, WAVE, keyboard, SR | |
 | NFR06 | ≤ 2 min, SUS ≥ 70 | Flow design | Usability test | |
