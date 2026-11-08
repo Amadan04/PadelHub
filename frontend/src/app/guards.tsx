@@ -1,3 +1,4 @@
+import { useIsPresent } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import type { Role } from '@/api/types'
@@ -18,8 +19,12 @@ function Loading() {
 export function RequireRole({ roles, children }: { roles?: Role[]; children: ReactNode }) {
   const { status, user } = useAuth()
   const location = useLocation()
+  // While a page animates out it still reads the *new* location; redirecting from there again would loop
+  // (/login?next=/login?next=…). Only the page that is present decides.
+  const present = useIsPresent()
   if (status === 'loading') return <Loading />
   if (!user) {
+    if (!present) return null
     const next = encodeURIComponent(location.pathname + location.search)
     return <Navigate to={`/login?next=${next}`} replace state={{ t: 'zoom' }} />
   }
@@ -31,8 +36,10 @@ export function RequireRole({ roles, children }: { roles?: Role[]; children: Rea
 export function GuestOnly({ children }: { children: ReactNode }) {
   const { status, user } = useAuth()
   const location = useLocation()
+  const present = useIsPresent()
   if (status === 'loading') return <Loading />
   if (user) {
+    if (!present) return <>{children}</>
     const next = new URLSearchParams(location.search).get('next')
     const safe = next && next.startsWith('/') && !next.startsWith('//') ? next : homeFor(user.role)
     return <Navigate to={safe} replace />

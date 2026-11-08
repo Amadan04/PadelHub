@@ -73,13 +73,13 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 
 ## P4 · Player booking flow (17–24 Nov)
 
-- [ ] [H] 1a Splash, 1b Onboarding, 1c Auth + forgot/reset/verify screens.
-- [ ] [Z] 1d Find a court (filters in URL, 30-min chips, cards, nearest).
-- [ ] [Z] 1e Club page (picker sync with tiles/chips/grid, polling, sticky bar, reviews list).
-- [ ] [A] Waitlist sheet + join from 1d/1e.
-- [ ] [A] 1f Who's playing (recent players, invites, split, pay mode), Payment sheet, Slot just taken sheet, daily-limit and unverified states.
-- [ ] [A] 1g Confirmation (ticket, ICS). [H] WhatsApp sheet.
-- [ ] [A·b] E2E acceptance 3–6 (booking flows). [H] E2E acceptance 1–2.
+- [x] [H] 1a Splash, 1b Onboarding, 1c Auth + forgot/reset/verify screens.
+- [x] [Z] 1d Find a court (filters in URL, 30-min chips, cards, nearest).
+- [x] [Z] 1e Club page (picker sync with tiles/chips/grid, polling, sticky bar, reviews list).
+- [x] [A] Waitlist sheet + join from 1d/1e.
+- [x] [A] 1f Who's playing (recent players, invites, split, pay mode), Payment sheet, Slot just taken sheet, daily-limit and unverified states.
+- [x] [A] 1g Confirmation (ticket, ICS). [H] WhatsApp sheet.
+- [x] [A·b] E2E acceptance 3–6 (booking flows). [H] E2E acceptance 1–2.
 
 ## P5 · Bookings, alerts, review (24–28 Nov)
 

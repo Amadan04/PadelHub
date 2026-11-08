@@ -47,7 +47,7 @@ function mockApi(user: User | null, unread = 0) {
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
-  return render(
+  render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
       <ToastProvider>
         <AuthProvider>
@@ -56,6 +56,7 @@ function renderAt(path: string) {
       </ToastProvider>
     </QueryClientProvider>,
   )
+  return router
 }
 
 describe('App shell', () => {
@@ -88,9 +89,14 @@ describe('App shell', () => {
 
   it('guests are sent to log in from player pages, with a return path', async () => {
     mockApi(null)
-    renderAt('/bookings')
-    expect(await screen.findByRole('heading', { name: 'Log in' })).toBeInTheDocument()
-  })
+    const router = renderAt('/bookings')
+    expect(
+      await screen.findByRole('heading', { name: 'Ahlan! Welcome back.' }, { timeout: 5000 }),
+    ).toBeInTheDocument()
+    // the exiting page must not redirect again from the new location (/login?next=/login?next=…)
+    await new Promise((r) => setTimeout(r, 800))
+    expect(router.state.location.pathname + router.state.location.search).toBe('/login?next=%2Fbookings')
+  }, 10_000)
 
   it('players are kept out of manager pages', async () => {
     mockApi(player)
@@ -108,7 +114,7 @@ describe('App shell', () => {
   it('splash and auth screens have no chrome', async () => {
     mockApi(null)
     renderAt('/login')
-    await screen.findByRole('heading', { name: 'Log in' })
+    await screen.findByRole('heading', { name: 'Ahlan! Welcome back.' }, { timeout: 5000 })
     expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument()
   })
 

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotionConfig } from 'framer-motion'
 import { useRef } from 'react'
-import { useLocation, useNavigationType, useOutlet } from 'react-router-dom'
+import { useLocation, useMatches, useNavigationType, useOutlet } from 'react-router-dom'
 import { defaultKind, pageMotion, type NavKind } from '@/lib/motion'
 
 const KINDS: NavKind[] = ['fwd', 'back', 'tab', 'zoom', 'rise', 'flip']
@@ -16,10 +16,18 @@ export function PageTransition() {
   const outlet = useOutlet()
   const reduced = useReducedMotionConfig() ?? false
   const prevPath = useRef(location.pathname)
+  const matches = useMatches()
+  // routes that share one screen (splash + onboarding, log in + register) keep their DOM: no remount, no 3D reload
+  const screen = (matches[matches.length - 1]?.handle as { screen?: string } | undefined)?.screen
+  const key = screen ?? location.pathname
+  const prevKey = useRef(key)
+  const sameScreen = prevKey.current === key
+  prevKey.current = key
 
   const stateKind = (location.state as { t?: NavKind } | null)?.t
-  const kind: NavKind =
-    navType === 'POP' && prevPath.current !== location.pathname
+  const kind: NavKind = sameScreen
+    ? 'tab'
+    : navType === 'POP' && prevPath.current !== location.pathname
       ? 'back'
       : stateKind && KINDS.includes(stateKind)
         ? stateKind
@@ -31,7 +39,7 @@ export function PageTransition() {
     <div className="relative flex min-h-0 flex-1 flex-col [perspective:1600px]">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={location.pathname}
+          key={key}
           initial={m.initial}
           animate={m.animate}
           exit={m.exit}

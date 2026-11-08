@@ -68,6 +68,23 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `942976e` | CourtCanvas: lazy WebGL with poster, fallbacks, DPR cap and visibility pause | Abdulla | backup | backup for Hussain: CourtCanvas perf/fallback layer |
 | 2026-11-08 | `5b02723` | Court poster rendered from the hero scene | Hussain | owned | 3D: poster |
 | 2026-11-08 | `f08cad4` | P3 done: decisions, challenges, tick build plan | Abdulla | shared | plan: P3 close-out |
+| 2026-11-08 | `e9856a5` | Merge P3: 3D court | Abdulla | shared | merge: P3 3D court |
+| 2026-11-08 | `85812ff` | Club stats for the splash and the public reviews list | Ziyad | owned | backend: /clubs/stats, /clubs/{slug}/reviews |
+| 2026-11-08 | `3f4fc70` | Splash, onboarding, log in, register, forgot/reset password and verify email | Hussain | owned | frontend: 1a-1c + account link screens |
+| 2026-11-08 | `a559555` | Waitlist sheet and booking types | Abdulla | owned | frontend: waitlist sheet |
+| 2026-11-08 | `f8db386` | Chips at the design height | Hussain | owned | frontend: chip size fidelity |
+| 2026-11-08 | `97fb092` | Find a court: URL filters, 30-minute time chips, club cards, nearest times | Ziyad | owned | frontend: 1d Find a court |
+| 2026-11-08 | `d69aa9e` | Club page: one selection shared by the 3D picker, slot tiles, court chips and the availability grid; 15 s polling; sticky bar; reviews | Ziyad | owned | frontend: 1e Club page |
+| 2026-11-08 | `49a0d75` | Session fixes: guards stop redirecting from exiting pages; single-flight start-up refresh; trust loopback dev origins | Hussain | owned | frontend: guards, session refresh; backend dev origins |
+| 2026-11-08 | `ed7f01a` | frontend: 1f Who's playing with invites, exact split, pay modes, payment and slot-taken sheets | Abdulla | owned | frontend: 1f Who's playing + Payment / Slot just taken sheets |
+| 2026-11-08 | `13c3ea2` | frontend: WhatsApp share sheet | Hussain | owned | frontend: WhatsApp sheet |
+| 2026-11-08 | `b1349f2` | frontend: 1g Booking confirmed with celebration, ticket, calendar download and share | Abdulla | owned | frontend: 1g Confirmation |
+| 2026-11-08 | `40c111e` | CourtCanvas keeps the caller's position class; poster fetchpriority reaches the DOM | Abdulla | backup | backup for Hussain: CourtCanvas sizing and poster priority |
+| 2026-11-08 | `e19ef7c` | E2E: reseeding global setup, helpers, acceptance 3-6 with axe on club and checkout | Abdulla | backup | E2E acceptance 3-6 + harness |
+| 2026-11-08 | `dcf3f5a` | E2E acceptance 1-2: splash poster and one tap to play, filters in the URL | Hussain | owned | E2E acceptance 1-2 |
+| 2026-11-08 | `2e2d634` | Club page review fixes: grid keeps one tab stop when it shrinks; reviews sheet pages with the cursor | Ziyad | owned | frontend: 1e self-review fixes |
+| 2026-11-08 | `bc3f99c` | Checkout: the idempotency key follows the request body, so a changed retry never reuses it | Abdulla | owned | frontend: 1f self-review fix |
+| 2026-11-08 | `e35e872` | Bundle check measures what index.html loads, not every lazy chunk | Abdulla | owned | CI: bundle budget check |
 
 ## Totals by owner
 

@@ -33,7 +33,13 @@ class Settings(BaseSettings):
     trusted_proxy_hops: int = 0  # proxies in front of the API that append to X-Forwarded-For
 
     demo_mode: bool = True
-    cors_origins: list[str] = ["http://localhost:5173", "http://localhost:4173"]
+    # dev servers; the same app opened as 127.0.0.1 is a different origin for the CSRF check
+    cors_origins: list[str] = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:4173",
+        "http://127.0.0.1:4173",
+    ]
     jobs_enabled: bool = True
     jobs_interval_seconds: int = 300
 

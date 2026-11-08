@@ -28,15 +28,25 @@ export function AuthProvider({
     setStatus(r ? 'authed' : 'guest')
   }, [])
 
-  const refresh = useCallback(async (): Promise<string | null> => {
-    try {
-      const r = await api<AuthResponse>('/auth/refresh', { method: 'POST', noRefresh: true })
-      apply(r)
-      return r.accessToken
-    } catch {
-      apply(null)
-      return null
-    }
+  // Single flight: refresh tokens rotate, so a second refresh sent with the same cookie (StrictMode's double
+  // effect, the start-up refresh racing a 401 retry) would be refused and log the user out.
+  const inflight = useRef<Promise<string | null> | null>(null)
+  const refresh = useCallback((): Promise<string | null> => {
+    inflight.current ??= api<AuthResponse>('/auth/refresh', { method: 'POST', noRefresh: true })
+      .then(
+        (r) => {
+          apply(r)
+          return r.accessToken
+        },
+        () => {
+          apply(null)
+          return null
+        },
+      )
+      .finally(() => {
+        inflight.current = null
+      })
+    return inflight.current
   }, [apply])
 
   useEffect(() => {

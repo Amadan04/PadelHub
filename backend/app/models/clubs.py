@@ -118,3 +118,24 @@ class AltSlot(Out):
 class AlternativesOut(Out):
     sameClub: list[AltSlot]
     otherClubs: list[AltSlot]
+
+
+class StatsOut(Out):
+    clubsLive: int
+    courtsFreeTonight: int
+
+
+class ReviewItem(Out):
+    id: str
+    rating: int
+    comment: str
+    authorName: str
+    createdAt: str
+    mine: bool
+
+
+class ReviewPage(Out):
+    avg: float | None
+    count: int
+    items: list[ReviewItem]
+    nextCursor: str | None
