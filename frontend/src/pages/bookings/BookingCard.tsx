@@ -33,6 +33,13 @@ function statusChip(b: Booking) {
 }
 
 function PlayerState({ p, b }: { p: BookingPlayer; b: Booking }) {
+  // a cancelled booking owes nothing: show the refund, if any (BR-52)
+  if (b.status === 'cancelled')
+    return p.refundedFils ? (
+      <Chip tone="status-court" small>
+        Refunded {formatBhd(p.refundedFils)}
+      </Chip>
+    ) : null
   if (p.inviteStatus === 'declined' || p.inviteStatus === 'expired')
     return (
       <Chip tone="status-neutral" small>

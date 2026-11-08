@@ -86,6 +86,7 @@ class PlayerOut(Out):
     paidMethod: str | None
     coveredByBooker: bool
     isMe: bool
+    refundedFils: int = 0
     phone: str | None = None
 
 
