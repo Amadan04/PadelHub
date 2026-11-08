@@ -40,6 +40,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `dc838d8` | feat(UC3): booking transaction with double-booking guard, daily limit, card charge, idempotency, ICS and share link | Abdulla | owned | UC3 booking transaction (T1) |
 | 2026-11-08 | `f1f91cd` | test(UC3): 50 concurrent booking requests for one slot, exactly one succeeds | Abdulla | backup | Backup for Ziyad: booking-race Pytest (NFR03) |
 | 2026-11-08 | `fe3cc20` | style(backend): reformat to a 120-character line length | Abdulla | shared | Backend formatting |
+| 2026-11-08 | `7130b89` | feat(UC4): invitations, share payments, paid-at-club marks, email invites and invite search | Abdulla | owned | UC4 invitations + split payments |
 
 ## Totals by owner
 
