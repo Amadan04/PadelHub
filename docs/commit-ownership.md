@@ -101,6 +101,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `3c9cc01` | Email templates per event: spec subjects, one button to the right screen | Hussain | owned | backend: email templates for all events |
 | 2026-11-08 | `2906a0e` | test(e2e): cancellation refunds and waitlist race (AC7, AC8) | Abdulla | backup | e2e cancel/waitlist |
 | 2026-11-08 | `a7cf09d` | test(e2e): reviews AC9 and robust splash poster timing | Hussain | owned | e2e reviews/splash |
+| 2026-11-08 | `9b855b9` | Merge P5: bookings, alerts, reviews, account | Abdulla | owned | merge P5 |
 
 ## Totals by owner
 
