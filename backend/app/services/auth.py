@@ -243,16 +243,37 @@ async def find_by_identifier(identifier: str) -> dict[str, Any] | None:
     return await C.users().find_one({field: ident, "status": {"$ne": "deleted"}})
 
 
+MAX_FAILED_LOGINS = 5
+LOCKOUT = timedelta(minutes=15)
+
+
 async def on_login_failure(user: dict[str, Any]) -> None:
-    """Hook for failed attempts (lockout is added in app.services.auth_hardening)."""
+    """D12: 5 failures in a row lock the account for 15 minutes (atomic counter, safe in parallel)."""
+    updated = await C.users().find_one_and_update(
+        {"_id": user["_id"]}, {"$inc": {"failedLogins": 1}}, return_document=True
+    )
+    if updated and updated["failedLogins"] >= MAX_FAILED_LOGINS:
+        until = utcnow() + LOCKOUT
+        await C.users().update_one({"_id": user["_id"]}, {"$set": {"lockUntil": until, "failedLogins": 0}})
+        raise AppError(
+            "ACCOUNT_LOCKED",
+            "Too many attempts. Try again in 15 minutes.",
+            423,
+            {"until": until.isoformat()},
+        )
 
 
 async def check_login_allowed(user: dict[str, Any]) -> None:
-    """Hook before checking the password (lockout is added in app.services.auth_hardening)."""
+    lock = user.get("lockUntil")
+    if lock and lock > utcnow():
+        raise AppError(
+            "ACCOUNT_LOCKED", "Too many attempts. Try again later.", 423, {"until": lock.isoformat()}
+        )
 
 
 async def on_login_success(user: dict[str, Any]) -> None:
-    """Hook after a successful login."""
+    if user.get("failedLogins") or user.get("lockUntil"):
+        await C.users().update_one({"_id": user["_id"]}, {"$set": {"failedLogins": 0, "lockUntil": None}})
 
 
 async def login(identifier: str, password: str, *, user_agent: str | None, ip: str | None) -> Issued:
@@ -297,7 +318,16 @@ async def refresh(raw: str | None, *, user_agent: str | None, ip: str | None) ->
 
 
 async def on_refresh_reuse(sess: dict[str, Any]) -> None:
-    """Hook when a rotated refresh token is presented again (family revocation added in hardening)."""
+    """A rotated refresh token was presented again: assume theft and revoke the whole family."""
+    await C.sessions().update_many(
+        {"family": sess["family"], "revokedAt": None}, {"$set": {"revokedAt": utcnow()}}
+    )
+
+
+async def revoke_all_sessions(user_id: ObjectId, session: Session | None = None) -> None:
+    await C.sessions().update_many(
+        {"userId": user_id, "revokedAt": None}, {"$set": {"revokedAt": utcnow()}}, session=session
+    )
 
 
 async def logout(raw: str | None) -> None:
