@@ -16,6 +16,8 @@ Everything needed to start building is decided ([00](00-decisions.md)). These it
 | Q8 | **Arabic.** Any need for an Arabic UI before the demo? | — | No (out of scope); RTL-safe CSS only |
 | Q9 | **Hosting accounts.** Vercel, Render and Atlas projects + secrets are needed for CI on GitHub and the public preview URL. Config is ready (`frontend/vercel.json`, `render.yaml`, `.github/workflows/ci.yml`, `.env.example`). Also needs a push to GitHub | Before the 412 PR2 demo | Everything runs locally until then |
 | Q10 | **Manager rules made during P6** (P-13 to P-17 in 00-decisions): no-show flags count every accepted player; Undo is allowed until auto-complete; CSV name per week vs range; occupancy counts no-shows as booked; a club cancel needs a reason. Does Ziyad agree? | Before the 485 demo | Keep as built |
+| Q11 | **Usability sessions (NFR06).** The protocol, SUS form and results sheet are in `docs/evidence/usability/`. Running 3+ sessions with outside participants needs people and time. Who runs them, and when? | Before the 485 final report | Hussain runs 3 sessions in the P8 week; the P8 usability item stays open until `results.md` is filled in |
+| Q12 | **Lighthouse mobile performance.** `/play` and `/login` score 87 and the 3D pages (`/`, club) about 50 under Lighthouse's simulated slow phone, because of WebGL on a software GPU and a client-rendered LCP (see `docs/evidence/lighthouse.md`). Accept the documented gap, or trade 3D for the poster on mobile Lighthouse runs (or add prerendering)? | Before the 485 final report | Accept and document. The 3D is a core part of the design |
 
 ## Risks
 
