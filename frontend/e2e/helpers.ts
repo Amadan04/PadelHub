@@ -86,6 +86,58 @@ export function bookUrl(slug: string, c: FreeCell): string {
   return `/clubs/${slug}/book?date=${c.date}&slot=${encodeURIComponent(c.slotStart)}&court=${c.courtNumber}`
 }
 
+/** A bearer token through the API (rate limits are off for E2E). */
+export async function apiLogin(request: APIRequestContext, email: string): Promise<string> {
+  const r = await request.post('/api/v1/auth/login', { data: { identifier: email, password: PASSWORD } })
+  expect(r.ok(), await r.text()).toBeTruthy()
+  return ((await r.json()) as { accessToken: string }).accessToken
+}
+
+export function bearer(token: string) {
+  return { Authorization: `Bearer ${token}` }
+}
+
+/** Book through the API (setup for flows that start after a booking exists). */
+export async function apiBook(
+  request: APIRequestContext,
+  token: string,
+  cell: FreeCell,
+  payMode: 'at_club' | 'full_card' = 'at_club',
+): Promise<{ id: string; code: string; priceFils: number }> {
+  let cardToken: string | undefined
+  if (payMode === 'full_card') {
+    const t = await request.post('/api/v1/payments/tokens', {
+      headers: bearer(token),
+      data: { number: '4242424242424242', expMonth: 12, expYear: 2030, cvc: '123', name: 'E2E Player' },
+    })
+    cardToken = ((await t.json()) as { token: string }).token
+  }
+  const r = await request.post('/api/v1/bookings', {
+    headers: {
+      ...bearer(token),
+      'Idempotency-Key': `e2e-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    },
+    data: {
+      courtId: cell.courtId,
+      slotStart: cell.slotStart,
+      payMode,
+      invitees: [],
+      ...(cardToken ? { cardToken } : {}),
+    },
+  })
+  expect(r.status(), await r.text()).toBe(201)
+  return (await r.json()) as { id: string; code: string; priceFils: number }
+}
+
+export async function ledger(request: APIRequestContext, token: string, bookingId: string) {
+  const r = await request.get(`/api/v1/bookings/${bookingId}/payments`, { headers: bearer(token) })
+  return (await r.json()) as Array<{ type: string; amount: string }>
+}
+
+export function projectIndex(info: TestInfo): number {
+  return Math.max(0, Object.keys(DAY_OFFSET).indexOf(info.project.name))
+}
+
 /** "22:00" in Bahrain for a UTC ISO time */
 export function hhmm(iso: string): string {
   return new Date(Date.parse(iso) + 3 * 3600_000).toISOString().slice(11, 16)
