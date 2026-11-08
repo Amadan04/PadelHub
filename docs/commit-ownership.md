@@ -32,6 +32,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `f248ff5` | feat(security): login lockout, refresh-token reuse detection, token versioning and auth rate limits | Abdulla | backup | Backup for Hussain: auth hardening (UC1) |
 | 2026-11-08 | `7c416ed` | test(security): route policy test enforcing deny-by-default RBAC | Abdulla | backup | Backup for Hussain: RBAC route-policy test |
 | 2026-11-08 | `e462c84` | fix(security): enumerate routes per router so the policy test sees every endpoint | Abdulla | backup | Backup for Hussain: RBAC route-policy test |
+| 2026-11-08 | `c0a4240` | feat(UC2): batched availability matrix aggregation (courts x slots per business day) | Abdulla | backup | Backup for Ziyad: availability matrix aggregation (UC2) |
 
 ## Totals by owner
 
