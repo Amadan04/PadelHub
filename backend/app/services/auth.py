@@ -71,7 +71,7 @@ def default_club_setup() -> dict[str, Any]:
     }
 
 
-def _duplicate(exc: DuplicateKeyError) -> AppError:
+def duplicate_error(exc: DuplicateKeyError) -> AppError:
     text = str(exc)
     for index, field in DUPLICATE_FIELDS.items():
         if index in text:
@@ -227,7 +227,7 @@ async def register(data: RegisterIn, *, user_agent: str | None, ip: str | None) 
     try:
         await run_txn(work)
     except DuplicateKeyError as exc:
-        raise _duplicate(exc) from exc
+        raise duplicate_error(exc) from exc
     await send_verification(user)
     if data.inviteToken and data.role == "player":
         from app.services import invitations
