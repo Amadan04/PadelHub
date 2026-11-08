@@ -128,6 +128,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `5763b57` | perf(3d): phones start on the light tier; Lighthouse mobile evidence | Hussain | owned | Lighthouse |
 | 2026-11-08 | `a5b2565` | docs: coverage evidence (backend 89 %, frontend 70 %) | Ziyad | owned | coverage evidence |
 | 2026-11-08 | `162f49d` | docs(load): k6 race re-check on the release code | Ziyad | owned | k6 race recheck |
+| 2026-11-08 | `9c57e21` | fix(security): refuse backslash and control characters in post-login return paths | Abdulla | owned | safeNext fix |
 
 ## Totals by owner
 
