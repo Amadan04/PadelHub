@@ -8,6 +8,7 @@ import { Sheet } from '@/components/ui/Sheet'
 import { useToast } from '@/components/ui/toast-context'
 import { CourtCanvas } from '@/components/three/CourtCanvas'
 import type { CourtState } from '@/components/three/courtSpec'
+import { ReportReviewSheet } from '@/features/clubs/ReportReviewSheet'
 import { WaitlistSheet, type WaitlistTarget } from '@/features/booking/WaitlistSheet'
 import { useAvailability, useClub, useClubReviews, type Availability } from '@/features/clubs/api'
 import { cn } from '@/lib/cn'
@@ -42,13 +43,35 @@ function VerifySheet({ open, onClose }: { open: boolean; onClose: () => void }) 
 function Reviews({ slug, count }: { slug: string; count: number }) {
   const reviews = useClubReviews(slug)
   const [all, setAll] = useState(false)
+  const [report, setReport] = useState<string | null>(null)
+  const { user } = useAuth()
+  const navigate = useNavigate()
   const items = reviews.data?.pages.flatMap((p) => p.items) ?? []
   if (!items.length) return null
+  const onReport = (id: string) => {
+    if (!user) navigate(`/login?next=${encodeURIComponent(`/clubs/${slug}`)}`, { state: { t: 'zoom' } })
+    else {
+      setAll(false)
+      setReport(id)
+    }
+  }
   const card = (rv: (typeof items)[number]) => (
     <article key={rv.id} className="flex flex-col gap-1.5 rounded-card border border-border bg-surface p-4">
       <Stars value={rv.rating} className="text-[13px] font-bold" />
       {rv.comment && <p className="m-0 text-sm leading-[1.45] font-medium">{rv.comment}</p>}
-      <div className="text-xs font-medium text-muted">{rv.authorName} · played here</div>
+      <div className="flex items-center justify-between gap-2 text-xs font-medium text-muted">
+        <span>{rv.authorName} · played here</span>
+        {!rv.mine && (
+          <button
+            type="button"
+            onClick={() => onReport(rv.id)}
+            className="-my-3 min-h-11 px-1 font-semibold text-muted underline-offset-2 hover:underline"
+            aria-label={`Report ${rv.authorName}'s review`}
+          >
+            Report
+          </button>
+        )}
+      </div>
     </article>
   )
   return (
@@ -70,6 +93,7 @@ function Reviews({ slug, count }: { slug: string; count: number }) {
       <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-3">
         {items.slice(0, 3).map(card)}
       </div>
+      <ReportReviewSheet reviewId={report} onClose={() => setReport(null)} />
       <Sheet open={all} onOpenChange={setAll} title={`${count} reviews`}>
         <div className="flex flex-col gap-3">
           {items.map(card)}

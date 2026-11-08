@@ -83,13 +83,13 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 
 ## P5 · Bookings, alerts, review (24–28 Nov)
 
-- [ ] [A] 1h My bookings (paid/owes, cash marks, pay remaining / my share, cancel sheet, leave, invite more, waitlists, past).
-- [ ] [H] 1i Alerts (accept with pay sheet, decline, book freed slot, rate, pay reminder), unread polling + toasts, mark read.
-- [ ] [H] 1j Review (create / edit / delete / report). [A] `/b/:code`, `/invite/:token`.
-- [ ] [H] Me (profile, password, email pref, reduce motion). [A·b] Delete account + privacy pages.
-- [ ] [A] Jobs loop: auto-complete, payment reminders, waitlist close. [H] Review prompts.
-- [ ] [H] Email templates for all events.
-- [ ] [A·b] E2E acceptance 7–8. [H] E2E acceptance 9.
+- [x] [A] 1h My bookings (paid/owes, cash marks, pay remaining / my share, cancel sheet, leave, invite more, waitlists, past).
+- [x] [H] 1i Alerts (accept with pay sheet, decline, book freed slot, rate, pay reminder), unread polling + toasts, mark read.
+- [x] [H] 1j Review (create / edit / delete / report). [A] `/b/:code`, `/invite/:token`.
+- [x] [H] Me (profile, password, email pref, reduce motion). [A·b] Delete account + privacy pages.
+- [x] [A] Jobs loop: auto-complete, payment reminders, waitlist close. [H] Review prompts.
+- [x] [H] Email templates for all events.
+- [x] [A·b] E2E acceptance 7–8. [H] E2E acceptance 9.
 
 ## P6 · Manager (28 Nov–2 Dec)
 

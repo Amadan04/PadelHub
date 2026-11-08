@@ -1,8 +1,8 @@
-import { useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import { api } from '@/api/client'
 import { qk } from '@/api/keys'
 import { toTokenRequest, type CardValue } from '@/lib/card'
-import type { Booking, PayMode } from './types'
+import type { Booking, BookingPage, PayMode } from './types'
 
 /** GET /users/search, GET /me/recent-players: never emails or phones (D8, D15). */
 export interface Person {
@@ -106,4 +106,59 @@ export async function downloadIcs(b: Pick<Booking, 'id' | 'code'>): Promise<stri
   a.remove()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
   return name
+}
+
+/** 1h: upcoming (soonest first) or past (latest first), cursor-paged. */
+export function useBookings(scope: 'upcoming' | 'past') {
+  return useInfiniteQuery({
+    queryKey: qk.bookings(scope),
+    queryFn: ({ signal, pageParam }) =>
+      api<BookingPage>('/bookings', { signal, query: { scope, cursor: pageParam } }),
+    initialPageParam: null as string | null,
+    getNextPageParam: (last) => last.nextCursor,
+  })
+}
+
+export interface WaitlistEntry {
+  id: string
+  clubId: string
+  clubSlug: string
+  clubName: string
+  courtId: string | null
+  courtNumber: number | null
+  slotStart: string
+  businessDate: string
+  whenLabel: string
+  timeLabel: string
+  notified: boolean
+}
+
+export function useMyWaitlist(enabled = true) {
+  return useQuery({
+    queryKey: qk.waitlist,
+    queryFn: ({ signal }) => api<WaitlistEntry[]>('/waitlist', { signal }),
+    enabled,
+  })
+}
+
+export interface CancelResult extends Booking {
+  late: boolean
+  refundedFils: number
+  waitlistNotified: number
+}
+
+export const bookingActions = {
+  cancel: (id: string) => api<CancelResult>(`/bookings/${id}/cancel`, { method: 'POST', body: {} }),
+  cash: (id: string, index: number, paid: boolean) =>
+    api<Booking>(`/bookings/${id}/players/${index}/cash`, { method: 'POST', body: { paid } }),
+  pay: (id: string, playerIndex: number | 'all', cardToken: string, key: string) =>
+    api<Booking>(`/bookings/${id}/payments`, {
+      method: 'POST',
+      body: { playerIndex, cardToken },
+      headers: { 'Idempotency-Key': key },
+    }),
+  leave: (id: string) => api<void>(`/bookings/${id}/leave`, { method: 'POST' }),
+  invite: (id: string, who: { userId: string } | { email: string }) =>
+    api<Booking>(`/bookings/${id}/invitees`, { method: 'POST', body: who }),
+  leaveWaitlist: (entryId: string) => api<void>(`/waitlist/${entryId}`, { method: 'DELETE' }),
 }

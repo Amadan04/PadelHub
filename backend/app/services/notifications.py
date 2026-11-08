@@ -4,11 +4,13 @@
 `deliver()` runs after commit: it emails users who allow it, and never fails the request.
 """
 
+from datetime import datetime
 from typing import Any
+from urllib.parse import quote
 
 from bson import ObjectId
 
-from app.core.time import utcnow
+from app.core.time import iso_z, utcnow
 from app.db import collections as C
 from app.db.transactions import Session
 from app.services import email, templates
@@ -31,6 +33,24 @@ TYPES = {
     "review_removed",
 }
 ACTIONABLE = {"invite_received"}
+
+
+def freed_link(
+    club: dict[str, Any], court: dict[str, Any], start: datetime, business_date: str
+) -> tuple[str, dict[str, Any]]:
+    """`slot_freed` deep link straight into checkout (1f: court *number*, slot as UTC "Z"), plus its data."""
+    slot = iso_z(start)
+    path = f"/clubs/{club['slug']}/book?date={business_date}&slot={quote(slot)}&court={court['number']}"
+    data = {
+        "clubId": club["_id"],
+        "clubSlug": club["slug"],
+        "clubName": club["name"],
+        "courtId": court["_id"],
+        "courtNumber": court["number"],
+        "slotStart": slot,
+        "businessDate": business_date,
+    }
+    return path, data
 
 
 async def create(
@@ -70,14 +90,14 @@ async def deliver(ids: list[ObjectId]) -> None:
         if not user or user.get("status") != "active" or not (user.get("prefs") or {}).get("emailNotifications", True):
             await C.notifications().update_one({"_id": n["_id"]}, {"$set": {"emailStatus": "skipped"}})
             continue
-        subject, text, html = templates.notification(n["title"], n["body"], (n.get("data") or {}).get("path"))
+        subject, text, html = templates.event(n["type"], n["title"], n["body"], n.get("data") or {})
         ok = await email.send_email(user["email"], subject, text, html)
         await C.notifications().update_one({"_id": n["_id"]}, {"$set": {"emailStatus": "sent" if ok else "failed"}})
 
 
 async def email_address(address: str, title: str, body: str, path: str | None) -> bool:
     """Email someone without an account (e.g. an invite by email)."""
-    subject, text, html = templates.notification(title, body, path)
+    subject, text, html = templates.event("invite_email", title, body, {"path": path})
     return await email.send_email(address, subject, text, html)
 
 

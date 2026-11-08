@@ -50,6 +50,7 @@ export interface Booking {
   createdAt: string
   reviewable: boolean
   reviewed: boolean
+  myRating: number | null
 }
 
 export interface BookingPage {

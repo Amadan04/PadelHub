@@ -85,6 +85,22 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `2e2d634` | Club page review fixes: grid keeps one tab stop when it shrinks; reviews sheet pages with the cursor | Ziyad | owned | frontend: 1e self-review fixes |
 | 2026-11-08 | `bc3f99c` | Checkout: the idempotency key follows the request body, so a changed retry never reuses it | Abdulla | owned | frontend: 1f self-review fix |
 | 2026-11-08 | `e35e872` | Bundle check measures what index.html loads, not every lazy chunk | Abdulla | owned | CI: bundle budget check |
+| 2026-11-08 | `73291ba` | Merge P4: player booking flow (find, club page, checkout, confirmation, E2E 1-6) | Abdulla | owned | merge P4 |
+| 2026-11-08 | `3e7e3a4` | Jobs loop: auto-complete, payment reminders, invite expiry, waitlist close; lifespan task plus lazy runs | Abdulla | owned | backend: jobs loop |
+| 2026-11-08 | `d6a3d1d` | Review prompts: each player on a completed booking is asked once, within 30 days | Hussain | owned | backend: review prompts job |
+| 2026-11-08 | `72e4611` | Reviews API: eligibility, once per player, rating updated in the same transaction, edit, delete, report | Hussain | owned | backend: reviews (UC8) |
+| 2026-11-08 | `0e2f8da` | Me API: edit profile, change password (other devices signed out, fresh session here), preferences | Hussain | owned | backend: /me profile, password, preferences |
+| 2026-11-08 | `913a944` | Delete account (BR-112): blocked by upcoming bookings as booker, otherwise anonymised in one transaction | Abdulla | backup | backend: delete account (BR-112) |
+| 2026-11-08 | `a5f31ae` | frontend: 1h My bookings with cash marks, pay remaining or my share, invite, leave, cancel sheet, waitlists, past ratings | Abdulla | owned | frontend: 1h My bookings + cancel sheet |
+| 2026-11-08 | `9fe6d24` | fix(notifications): freed-slot alerts link straight into checkout with the court number | Abdulla | owned | backend: slot_freed deep link |
+| 2026-11-08 | `83e06a7` | frontend: 1i Alerts with invite accept/decline, freed slots, prompts, mark read, and polling toasts | Hussain | owned | frontend: 1i Alerts + unread toasts |
+| 2026-11-08 | `2229753` | frontend: 1j Review (post, edit, delete) and Report on club reviews; star words match the design | Hussain | owned | frontend: 1j Review + report |
+| 2026-11-08 | `a7c5984` | frontend: Me screen with profile, password, email and motion switches, log out | Hussain | owned | frontend: Me screen |
+| 2026-11-08 | `122b8bc` | frontend: delete account sheet (BR-112), privacy notice and terms pages | Abdulla | backup | frontend: delete account + privacy/terms |
+| 2026-11-08 | `8fd3341` | frontend: /b/:code shared booking and /invite/:token claim; invite email prefilled via navigation state | Abdulla | owned | frontend: shared booking + invite claim |
+| 2026-11-08 | `3c9cc01` | Email templates per event: spec subjects, one button to the right screen | Hussain | owned | backend: email templates for all events |
+| 2026-11-08 | `2906a0e` | test(e2e): cancellation refunds and waitlist race (AC7, AC8) | Abdulla | backup | e2e cancel/waitlist |
+| 2026-11-08 | `a7cf09d` | test(e2e): reviews AC9 and robust splash poster timing | Hussain | owned | e2e reviews/splash |
 
 ## Totals by owner
 

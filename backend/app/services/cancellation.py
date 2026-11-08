@@ -74,6 +74,7 @@ async def notify_waitlist(s: Session, b: dict[str, Any], club: dict[str, Any], c
         "$or": [{"courtId": b["courtId"]}, {"courtId": None}],
     }
     ids: list[ObjectId] = []
+    freed = notifications.freed_link(club, court, b["slotStart"], b["businessDate"])
     async for w in C.waitlist().find(query, session=s):
         if w["userId"] in on_booking:
             continue
@@ -85,15 +86,8 @@ async def notify_waitlist(s: Session, b: dict[str, Any], club: dict[str, Any], c
                 "A court just freed up!",
                 f"{club['name']} · Court {court['number']} · {when_text(b)}. Everyone on the waitlist got this. "
                 "First to book gets it.",
-                path=f"/clubs/{club['slug']}/book?date={b['businessDate']}&slot={b['slotStart'].isoformat()}"
-                f"&court={court['_id']}",
-                data={
-                    "clubId": b["clubId"],
-                    "clubSlug": club["slug"],
-                    "courtId": b["courtId"],
-                    "slotStart": b["slotStart"].isoformat(),
-                    "businessDate": b["businessDate"],
-                },
+                path=freed[0],
+                data=freed[1],
             )
         )
     await C.waitlist().update_many(query, {"$set": {"notifiedAt": utcnow()}}, session=s)
