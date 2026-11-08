@@ -19,6 +19,8 @@ describe('Button', () => {
     )
     expect(screen.getByRole('button', { name: 'Book' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Book' })).toHaveAttribute('aria-busy', 'true')
+    // the label stays in the accessibility tree while loading (axe: button-name)
+    expect(screen.getByText('Book')).not.toHaveClass('invisible')
   })
 })
 

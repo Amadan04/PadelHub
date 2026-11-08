@@ -61,7 +61,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     >
       {loading ? (
         <span className="relative inline-flex items-center">
-          <span className="invisible">{children}</span>
+          <span className="opacity-0">{children}</span>
           <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
             <span className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent motion-reduce:animate-none" />
           </span>
