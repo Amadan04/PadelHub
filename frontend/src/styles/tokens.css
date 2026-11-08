@@ -1,0 +1,63 @@
+/* Design tokens (spec/06-frontend.md, design_handoff_padelhub/README.md). Colours only via these tokens. */
+@theme {
+  --color-*: initial;
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-ink: #0d1b2e;
+  --color-muted: #5b6778;
+  --color-border: #dfe5ec;
+  --color-fill: #ebeff4;
+  --color-stripe: #e6ebf1;
+  --color-border-strong: #86919f; /* form-field borders only (WCAG 1.4.11) */
+  --color-lime: #d7f23c;
+  --color-lime-tint: #f4fad6;
+  --color-court: #1f5fb8;
+  --color-court-tint: #e4eefa;
+  --color-court-deep: #1b437d;
+  --color-neutral-tint: #eceff3;
+  --color-danger: #c8322b;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-scrim: rgb(13 27 46 / 0.5);
+
+  --font-*: initial;
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-body: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-*: initial;
+  --radius-cell: 3px;
+  --radius-control: 4px;
+  --radius-card: 6px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-card: 0 12px 32px -12px rgb(13 27 46 / 0.08);
+  --shadow-sheet: 0 30px 60px -20px rgb(0 0 0 / 0.4);
+  --shadow-toast: 0 20px 40px -16px rgb(0 0 0 / 0.45);
+  --shadow-segment: 0 1px 3px rgb(13 27 46 / 0.12);
+
+  --breakpoint-*: initial;
+  --breakpoint-desk: 900px;
+
+  --container-play: 1160px;
+  --container-booking: 1080px;
+  --container-bookings: 960px;
+  --container-alerts: 760px;
+  --container-me: 620px;
+  --container-review: 560px;
+  --container-sheet: 500px;
+  --container-auth: 440px;
+}
+
+:root {
+  --fs-hero: clamp(44px, 6.6cqw, 92px);
+  --lh-hero: 0.94;
+  --fs-confirm: clamp(36px, 4.4cqw, 60px);
+  --lh-confirm: 0.95;
+  --fs-h1: clamp(32px, 3.6cqw, 48px);
+  --lh-h1: 1;
+  --fs-club-h1: clamp(30px, 3.4cqw, 44px);
+  --page-pad: 16px clamp(16px, 3cqw, 40px) 40px;
+}
