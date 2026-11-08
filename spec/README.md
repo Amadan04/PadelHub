@@ -22,7 +22,7 @@ Status: **ready to build** (8 Nov 2026). Open items that don't block the start a
 | 11 | [Build plan](11-build-plan.md) | Phases P0–P8 with dates against course deadlines, checklists |
 | 12 | [Traceability](12-traceability.md) | FR/NFR → rules → API → screens → tests |
 | 13 | [Open questions & risks](13-open-questions.md) | Non-blocking questions, risks, mitigations |
-| 14 | [Team workflow](14-team-workflow.md) | Ownership per area, commit rules, owner trailers + ownership log, Abdulla's backup work |
+| 14 | [Team workflow](14-team-workflow.md) | Ownership per area, commit rules, ownership log, Abdulla's backup work |
 
 ## Precedence
 
