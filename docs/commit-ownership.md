@@ -103,6 +103,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `a7cf09d` | test(e2e): reviews AC9 and robust splash poster timing | Hussain | owned | e2e reviews/splash |
 | 2026-11-08 | `9b855b9` | Merge P5: bookings, alerts, reviews, account | Abdulla | owned | merge P5 |
 | 2026-11-08 | `71d4885` | feat(manager): today grid, check-in and status changes, walk-ins, no-show flags, club cancel | Ziyad | owned | manager today API |
+| 2026-11-08 | `3229eb0` | feat(manager): weekly reports with deltas, peak hours, occupancy by court and CSV export | Abdulla | backup | manager reports API |
 
 ## Totals by owner
 
