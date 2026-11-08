@@ -50,6 +50,17 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `8d3aee9` | Backup and restore scripts with a verified restore drill | Hussain | owned | database: backup.sh, restore.sh, drill |
 | 2026-11-08 | `13a65ee` | Trust X-Forwarded-For only from configured proxies | Abdulla | owned | security: client IP behind proxies |
 | 2026-11-08 | `0b45411` | P1 done: tick build plan, fill traceability | Abdulla | shared | plan: P1 close-out |
+| 2026-11-08 | `0eb1390` | Merge P1: backend core | Abdulla | shared | merge: P1 backend core |
+| 2026-11-08 | `c977c2c` | Design tokens, self-hosted fonts and text styles | Hussain | owned | frontend: tokens, fonts, base styles |
+| 2026-11-08 | `81b5c22` | Motion presets with a reduced-motion fade | Abdulla | backup | backup for Hussain: motion presets |
+| 2026-11-08 | `0fff326` | UI primitives: buttons, chips, segmented, fields, stars, KPI tiles, bars | Hussain | owned | frontend: UI primitives |
+| 2026-11-08 | `9a7600d` | Sheet, Toast and CardInput | Abdulla | backup | backup for Hussain: Sheet, Toast, CardInput |
+| 2026-11-08 | `3b43f30` | API client with silent refresh, auth context and query keys | Hussain | owned | frontend: API client, auth context |
+| 2026-11-08 | `1ccf741` | Page transitions and the reduce-motion preference | Abdulla | backup | backup for Hussain: page transitions, reduced motion |
+| 2026-11-08 | `eeb4876` | App shell: top nav and bottom tabs, guards, routes, 404 and UI gallery | Hussain | owned | frontend: AppShell, guards, router, gallery |
+| 2026-11-08 | `89f0785` | Record toast colour decision and UI-kit challenges | Abdulla | shared | docs: decisions + challenges |
+| 2026-11-08 | `005694c` | Keep the button label accessible while loading | Hussain | owned | frontend: a11y fix from axe |
+| 2026-11-08 | `8463931` | P2 done: tick build plan | Abdulla | shared | plan: P2 close-out |
 
 ## Totals by owner
 
