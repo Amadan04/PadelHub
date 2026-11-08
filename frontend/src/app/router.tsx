@@ -23,6 +23,10 @@ const BookingsPage = lazy(() => import('@/pages/bookings/BookingsPage'))
 const AlertsPage = lazy(() => import('@/pages/alerts/AlertsPage'))
 const ReviewPage = lazy(() => import('@/pages/review/ReviewPage'))
 const MePage = lazy(() => import('@/pages/me/MePage'))
+const SharedBooking = lazy(() =>
+  import('@/pages/share/SharePages').then((m) => ({ default: m.SharedBooking })),
+)
+const InviteClaim = lazy(() => import('@/pages/share/SharePages').then((m) => ({ default: m.InviteClaim })))
 const Privacy = lazy(() => import('@/pages/legal/Legal').then((m) => ({ default: m.Privacy })))
 const Terms = lazy(() => import('@/pages/legal/Legal').then((m) => ({ default: m.Terms })))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
@@ -124,8 +128,22 @@ export const routes: RouteObject[] = [
           </L>
         ),
       },
-      { path: '/invite/:token', element: <Placeholder title="You're invited" phase="P5" /> },
-      { path: '/b/:code', element: <Placeholder title="Shared booking" phase="P5" /> },
+      {
+        path: '/invite/:token',
+        element: (
+          <L>
+            <InviteClaim />
+          </L>
+        ),
+      },
+      {
+        path: '/b/:code',
+        element: (
+          <L>
+            <SharedBooking />
+          </L>
+        ),
+      },
       {
         path: '/play',
         element: (
