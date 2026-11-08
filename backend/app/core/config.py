@@ -30,6 +30,7 @@ class Settings(BaseSettings):
     mail_from: str = "PadelHub <no-reply@padelhub.local>"
     email_backend: Literal["smtp", "memory"] = "smtp"
     rate_limit_enabled: bool = True
+    trusted_proxy_hops: int = 0  # proxies in front of the API that append to X-Forwarded-For
 
     demo_mode: bool = True
     cors_origins: list[str] = ["http://localhost:5173", "http://localhost:4173"]

@@ -7,21 +7,14 @@ from slowapi.errors import RateLimitExceeded
 
 from app.core.config import get_settings
 from app.core.errors import error_body
-
-
-def _ip(request: Request) -> str:
-    fwd = request.headers.get("x-forwarded-for")
-    if fwd:
-        return fwd.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
-
+from app.core.net import client_ip
 
 AUTH_LIMIT = "5/minute;20/hour"
 CARD_LIMIT = "10/minute"
 BOOKING_LIMIT = "10/minute"
 DEFAULT_LIMIT = "120/minute"
 
-limiter = Limiter(key_func=_ip, default_limits=[DEFAULT_LIMIT], enabled=get_settings().rate_limit_enabled)
+limiter = Limiter(key_func=client_ip, default_limits=[DEFAULT_LIMIT], enabled=get_settings().rate_limit_enabled)
 
 
 def install_rate_limits(app: FastAPI) -> None:

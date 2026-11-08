@@ -1,0 +1,40 @@
+"""Spoofed X-Forwarded-For must not change the rate-limit key (P-03)."""
+
+from collections.abc import Iterator
+
+import pytest
+from starlette.requests import Request
+
+from app.core.config import get_settings
+from app.core.net import client_ip
+
+
+def req(xff: str | None, peer: str = "10.0.0.9") -> Request:
+    headers = [(b"x-forwarded-for", xff.encode())] if xff is not None else []
+    return Request({"type": "http", "headers": headers, "client": (peer, 1234)})
+
+
+@pytest.fixture
+def hops() -> Iterator[object]:
+    settings = get_settings()
+    old = settings.trusted_proxy_hops
+    yield settings
+    settings.trusted_proxy_hops = old
+
+
+def test_header_ignored_without_trusted_proxies(hops: object) -> None:
+    get_settings().trusted_proxy_hops = 0
+    assert client_ip(req("1.2.3.4")) == "10.0.0.9"
+
+
+def test_rightmost_trusted_entry_is_used(hops: object) -> None:
+    get_settings().trusted_proxy_hops = 2
+    # client sent a fake "6.6.6.6"; Vercel appended the real client, Render appended Vercel's egress IP
+    assert client_ip(req("6.6.6.6, 203.0.113.7, 76.76.21.1")) == "203.0.113.7"
+    assert client_ip(req("203.0.113.7, 76.76.21.1")) == "203.0.113.7"
+
+
+def test_short_header_falls_back_to_peer(hops: object) -> None:
+    get_settings().trusted_proxy_hops = 2
+    assert client_ip(req("76.76.21.1")) == "10.0.0.9"
+    assert client_ip(req(None)) == "10.0.0.9"
