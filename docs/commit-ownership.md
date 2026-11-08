@@ -86,6 +86,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `bc3f99c` | Checkout: the idempotency key follows the request body, so a changed retry never reuses it | Abdulla | owned | frontend: 1f self-review fix |
 | 2026-11-08 | `e35e872` | Bundle check measures what index.html loads, not every lazy chunk | Abdulla | owned | CI: bundle budget check |
 | 2026-11-08 | `73291ba` | Merge P4: player booking flow (find, club page, checkout, confirmation, E2E 1-6) | Abdulla | owned | merge P4 |
+| 2026-11-08 | `3e7e3a4` | Jobs loop: auto-complete, payment reminders, invite expiry, waitlist close; lifespan task plus lazy runs | Abdulla | owned | backend: jobs loop |
 
 ## Totals by owner
 

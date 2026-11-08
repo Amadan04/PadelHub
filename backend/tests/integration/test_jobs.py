@@ -94,3 +94,35 @@ async def test_one_failing_job_does_not_stop_the_others(monkeypatch: pytest.Monk
     out = await jobs.run_all()
     assert out["boom"] == -1
     assert out["close_waitlists"] >= 0
+
+
+@pytest.mark.usefixtures("frozen")
+async def test_review_prompt_goes_to_accepted_players_once(api: AsyncClient) -> None:
+    ctx = await _invite_booking(api, mode="at_club", n_invitees=2, at="20:30")
+    bid = oid(ctx["booking"]["id"])
+    ali = ctx["friends"][0]
+    await C.bookings().update_one({"_id": bid}, {"$set": {"players.1.inviteStatus": "accepted"}})
+    start = datetime.fromisoformat(bh("20:30").replace("Z", "+00:00"))
+    after = start + timedelta(hours=3)
+
+    assert await jobs.review_prompts(after) == 0  # not completed yet
+    assert await jobs.complete_finished(after) >= 1
+    assert await jobs.review_prompts(after) == 2  # booker + Ali; Maryam's invite is still pending
+    who = {n["userId"] async for n in C.notifications().find({"type": "review_prompt", "data.bookingId": bid})}
+    assert who == {ctx["booker"]["oid"], ali["oid"]}
+    n = await C.notifications().find_one({"type": "review_prompt", "userId": ali["oid"]})
+    assert n is not None
+    assert n["title"].startswith("How was ")
+    assert n["data"]["path"] == f"/bookings/{bid}/review"
+    assert await jobs.review_prompts(after) == 0
+
+
+async def test_no_prompt_for_old_bookings() -> None:
+    club = await make_club(courts=1)
+    now = utcnow()
+    await make_booking(
+        club, club["courts"][0], now - timedelta(days=31), business_date="2026-10-01", status="completed"
+    )
+    before = await C.notifications().count_documents({"type": "review_prompt"})
+    await jobs.review_prompts(now)
+    assert await C.notifications().count_documents({"type": "review_prompt"}) == before

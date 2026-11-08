@@ -1,5 +1,6 @@
-"""Jobs loop (spec/02): auto-complete (D11), payment reminders (BR-45), invite expiry (BR-44), waitlist close
-(BR-62). Runs every 5 minutes from the lifespan task and lazily (at most once a minute) on relevant reads.
+"""Jobs loop (spec/02): auto-complete (D11), review prompts (BR-70/80), payment reminders (BR-45), invite expiry
+(BR-44), waitlist close (BR-62). Runs every 5 minutes from the lifespan task and lazily (at most once a
+minute) on relevant reads.
 
 Every job claims its work with a conditional update first, so two instances or a double run never act twice.
 Each job takes `now` so tests can drive the clock.
@@ -7,14 +8,14 @@ Each job takes `now` so tests can drive the clock.
 
 import asyncio
 import logging
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from typing import Any
 
 from bson import ObjectId
 
 from app.core.config import get_settings
 from app.core.money import fmt_bhd
-from app.core.time import to_local, utcnow
+from app.core.time import fmt_day, to_local, utcnow
 from app.db import collections as C
 from app.db.transactions import Session, run_txn
 from app.services import audit, booking_money, notifications
@@ -23,6 +24,7 @@ log = logging.getLogger("padelhub.jobs")
 
 COMPLETE_AFTER = timedelta(minutes=30)  # D11
 REMIND_BEFORE = timedelta(hours=6)  # BR-45
+REVIEW_WINDOW = timedelta(days=30)  # BR-80
 LAZY_EVERY = timedelta(minutes=1)
 
 
@@ -39,6 +41,43 @@ async def complete_finished(now: datetime) -> int:
         {"$set": {"status": "completed", "statusChangedAt": now, "updatedAt": now}},
     )
     return res.modified_count
+
+
+async def review_prompts(now: datetime) -> int:
+    """BR-70: once a booking is completed, each player on it (booker + accepted invitees) is asked to rate it."""
+    sent = 0
+    async for b in C.bookings().find(
+        {"status": "completed", "reviewPromptSentAt": None, "slotStart": {"$gte": now - REVIEW_WINDOW}}
+    ):
+        club = await C.clubs().find_one({"_id": b["clubId"]}, {"name": 1})
+        name = club["name"] if club else "the club"
+        ids: list[ObjectId] = []
+
+        async def txn(s: Session, b: dict[str, Any] = b, name: str = name, ids: list[ObjectId] = ids) -> None:
+            claimed = await C.bookings().update_one(
+                {"_id": b["_id"], "reviewPromptSentAt": None}, {"$set": {"reviewPromptSentAt": now}}, session=s
+            )
+            if not claimed.modified_count:
+                return
+            when = fmt_day(date.fromisoformat(b["businessDate"]))  # after-midnight slots: the club day
+            for p in b["players"]:
+                if p.get("userId") and p["inviteStatus"] == "accepted":
+                    ids.append(
+                        await notifications.create(
+                            s,
+                            p["userId"],
+                            "review_prompt",
+                            f"How was {name}?",
+                            f"Rate your game on {when}. It takes ten seconds and helps other players.",
+                            path=f"/bookings/{b['_id']}/review",
+                            data={"bookingId": b["_id"]},
+                        )
+                    )
+
+        await run_txn(txn)
+        await notifications.deliver(ids)
+        sent += len(ids)
+    return sent
 
 
 async def payment_reminders(now: datetime) -> int:
@@ -135,7 +174,7 @@ async def close_waitlists(now: datetime) -> int:
     return res.deleted_count
 
 
-JOBS = (complete_finished, payment_reminders, expire_invites, close_waitlists)
+JOBS = (complete_finished, review_prompts, payment_reminders, expire_invites, close_waitlists)
 
 
 async def run_all(now: datetime | None = None) -> dict[str, int]:
