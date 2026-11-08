@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, Request, Response
 from app.auth.deps import CurrentUser, client_ip, logged_in, public
 from app.core.config import get_settings
 from app.core.errors import AppError
+from app.core.ratelimit import AUTH_LIMIT, limiter
 from app.models.auth import AuthOut, ForgotIn, LoginIn, RegisterIn, ResetIn, TokenIn, UserOut
 from app.services import auth as svc
 from app.services.users import user_out
@@ -50,6 +51,7 @@ async def _auth_out(issued: svc.Issued, response: Response) -> AuthOut:
 
 
 @router.post("/register", status_code=201, response_model=AuthOut)
+@limiter.limit(AUTH_LIMIT)
 async def register(
     body: RegisterIn, request: Request, response: Response, _: object = Depends(public)
 ) -> AuthOut:
@@ -58,6 +60,7 @@ async def register(
 
 
 @router.post("/login", response_model=AuthOut)
+@limiter.limit(AUTH_LIMIT)
 async def login(body: LoginIn, request: Request, response: Response, _: object = Depends(public)) -> AuthOut:
     issued = await svc.login(
         body.identifier, body.password, user_agent=request.headers.get("user-agent"), ip=client_ip(request)
@@ -93,19 +96,22 @@ async def verify_email(body: TokenIn, _: object = Depends(public)) -> UserOut:
 
 
 @router.post("/verify-email/resend", status_code=204)
-async def resend_verification(user: CurrentUser = Depends(logged_in)) -> Response:
+@limiter.limit(AUTH_LIMIT)
+async def resend_verification(request: Request, user: CurrentUser = Depends(logged_in)) -> Response:
     if not user.email_verified:
         await svc.send_verification(user.doc)
     return Response(status_code=204)
 
 
 @router.post("/forgot-password", status_code=204)
-async def forgot_password(body: ForgotIn, _: object = Depends(public)) -> Response:
+@limiter.limit(AUTH_LIMIT)
+async def forgot_password(body: ForgotIn, request: Request, _: object = Depends(public)) -> Response:
     await svc.forgot_password(str(body.email))
     return Response(status_code=204)
 
 
 @router.post("/reset-password", status_code=204)
+@limiter.limit(AUTH_LIMIT)
 async def reset_password(body: ResetIn, request: Request, _: object = Depends(public)) -> Response:
     await svc.reset_password(body.token, body.password, ip=client_ip(request))
     return Response(status_code=204)

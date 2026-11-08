@@ -78,9 +78,12 @@ async def _load_user(request: Request) -> CurrentUser | None:
 
 
 async def check_token_still_valid(user: dict[str, Any], claims: dict[str, Any]) -> None:
-    """Reject tokens of users who are no longer active."""
+    """Reject tokens of users who are no longer active, and tokens issued before a role/status/password
+    change (tokenVersion bump)."""
     if user.get("status") != "active":
         raise AppError("ACCOUNT_DEACTIVATED", "This account is deactivated.", 403)
+    if int(claims.get("ver", -1)) != int(user.get("tokenVersion", 0)):
+        raise AppError("TOKEN_EXPIRED", "Your session changed. Please log in again.", 401)
 
 
 def _mark(fn: Callable[..., Awaitable[Any]], policy: str) -> Callable[..., Awaitable[Any]]:

@@ -11,6 +11,7 @@ from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.core.input_guard import InputGuardMiddleware
 from app.core.logging import RequestContextMiddleware, configure_logging
+from app.core.ratelimit import install_rate_limits
 from app.db.client import close_client
 
 API_PREFIX = "/api/v1"
@@ -34,6 +35,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
     install_error_handlers(app)
+    install_rate_limits(app)
     app.add_middleware(InputGuardMiddleware)
     app.add_middleware(RequestContextMiddleware)
     if not settings.is_production:

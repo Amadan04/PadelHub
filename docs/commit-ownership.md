@@ -28,6 +28,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `7f251c5` | feat(db): transaction helper, collection accessors and integration test fixtures | Abdulla | owned | Data model / transactions infra |
 | 2026-11-08 | `c41ede7` | feat(UC11): audit logging inside transactions and the email service | Abdulla | backup | Backup for Hussain: audit logging + email service (UC11/UC7) |
 | 2026-11-08 | `9b303da` | feat(UC1): registration, login, refresh sessions, email verification and password reset | Hussain | owned | UC1 auth API |
+| 2026-11-08 | `d19ab96` | docs(spec): record provisional decisions P-01 and P-02 | Abdulla | shared | Decisions log |
 
 ## Totals by owner
 
