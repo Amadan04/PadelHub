@@ -70,6 +70,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `f08cad4` | P3 done: decisions, challenges, tick build plan | Abdulla | shared | plan: P3 close-out |
 | 2026-11-08 | `e9856a5` | Merge P3: 3D court | Abdulla | shared | merge: P3 3D court |
 | 2026-11-08 | `85812ff` | Club stats for the splash and the public reviews list | Ziyad | owned | backend: /clubs/stats, /clubs/{slug}/reviews |
+| 2026-11-08 | `3f4fc70` | Splash, onboarding, log in, register, forgot/reset password and verify email | Hussain | owned | frontend: 1a-1c + account link screens |
 
 ## Totals by owner
 
