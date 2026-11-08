@@ -34,6 +34,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `e462c84` | fix(security): enumerate routes per router so the policy test sees every endpoint | Abdulla | backup | Backup for Hussain: RBAC route-policy test |
 | 2026-11-08 | `c0a4240` | feat(UC2): batched availability matrix aggregation (courts x slots per business day) | Abdulla | backup | Backup for Ziyad: availability matrix aggregation (UC2) |
 | 2026-11-08 | `8ea230d` | feat(UC2): club search, details, availability endpoints, Hot rule and nearest-time alternatives | Ziyad | owned | UC2 search + availability API |
+| 2026-11-08 | `51920a1` | feat(UC3): simulated card gateway with signed card tokens (only the test card is approved) | Abdulla | owned | UC3 simulated payments gateway |
 
 ## Totals by owner
 
