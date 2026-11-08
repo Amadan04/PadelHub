@@ -101,11 +101,11 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 
 ## P7 · Admin (2–4 Dec)
 
-- [ ] [H] Clubs (filters, approve, reject sheet, suspend/reinstate).
-- [ ] [H] Users (search, filters, role-change sheet, activate/deactivate).
-- [ ] [H] Reported reviews (remove/keep).
-- [ ] [H] Audit log (filters, detail sheet).
-- [ ] [H] E2E acceptance 11.
+- [x] [H] Clubs (filters, approve, reject sheet, suspend/reinstate).
+- [x] [H] Users (search, filters, role-change sheet, activate/deactivate).
+- [x] [H] Reported reviews (remove/keep).
+- [x] [H] Audit log (filters, detail sheet).
+- [x] [H] E2E acceptance 11.
 
 ## P8 · Polish and audits (4–12 Dec)
 

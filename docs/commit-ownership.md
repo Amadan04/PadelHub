@@ -117,6 +117,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `1852f4d` | feat(admin): admin console with club approval, users and roles, reported reviews and audit log | Hussain | owned | admin console UI |
 | 2026-11-08 | `47b7309` | test: longer async waits for lazy routes under load | Abdulla | owned | test timeouts |
 | 2026-11-08 | `268aa24` | fix(manager): one full stop after the rejection reason | Ziyad | owned | rejection text |
+| 2026-11-08 | `bec5679` | test(e2e): admin reject, manager resubmit, approve makes the club searchable (AC11) | Hussain | owned | e2e AC11 |
 
 ## Totals by owner
 
