@@ -115,6 +115,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `2f18f11` | fix(manager): settings return only the rejection reason and note, not the admin id | Ziyad | owned | rejection output fix |
 | 2026-11-08 | `e9a3c48` | feat(admin): club approval lifecycle, users and roles, review moderation and audit log API | Hussain | owned | admin API |
 | 2026-11-08 | `1852f4d` | feat(admin): admin console with club approval, users and roles, reported reviews and audit log | Hussain | owned | admin console UI |
+| 2026-11-08 | `47b7309` | test: longer async waits for lazy routes under load | Abdulla | owned | test timeouts |
 
 ## Totals by owner
 
