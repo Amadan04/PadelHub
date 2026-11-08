@@ -49,3 +49,17 @@ Fixes:
 - **Alert timestamps:** the `datetime` attribute is now written as `Date.toISOString()` (millisecond precision). It no longer passes through the API's microsecond string.
 
 Final run: `Document checking completed. No errors found.` for all 9 pages.
+
+## W3C CSS validation
+
+`vnu --css` (the CSS profile of the W3C checker) on the built stylesheet `dist/assets/index-*.css` reports 56 errors. **All of them are features the validator's CSS profile doesn't know yet. None is a syntax error:**
+
+| Count | Message | What it is |
+|---|---|---|
+| 43 | Unrecognized at-rule `@property` | Tailwind v4 registers its internal variables with `@property` (CSS Properties and Values API, Baseline 2024) |
+| 9 | Parse error on `padding-inline`, `padding-left`, `--fs-*`, `--page-pad` | Each one contains a `clamp(…, Ncqw, …)`. `cqw` is the container-query width unit (CSS Containment 3, Baseline 2023), used for the design's fluid desktop type and gutters |
+| 1 | `container-type` doesn't exist | Same spec: the page container that the `cqw` sizes are relative to |
+| 1 | `margin-trim` doesn't exist | Inside Tailwind's `@supports` feature test, which is how browsers without `@property` are detected |
+| 1 | `--tw-gradient-from` is not a `transition-property` value | Custom properties are valid `transition-property` values (CSS Transitions) |
+
+So the source CSS has 0 real errors. The W3C CSS Validator (Jigsaw) has the same gaps for these specifications. The supported browsers (NFR07) all render the styles, as the Playwright runs on Chromium, Firefox and WebKit show.
