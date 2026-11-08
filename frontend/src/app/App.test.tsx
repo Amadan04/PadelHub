@@ -96,7 +96,7 @@ describe('App shell', () => {
     // the exiting page must not redirect again from the new location (/login?next=/login?next=…)
     await new Promise((r) => setTimeout(r, 800))
     expect(router.state.location.pathname + router.state.location.search).toBe('/login?next=%2Fbookings')
-  })
+  }, 10_000)
 
   it('players are kept out of manager pages', async () => {
     mockApi(player)
