@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.api.v1 import health
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
+from app.core.input_guard import InputGuardMiddleware
 from app.core.logging import RequestContextMiddleware, configure_logging
 from app.db.client import close_client
 
@@ -33,6 +34,7 @@ def create_app() -> FastAPI:
         lifespan=lifespan,
     )
     install_error_handlers(app)
+    app.add_middleware(InputGuardMiddleware)
     app.add_middleware(RequestContextMiddleware)
     if not settings.is_production:
         app.add_middleware(
