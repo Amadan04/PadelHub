@@ -7,9 +7,11 @@ import { useClubSettings } from '@/features/manager/settings'
 import { cn } from '@/lib/cn'
 import { ClubStatusBanner } from '../ManagerHeader'
 import { CourtsSection } from './CourtsSection'
+import { HoursSection } from './HoursSection'
 import { MaintenanceSection } from './MaintenanceSection'
 import { SettingsProvider } from './parts'
 import { useSettings } from './context'
+import { PricingSection } from './PricingSection'
 import { PoliciesSection, ProfileSection } from './ProfileSection'
 import { SpecialSection } from './SpecialSection'
 
@@ -22,6 +24,8 @@ interface Section {
 const SECTIONS: Section[] = [
   { key: 'profile', label: 'Profile', Component: ProfileSection },
   { key: 'courts', label: 'Courts', Component: CourtsSection },
+  { key: 'hours', label: 'Hours & slots', Component: HoursSection },
+  { key: 'pricing', label: 'Pricing', Component: PricingSection },
   { key: 'special', label: 'Special days', Component: SpecialSection },
   { key: 'maintenance', label: 'Maintenance', Component: MaintenanceSection },
   { key: 'policies', label: 'Policies', Component: PoliciesSection },
