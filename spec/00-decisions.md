@@ -1,0 +1,50 @@
+# 00 · Decisions
+
+Every product and technical decision the build depends on, with the reason and what it changes in the course documents. **If code and this file disagree, this file wins until it is updated.**
+
+Decided by Abdulla on 8 Nov 2026 unless noted. Items marked **(report)** must be explained in the next report of the named course, because they differ from what was submitted.
+
+## Product decisions
+
+| # | Decision | Why | Changes vs submitted docs |
+|---|---|---|---|
+| **D1** | **Simulated card payments + pay at club.** At checkout the booker picks: **Pay the full court by card**, **Pay my share by card** (split), or **Pay at the club**. Each share is paid by card in the app or marked "paid at club" by the booker. The card gateway is simulated: **only the test card `4242 4242 4242 4242` is approved**; every other valid-looking card is declined. No real money moves. | Gives a realistic checkout, a real append-only payments ledger, and multi-document transactions for COSC 412, while keeping the design's split and Paid/Owes flow | **(report 485)** SRS §1.5 put online payments out of scope; explain it's a simulation. **(report 412)** Replaces the wallet (no top-ups / balance); `payments` becomes a charge/refund ledger |
+| D1a | **Unpaid shares: the booker covers them.** A booking is confirmed once the booker's own payment step succeeds (or immediately for pay at club). Unpaid shares show as "Owes". From 6 h before start the booker is reminded and can pay the rest by card or mark it paid at club | No auto-cancellations that surprise a group; the club still gets its money at the door | New rule |
+| D1b | **Refunds:** cancelled ≥ 6 h before start → full refund of every card payment. Late cancellation by a player → no refund. Cancelled by the club (manager/admin) → full refund, never late | Simple and matches the existing late-cancel rule | New rule |
+| **D2** | **Waitlist notifies everyone** on it at once; the first to complete a booking wins (the unique index decides) | SRS UC6/FR14 and the design; reuses the double-booking guard | **(report 412)** Proposal §4.5 said "promote the first entry". Waitlist moves from embedded `courts.waitlist[]` to its own collection |
+| **D3** | **Search by governorate** (Capital, Muharraq, Northern, Southern) + indoor/outdoor + keyword. Keep `clubs.location` (GeoJSON) and the `2dsphere` index for data completeness, but there is no "near me" UI | SRS + design | **(report 412)** add `governorate`; geo query R1 is no longer user-facing |
+| **D4** | **Slot grid per club, set by the manager:** for each weekday (and each special schedule) the manager sets opening time, closing time and the **first slot start**. Slots are **90 min, back-to-back** from the first start; the last slot must end at or before closing. Closing may be after midnight (e.g. 01:00) | Clubs differ; fixed 90-min slots keep the unique-index guard | Generalises PR1 ("slots from opening time") |
+| D4a | **Search time filter** matches a club's slot that starts **within 45 min of the chosen time** (closest first). Time chips are every 30 min, horizontally scrollable | Clubs' grids differ, so exact-time matching would hide real options | Design shows 6 fixed chips; screens adapt (see 07) |
+| D4b | **Business day:** a slot belongs to the day the club opened (23:30–01:00 on Thursday is a Thursday slot). Stored as UTC `slotStart` + `businessDate` (`YYYY-MM-DD`, Bahrain) | Cross-midnight slots in the design | New field |
+| **D5** | **Pricing per 90-min slot with time bands**, set per club with optional per-court override. A band = weekdays + start time + price (e.g. "Sun–Wed from 20:30 → BHD 14.000"). Special schedules can override prices | Matches the design ("BHD 12 · peak from 20:30"); avoids ×1.5 rounding | **(report 412)** replaces `pricePerHour` |
+| **D6** | **"Hot" slot** = only 1 court left free at that club and time (club has ≥ 2 courts), **or** ≥ 2 people on the waitlist for any court at that club and time. Hot shows a lime badge on the slot and a warning on the checkout screen with truthful copy ("Only one court left at 22:00") | The prototype hard-coded it; copy like "two people are looking" would be untrue without presence tracking | Design copy changed |
+| **D7** | **Reviews: each player on a completed booking may review once** (booker or accepted invitee). Unique `{bookingId, userId}` | Fairer ratings | **(report 412/485)** "one per booking" becomes one per player per booking |
+| **D8** | **Invites by username or email**, plus a "Recent players" list (people you've played with). No friend graph | SRS UC4; the design's friend chips become recent players + search | Design adapts |
+| D9 | **Email verification required before the first booking** (browsing and login work without it) | Stops throwaway accounts double-holding slots | Clarifies SRS UC1 |
+| D10 | **Max 2 active bookings per player per business day** (as booker) | SRS UC3 4b | — |
+| D11 | **Auto-complete:** a confirmed booking not marked no-show becomes `completed` 30 min after it ends | Reviews and revenue reports need completed bookings even when managers forget to tap | New rule |
+| D12 | **Lockout:** 5 failed logins in a row → locked 15 min | SRS value (PR1 mock data used 30) | **(report 412)** |
+| D13 | **Seed data:** new deterministic seed built from the design's 5 clubs, people and prices (+ 2 pending clubs, admin, managers). PR1 fixtures stay in `padelhub_db/` as submitted | Demo matches the screens | — |
+| D14 | **Missing screens are specified in-style** (club settings, verify email, reset password, invite sign-up, payment, delete account, admin roles, report review…) in [07-screens.md](07-screens.md) | No separate design pass needed | — |
+| D15 | Phone number visible only to managers of a club the person booked at, and to admins (NFR11) | PDPL | — |
+
+## Technical decisions
+
+| # | Decision | Why |
+|---|---|---|
+| T1 | **Frontend: React 18 + Vite + TypeScript (strict)** | Submitted stack; TS for money/time/3D maths |
+| T2 | **Tailwind CSS v4** with design tokens in a CSS `@theme` block; container queries built in | Tokens map 1:1; `cqw` units from the design |
+| T3 | **React Router v6 (data router)**, **TanStack Query v5**, **React Hook Form + Zod** | Submitted stack |
+| T4 | **3D: three + @react-three/fiber v8 + @react-three/drei v9** (R3F v9 needs React 19) | Port of `padel-court.js` |
+| T5 | **Motion: Framer Motion** for page transitions, lists, sheets, toasts; `prefers-reduced-motion` → 260 ms fades | Handoff motion table |
+| T6 | **Accessible primitives: Radix UI** (Dialog, Tabs, ToggleGroup, Switch) styled with tokens | WCAG 2.1 AA (NFR05) |
+| T7 | **Backend: FastAPI (Python 3.12) + Pydantic v2 + PyMongo async (`AsyncMongoClient`)**, `/api/v1` | Submitted stack |
+| T8 | **MongoDB 8 on Atlas**, replica set, transactions with `w:"majority"` | Submitted |
+| T9 | **Money as integer fils in code, `Decimal128` (3 dp) in MongoDB, string `"12.000"` in JSON** | No float errors; splits exact |
+| T10 | **Times: UTC in DB and API (ISO 8601 `Z`); Bahrain (UTC+3, no DST) only for display and for building the slot grid on the server** | SRS C6 |
+| T11 | **Freshness by polling** (availability 15 s, unread count 30 s, refetch on focus); no WebSockets | Render free tier |
+| T12 | **Background jobs in-process** (asyncio loop every 5 min: auto-complete, reminders, waitlist cleanup) + idempotent, also triggered lazily on reads; **backups via scheduled GitHub Actions** | No paid cron |
+| T13 | **Repo layout: `frontend/`, `backend/`, `padelhub_db/`, `spec/`, `docs/`, `design_handoff_padelhub/`** (see [02](02-architecture.md)) | Handoff stays outside every tool's root |
+| T14 | **One `<Canvas>` per page**, lazy-loaded; static poster first | NFR01 (LCP ≤ 2.5 s) |
+| T15 | **Package managers:** `pnpm` (frontend), `uv` (backend) | Fast, lockfiles |
+| T16 | **Commit attribution by owner** ([14](14-team-workflow.md)): each member's assigned work is committed with that member as author (they commit it themselves, or author-only with Abdulla as committer; the committer is never changed). Abdulla's backup work in teammates' areas is committed under his own name | Agreed with the instructors; team uses Claude Code openly |
