@@ -87,6 +87,7 @@ PLAYER = obj(
         "inviteStatus": {"enum": ["accepted", "pending", "declined", "expired"]},
         "shareFils": {"bsonType": ["int", "long"], "minimum": 0},
         "paidFils": {"bsonType": ["int", "long"], "minimum": 0},
+        "cashFils": {"bsonType": ["int", "long"], "minimum": 0},
         "coveredByBooker": BOOL,
         "invitationId": OID_OR_NULL,
         "respondedAt": DATE_OR_NULL,

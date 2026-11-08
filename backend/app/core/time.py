@@ -70,3 +70,23 @@ def ensure_utc(dt: datetime) -> datetime:
     if dt.tzinfo is None:
         return dt.replace(tzinfo=UTC)
     return dt.astimezone(UTC)
+
+
+DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def fmt_day(d: date) -> str:
+    """'Thu 12 Nov'"""
+    return f"{DAYS[weekday_sun0(d)]} {d.day} {MONTHS[d.month - 1]}"
+
+
+def fmt_when(start: datetime, business_date: date | None = None) -> str:
+    """'Thu 12 Nov, 19:00' in Bahrain time (the business date for after-midnight slots)."""
+    local = to_local(start)
+    return f"{fmt_day(business_date or local.date())}, {local:%H:%M}"
+
+
+def fmt_range(start: datetime, end: datetime) -> str:
+    """'19:00–20:30' in Bahrain time."""
+    return f"{to_local(start):%H:%M}–{to_local(end):%H:%M}"

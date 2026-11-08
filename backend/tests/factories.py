@@ -2,11 +2,16 @@
 
 from typing import Any
 
+from bson import ObjectId
 from httpx import AsyncClient
 
+from app.core.security import create_access_token
+from app.core.time import utcnow
 from app.db import collections as C
 
 _n = 0
+# bcrypt("court-time-90") computed once; quick users skip the slow hashing.
+QUICK_HASH = "$2b$04$rnJmLDW3/v/VkhfqRNTeoOZySoAFZXWVbDlm7LoiV6ug10t3PREVi"
 
 
 def _next() -> int:
@@ -56,6 +61,33 @@ async def register(
     if verified:
         await C.users().update_one({"email": payload["email"]}, {"$set": {"emailVerified": True}})
     return {"token": body["accessToken"], "user": body["user"], "payload": payload, "id": body["user"]["id"]}
+
+
+async def quick_user(
+    *, role: str = "player", name: str | None = None, verified: bool = True, club_id: ObjectId | None = None
+) -> dict[str, Any]:
+    """Insert a user directly (no bcrypt, no HTTP) and return a valid access token."""
+    n = _next()
+    doc = {
+        "_id": ObjectId(),
+        "name": name or f"Quick User {n}",
+        "username": f"quick{n}",
+        "email": f"quick{n}@example.com",
+        "emailVerified": verified,
+        "phone": f"+9733{9000000 + n:07d}",
+        "passwordHash": QUICK_HASH,
+        "role": role,
+        "clubId": club_id,
+        "status": "active",
+        "failedLogins": 0,
+        "lockUntil": None,
+        "tokenVersion": 0,
+        "prefs": {"emailNotifications": True, "reduceMotion": None},
+        "createdAt": utcnow(),
+        "updatedAt": None,
+    }
+    await C.users().insert_one(doc)
+    return {"id": str(doc["_id"]), "oid": doc["_id"], "token": create_access_token(doc), "doc": doc}
 
 
 def auth(token: str) -> dict[str, str]:
