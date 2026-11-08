@@ -47,7 +47,7 @@ function mockApi(user: User | null, unread = 0) {
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
-  return render(
+  render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
       <ToastProvider>
         <AuthProvider>
@@ -56,6 +56,7 @@ function renderAt(path: string) {
       </ToastProvider>
     </QueryClientProvider>,
   )
+  return router
 }
 
 describe('App shell', () => {
@@ -88,10 +89,13 @@ describe('App shell', () => {
 
   it('guests are sent to log in from player pages, with a return path', async () => {
     mockApi(null)
-    renderAt('/bookings')
+    const router = renderAt('/bookings')
     expect(
       await screen.findByRole('heading', { name: 'Ahlan! Welcome back.' }, { timeout: 5000 }),
     ).toBeInTheDocument()
+    // the exiting page must not redirect again from the new location (/login?next=/login?next=…)
+    await new Promise((r) => setTimeout(r, 800))
+    expect(router.state.location.pathname + router.state.location.search).toBe('/login?next=%2Fbookings')
   })
 
   it('players are kept out of manager pages', async () => {
