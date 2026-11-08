@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth, ROLE_LABEL, homeFor } from '@/auth/context'
 import { cn } from '@/lib/cn'
@@ -94,8 +95,24 @@ function TabBar() {
   const { pathname } = useLocation()
   const unread = useUnread().data?.count ?? 0
   const tabs = mobileTabs(user?.role ?? null)
+  const ref = useRef<HTMLElement>(null)
+  // publish the bar height so page-level sticky bars (club page CTA) sit above it
+  useEffect(() => {
+    const el = ref.current
+    const root = document.documentElement
+    if (!el) return
+    const set = () => root.style.setProperty('--tabbar-h', `${el.offsetHeight}px`)
+    set()
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(set)
+    ro?.observe(el)
+    return () => {
+      ro?.disconnect()
+      root.style.removeProperty('--tabbar-h')
+    }
+  }, [])
   return (
     <nav
+      ref={ref}
       aria-label="Main"
       className="sticky bottom-0 z-10 flex flex-none gap-1 border-t border-border bg-surface px-[14px] pt-2 pb-[max(26px,env(safe-area-inset-bottom))]"
     >
