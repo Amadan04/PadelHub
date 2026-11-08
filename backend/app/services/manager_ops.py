@@ -145,7 +145,17 @@ async def today(user: CurrentUser, day: date | None) -> dict[str, Any]:
 
     statuses = [display_status(b) for b in bookings]
     return {
-        "club": {"id": str(club["_id"]), "name": club["name"], "slug": club["slug"], "status": club.get("status")},
+        "club": {
+            "id": str(club["_id"]),
+            "name": club["name"],
+            "slug": club["slug"],
+            "status": club.get("status"),
+            "rejection": (
+                {"reasonCode": rej.get("reasonCode"), "note": rej.get("note")}
+                if (rej := club.get("rejection"))
+                else None
+            ),
+        },
         "date": day.isoformat(),
         "dateLabel": fmt_day(day),
         "isToday": day == local_today(),
