@@ -93,11 +93,11 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 
 ## P6 · Manager (28 Nov–2 Dec)
 
-- [ ] [Z] 1p Today (3D floor in-play, KPIs, flags, schedule grid, status + walk-in + cancel sheets).
-- [ ] [Z] 1q Reports (week selector, KPIs + deltas, bars, CSV). [A·b] Reports aggregations.
-- [ ] [Z] Club settings: Profile, Courts, Special days, Maintenance, Policies; version-conflict sheet; status banners; resubmit.
-- [ ] [A·b] Club settings: Hours & slots (preview + conflict sheet) and Pricing (preview).
-- [ ] [Z] E2E acceptance 10.
+- [x] [Z] 1p Today (3D floor in-play, KPIs, flags, schedule grid, status + walk-in + cancel sheets).
+- [x] [Z] 1q Reports (week selector, KPIs + deltas, bars, CSV). [A·b] Reports aggregations.
+- [x] [Z] Club settings: Profile, Courts, Special days, Maintenance, Policies; version-conflict sheet; status banners; resubmit.
+- [x] [A·b] Club settings: Hours & slots (preview + conflict sheet) and Pricing (preview).
+- [x] [Z] E2E acceptance 10.
 
 ## P7 · Admin (2–4 Dec)
 

@@ -101,6 +101,16 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `3c9cc01` | Email templates per event: spec subjects, one button to the right screen | Hussain | owned | backend: email templates for all events |
 | 2026-11-08 | `2906a0e` | test(e2e): cancellation refunds and waitlist race (AC7, AC8) | Abdulla | backup | e2e cancel/waitlist |
 | 2026-11-08 | `a7cf09d` | test(e2e): reviews AC9 and robust splash poster timing | Hussain | owned | e2e reviews/splash |
+| 2026-11-08 | `9b855b9` | Merge P5: bookings, alerts, reviews, account | Abdulla | owned | merge P5 |
+| 2026-11-08 | `71d4885` | feat(manager): today grid, check-in and status changes, walk-ins, no-show flags, club cancel | Ziyad | owned | manager today API |
+| 2026-11-08 | `3229eb0` | feat(manager): weekly reports with deltas, peak hours, occupancy by court and CSV export | Abdulla | backup | manager reports API |
+| 2026-11-08 | `868e03d` | feat(manager): Today screen with live 3D floor, KPIs, no-show flags, schedule, status and walk-in sheets | Ziyad | owned | 1p Today |
+| 2026-11-08 | `fc070a8` | feat(manager): Reports screen with week selector, KPI deltas, peak hours, occupancy bars and CSV export | Ziyad | owned | 1q Reports |
+| 2026-11-08 | `3bdd96e` | feat(manager): club settings for profile, courts, special days, maintenance and policies with version-conflict sheet and resubmit | Ziyad | owned | club settings UI |
+| 2026-11-08 | `ec52c1f` | feat(manager): hours and slots with live slot preview and conflict sheet; pricing bands with week preview | Abdulla | backup | hours/pricing UI |
+| 2026-11-08 | `cc5801c` | test(e2e): manager hours and slot preview reach the club page without breaking bookings (AC10) | Ziyad | owned | e2e AC10 |
+| 2026-11-08 | `9527eea` | docs: P6 traceability and challenges | Abdulla | owned | docs P6 |
+| 2026-11-08 | `f667931` | docs: P6 provisional decisions and open question | Abdulla | owned | decisions P6 |
 
 ## Totals by owner
 

@@ -29,6 +29,9 @@ const SharedBooking = lazy(() =>
 const InviteClaim = lazy(() => import('@/pages/share/SharePages').then((m) => ({ default: m.InviteClaim })))
 const Privacy = lazy(() => import('@/pages/legal/Legal').then((m) => ({ default: m.Privacy })))
 const Terms = lazy(() => import('@/pages/legal/Legal').then((m) => ({ default: m.Terms })))
+const TodayPage = lazy(() => import('@/pages/manager/TodayPage'))
+const ReportsPage = lazy(() => import('@/pages/manager/ReportsPage'))
+const ClubSettingsPage = lazy(() => import('@/pages/manager/club/ClubSettingsPage'))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
 const DevCourt = lazy(() => import('@/dev/DevCourt'))
 
@@ -208,9 +211,30 @@ export const routes: RouteObject[] = [
           </L>,
         ),
       },
-      { path: '/manager', element: manager(<Placeholder title="Today" phase="P6" />) },
-      { path: '/manager/reports', element: manager(<Placeholder title="Reports" phase="P6" />) },
-      { path: '/manager/club/*', element: manager(<Placeholder title="Club settings" phase="P6" />) },
+      {
+        path: '/manager',
+        element: manager(
+          <L>
+            <TodayPage />
+          </L>,
+        ),
+      },
+      {
+        path: '/manager/reports',
+        element: manager(
+          <L>
+            <ReportsPage />
+          </L>,
+        ),
+      },
+      {
+        path: '/manager/club/*',
+        element: manager(
+          <L>
+            <ClubSettingsPage />
+          </L>,
+        ),
+      },
       { path: '/admin', element: admin(<Placeholder title="Admin" phase="P7" />) },
       { path: '/admin/:tab', element: admin(<Placeholder title="Admin" phase="P7" />) },
       ...(showGallery
