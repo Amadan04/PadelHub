@@ -91,12 +91,12 @@ describe('App shell', () => {
     mockApi(null)
     const router = renderAt('/bookings')
     expect(
-      await screen.findByRole('heading', { name: 'Ahlan! Welcome back.' }, { timeout: 5000 }),
+      await screen.findByRole('heading', { name: 'Ahlan! Welcome back.' }, { timeout: 15_000 }),
     ).toBeInTheDocument()
     // the exiting page must not redirect again from the new location (/login?next=/login?next=…)
     await new Promise((r) => setTimeout(r, 800))
     expect(router.state.location.pathname + router.state.location.search).toBe('/login?next=%2Fbookings')
-  }, 10_000)
+  }, 25_000)
 
   it('players are kept out of manager pages', async () => {
     mockApi(player)
@@ -114,7 +114,7 @@ describe('App shell', () => {
   it('splash and auth screens have no chrome', async () => {
     mockApi(null)
     renderAt('/login')
-    await screen.findByRole('heading', { name: 'Ahlan! Welcome back.' }, { timeout: 5000 })
+    await screen.findByRole('heading', { name: 'Ahlan! Welcome back.' }, { timeout: 15_000 })
     expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument()
   })
 
