@@ -53,6 +53,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `0eb1390` | Merge P1: backend core | Abdulla | shared | merge: P1 backend core |
 | 2026-11-08 | `c977c2c` | Design tokens, self-hosted fonts and text styles | Hussain | owned | frontend: tokens, fonts, base styles |
 | 2026-11-08 | `81b5c22` | Motion presets with a reduced-motion fade | Abdulla | backup | backup for Hussain: motion presets |
+| 2026-11-08 | `0fff326` | UI primitives: buttons, chips, segmented, fields, stars, KPI tiles, bars | Hussain | owned | frontend: UI primitives |
 
 ## Totals by owner
 
