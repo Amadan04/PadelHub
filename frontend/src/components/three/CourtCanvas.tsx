@@ -64,7 +64,16 @@ export function CourtCanvas({
   const frameloop = !visible || hidden ? 'never' : scene.mode === 'picker' ? 'demand' : 'always'
 
   return (
-    <div ref={box} className={cn('relative overflow-hidden bg-bg', className)}>
+    <div
+      ref={box}
+      // `relative` only as a default: next to a caller's `absolute` it would win (same specificity, later in
+      // the stylesheet) and collapse the box to 0 px
+      className={cn(
+        !/(^|\s)!?(absolute|fixed|sticky)(\s|$)/.test(className ?? '') && 'relative',
+        'overflow-hidden bg-bg',
+        className,
+      )}
+    >
       {showPoster && (
         <picture>
           <source srcSet={POSTER.avif} type="image/avif" />
@@ -73,7 +82,8 @@ export function CourtCanvas({
             alt=""
             aria-hidden="true"
             decoding="async"
-            fetchPriority="high"
+            // React 18 only passes the lowercase attribute through (camelCase is React 19)
+            {...{ fetchpriority: 'high' }}
             width={1600}
             height={900}
             className={cn(

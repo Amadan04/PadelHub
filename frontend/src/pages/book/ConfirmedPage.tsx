@@ -55,7 +55,7 @@ export default function ConfirmedPage() {
       <div className="relative min-h-[clamp(300px,46svh,100%)] bg-bg">
         <CourtCanvas
           mode="celebrate"
-          className="size-full !absolute inset-0"
+          className="absolute inset-0"
           summary={b ? `Celebration over Court ${b.court.number}. Tap for more confetti.` : undefined}
         />
         <div className="pointer-events-none absolute top-3.5 left-3.5 rounded-control bg-surface px-3 py-[7px] text-xs font-semibold whitespace-nowrap">

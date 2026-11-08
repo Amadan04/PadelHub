@@ -234,7 +234,7 @@ export default function ClubPage() {
                 courtStates={states}
                 selected={court}
                 onCourtPick={pickCourt}
-                className="size-full"
+                className="absolute inset-0"
                 summary={
                   selSlot
                     ? `${court !== null ? `Court ${a.courts[court]!.number} selected. ` : ''}${freeAt} of ${a.courts.length} courts free at ${hhmm(selSlot.start)}.`
