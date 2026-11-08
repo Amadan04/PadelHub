@@ -135,6 +135,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `040baca` | docs(usability): add NFR06 test protocol, SUS form and results sheet | Hussain | docs | Usability test (3+ users, SUS) |
 | 2026-11-08 | `de78bf6` | test(privacy): prove phones only reach the booking club and admins | Ziyad | test | k6 load (NFR02) + integration coverage to target |
 | 2026-11-08 | `44de742` | docs(trace): fill requirement traceability and record P8 decisions | Abdulla | docs | Fill 12 and 03-requirements traceability |
+| 2026-11-08 | `6d8948a` | docs: point README and changelog at the P8 evidence | Abdulla | docs | README, CHANGELOG |
 
 ## Totals by owner
 
