@@ -1,0 +1,54 @@
+"""FastAPI application factory."""
+
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
+from fastapi import APIRouter, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.api.v1 import health
+from app.core.config import get_settings
+from app.core.errors import install_error_handlers
+from app.core.input_guard import InputGuardMiddleware
+from app.core.logging import RequestContextMiddleware, configure_logging
+from app.db.client import close_client
+
+API_PREFIX = "/api/v1"
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    yield
+    await close_client()
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    configure_logging(settings.log_level)
+    app = FastAPI(
+        title="PadelHub API",
+        version="0.1.0",
+        docs_url="/api/docs",
+        redoc_url=None,
+        openapi_url="/api/openapi.json",
+        lifespan=lifespan,
+    )
+    install_error_handlers(app)
+    app.add_middleware(InputGuardMiddleware)
+    app.add_middleware(RequestContextMiddleware)
+    if not settings.is_production:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=settings.cors_origins,
+            allow_credentials=True,
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
+
+    v1 = APIRouter(prefix=API_PREFIX)
+    v1.include_router(health.router)
+    app.include_router(v1)
+    return app
+
+
+app = create_app()
