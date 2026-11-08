@@ -6,6 +6,15 @@ import { Placeholder } from '@/pages/Placeholder'
 import { GuestOnly, RequireRole } from './guards'
 import { AppShell } from './shell/AppShell'
 
+const Intro = lazy(() => import('@/pages/intro/Intro'))
+const AuthPage = lazy(() => import('@/pages/auth/AuthPage'))
+const ForgotPassword = lazy(() =>
+  import('@/pages/auth/AccountLinks').then((m) => ({ default: m.ForgotPassword })),
+)
+const ResetPassword = lazy(() =>
+  import('@/pages/auth/AccountLinks').then((m) => ({ default: m.ResetPassword })),
+)
+const VerifyEmail = lazy(() => import('@/pages/auth/AccountLinks').then((m) => ({ default: m.VerifyEmail })))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
 const DevCourt = lazy(() => import('@/dev/DevCourt'))
 
@@ -25,27 +34,72 @@ export const routes: RouteObject[] = [
     element: <AppShell />,
     errorElement: <RouteError />,
     children: [
-      { path: '/', element: <Placeholder title="Book the court. Bring the four." phase="P4" /> },
-      { path: '/welcome', element: <Placeholder title="Welcome" phase="P4" /> },
+      {
+        path: '/',
+        handle: { screen: 'intro' },
+        element: (
+          <L>
+            <Intro />
+          </L>
+        ),
+      },
+      {
+        path: '/welcome',
+        handle: { screen: 'intro' },
+        element: (
+          <L>
+            <Intro />
+          </L>
+        ),
+      },
       {
         path: '/login',
+        handle: { screen: 'auth' },
         element: (
           <GuestOnly>
-            <Placeholder title="Log in" phase="P4" />
+            <L>
+              <AuthPage />
+            </L>
           </GuestOnly>
         ),
       },
       {
         path: '/register',
+        handle: { screen: 'auth' },
         element: (
           <GuestOnly>
-            <Placeholder title="Register" phase="P4" />
+            <L>
+              <AuthPage />
+            </L>
           </GuestOnly>
         ),
       },
-      { path: '/forgot-password', element: <Placeholder title="Forgot password" phase="P4" /> },
-      { path: '/reset-password', element: <Placeholder title="Reset password" phase="P4" /> },
-      { path: '/verify-email', element: <Placeholder title="Verify email" phase="P4" /> },
+      {
+        path: '/forgot-password',
+        element: (
+          <L>
+            <ForgotPassword />
+          </L>
+        ),
+      },
+      {
+        path: '/reset-password',
+        element: (
+          <L>
+            <ResetPassword />
+          </L>
+        ),
+      },
+      {
+        path: '/verify-email',
+        element: (
+          <L>
+            <VerifyEmail />
+          </L>
+        ),
+      },
+      { path: '/terms', element: <Placeholder title="Terms" phase="P5" /> },
+      { path: '/privacy', element: <Placeholder title="Privacy notice" phase="P5" /> },
       { path: '/invite/:token', element: <Placeholder title="You're invited" phase="P5" /> },
       { path: '/b/:code', element: <Placeholder title="Shared booking" phase="P5" /> },
       { path: '/play', element: <Placeholder title="Find a court" phase="P4" /> },
