@@ -21,6 +21,7 @@ const BookPage = lazy(() => import('@/pages/book/BookPage'))
 const ConfirmedPage = lazy(() => import('@/pages/book/ConfirmedPage'))
 const BookingsPage = lazy(() => import('@/pages/bookings/BookingsPage'))
 const AlertsPage = lazy(() => import('@/pages/alerts/AlertsPage'))
+const ReviewPage = lazy(() => import('@/pages/review/ReviewPage'))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
 const DevCourt = lazy(() => import('@/dev/DevCourt'))
 
@@ -148,7 +149,14 @@ export const routes: RouteObject[] = [
           </L>,
         ),
       },
-      { path: '/bookings/:id/review', element: player(<Placeholder title="Review" phase="P5" />) },
+      {
+        path: '/bookings/:id/review',
+        element: player(
+          <L>
+            <ReviewPage />
+          </L>,
+        ),
+      },
       {
         path: '/alerts',
         element: loggedIn(
