@@ -113,3 +113,23 @@ class BlockIn(In):
         if self.to <= self.from_:
             raise ValueError("The block must end after it starts.")
         return self
+
+
+class WalkInPerson(In):
+    name: str = Field(min_length=2, max_length=60)
+    phone: Phone | None = None
+
+
+class WalkInIn(In):
+    courtId: str = Field(pattern=r"^[0-9a-f]{24}$")
+    slotStart: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|\+00:00)$")
+    walkIn: WalkInPerson
+    source: Literal["walk_in", "phone"] = "walk_in"
+
+
+class StatusIn(In):
+    action: Literal["check_in", "complete", "no_show", "undo"]
+
+
+class ClubCancelIn(In):
+    reason: str = Field(min_length=2, max_length=200)
