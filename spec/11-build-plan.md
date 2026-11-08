@@ -109,14 +109,14 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 
 ## P8 · Polish and audits (4–12 Dec)
 
-- [ ] [H] Full motion set, list stagger, card tilt, bars; reduced-motion audit.
-- [ ] [H] 3D polish: HDRI + ContactShadows, optional postprocessing on desktop. [A·b] Fallback still/video.
-- [ ] [H] Lighthouse, axe, WAVE, W3C runs + fixes; evidence saved. [H] Acceptance 12 (keyboard-only).
-- [ ] [A] ZAP, `pnpm audit`, `pip-audit`, headers check; evidence saved.
-- [ ] [Z] k6 load (NFR02) + integration coverage to target.
-- [ ] [H] Usability test (3+ users, SUS); fixes.
-- [ ] [A] README (setup, versions, run order, demo accounts, maintenance), CHANGELOG, tag `v1.0`.
-- [ ] [A] Fill [12](12-traceability.md) and `docs/03-requirements.md` "Implemented in / Tested by"; compile reports.
+- [x] [H] Full motion set, list stagger, card tilt, bars; reduced-motion audit.
+- [x] [H] 3D polish: HDRI + ContactShadows, optional postprocessing on desktop. [A·b] Fallback still/video. *(ContactShadows + poster still; no HDRI file, postprocessing or video, per P-21.)*
+- [x] [H] Lighthouse, axe, WAVE, W3C runs + fixes; evidence saved. [H] Acceptance 12 (keyboard-only). *(WAVE can't run locally; axe covers it; Lighthouse performance gap documented.)*
+- [x] [A] ZAP, `pnpm audit`, `pip-audit`, headers check; evidence saved.
+- [x] [Z] k6 load (NFR02) + integration coverage to target.
+- [ ] [H] Usability test (3+ users, SUS); fixes. *(Kit ready in `docs/evidence/usability/`; sessions need outside participants, Q11. A hands-on walkthrough found and fixed 4 issues: `docs/evidence/manual-walkthrough.md`.)*
+- [x] [A] README (setup, versions, run order, demo accounts, maintenance), CHANGELOG, tag `v1.0`.
+- [x] [A] Fill [12](12-traceability.md) and `docs/03-requirements.md` "Implemented in / Tested by"; compile reports. *(Report write-ups themselves are the course deliverables.)*
 
 ## Review checkpoints (multi-agent workflows)
 

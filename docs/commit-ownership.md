@@ -141,6 +141,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-09 | `850f027` | fix(bookings): a cancelled booking shows each player's refund instead of what they owe | Abdulla | owned | 1h My bookings (cancelled card) |
 | 2026-11-09 | `9777631` | fix(play): next game skips cancelled games; empty state says when nothing is open | Ziyad | owned | 1d Find a court |
 | 2026-11-09 | `51f6354` | fix(api): field validation errors read as plain sentences | Ziyad | owned | error envelope |
+| 2026-11-09 | `5d7db37` | docs: record the hands-on release walkthrough, its fixes and decision P-24 | Abdulla | shared | release walkthrough |
 
 ## Totals by owner
 

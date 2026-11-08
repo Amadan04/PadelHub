@@ -112,17 +112,17 @@ Priorities use MoSCoW. **Must** items are built first. **Should** items are plan
 
 | ID | Category | Target | Verified with | Result |
 |---|---|---|---|---|
-| NFR01 | Page performance | Lighthouse Performance ≥ 90 (mobile), LCP ≤ 2.5 s | Lighthouse | |
-| NFR02 | API performance | p95 ≤ 500 ms with 50 concurrent users (availability + booking) | k6 | |
-| NFR03 | Data integrity | 50 simultaneous requests for one slot → **exactly 1** succeeds | k6 + Pytest integration test | |
-| NFR04 | Security | 0 high-risk findings | OWASP ZAP baseline, npm audit, Dependabot | |
-| NFR05 | Accessibility | WCAG 2.1 AA; Lighthouse Accessibility ≥ 95; 0 critical/serious axe issues | axe DevTools, WAVE, keyboard-only test | |
-| NFR06 | Usability | Find and book in ≤ 2 min; SUS ≥ 70 | Task-based test with ≥ 3 users | |
-| NFR07 | Compatibility | Latest Chrome, Safari (incl. iOS), Firefox, Edge; 360–1920 px | Playwright (Chromium, Firefox, WebKit) + real devices | |
-| NFR08 | Availability | Site responds during Weeks 12–14 | UptimeRobot | |
-| NFR09 | Maintainability | Backend coverage ≥ 60%, frontend ≥ 40%, lint passes, OpenAPI docs | CI fails below thresholds | |
-| NFR10 | Standards | 0 errors | W3C Nu HTML Checker, CSS Validator | |
-| NFR11 | Privacy (Bahrain PDPL, Law 30/2018) | Phone visible only to the club of a booking; users can delete their account | Role-based tests, privacy checklist | |
+| NFR01 | Page performance | Lighthouse Performance ≥ 90 (mobile), LCP ≤ 2.5 s | Lighthouse | Lighthouse 12.6 mobile 8 Nov: Accessibility 100 on all; Performance `/play` 87, `/login` 87 (repeats 87–92), 3D pages `/` 52 and club 49. **Gap documented** (`docs/evidence/lighthouse.md`, P-21, Q12): SwiftShader WebGL TBT and client-rendered LCP |
+| NFR02 | API performance | p95 ≤ 500 ms with 50 concurrent users (availability + booking) | k6 | k6 `load.js` 8 Nov (local): p95 112 ms, 0 % errors at 50 VUs |
+| NFR03 | Data integrity | 50 simultaneous requests for one slot → **exactly 1** succeeds | k6 + Pytest integration test | Pytest 50 concurrent → 1×201, 49×409; k6 `race.js` 8 Nov: 1 created, 49 SLOT_TAKEN |
+| NFR04 | Security | 0 high-risk findings | OWASP ZAP baseline, npm audit, Dependabot | 0 high: ZAP baseline 0 warn / API scan 0 warn; pip-audit clean; pnpm audit 3 moderate (1 mitigated by `safeNext`, 2 not applicable) (`docs/evidence/security.md`) |
+| NFR05 | Accessibility | WCAG 2.1 AA; Lighthouse Accessibility ≥ 95; 0 critical/serious axe issues | axe DevTools, WAVE, keyboard-only test | axe 0 critical/serious on every route × 4 browsers (AC12 sweep); Lighthouse A11y 100; keyboard-only AC12 passes; WAVE not runnable locally, axe used (`docs/evidence/accessibility.md`) |
+| NFR06 | Usability | Find and book in ≤ 2 min; SUS ≥ 70 | Task-based test with ≥ 3 users | Protocol + SUS form ready (`docs/evidence/usability/`); sessions with 3+ participants **pending** (Q11) |
+| NFR07 | Compatibility | Latest Chrome, Safari (incl. iOS), Firefox, Edge; 360–1920 px | Playwright (Chromium, Firefox, WebKit) + real devices | Playwright 9 Nov, release code: 19/19 on Chromium desktop 1280, Chromium mobile 390, Firefox desktop 1280, WebKit (Safari engine) mobile 390, 76/76 (`docs/evidence/e2e.md`); hands-on Chrome walkthrough (`docs/evidence/manual-walkthrough.md`). Edge is Chromium; real-device checks pending deployment |
+| NFR08 | Availability | Site responds during Weeks 12–14 | UptimeRobot | Pending deployment (Q9); `render.yaml` health check `/api/v1/health` is the UptimeRobot target |
+| NFR09 | Maintainability | Backend coverage ≥ 60%, frontend ≥ 40%, lint passes, OpenAPI docs | CI fails below thresholds | Backend 89 %, frontend 70 % statements (`docs/evidence/coverage.md`); Ruff, mypy, ESLint, `tsc` clean; OpenAPI at `/api/docs`; thresholds enforced in CI |
+| NFR10 | Standards | 0 errors | W3C Nu HTML Checker, CSS Validator | W3C Nu: 0 errors, 0 warnings on 9 rendered pages; CSS: 0 real errors (56 validator-profile gaps: `@property`, `cqw`) (`docs/evidence/accessibility.md`) |
+| NFR11 | Privacy (Bahrain PDPL, Law 30/2018) | Phone visible only to the club of a booking; users can delete their account | Role-based tests, privacy checklist | `test_account.py`, `test_rbac_policy.py`, `test_manager_ops.py` ::test_phones_only_reach_the_booking_club_and_admins (D15) |
 
 ## Project objectives (measurable, SRS §1.4)
 

@@ -4,10 +4,12 @@ Run on 9 Nov 2026 against the production build on `vite preview` (Vercel headers
 
 | Project | Engine / device | Result | Time |
 |---|---|---|---|
-| `chromium-desktop` | Chromium, 1280×760 | **19 / 19 passed** | 5.1 min |
-| `chromium-mobile` | Chromium, Pixel-class phone, 390 px | **19 / 19 passed** | 4.0 min |
-| `firefox-desktop` | Firefox, 1280×760 | **19 / 19 passed** | 3.5 min |
-| `webkit-mobile` | WebKit (Safari engine), iPhone-class, 390 px | **19 / 19 passed** | 4.2 min |
+| `chromium-desktop` | Chromium, 1280×760 | **19 / 19 passed** | 5.0 min |
+| `chromium-mobile` | Chromium, Pixel-class phone, 390 px | **19 / 19 passed** | 4.5 min |
+| `firefox-desktop` | Firefox, 1280×760 | **19 / 19 passed** | 3.6 min |
+| `webkit-mobile` | WebKit (Safari engine), iPhone-class, 390 px | **19 / 19 passed** | 3.7 min |
+
+Final run (above) is on the release code, after the fixes from the release run and the hands-on walkthrough ([`manual-walkthrough.md`](manual-walkthrough.md)): **76 / 76**, every project passing on its first full run.
 
 The 19 tests are acceptance criteria AC1 to AC12 from spec/07 (some ACs have more than one test), the four axe sweeps (guest, player, manager and admin routes) and a smoke test.
 
