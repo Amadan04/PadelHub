@@ -65,6 +65,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `3860719` | 3D court: real-dimension court, textures, studio light, players and rally, camera rig | Hussain | owned | 3D: court, players, rally, camera |
 | 2026-11-08 | `4095970` | 3D picker and celebration modes | Abdulla | backup | backup for Hussain: picker + celebrate |
 | 2026-11-08 | `a74badd` | CourtScene: hero, picker and celebrate in one component | Hussain | owned | 3D: CourtScene + hero mode |
+| 2026-11-08 | `942976e` | CourtCanvas: lazy WebGL with poster, fallbacks, DPR cap and visibility pause | Abdulla | backup | backup for Hussain: CourtCanvas perf/fallback layer |
 
 ## Totals by owner
 
