@@ -4,11 +4,11 @@ from fastapi import APIRouter, Depends, Request, Response
 from pydantic import Field, model_validator
 
 from app.api.v1.auth import auth_out
-from app.auth.deps import CurrentUser, logged_in
+from app.auth.deps import CurrentUser, logged_in, player
 from app.core.net import client_ip
 from app.models.auth import AuthOut, UserOut
 from app.models.common import In, Name, Phone, Username
-from app.services import profile
+from app.services import account, profile
 from app.services.users import user_out
 
 router = APIRouter(prefix="/me", tags=["me"])
@@ -23,6 +23,10 @@ class ProfileIn(In):
 class PasswordIn(In):
     currentPassword: str = Field(min_length=1, max_length=128)
     newPassword: str = Field(min_length=1, max_length=128)
+
+
+class DeleteIn(In):
+    password: str = Field(min_length=1, max_length=128)
 
 
 class PrefsIn(In):
@@ -70,3 +74,10 @@ async def update_preferences(body: PrefsIn, user: CurrentUser = Depends(logged_i
     if body.clearReduceMotion:
         prefs["reduceMotion"] = None
     return await user_out(await profile.update_prefs(user, prefs))
+
+
+@router.delete("", status_code=204)
+async def delete_me(body: DeleteIn, request: Request, response: Response, user: CurrentUser = Depends(player)) -> None:
+    """BR-112: anonymise the account (blocked while booker of upcoming bookings) and end the session."""
+    await account.delete_account(user, body.password, client_ip(request))
+    response.delete_cookie("ph_rt", path="/api/v1/auth")
