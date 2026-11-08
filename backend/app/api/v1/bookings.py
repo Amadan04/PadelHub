@@ -24,7 +24,7 @@ from app.models.bookings import (
     PublicBookingOut,
     ShareOut,
 )
-from app.services import booking_money, cancellation, idempotency, invitations
+from app.services import booking_money, cancellation, idempotency, invitations, jobs
 from app.services import bookings as svc
 
 router = APIRouter(tags=["bookings"])
@@ -53,6 +53,7 @@ async def list_bookings(
     limit: int = Query(default=30, ge=1, le=100),
     user: CurrentUser = Depends(logged_in),
 ) -> BookingPage:
+    jobs.maybe_run()  # statuses (completed) and invites (expired) are fresh when the list is read
     before = None
     if cursor:
         try:

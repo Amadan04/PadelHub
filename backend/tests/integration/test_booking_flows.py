@@ -309,6 +309,11 @@ async def test_waitlist_join_rules_and_freed_slot_alert(api: AsyncClient) -> Non
         n = await C.notifications().find_one({"userId": w["oid"], "type": "slot_freed"})
         assert n is not None
         assert "First to book gets it." in n["body"]
+        # the deep link opens checkout (1f): court number, slot as UTC "Z"
+        assert n["data"]["path"] == (
+            f"/clubs/{club['slug']}/book?date={n['data']['businessDate']}"
+            f"&slot={bh('22:00').replace(':', '%3A')}&court={court['number']}"
+        )
     # first to book wins; the waiter's own entry is removed when they book
     win = await book(
         api, waiter_b["token"], {"courtId": str(court["_id"]), "slotStart": bh("22:00"), "payMode": "at_club"}

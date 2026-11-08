@@ -350,15 +350,17 @@ async def reviews(slug: str, viewer: ObjectId | None, cursor: str | None, limit:
         except Exception as exc:
             raise AppError("VALIDATION_ERROR", "Bad cursor.", 422) from exc
     rows = [r async for r in C.reviews().find(q).sort("_id", -1).limit(limit + 1)]
+    # BR-112: a deleted author's reviews stay, credited to "Former player"
     names = {
-        u["_id"]: u["name"] async for u in C.users().find({"_id": {"$in": [r["userId"] for r in rows]}}, {"name": 1})
+        u["_id"]: "Former player" if u.get("status") == "deleted" else _first_name_initial(u["name"])
+        async for u in C.users().find({"_id": {"$in": [r["userId"] for r in rows]}}, {"name": 1, "status": 1})
     }
     items = [
         ReviewItem(
             id=str(r["_id"]),
             rating=r["rating"],
             comment=r.get("comment") or "",
-            authorName=_first_name_initial(names.get(r["userId"], "Player")),
+            authorName=names.get(r["userId"], "Player"),
             createdAt=iso_z(r["createdAt"]),
             mine=viewer is not None and r["userId"] == viewer,
         )

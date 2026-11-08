@@ -55,7 +55,40 @@ def reset_password(name: str, token: str) -> tuple[str, str, str]:
     return "Reset your password", text, _html("Reset your password", body, ("Choose a new password", link))
 
 
-def notification(title: str, body: str, path: str | None) -> tuple[str, str, str]:
-    link = url(path) if path else url("/alerts")
-    text = f"{body}\n\n{link}"
-    return title, text, _html(title, body, ("Open PadelHub", link))
+# Per event: (subject, button label). Subjects follow spec/05-api.md#message-formats; "{title}" keeps the in-app title.
+EVENTS: dict[str, tuple[str, str]] = {
+    "booking_confirmed": ("Booking confirmed · {code}", "View your booking"),
+    "invite_received": ("{title}", "Answer the invite"),
+    "invite_email": ("{title}", "See the invite"),
+    "invite_accepted": ("{title}", "Open My bookings"),
+    "invite_declined": ("{title}", "Invite someone else"),
+    "booking_cancelled": ("Your booking was cancelled", "Find another court"),
+    "slot_freed": ("A court just freed up at {clubName}", "Book it now"),
+    "payment_reminder": ("{title}", "Pay now"),
+    "share_paid": ("{title}", "Open My bookings"),
+    "review_prompt": ("{title}", "Rate it"),
+    "club_approved": ("Your club is live", "Open your club"),
+    "club_rejected": ("Your club needs changes", "Fix and resubmit"),
+    "club_suspended": ("{title}", "Open your club"),
+    "account_status": ("{title}", "Open PadelHub"),
+    "review_removed": ("{title}", "Open PadelHub"),
+}
+
+
+class _Blank(dict[str, str]):
+    """Missing template fields become empty instead of raising."""
+
+    def __missing__(self, key: str) -> str:
+        return ""
+
+
+def event(type_: str, title: str, body: str, data: dict[str, object]) -> tuple[str, str, str]:
+    """Email for a notification event: subject per spec, the in-app body, one button to the right screen."""
+    subject_t, cta = EVENTS.get(type_, ("{title}", "Open PadelHub"))
+    fields = _Blank({k: str(v) for k, v in data.items() if v is not None})
+    fields["title"] = title
+    subject = subject_t.format_map(fields).strip().rstrip(" ·").removesuffix(" at").strip() or title
+    path = data.get("path")
+    link = url(str(path)) if path else url("/alerts")
+    text = f"{body}\n\n{cta}: {link}"
+    return subject, text, _html(title, body, (cta, link))

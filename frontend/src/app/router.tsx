@@ -19,6 +19,16 @@ const Play = lazy(() => import('@/pages/play/Play'))
 const ClubPage = lazy(() => import('@/pages/club/ClubPage'))
 const BookPage = lazy(() => import('@/pages/book/BookPage'))
 const ConfirmedPage = lazy(() => import('@/pages/book/ConfirmedPage'))
+const BookingsPage = lazy(() => import('@/pages/bookings/BookingsPage'))
+const AlertsPage = lazy(() => import('@/pages/alerts/AlertsPage'))
+const ReviewPage = lazy(() => import('@/pages/review/ReviewPage'))
+const MePage = lazy(() => import('@/pages/me/MePage'))
+const SharedBooking = lazy(() =>
+  import('@/pages/share/SharePages').then((m) => ({ default: m.SharedBooking })),
+)
+const InviteClaim = lazy(() => import('@/pages/share/SharePages').then((m) => ({ default: m.InviteClaim })))
+const Privacy = lazy(() => import('@/pages/legal/Legal').then((m) => ({ default: m.Privacy })))
+const Terms = lazy(() => import('@/pages/legal/Legal').then((m) => ({ default: m.Terms })))
 const UiGallery = lazy(() => import('@/dev/UiGallery'))
 const DevCourt = lazy(() => import('@/dev/DevCourt'))
 
@@ -102,10 +112,38 @@ export const routes: RouteObject[] = [
           </L>
         ),
       },
-      { path: '/terms', element: <Placeholder title="Terms" phase="P5" /> },
-      { path: '/privacy', element: <Placeholder title="Privacy notice" phase="P5" /> },
-      { path: '/invite/:token', element: <Placeholder title="You're invited" phase="P5" /> },
-      { path: '/b/:code', element: <Placeholder title="Shared booking" phase="P5" /> },
+      {
+        path: '/terms',
+        element: (
+          <L>
+            <Terms />
+          </L>
+        ),
+      },
+      {
+        path: '/privacy',
+        element: (
+          <L>
+            <Privacy />
+          </L>
+        ),
+      },
+      {
+        path: '/invite/:token',
+        element: (
+          <L>
+            <InviteClaim />
+          </L>
+        ),
+      },
+      {
+        path: '/b/:code',
+        element: (
+          <L>
+            <SharedBooking />
+          </L>
+        ),
+      },
       {
         path: '/play',
         element: (
@@ -130,7 +168,14 @@ export const routes: RouteObject[] = [
           </L>,
         ),
       },
-      { path: '/bookings', element: player(<Placeholder title="My bookings" phase="P4" />) },
+      {
+        path: '/bookings',
+        element: player(
+          <L>
+            <BookingsPage />
+          </L>,
+        ),
+      },
       {
         path: '/bookings/:id/confirmed',
         element: player(
@@ -139,9 +184,30 @@ export const routes: RouteObject[] = [
           </L>,
         ),
       },
-      { path: '/bookings/:id/review', element: player(<Placeholder title="Review" phase="P5" />) },
-      { path: '/alerts', element: loggedIn(<Placeholder title="Alerts" phase="P5" />) },
-      { path: '/me', element: loggedIn(<Placeholder title="Me" phase="P5" />) },
+      {
+        path: '/bookings/:id/review',
+        element: player(
+          <L>
+            <ReviewPage />
+          </L>,
+        ),
+      },
+      {
+        path: '/alerts',
+        element: loggedIn(
+          <L>
+            <AlertsPage />
+          </L>,
+        ),
+      },
+      {
+        path: '/me',
+        element: loggedIn(
+          <L>
+            <MePage />
+          </L>,
+        ),
+      },
       { path: '/manager', element: manager(<Placeholder title="Today" phase="P6" />) },
       { path: '/manager/reports', element: manager(<Placeholder title="Reports" phase="P6" />) },
       { path: '/manager/club/*', element: manager(<Placeholder title="Club settings" phase="P6" />) },

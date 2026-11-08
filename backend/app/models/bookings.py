@@ -121,6 +121,7 @@ class BookingOut(Out):
     createdAt: str
     reviewable: bool = False
     reviewed: bool = False
+    myRating: int | None = None
 
 
 class BookingPage(Out):

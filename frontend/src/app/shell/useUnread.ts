@@ -5,7 +5,13 @@ import { useAuth } from '@/auth/context'
 
 export interface UnreadOut {
   count: number
-  latest: { id: string; type: string; title: string; body: string } | null
+  latest: {
+    id: string
+    type: string
+    title: string
+    body: string
+    data?: { path?: string | null }
+  } | null
 }
 
 /** Unread notifications, polled every 30 s while logged in (spec/06 data fetching). */

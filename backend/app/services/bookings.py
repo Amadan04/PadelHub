@@ -16,7 +16,7 @@ from app.db import collections as C
 from app.db.transactions import Session, run_txn
 from app.models.bookings import BookingIn, BookingOut, ClubRef, CourtRef, PlayerOut, ShareOut
 from app.payments import gateway
-from app.services import audit, notifications, templates
+from app.services import audit, notifications, reviews, templates
 from app.services.clubs import alternatives
 from app.services.pricing import slot_price
 from app.services.slots import effective_schedule, find_slot
@@ -220,7 +220,7 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
                 "Booking confirmed",
                 f"{label} · {booking['code']}",
                 path=f"/b/{booking['code']}",
-                data={"bookingId": booking["_id"]},
+                data={"bookingId": booking["_id"], "code": booking["code"]},
             )
         )
         for idx, p in enumerate(booking["players"][1:], start=1):
@@ -397,6 +397,11 @@ async def booking_out(
         net = await net_card_paid(b["_id"])
         refund_preview = 0 if (role == "booker" and late) else net
     me = players[my_index] if my_index is not None else None
+    reviewable, my_rating = (
+        await reviews.flags_for(b, user.id, now)
+        if b["status"] == "completed" and my_index is not None
+        else (False, None)
+    )
     return BookingOut(
         id=str(b["_id"]),
         code=b["code"],
@@ -438,6 +443,9 @@ async def booking_out(
         lateCancellation=b.get("lateCancellation"),
         cancelledByRole=b.get("cancelledByRole"),
         createdAt=iso_z(b["createdAt"]),
+        reviewable=reviewable,
+        reviewed=my_rating is not None,
+        myRating=my_rating,
     )
 
 

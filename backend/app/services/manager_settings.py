@@ -591,6 +591,7 @@ async def remove_block(user: CurrentUser, court_id: ObjectId, block_id: ObjectId
             )
             if taken:
                 continue
+            freed = notifications.freed_link(club, court, w["slotStart"], w["businessDate"])
             ids.append(
                 await notifications.create(
                     s,
@@ -599,14 +600,8 @@ async def remove_block(user: CurrentUser, court_id: ObjectId, block_id: ObjectId
                     "A court just freed up!",
                     f"{club['name']} · Court {court['number']} · {when_text(w)}. Everyone on the waitlist got this. "
                     "First to book gets it.",
-                    path=f"/clubs/{club['slug']}?date={w['businessDate']}",
-                    data={
-                        "clubId": club["_id"],
-                        "clubSlug": club["slug"],
-                        "courtId": court_id,
-                        "slotStart": w["slotStart"].isoformat(),
-                        "businessDate": w["businessDate"],
-                    },
+                    path=freed[0],
+                    data=freed[1],
                 )
             )
         await audit.record(
