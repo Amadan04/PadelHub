@@ -54,7 +54,7 @@ async def test_review_once_and_the_club_rating_moves_at_once(api: AsyncClient) -
     assert again.status_code == 409
     assert again.json()["error"]["code"] == "ALREADY_REVIEWED"
     detail = await api.get(f"/api/v1/bookings/{g['id']}", headers=auth(g["booker"]["token"]))
-    assert (detail.json()["reviewable"], detail.json()["reviewed"]) == (False, True)
+    assert (detail.json()["reviewable"], detail.json()["reviewed"], detail.json()["myRating"]) == (False, True, 5)
     s = await api.get(f"/api/v1/bookings/{g['id']}/review", headers=auth(g["booker"]["token"]))
     assert (s.json()["eligible"], s.json()["reason"]) == (False, "already_reviewed")
     assert s.json()["review"]["rating"] == 5

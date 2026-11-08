@@ -221,7 +221,9 @@ async def report(review_id: ObjectId, user: CurrentUser, reason: str, note: str 
         raise AppError("DUPLICATE", "You've already reported this review.", 409)
 
 
-async def flags_for(b: dict[str, Any], user_id: ObjectId, now: datetime | None = None) -> tuple[bool, bool]:
-    """(reviewable, reviewed) for booking cards (1h): rate button vs stars."""
-    reviewed = await C.reviews().count_documents({"bookingId": b["_id"], "userId": user_id}, limit=1) > 0
-    return (not reviewed and eligibility(b, user_id, now or utcnow()) is None), reviewed
+async def flags_for(b: dict[str, Any], user_id: ObjectId, now: datetime | None = None) -> tuple[bool, int | None]:
+    """(reviewable, my rating or None) for booking cards (1h): rate button vs stars."""
+    mine = await C.reviews().find_one({"bookingId": b["_id"], "userId": user_id}, {"rating": 1})
+    if mine:
+        return False, int(mine["rating"])
+    return eligibility(b, user_id, now or utcnow()) is None, None
