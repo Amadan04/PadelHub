@@ -15,13 +15,14 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `b44a4fa` | docs: keep commit ownership in the log only | Abdulla | shared | Spec |
 | 2026-11-08 | `0ac44fb` | docs(spec): add review checkpoints to the build plan | Abdulla | shared | Spec |
 | 2026-11-08 | `77f7110` | chore: add repo-wide gitignore, editorconfig and prettierignore | Abdulla | shared | P0 repo hygiene |
+| 2026-11-08 | `ac73961` | build(frontend): scaffold Vite React TypeScript app with Tailwind, tests and E2E setup | Hussain | owned | P0 frontend scaffold |
 
 ## Totals by owner
 
-Update when reports are written.
+Filled in when the reports are written (count rows by owner and kind).
 
 | Owner | Owned | Backup | Shared |
 |---|---|---|---|
-| Abdulla | — | — | 7 |
+| Abdulla | — | — | — |
 | Ziyad | — | — | — |
 | Hussain | — | — | — |
