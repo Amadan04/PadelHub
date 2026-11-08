@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog'
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotionConfig } from 'framer-motion'
 import { useRef, type ReactNode } from 'react'
 import { sheetMotion } from '@/lib/motion'
 import { cn } from '@/lib/cn'
@@ -25,7 +25,7 @@ export function Sheet({
   children?: ReactNode
   className?: string
 }) {
-  const reduced = useReducedMotion() ?? false
+  const reduced = useReducedMotionConfig() ?? false
   const m = sheetMotion(reduced)
   // Radix only returns focus to its own <Dialog.Trigger>; our sheets open from any control, so remember it.
   const opener = useRef<HTMLElement | null>(null)
