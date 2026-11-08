@@ -1,0 +1,5 @@
+design_handoff_padelhub/
+docs/course-briefs/
+docs/*/submitted/
+**/node_modules/
+**/dist/

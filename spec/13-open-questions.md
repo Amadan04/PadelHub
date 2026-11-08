@@ -14,6 +14,7 @@ Everything needed to start building is decided ([00](00-decisions.md)). These it
 | Q6 | **Club photos.** Real photos of the 5 clubs (with permission) or placeholders? | P8 | Striped placeholders + generic padel photos (licence-free) |
 | Q7 | **Atlas tier.** Free M0 has no snapshots/PITR; the backup story then relies on `mongodump`. OK? | P1 | Yes; document snapshots as the production plan |
 | Q8 | **Arabic.** Any need for an Arabic UI before the demo? | — | No (out of scope); RTL-safe CSS only |
+| Q9 | **Hosting accounts.** Vercel, Render and Atlas projects + secrets are needed for CI on GitHub and the public preview URL. Config is ready (`frontend/vercel.json`, `render.yaml`, `.github/workflows/ci.yml`, `.env.example`). Also needs a push to GitHub | Before the 412 PR2 demo | Everything runs locally until then |
 
 ## Risks
 

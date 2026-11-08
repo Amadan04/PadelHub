@@ -13,13 +13,21 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `aa39fa7` | docs(spec): add build spec and team workflow | Abdulla | shared | Spec |
 | 2026-11-08 | `cacb645` | docs: switch to single-identity commits with an ownership log | Abdulla | shared | Spec |
 | 2026-11-08 | `b44a4fa` | docs: keep commit ownership in the log only | Abdulla | shared | Spec |
+| 2026-11-08 | `0ac44fb` | docs(spec): add review checkpoints to the build plan | Abdulla | shared | Spec |
+| 2026-11-08 | `77f7110` | chore: add repo-wide gitignore, editorconfig and prettierignore | Abdulla | shared | P0 repo hygiene |
+| 2026-11-08 | `ac73961` | build(frontend): scaffold Vite React TypeScript app with Tailwind, tests and E2E setup | Hussain | owned | P0 frontend scaffold |
+| 2026-11-08 | `69f9c8e` | build(backend): scaffold FastAPI app with settings, error envelope, JSON logging and health checks | Ziyad | owned | P0 backend scaffold |
+| 2026-11-08 | `cf2e69a` | feat(security): reject JSON keys starting with $ or containing a dot before routing | Hussain | owned | P0 input validation (injection guard) |
+| 2026-11-08 | `677d54b` | build: add docker compose stack (MongoDB 8 replica set, Mailpit, API) and API Dockerfile | Abdulla | owned | P0 Docker / local stack |
+| 2026-11-08 | `54b01fa` | feat(db): add v2 schema validators and indexes with an idempotent setup script | Abdulla | owned | P0 data model / setup_db v2 |
+| 2026-11-08 | `1802dfa` | ci: add GitHub Actions pipeline, Vercel and Render config, and env template | Abdulla | owned | P0 CI / deploy config |
 
 ## Totals by owner
 
-Update when reports are written.
+Filled in when the reports are written (count rows by owner and kind).
 
 | Owner | Owned | Backup | Shared |
 |---|---|---|---|
-| Abdulla | — | — | 5 |
+| Abdulla | — | — | — |
 | Ziyad | — | — | — |
 | Hussain | — | — | — |

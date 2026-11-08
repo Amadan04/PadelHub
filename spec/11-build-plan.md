@@ -25,14 +25,15 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 
 ## P0 · Scaffold (9–10 Nov)
 
-- [ ] [A] Spec folder, repo hygiene, `.gitattributes`, `.prettierignore`.
-- [ ] [H] `frontend/`: Vite React TS (strict), Tailwind v4, React Router, TanStack Query, RHF + Zod, Framer Motion, Radix, Fontsource; ESLint + Prettier; Vitest + RTL + MSW; Playwright.
-- [ ] [Z] `backend/`: FastAPI app factory, settings, `/health`, error envelope, JSON logging; uv + Ruff + mypy + Pytest.
-- [ ] [H] `$`/`.` key-rejection middleware (input validation).
-- [ ] [A] `docker-compose.yml` (mongo:8 single-node replica set, mailpit, api), Dockerfile.
-- [ ] [A] `padelhub_db/setup_db.py` v2: validators + indexes ([04](04-data-model.md)).
-- [ ] [A] CI workflow; Vercel project with `/api` rewrite; Render service; Atlas users + IP list; `.env.example`.
+- [x] [A] Spec folder, repo hygiene, `.gitattributes`, `.prettierignore`.
+- [x] [H] `frontend/`: Vite React TS (strict), Tailwind v4, React Router, TanStack Query, RHF + Zod, Framer Motion, Radix, Fontsource; ESLint + Prettier; Vitest + RTL + MSW; Playwright.
+- [x] [Z] `backend/`: FastAPI app factory, settings, `/health`, error envelope, JSON logging; uv + Ruff + mypy + Pytest.
+- [x] [H] `$`/`.` key-rejection middleware (input validation).
+- [x] [A] `docker-compose.yml` (mongo:8 single-node replica set, mailpit, api), Dockerfile.
+- [x] [A] `padelhub_db/setup_db.py` v2: validators + indexes ([04](04-data-model.md)).
+- [x] [A] CI workflow; Vercel project with `/api` rewrite; Render service; Atlas users + IP list; `.env.example`.
 - **Done when:** `docker compose up` + `pnpm dev` shows a page calling `/api/v1/health`; CI green; preview URL live.
+- **Status:** done locally (stack healthy, frontend → API proxy verified, all checks pass). CI run and the public preview URL wait for the first push and the Vercel/Render/Atlas accounts (see [13](13-open-questions.md) Q9).
 
 ## P1 · Backend core (10–17 Nov)
 
