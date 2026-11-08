@@ -8,7 +8,7 @@ from contextlib import asynccontextmanager
 from fastapi import APIRouter, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import auth, bookings, clubs, health, invitations, manager, me, notifications, payments, reviews
+from app.api.v1 import admin, auth, bookings, clubs, health, invitations, manager, me, notifications, payments, reviews
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.core.input_guard import InputGuardMiddleware
@@ -31,6 +31,7 @@ ROUTERS = [
     invitations.router,
     manager.router,
     reviews.router,
+    admin.router,
 ]
 
 

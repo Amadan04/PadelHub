@@ -112,6 +112,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `9527eea` | docs: P6 traceability and challenges | Abdulla | owned | docs P6 |
 | 2026-11-08 | `f667931` | docs: P6 provisional decisions and open question | Abdulla | owned | decisions P6 |
 | 2026-11-08 | `1e3ef45` | Merge P6: manager today, reports and club settings | Abdulla | owned | merge P6 |
+| 2026-11-08 | `2f18f11` | fix(manager): settings return only the rejection reason and note, not the admin id | Ziyad | owned | rejection output fix |
 
 ## Totals by owner
 
