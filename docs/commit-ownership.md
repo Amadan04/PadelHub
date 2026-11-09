@@ -153,6 +153,8 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-08 | `1412227` | docs: organize documentation by course (on GitHub only; its layout is not kept, see the merge below) | Abdulla | shared | Docs |
 | 2026-11-09 | `fc71633` | docs: log the self-hosting commits and the GitHub-only docs commit | Abdulla | shared | Ownership log |
 | 2026-11-09 | `a349bd0` | merge: keep the current docs layout over origin/main's per-course reorganisation | Abdulla | shared | Merge GitHub main (layout kept) |
+| 2026-11-09 | `9229f79` | ci: pin runners to Ubuntu 24.04 and fail fast when MongoDB doesn't start | Abdulla | owned | CI fixes (runner, pnpm, gitleaks) |
+| 2026-11-09 | `3ac58b4` | ci: run MongoDB 7.0 on the runners, fix pnpm setup, secret-scan and format | Abdulla | owned | CI fixes (MongoDB 7.0 in CI) |
 
 ## Totals by owner
 

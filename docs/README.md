@@ -11,6 +11,9 @@ Team: **Abdulla Madan** (S2400025) · **Ziyad Alhajri** (F2300078) · **Hussain 
 
 ## Start here
 
+- **Run the app on your computer:** [getting-started.md](getting-started.md)
+- **Put it online (self-hosting):** [hosting-guide.md](hosting-guide.md)
+
 1. [Project overview](00-project-overview.md): what PadelHub is, the stack, and who owns what
 2. [Deadlines](01-deadlines.md): combined timeline for both courses
 3. [Cross-course alignment](02-cross-course-alignment.md): where the two courses' submitted documents disagree. **Read this before building.**
