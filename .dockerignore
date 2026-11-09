@@ -1,0 +1,24 @@
+# Build context for the production image (Dockerfile at the repo root). Only frontend/ and backend/ are used.
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.env
+**/.env.*
+.git
+docs
+spec
+design_handoff_padelhub
+padelhub_db
+deploy
+backups
+frontend/dist
+frontend/coverage
+frontend/playwright-report
+frontend/test-results
+backend/tests
+backend/load
+backend/htmlcov
+backend/.coverage

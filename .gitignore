@@ -1,0 +1,26 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+.coverage
+htmlcov/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# tooling
+playwright-report/
+test-results/
+.vercel/
+*.log
+.DS_Store
+Thumbs.db
+backups/

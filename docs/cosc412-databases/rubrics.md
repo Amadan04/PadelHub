@@ -1,6 +1,6 @@
 # COSC 412: Rubrics
 
-Source: `brief/COSC412_Fall-2026_Final_Project.pdf`, Section 4. Every deliverable has **three criteria, each worth 33.3%**, scored 1–5. The descriptions below are the **5-point** level, followed by what drops the score.
+Source: `../course-briefs/COSC412_Fall-2026_Final_Project.pdf`, Section 4. Every deliverable has **three criteria, each worth 33.3%**, scored 1–5. The descriptions below are the **5-point** level, followed by what drops the score.
 
 ## A. Project Proposal ✅
 

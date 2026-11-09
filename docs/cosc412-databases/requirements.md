@@ -1,6 +1,6 @@
 # COSC 412: Implementation of Database Systems: Project Requirements
 
-Source: `brief/COSC412_Fall-2026_Final_Project.pdf` (instructor's guideline) and the Canvas assignment pages. Project = **15% of the course**.
+Source: `../course-briefs/COSC412_Fall-2026_Final_Project.pdf` (instructor's guideline) and the Canvas assignment pages. Project = **15% of the course**.
 
 ## Objective
 

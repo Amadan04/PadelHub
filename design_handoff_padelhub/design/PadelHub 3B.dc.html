@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<meta name="ext-resource-dependency" content="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" data-resource-id="three">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Manrope:wght@400..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="padel-court.js"></script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-bg-color="#1F5FB8"><rect width="100" height="100" fill="#1F5FB8"></rect><rect x="30" y="22" width="40" height="56" fill="none" stroke="#FFFFFF" stroke-width="3"></rect><line x1="30" y1="50" x2="70" y2="50" stroke="#FFFFFF" stroke-width="3"></line><circle cx="58" cy="38" r="6" fill="#D7F23C"></circle></svg></template>
+<style>html,body{margin:0;background:#E9EDF2} *{box-sizing:border-box;scrollbar-width:none} ::-webkit-scrollbar{width:0;height:0} a{color:#1F5FB8} a:hover{color:#0D1B2E}</style>
+</helmet>
+<section data-screen-label="3b · Ball Lime" style="padding:72px;display:flex;flex-direction:column;gap:32px;font-family:'Manrope',sans-serif;color:#0D1B2E">
+  <div style="display:flex;align-items:center;gap:14px">
+    <div style="font:700 15px 'IBM Plex Mono',monospace;background:#D7F23C;color:#0D1B2E;border-radius:4px;padding:6px 10px">3b</div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:32px;line-height:1">PadelHub · Ball Lime</div>
+      <div style="font-size:14px;color:#5B6778">Final direction · phone and desktop share one state · drag the 3D court on the splash</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:48px;align-items:flex-start">
+    <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+      <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+        <dc-import name="PadelHub Padel Pro" layout="mobile" sync-devices="{{ syncDevices }}" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+        <div style="position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 32px 0 38px;pointer-events:none;z-index:40;font:600 15px 'Manrope',sans-serif;color:#0D1B2E"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="width:17px;height:10px;border-radius:2px;background:#0D1B2E"></span><span style="width:24px;height:11px;border-radius:3px;border:1.5px solid #0D1B2E;padding:1px"><span style="display:block;width:70%;height:100%;background:#0D1B2E;border-radius:1px"></span></span></span></div>
+        <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+        <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+      </div>
+    </div>
+    <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+      <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+        <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+        <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+      </div>
+      <dc-import name="PadelHub Padel Pro" layout="desktop" sync-devices="{{ syncDevices }}" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;syncDevices&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;3D&quot;,&quot;Flat&quot;],&quot;default&quot;:&quot;3D&quot;,&quot;tsType&quot;:&quot;'3D'|'Flat'&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { syncDevices: this.props.syncDevices ?? true, motion: this.props.motion ?? '3D' };
+  }
+}
+</script>
+</body>
+</html>

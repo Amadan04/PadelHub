@@ -1,6 +1,6 @@
 # COSC 485: Web Engineering: Project Requirements
 
-Source: `brief/COSC485_001_Fall2026_FinalProject_V2.docx` (instructor's guideline) and the Canvas assignment page. Project = **30% of the course**. Each of the four deliverables = **25% of the project mark**.
+Source: `../course-briefs/COSC485_001_Fall2026_FinalProject_V2.docx` (instructor's guideline) and the Canvas assignment page. Project = **30% of the course**. Each of the four deliverables = **25% of the project mark**.
 
 > The Canvas course also holds older `COSC484_Fall-2025_Final Project*.pdf` files. These are **not** the current brief. The V2 `.docx` above is.
 
@@ -58,7 +58,7 @@ Submit:
 
 The report must cover:
 1. **Documentation quality:** objectives, scope, deliverables; key findings, challenges, solutions
-2. **User requirement analysis and traceability:** requirements → detailed technical specs; **trace each requirement to the feature that implements it** (see [srs-requirements-traceability.md](srs-requirements-traceability.md))
+2. **User requirement analysis and traceability:** requirements → detailed technical specs; **trace each requirement to the feature that implements it** (see [../03-requirements.md](../03-requirements.md))
 3. **Challenge analysis:** challenges faced, analysis, how they were solved
 4. **Technical design and testing documentation:** architecture, stack, key decisions with justification; testing strategy, tools and results (unit/E2E)
 5. **Quality audit and standards compliance:** **W3C validators, Lighthouse, WAVE/axe, cross-browser** checks; results + improvements made

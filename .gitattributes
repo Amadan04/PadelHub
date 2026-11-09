@@ -1,0 +1,14 @@
+# Normalise line endings to LF everywhere (shell scripts run in Linux containers)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.avif binary
+*.pdf binary
+*.woff2 binary
+*.hdr binary
+*.glb binary
+
+# Design handoff is reference material only: keep it byte-for-byte as delivered
+# (no line-ending conversion) and leave it out of GitHub's language stats.
+design_handoff_padelhub/** -text linguist-vendored

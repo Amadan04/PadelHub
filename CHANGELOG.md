@@ -1,0 +1,54 @@
+# Changelog
+
+All notable changes, by build phase (`spec/11-build-plan.md`). Dates are Bahrain time.
+
+## [Unreleased]
+
+### Self-hosting (spec T17)
+- One production image (`Dockerfile`): the built React app served by the FastAPI process, on one origin.
+- `deploy/compose.yaml`: MongoDB 8 replica set with access control and three users, one-off schema setup, Caddy with automatic HTTPS, hourly backups.
+- CI builds the image and smoke-tests the stack over HTTPS; `release.yml` publishes the image to GHCR on version tags. Vercel, Render and Atlas configs removed.
+- The E2E suite runs against the self-hosted stack (`E2E_BASE_URL`, `E2E_IGNORE_HTTPS_ERRORS`).
+
+## [1.0.0] — 2026-11-08
+
+First complete release: every phase P0–P8 of the build plan.
+
+### P8 · Polish and audits
+- Soft contact shadow under the 3D court; list stagger on bookings, alerts and admin lists; reduced-motion audit (`docs/evidence/reduced-motion-audit.md`).
+- Keyboard: the time and court pickers follow the ARIA radio-group pattern (one tab stop, arrow keys select). Acceptance 12 runs keyboard-only from search to cancel.
+- axe sweep of every route for guests, players, managers and admins: 0 critical/serious issues. Fixes: missing `<h1>` on invite, shared-booking and review states; focusable scroll regions; audit-log contrast.
+- W3C HTML validation clean on every checked page (phone autocomplete, alert timestamps, review headings fixed); CSS checked, with validator gaps documented.
+- Security headers on the API and the SPA; open-redirect guard on `?next=`; ZAP, `pip-audit` and `pnpm audit` evidence.
+- Usability-test protocol and SUS form (sessions pending).
+- Release fixes from the final E2E run and a hands-on walkthrough: page transitions no longer widen the page on phones; cancelled bookings show refunds instead of debts; Next game skips cancelled games; a clearer empty state when nothing is open; plain-sentence form errors.
+- README with setup, versions, demo accounts and maintenance notes; Dependabot; E2E in CI runs without rate limits.
+
+### P7 · Admin console
+- Club lifecycle: approve, reject with reason (manager notified, can fix and resubmit), suspend and reinstate.
+- Users: search by name, email, username or phone; role changes (managers need a club); deactivate (sessions ended, future bookings cancelled with full refunds) and reactivate; admins can't demote or deactivate themselves.
+- Reported reviews: remove (rating recalculated, author told) or keep (reports cleared). Audit log with filters and redacted before/after.
+
+### P6 · Club manager
+- Today: live 3D floor, KPIs, no-show flags (BR-95), schedule grid, check-in / completed / no-show with undo, walk-ins and phone bookings, club cancellations with reasons.
+- Reports: weekly occupancy, bookings, no-show rate and revenue with week-over-week deltas, peak hours, occupancy by court, CSV export (formula-safe).
+- Club settings: profile, courts, hours and slots with live preview, pricing bands with a week preview, special days, maintenance blocks, policies; version-conflict and booking-conflict sheets.
+
+### P5 · Bookings, alerts and reviews
+- My bookings (paid/owes, cash marks, pay remaining, cancel, leave, invite more, waitlists, past games), Alerts with unread polling and toasts, reviews (create, edit, delete, report), Me (profile, password, preferences, delete account), shared booking and invite links.
+- Jobs: auto-complete, payment reminders, invite expiry, waitlist close, review prompts. Email templates for every event.
+
+### P4 · Player booking flow
+- Find a court with URL filters, club page with synced time/court/grid/3D picker, checkout with exact fils splits, simulated card payments, idempotent booking with the race-safe partial unique index, "Slot just taken" alternatives, confirmation.
+
+### P3 · 3D court
+- React Three Fiber court (hero, picker, celebration), poster fallback without WebGL or on low-memory devices, lazy 3D chunk under its budget.
+
+### P2 · Tokens and UI kit
+- Design tokens from the handoff, Tailwind v4 theme, buttons, chips, fields, sheets, toasts, KPI tiles and bars, motion helpers.
+
+### P1 · Backend core
+- FastAPI app, MongoDB replica set with JSON-schema validators and indexes, auth (JWT + rotating refresh cookie, lockout, verification and reset), RBAC on every route, availability, pricing, bookings with transactions, audit log, rate limits, seed data.
+
+### P0 · Scaffold
+- Monorepo layout, Docker Compose (MongoDB, Mailpit, API), Vite app, CI, deploy configs for Vercel, Render and Atlas.

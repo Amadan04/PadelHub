@@ -1,0 +1,8 @@
+# HTTPS in front of the PadelHub container. With a real domain (DNS A/AAAA record pointing at this server, ports
+# 80 and 443 open) Caddy gets and renews a Let's Encrypt certificate by itself. DOMAIN=localhost uses Caddy's own
+# local certificate authority, for a trial run on one machine.
+{$DOMAIN:localhost} {
+	encode zstd gzip
+	# Caddy replaces any client-sent X-Forwarded-For with the real client IP, so the API trusts 1 hop.
+	reverse_proxy app:8000
+}

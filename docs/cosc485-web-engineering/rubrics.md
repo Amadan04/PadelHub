@@ -1,6 +1,6 @@
 # COSC 485: Rubrics
 
-Source: `brief/COSC485_001_Fall2026_FinalProject_V2.docx`, "Rubric for Assessment". Every deliverable has **four criteria, each worth 25%**, scored 1–5.
+Source: `../course-briefs/COSC485_001_Fall2026_FinalProject_V2.docx`, "Rubric for Assessment". Every deliverable has **four criteria, each worth 25%**, scored 1–5.
 
 ## A. Project Proposal (Progress Report 1) ✅
 
@@ -40,6 +40,6 @@ Source: `brief/COSC485_001_Fall2026_FinalProject_V2.docx`, "Rubric for Assessmen
 
 ## The pattern
 
-- **B1, challenges**, is graded in three of the four deliverables. Keep a running challenges log as you build (`srs-requirements-traceability.md` lists C1–C8 as a starting point).
+- **B1, challenges**, is graded in three of the four deliverables. Keep a running challenges log as you build (`../03-requirements.md` lists C1–C8 as a starting point).
 - **A2** rewards *evidence*: save Lighthouse, axe/WAVE, W3C, Playwright and k6 outputs as you go, e.g. in `docs/evidence/`.
-- **B2** rewards traceability: fill in the "Implemented in / Tested by" columns in `srs-requirements-traceability.md`.
+- **B2** rewards traceability: fill in the "Implemented in / Tested by" columns in `../03-requirements.md`.
