@@ -149,6 +149,8 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-09 | `bc085e1` | feat(api): serve the built frontend from the API process | Abdulla | owned | Self-hosting: SPA served by the API |
 | 2026-11-09 | `9e260c7` | build(deploy): self-hosted production image and compose stack | Abdulla | owned | Self-hosting: image + compose stack |
 | 2026-11-09 | `e97527a` | ci: smoke-test the production image and publish releases to GHCR | Abdulla | owned | Self-hosting: CI image test + release |
+| 2026-11-09 | `aac21f9` | docs: self-hosting runbook and spec updates (T17) | Abdulla | owned | Self-hosting docs (T17) |
+| 2026-11-08 | `1412227` | docs: organize documentation by course (on GitHub only; its layout is not kept, see the merge below) | Abdulla | shared | Docs |
 
 ## Totals by owner
 
