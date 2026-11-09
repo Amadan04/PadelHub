@@ -39,15 +39,16 @@ Decided by Abdulla on 8 Nov 2026 unless noted. Items marked **(report)** must be
 | T5 | **Motion: Framer Motion** for page transitions, lists, sheets, toasts; `prefers-reduced-motion` → 260 ms fades | Handoff motion table |
 | T6 | **Accessible primitives: Radix UI** (Dialog, Tabs, ToggleGroup, Switch) styled with tokens | WCAG 2.1 AA (NFR05) |
 | T7 | **Backend: FastAPI (Python 3.12) + Pydantic v2 + PyMongo async (`AsyncMongoClient`)**, `/api/v1` | Submitted stack |
-| T8 | **MongoDB 8 on Atlas**, replica set, transactions with `w:"majority"` | Submitted |
+| T8 | **MongoDB 8**, replica set, transactions with `w:"majority"` (Atlas for the COSC 412 progress-report work; self-hosted in production, T17) | Submitted |
 | T9 | **Money as integer fils in code, `Decimal128` (3 dp) in MongoDB, string `"12.000"` in JSON** | No float errors; splits exact |
 | T10 | **Times: UTC in DB and API (ISO 8601 `Z`); Bahrain (UTC+3, no DST) only for display and for building the slot grid on the server** | SRS C6 |
-| T11 | **Freshness by polling** (availability 15 s, unread count 30 s, refetch on focus); no WebSockets | Render free tier |
+| T11 | **Freshness by polling** (availability 15 s, unread count 30 s, refetch on focus); no WebSockets | Simple hosting, no socket infrastructure |
 | T12 | **Background jobs in-process** (asyncio loop every 5 min: auto-complete, reminders, waitlist cleanup) + idempotent, also triggered lazily on reads; **backups via scheduled GitHub Actions** | No paid cron |
 | T13 | **Repo layout: `frontend/`, `backend/`, `padelhub_db/`, `spec/`, `docs/`, `design_handoff_padelhub/`** (see [02](02-architecture.md)) | Handoff stays outside every tool's root |
 | T14 | **One `<Canvas>` per page**, lazy-loaded; static poster first | NFR01 (LCP ≤ 2.5 s) |
 | T15 | **Package managers:** `pnpm` (frontend), `uv` (backend) | Fast, lockfiles |
 | T16 | **Single-identity commits with an ownership log** ([14](14-team-workflow.md)): every commit is made under Abdulla's name; `docs/commit-ownership.md` lists each commit hash and whose assigned work it is (owned / backup / shared); no owner lines in commit messages. Commit after each completed step | Clear record of who owns what without using teammates' identities |
+| T17 | **Self-hosted production with Docker** (decided by Abdulla, 9 Nov 2026), replacing Vercel + Render + Atlas: one image with the built React app served by the FastAPI process (one origin), MongoDB 8 single-node replica set with access control, Caddy for HTTPS, an hourly `mongodump` container; all in `deploy/compose.yaml`. CI smoke-tests the stack; version tags publish the image to GHCR | One platform the team controls, no third-party accounts; same-origin cookies without a rewrite proxy. The COSC 412 progress-report evidence was produced on Atlas and stays valid (same schema, indexes and transactions) |
 
 ## Provisional decisions (made during build)
 
@@ -57,7 +58,7 @@ Marked provisional: made by the implementer when the spec didn't settle a detail
 |---|---|---|
 | P-01 | A newly registered club starts with every day open 08:00-23:30, first slot 08:00, and one price band of BHD 10.000 for all slots; the manager edits these before approval | A pending club needs a valid grid and prices for the settings previews; values are obviously placeholders |
 | P-02 | Bcrypt hashing and checks run in a worker thread (asyncio.to_thread) | Keeps the event loop free so login bursts don't slow availability/booking (NFR02) |
-| P-03 | The client IP (rate limits, audit, sessions) comes from `X-Forwarded-For` only when `TRUSTED_PROXY_HOPS` > 0, taking the entry that many places from the right; production uses 2 (Vercel rewrite, then Render) | The left side of the header is client-controlled; trusting it let anyone bypass the login rate limit with a fake header |
+| P-03 | The client IP (rate limits, audit, sessions) comes from `X-Forwarded-For` only when `TRUSTED_PROXY_HOPS` > 0, taking the entry that many places from the right; production uses 1 (Caddy, which replaces any client-sent header; T17) | The left side of the header is client-controlled; trusting it let anyone bypass the login rate limit with a fake header |
 | P-04 | Seeded club ratings come from real seeded reviews (3–10 per club, averages 4.4–4.8) instead of the design's review counts (212, 148, …) | Keeps the invariant "club rating = sum of visible reviews" true; averages stay close to the design |
 | P-05 | Every seeded account uses the demo password `PadelHub2026`; `seed` refuses to run in production without `--password` / `SEED_PASSWORD` | Demo logins are documented; shared environments never get a known password |
 | P-06 | Toasts use `court-deep` (#1B437D) with the lime dot, as in the design file; the "ink" in 06/07 was a transcription slip and is corrected there | The design colours are final; the prototype markup is the source |

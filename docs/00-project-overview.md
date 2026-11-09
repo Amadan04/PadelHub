@@ -28,26 +28,25 @@ It's built for Bahrain: English UI, BHD with 3 decimals, Bahrain time (UTC+3), g
 |---|---|
 | Frontend | React 18 + Vite, Tailwind CSS, React Router, TanStack Query, React Hook Form + Zod |
 | Backend | Python 3.12 + FastAPI (REST, `/api/v1`), Pydantic, PyJWT + bcrypt, slowapi rate limiting |
-| Database | MongoDB 8.0 on Atlas (replica set), PyMongo async driver, least-privilege user `padelhub_app` |
+| Database | MongoDB 8.0 replica set (Atlas during development; self-hosted in production), PyMongo async driver, least-privilege user `padelhub_app` |
 | Email | smtplib + Gmail SMTP (app password) |
 | WhatsApp | `wa.me` share links (no business API) |
-| Hosting | Vercel (frontend) · Render free tier, Docker (API) · Atlas (DB) |
-| CI/CD | GitHub Actions: ESLint, Prettier, Ruff, tests with coverage, build; Vercel preview per PR |
+| Hosting | Self-hosted Docker (`deploy/compose.yaml`): one image serving the app and API, MongoDB, Caddy (HTTPS), hourly backups. Planned as Vercel · Render · Atlas; changed 9 Nov (spec T17) |
+| CI/CD | GitHub Actions: ESLint, Prettier, Ruff, tests with coverage, build, E2E on 3 browsers, production image smoke test; image published to GHCR on version tags |
 | Testing | Pytest + HTTPX, Vitest + RTL, Playwright, k6, Lighthouse, axe/WAVE, W3C validators, OWASP ZAP |
 
 > **COSC 412 note:** the database brief assumes a Node.js/Express backend. We use FastAPI instead and said so in Progress Report 1 ("it fills the role the brief gives to an Express API").
 
 ## Architecture
 
-Three tiers: the React SPA (Vercel CDN) calls the FastAPI REST API over HTTPS/JSON, and the API talks to MongoDB Atlas over TLS. The browser never touches the database. The API checks the JWT and role, validates input with Pydantic, and then reads or writes MongoDB. Multi-document changes run in transactions. A Vercel rewrite proxy puts the frontend and API on one origin so cookies work.
+Three tiers: the React SPA (served by the API container behind Caddy) calls the FastAPI REST API over HTTPS/JSON, and the API talks to MongoDB on the internal Docker network. The browser never touches the database. The API checks the JWT and role, validates input with Pydantic, and then reads or writes MongoDB. Multi-document changes run in transactions. A Vercel rewrite proxy puts the frontend and API on one origin so cookies work.
 
 Environments:
 
 | Env | Frontend | Backend | DB | Updated from |
 |---|---|---|---|---|
 | Local | Vite dev server | FastAPI in Docker Compose | Local MongoDB single-node replica set | Dev machine |
-| Preview | Vercel preview per PR | Production API | Production DB (sample data) | Pull requests |
-| Production | Vercel | Render (Docker) | Atlas production cluster | `main` |
+| Production | API container (same image) | Self-hosted Docker | MongoDB container | `main` / `v*` tags |
 
 ## Team ownership
 

@@ -119,7 +119,7 @@ Priorities use MoSCoW. **Must** items are built first. **Should** items are plan
 | NFR05 | Accessibility | WCAG 2.1 AA; Lighthouse Accessibility ≥ 95; 0 critical/serious axe issues | axe DevTools, WAVE, keyboard-only test | axe 0 critical/serious on every route × 4 browsers (AC12 sweep); Lighthouse A11y 100; keyboard-only AC12 passes; WAVE not runnable locally, axe used (`docs/evidence/accessibility.md`) |
 | NFR06 | Usability | Find and book in ≤ 2 min; SUS ≥ 70 | Task-based test with ≥ 3 users | Protocol + SUS form ready (`docs/evidence/usability/`); sessions with 3+ participants **pending** (Q11) |
 | NFR07 | Compatibility | Latest Chrome, Safari (incl. iOS), Firefox, Edge; 360–1920 px | Playwright (Chromium, Firefox, WebKit) + real devices | Playwright 9 Nov, release code: 19/19 on Chromium desktop 1280, Chromium mobile 390, Firefox desktop 1280, WebKit (Safari engine) mobile 390, 76/76 (`docs/evidence/e2e.md`); hands-on Chrome walkthrough (`docs/evidence/manual-walkthrough.md`). Edge is Chromium; real-device checks pending deployment |
-| NFR08 | Availability | Site responds during Weeks 12–14 | UptimeRobot | Pending deployment (Q9); `render.yaml` health check `/api/v1/health` is the UptimeRobot target |
+| NFR08 | Availability | Site responds during Weeks 12–14 | UptimeRobot | Pending the server and domain (Q9); self-hosted stack (`deploy/compose.yaml`) has health checks and restarts; `/api/v1/health` is the UptimeRobot target |
 | NFR09 | Maintainability | Backend coverage ≥ 60%, frontend ≥ 40%, lint passes, OpenAPI docs | CI fails below thresholds | Backend 89 %, frontend 70 % statements (`docs/evidence/coverage.md`); Ruff, mypy, ESLint, `tsc` clean; OpenAPI at `/api/docs`; thresholds enforced in CI |
 | NFR10 | Standards | 0 errors | W3C Nu HTML Checker, CSS Validator | W3C Nu: 0 errors, 0 warnings on 9 rendered pages; CSS: 0 real errors (56 validator-profile gaps: `@property`, `cqw`) (`docs/evidence/accessibility.md`) |
 | NFR11 | Privacy (Bahrain PDPL, Law 30/2018) | Phone visible only to the club of a booking; users can delete their account | Role-based tests, privacy checklist | `test_account.py`, `test_rbac_policy.py`, `test_manager_ops.py` ::test_phones_only_reach_the_booking_club_and_admins (D15) |
@@ -141,8 +141,8 @@ Priorities use MoSCoW. **Must** items are built first. **Should** items are plan
 | C1 | Double booking under concurrent requests | Fixed 90-min grid + unique index on court+slotStart; proven with a 50-request k6 test |
 | C2 | No online payments | Pay at venue; PadelHub only calculates shares and records "paid at club" |
 | C3 | No WhatsApp/SMS business messaging | In-app + Gmail SMTP email + `wa.me` share link |
-| C4 | Render free-tier cold starts | UptimeRobot pings during evaluation weeks; open the site before the demo |
-| C5 | Auth across two hosts | Vercel rewrite proxy (one origin), strict CORS allowlist, SameSite cookies |
+| C4 | Server downtime (self-hosted, T17) | Containers restart automatically; UptimeRobot alerts during evaluation weeks; hourly backups with a tested restore |
+| C5 | Auth across two hosts | Avoided: the API serves the built app, so there is one origin; strict CORS allowlist (dev only), SameSite cookies |
 | C6 | Dates and time zones | Store UTC; build the slot grid on the server only; display in Asia/Bahrain (UTC+3, no DST) |
 | C7 | Performance and a11y on data-heavy pages | Code splitting, lazy-loaded WebP images, paginated API, accessible grid (ARIA roles, keyboard nav) |
 | C8 | Scope and time | MoSCoW, Must first, weekly replanning, a backup member for every area |

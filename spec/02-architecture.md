@@ -5,42 +5,55 @@
 ```mermaid
 flowchart LR
   subgraph Browser
-    SPA["React SPA (Vite, TS)\nR3F 3D · TanStack Query"]
+    SPA["React SPA (Vite, TS)
+R3F 3D · TanStack Query"]
   end
-  subgraph Vercel
-    CDN["Static assets + rewrite proxy\n/api/* → Render"]
-  end
-  subgraph Render["Render (Docker)"]
-    API["FastAPI /api/v1\nAuth · RBAC · Pydantic\nServices · Jobs loop"]
-    GW["Simulated card gateway\n(module inside API)"]
-  end
-  subgraph Atlas["MongoDB Atlas (replica set)"]
-    DB[("padelhub")]
+  subgraph Server["Self-hosted server (Docker Compose, deploy/)"]
+    CADDY["Caddy
+HTTPS (Let's Encrypt) · gzip/zstd"]
+    subgraph App["app container (one image)"]
+      STATIC["Built SPA
+(index.html, /assets)"]
+      API["FastAPI /api/v1
+Auth · RBAC · Pydantic
+Services · Jobs loop"]
+      GW["Simulated card gateway
+(module inside API)"]
+    end
+    DB[("MongoDB 8
+single-node replica set
+auth + keyfile")]
+    BK["backup container
+hourly mongodump"]
   end
   SMTP["Gmail SMTP"]
-  GHA["GitHub Actions\nCI · scheduled backups"]
+  GHA["GitHub Actions
+CI · image smoke test · GHCR release"]
 
-  SPA -- HTTPS same origin --> CDN
-  CDN -- HTTPS --> API
+  SPA -- HTTPS same origin --> CADDY
+  CADDY -- HTTP, internal network --> API
+  API --> STATIC
   API --> GW
-  API -- TLS, least-privilege user --> DB
+  API -- least-privilege user --> DB
   API -- STARTTLS --> SMTP
-  GHA -- mongodump (backup user) --> DB
+  BK -- mongodump (backup user) --> DB
+  GHA -. publishes image .-> App
 ```
 
-- The browser never talks to MongoDB. Every request goes through the API, which checks the JWT, the role and ownership, validates input, then reads or writes.
-- **Same origin:** Vercel rewrites `/api/*` to the Render service, so the refresh cookie is first-party (`SameSite=Lax`, `Secure`, `HttpOnly`, `Path=/api/v1/auth`). CORS allowlist only for local dev.
+- The browser never talks to MongoDB. Every request goes through the API, which checks the JWT, the role and ownership, validates input, then reads or writes. Only Caddy publishes ports; MongoDB is on the internal Docker network only.
+- **Same origin:** the API process serves the built SPA as well as `/api/v1` (`app/core/spa.py`), so the refresh cookie is first-party (`SameSite=Lax`, `Secure`, `HttpOnly`, `Path=/api/v1/auth`) with no rewrite proxy. CORS allowlist only for local dev.
 - The **card gateway is a module inside the API** (`app/payments/gateway.py`) behind an interface, so it could be swapped for a real provider. It never sees or stores more than it needs (see [09](09-security.md)).
+- Hosting changed from Vercel + Render + Atlas to self-hosting on 9 Nov 2026 ([00](00-decisions.md) T17).
 
 ## Environments
 
 | Env | Frontend | API | DB | Email | Deployed from |
 |---|---|---|---|---|---|
-| Local | Vite dev server `:5173` (proxy `/api` → `:8000`) | `uvicorn` or Docker Compose | MongoDB 8 single-node replica set in Docker (transactions need a replica set) | MailHog/Mailpit in Docker | — |
-| Preview | Vercel preview per PR | Production API | Production DB (sample data only) | Gmail | PRs |
-| Production | Vercel | Render (Docker, free tier) | Atlas cluster | Gmail SMTP app password | `main` |
+| Local | Vite dev server `:5173` (proxy `/api` → `:8000`) | `uvicorn` or Docker Compose (`docker-compose.yml`) | MongoDB 8 single-node replica set in Docker (transactions need a replica set) | Mailpit in Docker | — |
+| Local trial of production | Same image as production, `https://localhost` (Caddy local CA) | | | | `deploy/compose.yaml` |
+| Production | Served by the API container | Self-hosted Docker (`deploy/compose.yaml`), image built on the server or pulled from GHCR | MongoDB 8 container, data in a Docker volume | Gmail SMTP app password | `main` / `v*` tags |
 
-Config via environment variables only (`.env` locally, never committed; `.env.example` documents every key). Listed in [09](09-security.md#secrets).
+Config via environment variables only (`.env` locally and `deploy/.env` on the server, never committed; `.env.example` and `deploy/.env.example` document every key). Listed in [09](09-security.md#secrets).
 
 ## Repository layout
 
@@ -81,8 +94,10 @@ PadelHub/
 ├─ spec/                      this folder
 ├─ docs/                      course docs, evidence/ (test and audit outputs)
 ├─ design_handoff_padelhub/   reference only
-├─ docker-compose.yml         mongo (replica set), mailpit, api
-└─ .github/workflows/         ci.yml, backup.yml, codeql (optional)
+├─ deploy/                    self-hosted production: compose.yaml (mongo, setup, app, caddy, backup), Caddyfile, mongo/
+├─ Dockerfile                 production image: built SPA + API
+├─ docker-compose.yml         local dev: mongo (replica set), mailpit, api
+└─ .github/workflows/         ci.yml (incl. image smoke test), release.yml (image to GHCR on v* tags)
 ```
 
 The handoff folder sits outside `frontend/` and `backend/`, so Vite, ESLint, TS, Vitest, Ruff and Pytest never see it. Root `.prettierignore` lists it too.
@@ -141,15 +156,15 @@ Cancel transaction: set `cancelled` (frees the partial unique index) → compute
 
 - Structured JSON logs (request id, user id, route, status, latency). Never log tokens, passwords, card numbers, CVC or full phone numbers.
 - `/api/v1/health` (liveness) and `/api/v1/health/ready` (DB ping).
-- UptimeRobot on `/api/v1/health` during weeks 12–14 (keeps Render warm).
+- Container health checks (`docker compose ps`); an external uptime monitor (e.g. UptimeRobot) on `/api/v1/health` during weeks 12–14.
 - FastAPI OpenAPI at `/api/docs` (enabled in all envs; it's a course deliverable).
 
 ## Backup and recovery
 
 | What | How | When |
 |---|---|---|
-| Logical backup | GitHub Actions `backup.yml`: `mongodump --uri $BACKUP_URI --gzip --archive` → encrypted (age/GPG) workflow artifact, 30-day retention | Hourly 08:00–02:00 Bahrain |
-| Atlas snapshots | If the tier supports it; else documented as the production plan | Daily |
+| Logical backup | `backup` container (`deploy/compose.yaml`): `mongodump` with the backup-role user, `--gzip --archive` + SHA-256 into `deploy/backups/`, newest 168 kept (7 days) | Hourly |
+| Off-site copy | Archives encrypted with `age` before they leave the server (README "Self-hosting") | Daily, by the operator |
 | Restore drill | `padelhub_db/restore.sh` → `mongorestore --drop --nsInclude` into a scratch DB → smoke test script → screenshots in `docs/evidence/` | Before 412 PR2 and final |
 | Ledger rebuild | `payments` is append-only; a script recomputes each booking's paid totals from it and compares | In the drill |
 

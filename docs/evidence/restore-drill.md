@@ -9,7 +9,7 @@ Run before 412 PR2 and again before the final submission. Screenshots of the ter
 docker compose up -d mongo
 cd backend && uv run python -m app.cli seed --reset && cd ..     # or use the real data
 
-# 1. Back up (encrypted with an age public key, as backup.yml does in production)
+# 1. Back up (encrypted with an age public key, as for off-site copies in production)
 BACKUP_ENCRYPTION_KEY=age1... padelhub_db/backup.sh
 
 # 2. Restore into a scratch database and verify
@@ -67,5 +67,5 @@ Tamper test: appending one byte to the archive made the restore stop with
 | Measure | Result |
 |---|---|
 | Recovery time (restore + verify) | 7 s for the demo dataset |
-| Data loss window (RPO) | up to 1 hour (hourly `backup.yml`, 08:00–02:00 Bahrain) |
+| Data loss window (RPO) | up to 1 hour (hourly `backup` container, `deploy/compose.yaml`) |
 | Integrity after restore | 0 problems |

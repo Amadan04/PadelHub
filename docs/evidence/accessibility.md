@@ -1,6 +1,6 @@
 # Accessibility and markup checks (P8)
 
-Run on 8 Nov 2026 against the production build on `vite preview` (same headers as Vercel) with the API in Docker and the seed data loaded.
+Run on 8 Nov 2026 against the production build on `vite preview` (the production security headers) with the API in Docker and the seed data loaded.
 
 ## axe-core (automated, every route)
 

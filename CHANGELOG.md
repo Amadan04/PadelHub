@@ -2,6 +2,14 @@
 
 All notable changes, by build phase (`spec/11-build-plan.md`). Dates are Bahrain time.
 
+## [Unreleased]
+
+### Self-hosting (spec T17)
+- One production image (`Dockerfile`): the built React app served by the FastAPI process, on one origin.
+- `deploy/compose.yaml`: MongoDB 8 replica set with access control and three users, one-off schema setup, Caddy with automatic HTTPS, hourly backups.
+- CI builds the image and smoke-tests the stack over HTTPS; `release.yml` publishes the image to GHCR on version tags. Vercel, Render and Atlas configs removed.
+- The E2E suite runs against the self-hosted stack (`E2E_BASE_URL`, `E2E_IGNORE_HTTPS_ERRORS`).
+
 ## [1.0.0] — 2026-11-08
 
 First complete release: every phase P0–P8 of the build plan.
