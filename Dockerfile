@@ -7,7 +7,7 @@
 # MongoDB and the HTTPS proxy run beside it: see deploy/compose.yaml.
 
 # ---- 1. frontend build -----------------------------------------------------------------------------------
-FROM node:22-bookworm-slim AS web
+FROM node:26-bookworm-slim AS web
 ARG VITE_DEMO_MODE=true
 ENV VITE_DEMO_MODE=$VITE_DEMO_MODE \
     PNPM_HOME=/pnpm \
