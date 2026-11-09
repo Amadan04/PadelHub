@@ -2,6 +2,7 @@
 
 Multi-club padel court booking for Bahrain: players find a free court, book a fixed 90-minute slot, split the price with friends to the fils, and get alerted when a court frees up; club managers run their day and settings; operators approve clubs and moderate. One codebase for two AUBH courses: COSC 412 (Databases) and COSC 485 (Web Engineering).
 
+- **Run it on your computer:** [`docs/getting-started.md`](docs/getting-started.md) · **Host it online:** [`docs/hosting-guide.md`](docs/hosting-guide.md)
 - Build spec: [`spec/README.md`](spec/README.md) (decisions in [`spec/00-decisions.md`](spec/00-decisions.md) override everything)
 - Requirements and database design: [`docs/03-requirements.md`](docs/03-requirements.md), [`docs/04-database-design.md`](docs/04-database-design.md)
 - Traceability (requirement → code → test): [`spec/12-traceability.md`](spec/12-traceability.md)
