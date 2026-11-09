@@ -50,16 +50,16 @@ Managers' `clubId` comes from the token **and** is re-checked against the DB on 
 
 ## Transport and headers
 
-- HTTPS only (Vercel/Render), HSTS `max-age=31536000; includeSubDomains`.
-- Vercel headers for the SPA: `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'` (adjust if HDRI/fonts are remote — they are self-hosted), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
+- HTTPS only (Caddy with automatic Let's Encrypt certificates, T17), HSTS `max-age=31536000; includeSubDomains`.
+- SPA headers (sent by the API process that serves the built app, `app/core/headers.py`; the same values in `frontend/security-headers.json` for `vite preview`): `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'` (adjust if HDRI/fonts are remote — they are self-hosted), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
 - API: same headers + `Cache-Control: no-store` on authenticated responses.
 - CORS: disabled in production (same origin); dev allowlist `http://localhost:5173`.
 - Rate limits in [05](05-api.md#conventions).
 
 ## Database security
 
-- Atlas: TLS, IP access list (Render egress + team IPs; documented), DB users: `padelhub_app` (readWrite on `padelhub` only), `padelhub_backup` (backup/read role), no admin creds in the app.
-- Encryption at rest (Atlas default). Backups encrypted before upload.
+- MongoDB (self-hosted, T17): no published port (internal Docker network only), access control with a replica-set keyfile, DB users: `padelhub_app` (readWrite on `padelhub` only), `padelhub_backup` (backup/read role), no admin creds in the app (the admin user is used only by the one-off `setup` container for `setup-db` and seeding).
+- Encryption at rest: the server's disk encryption (operator's responsibility on a self-hosted machine). Backups encrypted with `age` before they leave the server.
 - Least data: phone not copied into bookings; audit redaction.
 
 ## Privacy (PDPL, NFR11)
@@ -70,7 +70,7 @@ Managers' `clubId` comes from the token **and** is re-checked against the DB on 
 
 ## Secrets
 
-`MONGODB_URI`, `JWT_SECRET`, `CARD_TOKEN_SECRET`, `SMTP_HOST/PORT/USER/PASSWORD`, `MAIL_FROM`, `APP_BASE_URL`, `DEMO_MODE`, `BACKUP_URI`, `BACKUP_ENCRYPTION_KEY`. Stored in Render/Vercel/GitHub secrets; `.env.example` lists them without values; `gitleaks` in CI.
+`MONGODB_URI`, `JWT_SECRET`, `CARD_TOKEN_SECRET`, `SMTP_HOST/PORT/USER/PASSWORD`, `MAIL_FROM`, `APP_BASE_URL`, `DEMO_MODE`, `BACKUP_URI`, `BACKUP_ENCRYPTION_KEY`. Stored in `deploy/.env` on the server (git-ignored, `deploy/.env.example` documents it, plus `MONGO_ROOT_PASSWORD`, `MONGO_APP_PASSWORD`, `MONGO_BACKUP_PASSWORD`); `.env.example` lists them without values; `gitleaks` in CI.
 
 ## Security testing (evidence for both courses)
 

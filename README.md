@@ -16,7 +16,7 @@ Multi-club padel court booking for Bahrain: players find a free court, book a fi
 | Backend | FastAPI (Python 3.12), Pydantic v2, PyMongo async driver, slowapi rate limits, bcrypt, PyJWT |
 | Database | MongoDB 8 (replica set: multi-document transactions), JSON-schema validators, partial unique index as the double-booking guard |
 | Email | SMTP (Mailpit locally, Gmail in production) |
-| Hosting (prepared) | Vercel (frontend), Render (API, `render.yaml`), MongoDB Atlas, GitHub Actions (CI + nightly encrypted backups) |
+| Hosting | Self-hosted with Docker: one image with the app and API, MongoDB replica set, Caddy (automatic HTTPS), hourly backups (`deploy/`). GitHub Actions: CI and image releases to GHCR |
 
 ## Tool versions (as built and tested)
 
@@ -26,6 +26,7 @@ Multi-club padel court booking for Bahrain: players find a free court, book a fi
 | pnpm | 10.29.3 |
 | Python | 3.12.13 (managed by uv 0.11.7) |
 | Docker / Compose | 29.7.2 / v5.3.1 |
+| Caddy | `caddy:2` image |
 | MongoDB | 8.0 (`mongo:8.0` image) |
 | Mailpit | `axllent/mailpit:latest` |
 | k6 | `grafana/k6:0.57.0` image |
@@ -56,7 +57,7 @@ pnpm dev                     # http://127.0.0.1:5173
 ```
 
 - App: http://127.0.0.1:5173 · API docs: http://localhost:8000/api/docs · Mailpit (all outgoing email): http://localhost:8025
-- Copy `.env.example` to `.env` only to override defaults. Real secrets are placeholders there; production values live in Render, Vercel and GitHub secrets.
+- Copy `.env.example` to `.env` only to override defaults. Real secrets are placeholders there; production values live in `deploy/.env` on the server (see Self-hosting).
 - The test card is `4242 4242 4242 4242`, any future expiry, any CVC. `4000 0000 0000 0002` is declined. Payments are simulated (decision D1); no real money moves.
 
 ### Demo accounts
@@ -95,16 +96,44 @@ npx playwright test --project=webkit-mobile
 
 The 50-request booking race and the browse load test use k6; see [`backend/load/README.md`](backend/load/README.md). Evidence (axe and W3C validation, Lighthouse, coverage, reduced motion, security scans, the usability-test kit) is in [`docs/evidence/`](docs/evidence/).
 
-## Deploy (prepared, needs accounts)
+## Self-hosting (production)
 
-| Piece | Where | Config |
-|---|---|---|
-| Frontend | Vercel (root `frontend/`) | `frontend/vercel.json` (SPA rewrites, `/api` proxy to Render, security headers) |
-| API | Render web service | `render.yaml` (Docker, health check `/api/v1/health`) |
-| Database | MongoDB Atlas M0+ | `MONGODB_URI` secret; run `python -m app.cli setup-db` once |
-| CI | GitHub Actions | `.github/workflows/ci.yml` (lint, types, tests against a MongoDB replica set, build, Playwright E2E on Chromium, Firefox and WebKit), `backup.yml` (nightly encrypted `mongodump`) |
+Everything runs from one folder, [`deploy/`](deploy/), on any Linux server with Docker (2 GB RAM is enough):
 
-Set the secrets listed in `.env.example` (`JWT_SECRET`, `CARD_TOKEN_SECRET`, `SMTP_*`, `MONGODB_URI`, `BACKUP_*`, `DEMO_MODE=false`) in Render, Vercel and GitHub. Nothing is pushed or deployed from this repo automatically.
+| Container | What it does |
+|---|---|
+| `app` | The production image ([`Dockerfile`](Dockerfile)): the built React app and the FastAPI API in one process, on one origin |
+| `mongo` | MongoDB 8 as a single-node replica set (transactions) with access control; three users: admin, `padelhub_app` (readWrite on `padelhub`), `padelhub_backup` |
+| `setup` | One-off on every start: collections, validators and indexes (`setup-db`, idempotent) with the admin user |
+| `caddy` | HTTPS on ports 80/443 with an automatic Let's Encrypt certificate; gzip/zstd |
+| `backup` | `mongodump` every hour into `deploy/backups/`, newest 168 kept |
+
+Only Caddy is reachable from outside; MongoDB and the app sit on the internal Docker network.
+
+**First deploy**
+
+1. Point a domain (or subdomain) at the server with a DNS A record, and open ports 80 and 443.
+2. On the server: `git clone` the repo, then `cd deploy && cp .env.example .env`, and fill in `.env`:
+   `DOMAIN`, `APP_BASE_URL`, the three Mongo passwords, `JWT_SECRET`, `CARD_TOKEN_SECRET` (each `openssl rand -hex 32`), and the Gmail SMTP user and app password.
+3. `docker compose up -d --build`. The first start creates the database users and the schema; Caddy fetches the certificate.
+4. Demo data for the course demo (uses the admin user, because it resets the schema too):
+   `docker compose run --rm setup python -m app.cli seed --reset --password PadelHub2026`
+5. Open `https://<your domain>`.
+
+**Trial on one machine:** `DOMAIN=localhost`, `APP_BASE_URL=https://localhost`; the browser warns about Caddy's local certificate. If ports 80/443 are taken, set `HTTP_PORT` / `HTTPS_PORT` and add the port to `APP_BASE_URL`.
+
+**Updates:** `git pull && docker compose up -d --build`. Or use a published image: pushing a `v*` tag runs [`release.yml`](.github/workflows/release.yml), which publishes `ghcr.io/amadan04/padelhub:<tag>`; set `PADELHUB_IMAGE` to it in `.env`, then `docker compose pull && docker compose up -d` (a private package needs `docker login ghcr.io` once).
+
+**Backups:** archives land in `deploy/backups/` on the server. Copy them off the machine encrypted, e.g. `age -r <public key> < file > file.age`, then upload anywhere. Restore drill: `padelhub_db/restore.sh` (see [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md)).
+
+**Logs and status:** `docker compose ps`, `docker compose logs -f app`.
+
+**End-to-end tests against the self-hosted stack** (local trial, started with `RATE_LIMIT_ENABLED=false`):
+
+```bash
+cd frontend
+E2E_BASE_URL=https://localhost E2E_IGNORE_HTTPS_ERRORS=1 E2E_RESEED_CMD="docker compose -f deploy/compose.yaml run --rm -T setup python -m app.cli seed --reset --password PadelHub2026" pnpm e2e --project=chromium-desktop
+```
 
 ## Maintenance notes
 
@@ -113,8 +142,8 @@ Set the secrets listed in `.env.example` (`JWT_SECRET`, `CARD_TOKEN_SECRET`, `SM
 - **Schema changes:** validators and indexes live in `backend/app/db/schema.py`; rerun `setup-db` (idempotent) after changing them. New fields need adding to the validator, or inserts fail with "Document failed validation".
 - **Background jobs** (auto-complete, payment reminders, invite expiry, waitlist close, review prompts) run in the API process every `JOBS_INTERVAL_SECONDS`, and also lazily on `GET /bookings` and the unread-count poll. They are idempotent (conditional updates), so several API instances are safe.
 - **Retention:** TTL indexes remove audit entries after 1 year, notifications after 180 days and sessions/tokens/idempotency keys when they expire.
-- **Backups:** nightly `backup.yml`; the restore drill is in [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md).
-- **Dependencies:** `pnpm audit` and `uv run pip-audit` before each release; Dependabot is configured for npm, pip and Actions. Keep the 3D bundle under its budget (`scripts/check-bundle.mjs`: 170 KB initial, 300 KB 3D, gzip).
+- **Backups:** the `backup` container in `deploy/compose.yaml` dumps hourly and keeps 7 days; the restore drill is in [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md).
+- **Dependencies:** `pnpm audit` and `uv run pip-audit` before each release; Dependabot is configured for npm, pip, Actions and the Docker base images. Keep the 3D bundle under its budget (`scripts/check-bundle.mjs`: 170 KB initial, 300 KB 3D, gzip).
 - **Secrets:** rotate `JWT_SECRET` to sign everyone out; rotate `CARD_TOKEN_SECRET` only when no checkout is in flight (card tokens live 10 minutes).
 - **Times and money:** store UTC, show Asia/Bahrain; money is integer fils in code and Decimal128 in MongoDB. Never use floats for BHD.
 

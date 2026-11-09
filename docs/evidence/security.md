@@ -17,7 +17,7 @@ Run on 8 Nov 2026 against the local stack (production build on `vite preview`, A
 
 | Where | Headers |
 |---|---|
-| SPA (Vercel, `frontend/vercel.json`; mirrored by `vite preview`, so E2E, Lighthouse and ZAP run under them) | HSTS (production), `Content-Security-Policy: default-src 'self'; script-src 'self'; …; frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `X-Frame-Options: DENY` |
+| SPA (sent by the API process that serves the built app; the same values in `frontend/security-headers.json` for `vite preview`, so E2E, Lighthouse and ZAP run under them) | HSTS (production), `Content-Security-Policy: default-src 'self'; script-src 'self'; …; frame-ancestors 'none'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `X-Frame-Options: DENY` |
 | API (`app/core/headers.py`, every response including errors) | Same set, a locked-down `default-src 'none'` CSP (the Swagger docs page keeps its own), `Cross-Origin-Opener-Policy: same-origin`, HSTS in production, and `Cache-Control: no-store` on credentialed requests or responses that set a cookie |
 
 Checked by `backend/tests/test_headers.py` and by hand with `curl -I`. The app was loaded under the production CSP with no violations in the console; the 3D scenes still mount.

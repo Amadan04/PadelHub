@@ -11,7 +11,7 @@ Read before working:
 - `docs/03-requirements.md`: UC1–UC11, FR01–FR24, NFR01–NFR11 (the source of truth for features)
 - `docs/04-database-design.md`: MongoDB schema, indexes, transactions, RBAC
 
-Stack: React 18 + Vite + Tailwind + React Router + TanStack Query + RHF/Zod · FastAPI (Python 3.12) + Pydantic + PyMongo async · MongoDB 8 Atlas · Vercel / Render / Atlas · GitHub Actions.
+Stack: React 18 + Vite + Tailwind + React Router + TanStack Query + RHF/Zod · FastAPI (Python 3.12) + Pydantic + PyMongo async · MongoDB 8 · self-hosted Docker (`Dockerfile`, `deploy/`; spec T17) · GitHub Actions.
 
 Invariants:
 - Bookings are fixed **90-minute** slots. Store times in UTC; display in Asia/Bahrain (UTC+3). Money is BHD with 3 decimals, stored as Decimal128.

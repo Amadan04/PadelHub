@@ -44,7 +44,7 @@ On every PR and push to `main`:
 4. **E2E:** API + seeded DB + preview build, Playwright 3 browsers, axe on each route.
 5. **Lighthouse CI** budgets (mobile).
 6. **Security:** `pnpm audit --prod`, `pip-audit`, `gitleaks`; OpenAPI snapshot diff.
-Merges to `main` deploy (Vercel + Render deploy hook). Weekly scheduled: ZAP baseline, dependency audit.
+CI also builds the production image and smoke-tests the self-hosted stack over HTTPS; a `v*` tag publishes the image to GHCR, and the server updates with `docker compose pull && up -d` (T17). Weekly scheduled: ZAP baseline, dependency audit.
 
 ## Definition of done (every feature)
 

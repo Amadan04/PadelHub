@@ -31,7 +31,7 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 - [x] [H] `$`/`.` key-rejection middleware (input validation).
 - [x] [A] `docker-compose.yml` (mongo:8 single-node replica set, mailpit, api), Dockerfile.
 - [x] [A] `padelhub_db/setup_db.py` v2: validators + indexes ([04](04-data-model.md)).
-- [x] [A] CI workflow; Vercel project with `/api` rewrite; Render service; Atlas users + IP list; `.env.example`.
+- [x] [A] CI workflow; Vercel project with `/api` rewrite; Render service; Atlas users + IP list; `.env.example`. *(9 Nov: hosting replaced by self-hosted Docker, T17: `Dockerfile`, `deploy/`, image smoke test in CI, `release.yml`.)*
 - **Done when:** `docker compose up` + `pnpm dev` shows a page calling `/api/v1/health`; CI green; preview URL live.
 - **Status:** done locally (stack healthy, frontend → API proxy verified, all checks pass). CI run and the public preview URL wait for the first push and the Vercel/Render/Atlas accounts (see [13](13-open-questions.md) Q9).
 
@@ -51,7 +51,7 @@ Order follows the agreed sequence (tokens → 3D → player flow → bookings/al
 - [x] [A·b] Audit logging inside transactions.
 - [x] [A] `seed.py` v2 (D13).
 - [x] [Z] k6 race + load scripts. [A·b] Pytest booking-race test.
-- [x] [H] `restore.sh` + restore drill. [A·b] `backup.yml` + encryption; ledger rebuild check.
+- [x] [H] `restore.sh` + restore drill. [A·b] `backup.yml` + encryption; ledger rebuild check. *(Since T17: the `backup` container in `deploy/compose.yaml`.)*
 - **412 PR2 evidence:** architecture diagram ([02](02-architecture.md)), endpoint list ([05](05-api.md)), RBAC test run, injection tests, k6 screenshot (1 of 50), transaction rollback demo, restore drill screenshots, security checklist ([09](09-security.md)), and the Δ list from [04](04-data-model.md) + decisions D1–D3/D7/D12 explained.
 
 ## P2 · Tokens and UI kit (11–15 Nov)
