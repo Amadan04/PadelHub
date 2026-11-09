@@ -12,7 +12,9 @@ const gz = (rel) => gzipSync(readFileSync(join(dist, rel))).length / 1024
 
 const html = readFileSync(join(dist, 'index.html'), 'utf8')
 const entry = [...html.matchAll(/<script[^>]+type="module"[^>]+src="\/([^"]+\.js)"/g)].map((m) => m[1])
-const preloads = [...html.matchAll(/<link[^>]+rel="modulepreload"[^>]+href="\/([^"]+\.js)"/g)].map((m) => m[1])
+const preloads = [...html.matchAll(/<link[^>]+rel="modulepreload"[^>]+href="\/([^"]+\.js)"/g)].map(
+  (m) => m[1],
+)
 const initialFiles = new Set([...entry, ...preloads])
 if (entry.length === 0) {
   console.error('No module entry script found in dist/index.html')

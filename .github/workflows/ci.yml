@@ -12,10 +12,15 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  # MongoDB 8.0+ refuses to start on the runners' Linux kernel (6.19-7.0.13, MongoDB SERVER-121912).
+  # PadelHub uses nothing from 8.0, and its suites pass on 7.0. Back to 8.0 once runner kernels are >= 7.0.14.
+  MONGO_IMAGE: mongo:7.0
+
 jobs:
   backend:
     name: Backend (lint, types, tests)
-    runs-on: ubuntu-24.04  # mongo:8.0 exits at start on ubuntu-26.04 runners (docs/challenges.md)
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
@@ -27,7 +32,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Start single-node replica set
         run: |
-          docker run -d --name rs -p 27017:27017 mongo:8.0 mongod --replSet rs0 --bind_ip_all
+          docker run -d --name rs -p 27017:27017 "$MONGO_IMAGE" mongod --replSet rs0 --bind_ip_all
           for i in $(seq 1 30); do
             docker exec rs mongosh --quiet --eval "try{rs.status().ok}catch(e){rs.initiate({_id:'rs0',members:[{_id:0,host:'localhost:27017'}]}).ok}" && break
             sleep 2
@@ -58,7 +63,7 @@ jobs:
 
   frontend:
     name: Frontend (lint, types, tests, build)
-    runs-on: ubuntu-24.04  # mongo:8.0 exits at start on ubuntu-26.04 runners (docs/challenges.md)
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     defaults:
       run:
@@ -85,7 +90,7 @@ jobs:
 
   e2e:
     name: E2E (Playwright + axe)
-    runs-on: ubuntu-24.04  # mongo:8.0 exits at start on ubuntu-26.04 runners (docs/challenges.md)
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     needs: [backend, frontend]
     steps:
@@ -115,7 +120,7 @@ jobs:
 
   image:
     name: Production image (build + smoke test)
-    runs-on: ubuntu-24.04  # mongo:8.0 exits at start on ubuntu-26.04 runners (docs/challenges.md)
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     needs: [backend, frontend]
     defaults:
@@ -148,7 +153,7 @@ jobs:
 
   secrets:
     name: Secret scan
-    runs-on: ubuntu-24.04  # mongo:8.0 exits at start on ubuntu-26.04 runners (docs/challenges.md)
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read

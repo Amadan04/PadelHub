@@ -16,6 +16,30 @@ await page.goto(`${base}/dev/court?mode=hero&view=0&bare=1`, { waitUntil: 'netwo
 await page.waitForTimeout(5000)
 await page.screenshot({ path: png })
 await browser.close()
-execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', png, '-c:v', 'libwebp', '-quality', '72', join(out, 'court-poster.webp')])
-execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', png, '-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '38', join(out, 'court-poster.avif')])
+execFileSync('ffmpeg', [
+  '-loglevel',
+  'error',
+  '-y',
+  '-i',
+  png,
+  '-c:v',
+  'libwebp',
+  '-quality',
+  '72',
+  join(out, 'court-poster.webp'),
+])
+execFileSync('ffmpeg', [
+  '-loglevel',
+  'error',
+  '-y',
+  '-i',
+  png,
+  '-c:v',
+  'libaom-av1',
+  '-still-picture',
+  '1',
+  '-crf',
+  '38',
+  join(out, 'court-poster.avif'),
+])
 console.log('poster written to public/court-poster.{avif,webp}')

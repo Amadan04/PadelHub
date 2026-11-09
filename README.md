@@ -120,6 +120,8 @@ Only Caddy is reachable from outside; MongoDB and the app sit on the internal Do
    `docker compose run --rm setup python -m app.cli seed --reset --password PadelHub2026`
 5. Open `https://<your domain>`.
 
+**Linux kernel check:** MongoDB 8.0+ won't start on kernels 6.19 to 7.0.13 (`uname -r`; MongoDB bug SERVER-121912). On such a kernel set `MONGO_IMAGE=mongo:7.0` in `.env`; PadelHub's tests pass on 7.0.
+
 **Trial on one machine:** `DOMAIN=localhost`, `APP_BASE_URL=https://localhost`; the browser warns about Caddy's local certificate. If ports 80/443 are taken, set `HTTP_PORT` / `HTTPS_PORT` and add the port to `APP_BASE_URL`.
 
 **Updates:** `git pull && docker compose up -d --build`. Or use a published image: pushing a `v*` tag runs [`release.yml`](.github/workflows/release.yml), which publishes `ghcr.io/amadan04/padelhub:<tag>`; set `PADELHUB_IMAGE` to it in `.env`, then `docker compose pull && docker compose up -d` (a private package needs `docker login ghcr.io` once).

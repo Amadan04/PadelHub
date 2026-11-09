@@ -1,0 +1,8 @@
+# Secret scan settings (CI "Secret scan" job). Default rules, plus a narrow allowlist for test fixtures.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Idempotency keys in backend tests (key=\"key-12345678\") are request ids, not secrets"
+regexTarget = "match"
+regexes = ['''key="key-[0-9]+"''']
