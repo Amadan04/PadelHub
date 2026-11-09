@@ -15,7 +15,8 @@ permissions:
 jobs:
   backend:
     name: Backend (lint, types, tests)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # mongo:8.0 exits at start on ubuntu-26.04 runners (docs/challenges.md)
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: backend
@@ -35,6 +36,9 @@ jobs:
             docker exec rs mongosh --quiet --eval "db.hello().isWritablePrimary" | grep -q true && break
             sleep 2
           done
+          if ! docker exec rs mongosh --quiet --eval "db.hello().isWritablePrimary" | grep -q true; then
+            echo "::error::MongoDB replica set did not start"; docker logs rs | tail -50; exit 1
+          fi
           echo "MONGODB_URI=mongodb://localhost:27017/?directConnection=true" >> "$GITHUB_ENV"
       - uses: astral-sh/setup-uv@v6
         with:
@@ -54,13 +58,16 @@ jobs:
 
   frontend:
     name: Frontend (lint, types, tests, build)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # mongo:8.0 exits at start on ubuntu-26.04 runners (docs/challenges.md)
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: frontend/package.json  # packageManager pins the pnpm version
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -78,7 +85,8 @@ jobs:
 
   e2e:
     name: E2E (Playwright + axe)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # mongo:8.0 exits at start on ubuntu-26.04 runners (docs/challenges.md)
+    timeout-minutes: 40
     needs: [backend, frontend]
     steps:
       - uses: actions/checkout@v4
@@ -87,6 +95,8 @@ jobs:
           RATE_LIMIT_ENABLED=false docker compose up -d --build --wait  # every E2E request comes from one IP
           docker compose exec -T api python -m app.cli seed --reset
       - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: frontend/package.json  # packageManager pins the pnpm version
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -105,7 +115,8 @@ jobs:
 
   image:
     name: Production image (build + smoke test)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # mongo:8.0 exits at start on ubuntu-26.04 runners (docs/challenges.md)
+    timeout-minutes: 20
     needs: [backend, frontend]
     defaults:
       run:
@@ -137,7 +148,11 @@ jobs:
 
   secrets:
     name: Secret scan
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # mongo:8.0 exits at start on ubuntu-26.04 runners (docs/challenges.md)
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read  # gitleaks lists the PR's commits
     steps:
       - uses: actions/checkout@v4
         with:

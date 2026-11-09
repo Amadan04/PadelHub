@@ -151,6 +151,8 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-09 | `e97527a` | ci: smoke-test the production image and publish releases to GHCR | Abdulla | owned | Self-hosting: CI image test + release |
 | 2026-11-09 | `aac21f9` | docs: self-hosting runbook and spec updates (T17) | Abdulla | owned | Self-hosting docs (T17) |
 | 2026-11-08 | `1412227` | docs: organize documentation by course (on GitHub only; its layout is not kept, see the merge below) | Abdulla | shared | Docs |
+| 2026-11-09 | `fc71633` | docs: log the self-hosting commits and the GitHub-only docs commit | Abdulla | shared | Ownership log |
+| 2026-11-09 | `a349bd0` | merge: keep the current docs layout over origin/main's per-course reorganisation | Abdulla | shared | Merge GitHub main (layout kept) |
 
 ## Totals by owner
 
