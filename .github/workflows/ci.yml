@@ -103,6 +103,38 @@ jobs:
           name: playwright-report
           path: frontend/playwright-report
 
+  image:
+    name: Production image (build + smoke test)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    defaults:
+      run:
+        working-directory: deploy
+    steps:
+      - uses: actions/checkout@v4
+      - name: Throwaway secrets for the smoke test
+        run: |
+          {
+            echo "DOMAIN=localhost"
+            echo "APP_BASE_URL=https://localhost"
+            for k in MONGO_ROOT_PASSWORD MONGO_APP_PASSWORD MONGO_BACKUP_PASSWORD JWT_SECRET CARD_TOKEN_SECRET; do
+              echo "$k=$(openssl rand -hex 32)"
+            done
+          } > .env
+      - name: Build and start the self-hosted stack
+        run: docker compose up -d --build --wait
+      - name: Smoke test through Caddy (HTTPS)
+        run: |
+          docker compose run --rm -T setup python -m app.cli seed --reset --password "$(openssl rand -hex 12)"
+          curl -fsSk https://localhost/ | grep -q '<div id="root">'
+          curl -fsSk https://localhost/play | grep -q '<div id="root">'
+          curl -fsSk https://localhost/api/v1/health
+          test "$(curl -sk -o /dev/null -w '%{http_code}' https://localhost/api/v1/nope)" = 404
+          curl -fsSk https://localhost/api/v1/clubs | grep -q '"items"'
+          curl -sSkI https://localhost/ | grep -qi '^strict-transport-security'
+      - if: failure()
+        run: docker compose logs --no-color
+
   secrets:
     name: Secret scan
     runs-on: ubuntu-latest
