@@ -4,7 +4,7 @@
 
 services:
   mongo:
-    image: mongo:8.0
+    image: ${MONGO_IMAGE:-mongo:8.0}  # mongo:7.0 on Linux kernels 6.19-7.0.13 (MongoDB SERVER-121912)
     command: ["mongod", "--replSet", "rs0", "--bind_ip_all", "--port", "27017"]
     ports:
       - "27017:27017"
