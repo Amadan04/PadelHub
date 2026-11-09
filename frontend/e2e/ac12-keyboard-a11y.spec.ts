@@ -100,13 +100,34 @@ test('AC12 keyboard only: search, book, pay by card and cancel', async ({ page, 
 // ---------- axe on every route ----------
 
 /**
- * Each route gets a fresh tab in the same (logged-in) context: Firefox's content process crashed when one long-lived
- * tab piled up WebGL contexts from the 3D pages while axe walked it (docs/challenges.md).
+ * Each route gets its own browser context with the logged-in state copied over, so nothing carries between pages.
+ * Headless Firefox's software WebGL crashes its content process when axe walks a page while the 3D court renders
+ * (docs/challenges.md), so in Firefox only the sweep reports a 2 GB device: the app's own low-memory path shows the
+ * static poster instead of the canvas. Chromium and WebKit still scan the live 3D pages.
  */
-async function sweep(page: Page, routes: string[]) {
+async function sweep(page: Page, routes: string[], init?: () => void) {
   const problems: string[] = []
+  const use = test.info().project.use
+  const state = await page.context().storageState()
+  const browser = page.context().browser()!
   for (const r of routes) {
-    const tab = await page.context().newPage()
+    const ctx = await browser.newContext({
+      storageState: state,
+      baseURL: use.baseURL,
+      viewport: use.viewport,
+      userAgent: use.userAgent,
+      deviceScaleFactor: use.deviceScaleFactor,
+      hasTouch: use.hasTouch,
+      ignoreHTTPSErrors: use.ignoreHTTPSErrors,
+      ...(use.isMobile ? { isMobile: true } : {}),
+    })
+    if (init) await ctx.addInitScript(init)
+    if (browser.browserType().name() === 'firefox') {
+      await ctx.addInitScript(() =>
+        Object.defineProperty(Navigator.prototype, 'deviceMemory', { get: () => 2, configurable: true }),
+      )
+    }
+    const tab = await ctx.newPage()
     await tab.goto(r)
     await expect(tab.getByRole('heading', { level: 1 }).first(), `h1 on ${r}`).toBeVisible({
       timeout: 15_000,
@@ -122,30 +143,33 @@ async function sweep(page: Page, routes: string[]) {
           .join(' | ')}`,
       )
     }
-    await tab.close()
+    await ctx.close()
   }
   expect(problems).toEqual([])
 }
 
 test('axe: public and auth routes', async ({ page }) => {
   test.setTimeout(360_000)
-  await page.addInitScript(() => localStorage.setItem('ph_onboarded', '1'))
-  await sweep(page, [
-    '/',
-    '/welcome?step=1',
-    '/login',
-    '/register',
-    '/forgot-password',
-    '/reset-password?token=not-a-real-token',
-    '/verify-email?token=not-a-real-token',
-    '/terms',
-    '/privacy',
-    '/play',
-    `/clubs/${SAAR}`,
-    '/invite/not-a-real-token',
-    '/b/PH-ZZZZ',
-    '/no-such-page',
-  ])
+  await sweep(
+    page,
+    [
+      '/',
+      '/welcome?step=1',
+      '/login',
+      '/register',
+      '/forgot-password',
+      '/reset-password?token=not-a-real-token',
+      '/verify-email?token=not-a-real-token',
+      '/terms',
+      '/privacy',
+      '/play',
+      `/clubs/${SAAR}`,
+      '/invite/not-a-real-token',
+      '/b/PH-ZZZZ',
+      '/no-such-page',
+    ],
+    () => localStorage.setItem('ph_onboarded', '1'),
+  )
 })
 
 test('axe: player routes', async ({ page, request }, info) => {
