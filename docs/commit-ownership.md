@@ -145,6 +145,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-09 | `8c2722e` | docs: final E2E results, NFR07, P8 ticked | Abdulla | shared | P8 close-out |
 | 2026-11-09 | `ff3f89b` | Merge P8: polish, audits and release | Abdulla | shared | merge P8 |
 | 2026-11-09 | `463aaa5` | chore(release): v1.0 | Abdulla | shared | release v1.0 |
+| 2026-11-09 | `9443467` | docs: log the v1.0 release commit | Abdulla | shared | Release |
 
 ## Totals by owner
 

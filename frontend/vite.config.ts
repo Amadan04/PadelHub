@@ -7,17 +7,11 @@ import { defineConfig } from 'vite'
 // 127.0.0.1, not localhost: Node may resolve localhost to ::1 first, where Docker isn't listening
 const apiTarget = process.env.VITE_API_PROXY ?? 'http://127.0.0.1:8000'
 
-// `vite preview` (E2E, Lighthouse, ZAP) sends the same security headers as Vercel, so local runs exercise the
-// production CSP. HSTS is left out: preview is plain http.
-const vercel = JSON.parse(readFileSync(new URL('./vercel.json', import.meta.url), 'utf8')) as {
-  headers: Array<{ source: string; headers: Array<{ key: string; value: string }> }>
-}
-const previewHeaders = Object.fromEntries(
-  vercel.headers[0]!.headers.filter((h) => h.key !== 'Strict-Transport-Security').map((h) => [
-    h.key,
-    h.value,
-  ]),
-)
+// `vite preview` (E2E, Lighthouse, ZAP) sends the same security headers as production, where the API serves the
+// built app (backend/app/core/headers.py, kept equal by backend/tests/test_spa.py). HSTS is production-only.
+const previewHeaders = JSON.parse(
+  readFileSync(new URL('./security-headers.json', import.meta.url), 'utf8'),
+) as Record<string, string>
 
 export default defineConfig({
   plugins: [
