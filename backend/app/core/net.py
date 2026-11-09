@@ -2,7 +2,7 @@
 
 `X-Forwarded-For` is client-controlled on its left side: anyone can send `X-Forwarded-For: 1.2.3.4`. Only the
 entries appended by our own proxies can be trusted, so the client IP is the entry `TRUSTED_PROXY_HOPS` places
-from the right (production: Vercel rewrite -> Render -> app = 2). With 0 hops (local, tests) the header is
+from the right (self-hosted production: Caddy -> app = 1). With 0 hops (local, tests) the header is
 ignored and the socket peer is used.
 """
 

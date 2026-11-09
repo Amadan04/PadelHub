@@ -40,6 +40,7 @@ class Settings(BaseSettings):
         "http://localhost:4173",
         "http://127.0.0.1:4173",
     ]
+    static_dir: str | None = None  # built frontend (dist/) served by the API in the production image
     jobs_enabled: bool = True
     jobs_interval_seconds: int = 300
 

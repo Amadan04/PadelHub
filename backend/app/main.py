@@ -15,6 +15,7 @@ from app.core.headers import SecurityHeadersMiddleware
 from app.core.input_guard import InputGuardMiddleware
 from app.core.logging import RequestContextMiddleware, configure_logging
 from app.core.ratelimit import install_rate_limits
+from app.core.spa import install_spa
 from app.db.client import close_client
 from app.services import jobs
 
@@ -76,6 +77,8 @@ def create_app() -> FastAPI:
     for router in ROUTERS:
         v1.include_router(router)
     app.include_router(v1)
+    if settings.static_dir:
+        install_spa(app, settings.static_dir)  # last: its catch-all route must not shadow the API
     return app
 
 

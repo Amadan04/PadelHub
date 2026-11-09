@@ -29,7 +29,7 @@ def test_header_ignored_without_trusted_proxies(hops: object) -> None:
 
 def test_rightmost_trusted_entry_is_used(hops: object) -> None:
     get_settings().trusted_proxy_hops = 2
-    # client sent a fake "6.6.6.6"; Vercel appended the real client, Render appended Vercel's egress IP
+    # client sent a fake "6.6.6.6"; the first proxy appended the real client, the second appended the first one's IP
     assert client_ip(req("6.6.6.6, 203.0.113.7, 76.76.21.1")) == "203.0.113.7"
     assert client_ip(req("203.0.113.7, 76.76.21.1")) == "203.0.113.7"
 

@@ -1,7 +1,9 @@
 """Security headers on every API response (spec/09-security.md "Transport and headers").
 
-Same set as the SPA on Vercel, a locked-down CSP for JSON (the interactive docs keep their own), HSTS in
-production, and `Cache-Control: no-store` on anything sent with credentials or setting a cookie.
+The base set on every response; a locked-down CSP for JSON (the interactive docs keep their own) and the SPA's
+CSP for the frontend pages served from the same process (app/core/spa.py); HSTS in production; and
+`Cache-Control: no-store` on anything sent with credentials or setting a cookie. `SPA_CSP` must match
+`frontend/security-headers.json`, which `vite preview` sends (tests/test_spa.py checks they agree).
 """
 
 from starlette.datastructures import MutableHeaders
@@ -15,6 +17,11 @@ BASE = {
     "cross-origin-opener-policy": "same-origin",
 }
 API_CSP = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+SPA_CSP = (
+    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; "
+    "font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; "
+    "form-action 'self'"
+)
 DOCS_PREFIXES = ("/api/docs", "/api/openapi.json")
 
 
@@ -36,7 +43,9 @@ class SecurityHeadersMiddleware:
                 h = MutableHeaders(scope=message)
                 for k, v in BASE.items():
                     h.setdefault(k, v)
-                if not path.startswith(DOCS_PREFIXES):
+                if not path.startswith("/api"):
+                    h.setdefault("content-security-policy", SPA_CSP)
+                elif not path.startswith(DOCS_PREFIXES):
                     h.setdefault("content-security-policy", API_CSP)
                 if self.hsts:
                     h.setdefault("strict-transport-security", "max-age=31536000; includeSubDomains")
