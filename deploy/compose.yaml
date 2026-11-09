@@ -1,0 +1,108 @@
+# Self-hosted production stack (spec/00-decisions.md T17). Run from this folder:
+#
+#   cp .env.example .env        # fill in every value (README "Self-hosting")
+#   docker compose up -d --build
+#
+# Only Caddy publishes ports (80, 443). MongoDB and the app are reachable on the internal network only.
+
+name: padelhub-prod  # distinct from the dev stack (root docker-compose.yml, project "padelhub")
+
+x-image: &image
+  image: ${PADELHUB_IMAGE:-padelhub:local}
+  build:
+    context: ..
+    dockerfile: Dockerfile
+    args:
+      VITE_DEMO_MODE: ${VITE_DEMO_MODE:-true}
+
+services:
+  mongo:
+    image: ${MONGO_IMAGE:-mongo:8.0}
+    entrypoint: ["bash", "/padelhub/entrypoint.sh"]
+    environment:
+      MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:?set MONGO_ROOT_PASSWORD in deploy/.env}
+      MONGO_APP_PASSWORD: ${MONGO_APP_PASSWORD:?set MONGO_APP_PASSWORD in deploy/.env}
+      MONGO_BACKUP_PASSWORD: ${MONGO_BACKUP_PASSWORD:?set MONGO_BACKUP_PASSWORD in deploy/.env}
+    volumes:
+      - mongo-data:/data/db
+      - ./mongo:/padelhub:ro
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /data/db/.padelhub-initialised && mongosh --quiet --eval 'quit(db.hello().isWritablePrimary ? 0 : 1)'"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  # One-off: collections, validators and indexes (idempotent), with the admin user. Runs before every app start.
+  setup:
+    <<: *image
+    command: ["python", "-m", "app.cli", "setup-db"]
+    environment:
+      MONGODB_URI: mongodb://root:${MONGO_ROOT_PASSWORD}@mongo:27017/?directConnection=true&authSource=admin
+      MONGODB_DB: padelhub
+      JOBS_ENABLED: "false"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: "no"
+
+  app:
+    <<: *image
+    environment:
+      ENV: production
+      APP_BASE_URL: ${APP_BASE_URL:?set APP_BASE_URL in deploy/.env}
+      MONGODB_URI: mongodb://padelhub_app:${MONGO_APP_PASSWORD}@mongo:27017/padelhub?directConnection=true&authSource=admin
+      MONGODB_DB: padelhub
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in deploy/.env}
+      CARD_TOKEN_SECRET: ${CARD_TOKEN_SECRET:?set CARD_TOKEN_SECRET in deploy/.env}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-PadelHub <no-reply@padelhub.local>}
+      DEMO_MODE: ${DEMO_MODE:-true}
+      TRUSTED_PROXY_HOPS: "1"  # Caddy
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}  # false only to run the E2E suite against a local trial
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+
+  backup:
+    image: ${MONGO_IMAGE:-mongo:8.0}
+    entrypoint: ["bash", "/padelhub/backup-loop.sh"]
+    environment:
+      BACKUP_URI: mongodb://padelhub_backup:${MONGO_BACKUP_PASSWORD}@mongo:27017/?directConnection=true&authSource=admin
+      BACKUP_KEEP: ${BACKUP_KEEP:-168}
+    volumes:
+      - ./mongo:/padelhub:ro
+      - ./backups:/backups
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  mongo-data:
+  caddy-data:
+  caddy-config:
