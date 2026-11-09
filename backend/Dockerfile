@@ -1,4 +1,4 @@
-# PadelHub API image (used by docker compose locally and by Render in production).
+# PadelHub API-only image for local development (docker-compose.yml). Production uses the root Dockerfile.
 FROM python:3.12-slim AS base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -22,5 +22,5 @@ USER appuser
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3).status == 200 else 1)"
 
-# Render sets $PORT; default to 8000 locally.
+# $PORT if the host sets it; 8000 by default.
 CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]

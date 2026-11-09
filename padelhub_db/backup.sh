@@ -9,7 +9,7 @@
 #   BACKUP_ENCRYPTION_KEY       age public key (age1...); when set the archive is encrypted (.age)
 #   MONGO_TOOLS                 prefix for mongodump; defaults to the local binary, else the compose mongo container
 #   AGE                         age command (default: age)
-# Production backups run hourly in .github/workflows/backup.yml; this script is for local runs and drills.
+# Production backups run hourly in the `backup` container (deploy/compose.yaml); this script is for local runs and drills.
 set -euo pipefail
 
 out_dir="${1:-backups}"
