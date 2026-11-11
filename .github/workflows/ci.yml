@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # run by hand (Actions → CI → Run workflow) to include the browser tests
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -90,6 +92,8 @@ jobs:
 
   e2e:
     name: E2E (Playwright + axe)
+    # skipped on pull requests and pushes (team decision P-30); runs only when started by hand
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     needs: [backend, frontend]
