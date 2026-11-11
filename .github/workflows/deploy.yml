@@ -1,0 +1,122 @@
+# Automatic deployment (spec/00-decisions.md P-31; docs/hosting-guide.md "Automatic deployment").
+#
+# Runs on the self-hosted runner on the production machine, which sits behind a Cloudflare Tunnel with no
+# inbound ports: the runner only connects out to GitHub. After CI passes on a push to main, it moves the deploy
+# clone to exactly that commit, rebuilds and restarts the stack, checks /api/v1/health, and rolls back to the
+# previous image if the new one doesn't come up healthy.
+#
+# deploy/.env (secrets) and deploy/backups/ live only in the deploy clone on the server. This workflow never
+# reads, prints, cleans or deletes them, and no secret is stored in GitHub.
+
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: # manual redeploy of main (Actions → Deploy → Run workflow)
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy to production
+    # Only a successful CI run for a push to main in this repository (never a pull request, never a fork),
+    # or a manual run started from main.
+    if: >-
+      (github.event_name == 'workflow_run'
+        && github.event.workflow_run.conclusion == 'success'
+        && github.event.workflow_run.event == 'push'
+        && github.event.workflow_run.head_branch == 'main'
+        && github.event.workflow_run.head_repository.full_name == github.repository)
+      || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: [self-hosted, linux, padelhub-deploy]
+    timeout-minutes: 30
+    env:
+      DEPLOY_DIR: /home/ziyad/padelhub-deploy
+      # the exact commit CI tested (manual runs: the main commit the run was started from)
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      IMAGE: padelhub:local
+    defaults:
+      run:
+        shell: bash
+        working-directory: /home/ziyad/padelhub-deploy/deploy
+    steps:
+      - name: Check out the tested commit in the deploy clone
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Unexpected commit id"; exit 1; }
+          echo "PREV_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          # the read-only job token, for this fetch only (masked in logs, never written to the git config)
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.https://github.com/.extraheader=$auth" fetch --no-tags origin \
+            "+refs/heads/main:refs/remotes/origin/main"
+          git cat-file -e "$SHA^{commit}" \
+            || git -c "http.https://github.com/.extraheader=$auth" fetch --no-tags origin "$SHA"
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::$SHA is not on main"; exit 1; }
+          # moves tracked files only; ignored files (deploy/.env, deploy/backups/) are never touched
+          git checkout --detach "$SHA"
+          git log -1 --format='Deploying %h %s'
+
+      - name: Keep the running image for rollback
+        run: |
+          set -euo pipefail
+          if prev="$(docker image inspect "$IMAGE" --format '{{.Id}}' 2>/dev/null)"; then
+            docker tag "$prev" padelhub:previous
+            echo "Previous image: $prev"
+            echo "HAVE_PREVIOUS=1" >> "$GITHUB_ENV"
+          else
+            echo "No previous image (first deploy)"
+          fi
+
+      - name: Validate the compose file
+        run: docker compose config -q
+
+      - name: Build and start (the setup service applies schema and indexes first)
+        id: up
+        run: docker compose up -d --build
+
+      - name: Wait for the app to be healthy
+        id: health
+        run: |
+          set -euo pipefail
+          cid="$(docker compose ps -q app)"
+          for _ in $(seq 1 60); do
+            status="$(docker inspect --format '{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}' "$cid")"
+            [ "$status" = healthy ] && break
+            sleep 2
+          done
+          echo "app health: $status"
+          [ "$status" = healthy ]
+          # the loopback address the app is published on (127.0.0.1:8088 unless APP_PORT changes it)
+          addr="$(docker compose port app 8000)"
+          curl -fsS --max-time 10 "http://$addr/api/v1/health"
+          echo
+
+      - name: Roll back to the previous image
+        if: failure() && (steps.up.outcome == 'failure' || steps.health.outcome == 'failure')
+        run: |
+          set +e
+          docker compose logs --no-color --tail 100 app setup
+          if [ "${HAVE_PREVIOUS:-0}" = 1 ]; then
+            docker tag padelhub:previous "$IMAGE"
+            # back to the previous commit too, so compose.yaml matches the image again
+            git checkout --detach "$PREV_SHA"
+            docker compose up -d --no-build
+            echo "::error::Deploy of $SHA failed; rolled back to the previous image"
+          else
+            echo "::error::Deploy of $SHA failed and there is no previous image to roll back to"
+          fi
+          exit 1
+
+      - name: Remove dangling images
+        if: success()
+        run: docker image prune -f
