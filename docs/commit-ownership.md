@@ -162,6 +162,9 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-11 | `03fbba9` | Play tab: court band, net seam, quick-book modules, heatmap | Abdulla | owned | Play tab design update (P-29) |
 | 2026-11-11 | `990e7c0` | ci: allowlist the made-up password in the password-policy test for the secret scan | Abdulla | owned | CI secret-scan allowlist |
 | 2026-11-11 | `bc5f88b` | Merge PR #8: team-testing fixes and Play tab redesign | Abdulla | shared | Merge PR #8 into main |
+| 2026-11-11 | `0e8dbac` | ci: run the browser tests only when started by hand | Abdulla | owned | CI: E2E manual-only (P-30) |
+| 2026-11-11 | `5ea9266` | Merge PR #9: run the browser tests only when started by hand | Abdulla | shared | Merge PR #9 into main |
+| 2026-11-11 | `05c2d9c` | deploy: publish the app on loopback for a tunnel, Caddy behind a profile, harden the app container | Abdulla | owned | Deploy stack for the Cloudflare Tunnel (P-31) |
 
 ## Totals by owner
 

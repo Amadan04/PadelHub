@@ -109,14 +109,14 @@ Everything runs from one folder, [`deploy/`](deploy/), on any Linux server with 
 | `caddy` | HTTPS on ports 80/443 with an automatic Let's Encrypt certificate; gzip/zstd |
 | `backup` | `mongodump` every hour into `deploy/backups/`, newest 168 kept |
 
-Only Caddy is reachable from outside; MongoDB and the app sit on the internal Docker network.
+MongoDB sits on the internal Docker network; the app is published on `127.0.0.1:8088` only, for a Cloudflare Tunnel on the same machine or for Caddy (`--profile caddy`, ports 80/443). After CI passes on `main`, [`deploy.yml`](.github/workflows/deploy.yml) deploys automatically through a self-hosted runner on the server (no inbound ports; [hosting guide](docs/hosting-guide.md#automatic-deployment)).
 
 **First deploy**
 
 1. Point a domain (or subdomain) at the server with a DNS A record, and open ports 80 and 443.
 2. On the server: `git clone` the repo, then `cd deploy && cp .env.example .env`, and fill in `.env`:
    `DOMAIN`, `APP_BASE_URL`, the three Mongo passwords, `JWT_SECRET`, `CARD_TOKEN_SECRET` (each `openssl rand -hex 32`), and the Gmail SMTP user and app password.
-3. `docker compose up -d --build`. The first start creates the database users and the schema; Caddy fetches the certificate.
+3. `docker compose --profile caddy up -d --build` (without `--profile caddy` behind a Cloudflare Tunnel). The first start creates the database users and the schema; Caddy fetches the certificate.
 4. Demo data for the course demo (uses the admin user, because it resets the schema too):
    `docker compose run --rm setup python -m app.cli seed --reset --password PadelHub2026`
 5. Open `https://<your domain>`.
