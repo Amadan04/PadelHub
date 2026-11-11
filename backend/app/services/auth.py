@@ -142,7 +142,7 @@ async def send_verification(user: dict[str, Any]) -> None:
 
 
 async def register(data: RegisterIn, *, user_agent: str | None, ip: str | None) -> Issued:
-    problem = password_problem(data.password)
+    problem = password_problem(data.password, data.username, str(data.email))
     if problem:
         raise AppError("VALIDATION_ERROR", problem, 422, {"fields": [{"field": "password", "message": problem}]})
     now = utcnow()

@@ -57,6 +57,33 @@ async def test_register_validation(api: AsyncClient, over: dict[str, Any], field
     assert field in str(r.json()["error"]["details"])
 
 
+@pytest.mark.parametrize(
+    ("password", "message"),
+    [
+        ("courtcourt", "one letter and one number"),
+        ("1234567890", "one letter and one number"),
+        ("PADEL-2026-x", None),
+    ],
+)
+async def test_password_needs_letters_and_digits(api: AsyncClient, password: str, message: str | None) -> None:
+    r = await api.post("/api/v1/auth/register", json=player_payload(password=password))
+    if message is None:
+        assert r.status_code == 201, r.text
+    else:
+        assert r.status_code == 422
+        assert message in r.json()["error"]["message"]
+
+
+async def test_password_may_not_contain_username_or_email(api: AsyncClient) -> None:
+    by_name = player_payload(username="sandstorm7")
+    r = await api.post("/api/v1/auth/register", json={**by_name, "password": "Sandstorm7-padel"})
+    assert r.status_code == 422
+    assert "username or email" in r.json()["error"]["message"]
+    by_mail = player_payload(email="falconwing@example.com")
+    r = await api.post("/api/v1/auth/register", json={**by_mail, "password": "my-falconwing-9"})
+    assert r.status_code == 422
+
+
 async def test_common_password_rejected(api: AsyncClient) -> None:
     r = await api.post("/api/v1/auth/register", json=player_payload(password="password123"))
     assert r.status_code == 422

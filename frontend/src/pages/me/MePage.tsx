@@ -7,9 +7,11 @@ import { api, setAccessToken, type ApiError } from '@/api/client'
 import type { AuthResponse, User } from '@/api/types'
 import { usePageTitle } from '@/app/usePageTitle'
 import { ROLE_LABEL, useAuth } from '@/auth/context'
-import { Avatar, Button, Field, Notice, PhoneInput, SwitchRow } from '@/components/ui'
+import { Button, Field, Notice, PasswordStrength, PhoneInput, SwitchRow } from '@/components/ui'
+import { passwordProblem } from '@/lib/password'
 import { useToast } from '@/components/ui/toast-context'
 import { DeleteAccount } from './DeleteAccount'
+import { AvatarPicker } from './AvatarPicker'
 
 const profileSchema = z.object({
   name: z.string().trim().min(2, 'Enter your full name.').max(60),
@@ -27,7 +29,7 @@ type ProfileValues = z.infer<typeof profileSchema>
 
 const passwordSchema = z.object({
   currentPassword: z.string().min(1, 'Enter your current password.'),
-  newPassword: z.string().min(8, 'At least 8 characters.').max(128),
+  newPassword: z.string(),
 })
 type PasswordValues = z.infer<typeof passwordSchema>
 
@@ -106,10 +108,16 @@ function ProfileCard({ user }: { user: User }) {
 }
 
 function PasswordCard() {
-  const { setUser } = useAuth()
+  const { user, setUser } = useAuth()
+  const personal = [user?.username, user?.email]
   const toast = useToast()
   const form = useForm<PasswordValues>({
-    resolver: zodResolver(passwordSchema),
+    resolver: zodResolver(
+      passwordSchema.superRefine((v, ctx) => {
+        const problem = passwordProblem(v.newPassword, personal)
+        if (problem) ctx.addIssue({ code: 'custom', path: ['newPassword'], message: problem })
+      }),
+    ),
     defaultValues: { currentPassword: '', newPassword: '' },
   })
   const { errors, isSubmitting } = form.formState
@@ -142,7 +150,7 @@ function PasswordCard() {
           label="New password"
           type="password"
           autoComplete="new-password"
-          hint="At least 8 characters."
+          hint={<PasswordStrength password={form.watch('newPassword') ?? ''} personal={personal} />}
           error={errors.newPassword?.message}
           {...form.register('newPassword')}
         />
@@ -202,7 +210,7 @@ export default function MePage() {
   return (
     <div className="page flex flex-col gap-4 !pt-4" style={{ maxWidth: 620 }}>
       <div className="flex items-center gap-4">
-        <Avatar initials={user.initials} size={72} tone="court" className="!text-2xl" />
+        <AvatarPicker user={user} />
         <div className="min-w-0">
           <h1 className="t-profile m-0 truncate">{user.name}</h1>
           <div className="text-sm font-medium break-all text-muted">

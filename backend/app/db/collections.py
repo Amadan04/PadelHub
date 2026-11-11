@@ -52,6 +52,10 @@ def notifications() -> AsyncCollection[Doc]:
     return _c("notifications")
 
 
+def avatars() -> AsyncCollection[Doc]:
+    return _c("avatars")
+
+
 def reviews() -> AsyncCollection[Doc]:
     return _c("reviews")
 

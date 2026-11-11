@@ -64,6 +64,7 @@ services:
       MAIL_FROM: ${MAIL_FROM:-PadelHub <no-reply@padelhub.local>}
       DEMO_MODE: ${DEMO_MODE:-true}
       TRUSTED_PROXY_HOPS: "1"  # Caddy
+      CLIENT_IP_HEADER: ${CLIENT_IP_HEADER:-}  # CF-Connecting-IP when the site is only reachable through Cloudflare
       RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}  # false only to run the E2E suite against a local trial
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
     depends_on:

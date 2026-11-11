@@ -22,6 +22,8 @@ export interface User {
   club: ClubSummary | null
   initials: string
   prefs: { emailNotifications?: boolean | null; reduceMotion?: boolean | null }
+  /** when the profile picture last changed; null/absent = none (P-27) */
+  avatarUpdatedAt?: string | null
 }
 
 export interface AuthResponse {
