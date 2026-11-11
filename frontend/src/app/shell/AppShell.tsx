@@ -169,7 +169,11 @@ export function AppShell() {
       </a>
       {chrome && desktop && <TopNav />}
       {chrome && !desktop && <div aria-hidden="true" className="h-[50px] flex-none" />}
-      <main id="content" tabIndex={-1} className="relative flex min-h-0 flex-1 flex-col outline-none">
+      <main
+        id="content"
+        tabIndex={-1}
+        className={cn('relative flex min-h-0 flex-1 flex-col outline-none', chrome && 'soft-bg')}
+      >
         <PageTransition />
       </main>
       {chrome && !desktop && <TabBar />}

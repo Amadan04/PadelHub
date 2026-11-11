@@ -15,6 +15,12 @@
   --color-court-tint: #e4eefa;
   --color-court-deep: #1b437d;
   --color-neutral-tint: #eceff3;
+  /* Play tab update (design_update_play_tab): heatmap mid step, text on court blue / ink, net details */
+  --color-court-mist: #bfd3ee;
+  --color-on-court: #dce8f8;
+  --color-on-ink: #c9d4e3;
+  --color-net-edge: #c9d3de;
+  --color-post: #2a3b52;
   --color-danger: #c8322b;
   --color-white: #ffffff;
   --color-transparent: transparent;
