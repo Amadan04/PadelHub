@@ -98,7 +98,7 @@ Each rule has an ID (`BR-xx`). Code comments and tests reference these IDs. All 
 
 ## Accounts and privacy
 
-- **BR-110 Registration:** name (2–60), username (3–20, `[a-z0-9_.]`, unique, case-insensitive), email (unique, case-insensitive), Bahraini mobile `+973` + 8 digits starting 3/6/1 (unique), password ≥ 8 chars, not in a small common-passwords list.
+- **BR-110 Registration:** name (2–60), username (3–20, `[a-z0-9_.]`, unique, case-insensitive), email (unique, case-insensitive), Bahraini mobile `+973` + 8 digits starting 3/6/1 (unique), password 8–128 chars with at least one letter and one number, not in a small common-passwords list, and not containing the username or the email name (P-26; also on reset and change). The UI shows the rules as a checklist with a strength bar.
 - **BR-111** Login by email or username. Lockout per D12. Verification link valid 24 h; reset link single-use, 30 min.
 - **BR-112 Delete account** (NFR11): blocked while the user has upcoming bookings as booker (UI offers to cancel them, normal rules apply). Otherwise anonymise: name → "Deleted user", email/username/phone → tombstone values, password hash and tokens removed, reviews kept with "Former player". Payments and audit entries keep the user id only.
 - **BR-113 Phone visibility** (D15): only to managers of clubs the person has a booking at, and admins.

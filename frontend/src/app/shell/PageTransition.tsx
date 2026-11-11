@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotionConfig } from 'framer-motion'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { useLocation, useMatches, useNavigationType, useOutlet } from 'react-router-dom'
+import { cn } from '@/lib/cn'
 import { defaultKind, pageMotion, type NavKind } from '@/lib/motion'
 
 const KINDS: NavKind[] = ['fwd', 'back', 'tab', 'zoom', 'rise', 'flip']
@@ -35,10 +36,18 @@ export function PageTransition() {
   prevPath.current = location.pathname
 
   const m = pageMotion(kind, reduced)
+  // the GPU-layer hints (will-change, perspective) only while a transition runs. Kept on permanently they
+  // made the club page's sticky Continue bar jump around and miss taps while scrolling on phones
+  const [moving, setMoving] = useState(false)
   // overflow-x-clip: mid-transition the 3D page sticks out past the screen edges; on phones the browser would
   // grow the layout viewport to fit and leave the whole page scrolled sideways. clip (not hidden) keeps sticky bars.
   return (
-    <div className="relative flex min-h-0 flex-1 flex-col overflow-x-clip [perspective:1600px]">
+    <div
+      className={cn(
+        'relative flex min-h-0 flex-1 flex-col overflow-x-clip',
+        moving && '[perspective:1600px]',
+      )}
+    >
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={key}
@@ -46,7 +55,9 @@ export function PageTransition() {
           animate={m.animate}
           exit={m.exit}
           transition={m.transition}
-          className="flex min-h-0 flex-1 flex-col will-change-transform"
+          onAnimationStart={() => setMoving(true)}
+          onAnimationComplete={() => setMoving(false)}
+          className={cn('flex min-h-0 flex-1 flex-col', moving && 'will-change-transform')}
           style={{ transformOrigin: '50% 40%' }}
         >
           {outlet}

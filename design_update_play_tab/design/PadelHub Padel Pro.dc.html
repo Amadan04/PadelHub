@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Manrope:wght@400..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+</helmet>
+<div style="position:relative;width:100%;height:100%;overflow:hidden;background:#F4F6F9;color:#0D1B2E;font-family:'Manrope',sans-serif;display:flex;flex-direction:column;container-type:size;-webkit-font-smoothing:antialiased">
+
+<sc-if value="{{ mobileSpacer }}"><div style="height:50px;flex:none"></div></sc-if>
+
+<sc-if value="{{ desktopNav }}">
+<div style="flex:none;height:68px;display:flex;align-items:center;gap:28px;padding:0 32px;border-bottom:1px solid #DFE5EC;background:#FFFFFF;position:relative;z-index:5">
+  <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:10px;cursor:pointer">
+    <div style="width:26px;height:26px;border-radius:50%;background:#D7F23C;box-shadow:inset -5px -5px 0 rgba(0,0,0,.14)"></div>
+    <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:21px;letter-spacing:-0.005em">PadelHub</div>
+  </div>
+  <div style="display:flex;gap:4px;flex:1">
+    <sc-for list="{{ deskTabs }}" as="t">
+      <sc-if value="{{ t.active }}"><button onClick="{{ t.go }}" style="background:#1B437D;color:#FFFFFF;border:none;border-radius:4px;white-space:nowrap;padding:9px 16px;font:600 14px 'Manrope',sans-serif;cursor:pointer">{{ t.label }}</button></sc-if>
+      <sc-if value="{{ t.inactive }}"><button onClick="{{ t.go }}" style="background:transparent;color:#0D1B2E;border:none;border-radius:4px;white-space:nowrap;padding:9px 16px;font:500 14px 'Manrope',sans-serif;cursor:pointer" style-hover="background:#EBEFF4">{{ t.label }}</button></sc-if>
+    </sc-for>
+  </div>
+  <button onClick="{{ goAlerts }}" style="position:relative;background:#EBEFF4;border:none;border-radius:4px;white-space:nowrap;padding:9px 16px;font:600 14px 'Manrope',sans-serif;color:#0D1B2E;cursor:pointer;display:flex;align-items:center;gap:8px">Alerts<sc-if value="{{ hasUnread }}"><span style="min-width:20px;height:20px;border-radius:4px;background:#D7F23C;color:#0D1B2E;font:700 11px 'Manrope',sans-serif;display:grid;place-items:center;padding:0 6px">{{ unread }}</span></sc-if></button>
+  <div onClick="{{ goMe }}" style="display:flex;align-items:center;gap:10px;cursor:pointer">
+    <div style="text-align:right;line-height:1.2;white-space:nowrap"><div style="font:600 13px 'Manrope',sans-serif">{{ meName }}</div><div style="font:500 11px 'Manrope',sans-serif;color:#5B6778">{{ roleLabel }}</div></div>
+    <div style="width:38px;height:38px;border-radius:50%;background:#1F5FB8;color:#FFFFFF;display:grid;place-items:center;font:700 13px 'Manrope',sans-serif">{{ meInit }}</div>
+  </div>
+</div>
+</sc-if>
+
+<div ref="{{ screenRef }}" style="flex:1;min-height:0;position:relative;display:flex;flex-direction:column">
+
+<!-- INTRO: splash + onboarding share one 3D court -->
+<sc-if value="{{ is.intro }}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0;background:#F4F6F9;overflow:hidden">
+  <x-import component-from-global-scope="padel-court" theme="padelpro" mode="hero" view="{{ introView }}" style="position:absolute;inset:0" hint-size="100%,100%"></x-import>
+  <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(244,246,249,0) 38%,rgba(244,246,249,.94) 80%)"></div>
+  <div style="position:absolute;top:0;left:0;right:0;padding:58px clamp(24px,5cqw,72px) 0;display:flex;align-items:center;justify-content:space-between;pointer-events:none">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:28px;height:28px;border-radius:50%;background:#D7F23C;box-shadow:inset -5px -5px 0 rgba(0,0,0,.14)"></div>
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:22px;letter-spacing:-0.005em">PadelHub</div>
+    </div>
+    <div style="font:600 12px 'Manrope',sans-serif;background:#FFFFFF;border:1px solid #DFE5EC;padding:7px 12px;white-space:nowrap;border-radius:4px">Bahrain · 5 clubs live</div>
+  </div>
+  <sc-if value="{{ introSplash }}" hint-placeholder-val="{{ true }}">
+  <div style="position:absolute;left:0;bottom:0;width:100%;max-width:700px;padding:0 28px 44px clamp(28px,5cqw,72px);display:flex;flex-direction:column;gap:18px;pointer-events:none">
+    <div style="display:flex;align-items:center;gap:8px;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#1F5FB8"><span style="width:8px;height:8px;border-radius:50%;background:#1F5FB8"></span>12 courts free tonight</div>
+    <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:0;font-weight:800;font-size:clamp(44px,6.6cqw,92px);line-height:.94;letter-spacing:-0.005em;text-wrap:balance">Book the court. Bring the four.</h1>
+    <p style="margin:0;font-size:17px;line-height:1.45;color:#5B6778;max-width:440px;text-wrap:pretty">Live courts across Bahrain. Book in seconds, split to the fils, send it to the group.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;pointer-events:auto">
+      <button onClick="{{ startOnb }}" style="background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:16px 26px;font:600 16px 'Manrope',sans-serif;cursor:pointer" style-hover="filter:brightness(1.08)">Start playing</button>
+      <button onClick="{{ goAuth }}" style="background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:15px 22px;white-space:nowrap;font:600 16px 'Manrope',sans-serif;cursor:pointer">I have an account</button>
+    </div>
+    <div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">Drag the court to look around · tap it to speed up the rally</div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ introOnb }}">
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 16px 28px clamp(16px,5cqw,72px);pointer-events:none">
+    <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;box-shadow:0 12px 32px -12px rgba(13,27,46,.08);width:100%;max-width:420px;padding:24px;display:flex;flex-direction:column;gap:12px;pointer-events:auto">
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#1F5FB8">Step {{ onbNum }} of 3</div>
+      <h2 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:0;font-size:30px;line-height:1.05;letter-spacing:-0.005em;font-weight:800">{{ onbTitle }}</h2>
+      <p style="margin:0;color:#5B6778;line-height:1.5;font-size:15px;text-wrap:pretty">{{ onbBody }}</p>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:6px">
+        <div style="display:flex;gap:6px;flex:1">
+          <sc-for list="{{ onbDots }}" as="d">
+            <sc-if value="{{ d.on }}"><div style="width:22px;height:8px;border-radius:4px;background:#D7F23C"></div></sc-if>
+            <sc-if value="{{ d.off }}"><div style="width:8px;height:8px;border-radius:50%;background:#DFE5EC"></div></sc-if>
+          </sc-for>
+        </div>
+        <button onClick="{{ goAuth }}" style="background:none;border:none;color:#5B6778;font:600 14px 'Manrope',sans-serif;cursor:pointer;padding:10px">Skip</button>
+        <button onClick="{{ nextOnb }}" style="background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:13px 22px;font:600 15px 'Manrope',sans-serif;cursor:pointer">{{ onbCta }}</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</sc-if>
+
+<!-- AUTH -->
+<sc-if value="{{ is.auth }}">
+<div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;justify-content:center;padding:12px 20px 40px">
+  <div style="width:100%;max-width:440px;display:flex;flex-direction:column;gap:18px;padding-top:clamp(0px,3cqh,40px)">
+    <button onClick="{{ goIntro }}" style="align-self:flex-start;background:none;border:none;color:#5B6778;font:600 14px 'Manrope',sans-serif;cursor:pointer;padding:6px 0">← Back</button>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:0;font-size:36px;line-height:1;letter-spacing:-0.005em;font-weight:800">{{ authTitle }}</h1>
+      <p style="margin:0;color:#5B6778;font-size:15px">{{ authSub }}</p>
+    </div>
+    <div style="display:flex;background:#EBEFF4;border-radius:4px;padding:4px">
+      <sc-for list="{{ authTabs }}" as="t">
+        <sc-if value="{{ t.on }}"><button onClick="{{ t.go }}" style="flex:1;background:#FFFFFF;border:none;border-radius:4px;padding:10px;font:600 14px 'Manrope',sans-serif;color:#0D1B2E;cursor:pointer;box-shadow:0 2px 8px rgba(13,27,46,.08)">{{ t.label }}</button></sc-if>
+        <sc-if value="{{ t.off }}"><button onClick="{{ t.go }}" style="flex:1;background:transparent;border:none;border-radius:4px;padding:10px;font:500 14px 'Manrope',sans-serif;color:#5B6778;cursor:pointer">{{ t.label }}</button></sc-if>
+      </sc-for>
+    </div>
+    <sc-if value="{{ isRegister }}">
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{ regRoles }}" as="r">
+          <sc-if value="{{ r.on }}"><button onClick="{{ r.go }}" style="flex:1;background:#E4EEFA;border:1.5px solid #1F5FB8;border-radius:4px;padding:14px;text-align:left;cursor:pointer;color:#0D1B2E"><div style="font:700 15px 'Manrope',sans-serif">{{ r.label }}</div><div style="font:500 12px 'Manrope',sans-serif;color:#5B6778;margin-top:2px">{{ r.sub }}</div></button></sc-if>
+          <sc-if value="{{ r.off }}"><button onClick="{{ r.go }}" style="flex:1;background:#FFFFFF;border:1px solid #DFE5EC;border-radius:4px;padding:14px;text-align:left;cursor:pointer;color:#0D1B2E"><div style="font:700 15px 'Manrope',sans-serif">{{ r.label }}</div><div style="font:500 12px 'Manrope',sans-serif;color:#5B6778;margin-top:2px">{{ r.sub }}</div></button></sc-if>
+        </sc-for>
+      </div>
+      <input placeholder="Full name" style="width:100%;padding:14px 16px;border-radius:4px;border:1px solid #DFE5EC;background:#FFFFFF;color:#0D1B2E;font:500 15px 'Manrope',sans-serif;outline:none">
+    </sc-if>
+    <input placeholder="Email" style="width:100%;padding:14px 16px;border-radius:4px;border:1px solid #DFE5EC;background:#FFFFFF;color:#0D1B2E;font:500 15px 'Manrope',sans-serif;outline:none">
+    <sc-if value="{{ isRegister }}">
+      <div style="display:flex;gap:8px"><div style="padding:14px 14px;border-radius:4px;border:1px solid #DFE5EC;background:#EBEFF4;font:600 15px 'Manrope',sans-serif">+973</div><input placeholder="Mobile number" style="flex:1;min-width:0;padding:14px 16px;border-radius:4px;border:1px solid #DFE5EC;background:#FFFFFF;color:#0D1B2E;font:500 15px 'Manrope',sans-serif;outline:none"></div>
+    </sc-if>
+    <input type="password" placeholder="Password (8+ characters)" style="width:100%;padding:14px 16px;border-radius:4px;border:1px solid #DFE5EC;background:#FFFFFF;color:#0D1B2E;font:500 15px 'Manrope',sans-serif;outline:none">
+    <sc-if value="{{ isRegMgr }}">
+      <input placeholder="Club name" style="width:100%;padding:14px 16px;border-radius:4px;border:1px solid #DFE5EC;background:#FFFFFF;color:#0D1B2E;font:500 15px 'Manrope',sans-serif;outline:none">
+      <div style="font:500 13px 'Manrope',sans-serif;color:#5B6778;background:#F4FAD6;border-radius:4px;padding:12px 14px">New clubs go live after a quick check by the PadelHub team, usually within a day.</div>
+    </sc-if>
+    <sc-if value="{{ isLogin }}"><div style="display:flex;justify-content:flex-end;margin-top:-8px"><button onClick="{{ forgot }}" style="background:none;border:none;color:#1F5FB8;font:600 13px 'Manrope',sans-serif;cursor:pointer;padding:0">Forgot password?</button></div></sc-if>
+    <button onClick="{{ authSubmit }}" style="background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:16px 22px;font:600 16px 'Manrope',sans-serif;cursor:pointer">{{ authCta }}</button>
+    <div style="display:flex;align-items:center;gap:12px;color:#5B6778;font:500 12px 'Manrope',sans-serif"><div style="flex:1;height:1px;background:#DFE5EC"></div>or jump in as a demo<div style="flex:1;height:1px;background:#DFE5EC"></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button onClick="{{ demoPlayer }}" style="flex:1;background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:12px 14px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Player</button>
+      <button onClick="{{ demoMgr }}" style="flex:1;background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:12px 14px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Club manager</button>
+      <button onClick="{{ demoAdmin }}" style="flex:1;background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:12px 14px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Admin</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<!-- PLAY / FIND A COURT -->
+<sc-if value="{{ is.play }}">
+<div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;position:relative;background-color:#F4F6F9;background-image:radial-gradient(70% 22% at 88% 34%,rgba(215,242,60,.20),rgba(215,242,60,0) 100%),radial-gradient(75% 26% at 6% 62%,rgba(31,95,184,.11),rgba(31,95,184,0) 100%),radial-gradient(70% 20% at 92% 90%,rgba(31,95,184,.08),rgba(31,95,184,0) 100%),linear-gradient(180deg,rgba(31,95,184,.05),rgba(31,95,184,0) 45%,rgba(215,242,60,.06));background-attachment:local">
+<sc-if value="{{ bg.court3d }}">
+  <div style="position:absolute;top:0;left:0;right:0;height:clamp(300px,34cqw,380px);overflow:hidden">
+    <x-import component-from-global-scope="padel-court" theme="padelpro" mode="hero" view="0" style="position:absolute;inset:0" hint-size="100%,100%"></x-import>
+    <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(244,246,249,0) 30%,rgba(244,246,249,.85) 72%,#F4F6F9 100%)"></div>
+    <div style="position:absolute;top:14px;right:clamp(16px,3cqw,40px);display:flex;align-items:center;gap:8px;background:#FFFFFF;border-radius:4px;padding:7px 11px;font:700 12px 'Manrope',sans-serif;color:#0D1B2E;white-space:nowrap"><span style="width:8px;height:8px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 2px #0D1B2E"></span>12 courts free tonight</div>
+  </div>
+</sc-if>
+<sc-if value="{{ bg.linesShort }}">
+  <div style="position:absolute;top:0;left:0;right:0;height:clamp(210px,20cqw,250px);background:#1F5FB8;overflow:hidden">
+    <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 22px,rgba(255,255,255,0) 22px 44px)"></div>
+    <div style="position:absolute;top:26px;bottom:-60px;right:-70px;aspect-ratio:2/1;border:2px solid rgba(255,255,255,.42)">
+      <div style="position:absolute;top:0;bottom:0;left:50%;margin-left:-2px;width:4px;background:rgba(255,255,255,.6)"></div>
+      <div style="position:absolute;top:0;bottom:0;left:15.25%;width:2px;background:rgba(255,255,255,.42)"></div>
+      <div style="position:absolute;top:0;bottom:0;left:84.75%;width:2px;background:rgba(255,255,255,.42)"></div>
+      <div style="position:absolute;top:50%;left:15.25%;right:15.25%;height:2px;background:rgba(255,255,255,.42)"></div>
+      <div style="position:absolute;top:24%;left:31%;width:16px;height:16px;border-radius:50%;background:#D7F23C;box-shadow:0 6px 14px rgba(13,27,46,.35)"></div>
+      <div style="position:absolute;top:calc(24% + 8px);left:calc(31% + 16px);width:22%;border-top:2px dashed rgba(215,242,60,.7);transform:rotate(14deg);transform-origin:left"></div>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ bg.linesTall }}">
+  <div style="position:absolute;top:0;left:0;right:0;height:clamp(430px,30cqw,450px);background:#1F5FB8;overflow:hidden">
+    <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 22px,rgba(255,255,255,0) 22px 44px)"></div>
+    <div style="position:absolute;top:26px;bottom:-60px;right:-70px;aspect-ratio:2/1;border:2px solid rgba(255,255,255,.42)">
+      <div style="position:absolute;top:0;bottom:0;left:50%;margin-left:-2px;width:4px;background:rgba(255,255,255,.6)"></div>
+      <div style="position:absolute;top:0;bottom:0;left:15.25%;width:2px;background:rgba(255,255,255,.42)"></div>
+      <div style="position:absolute;top:0;bottom:0;left:84.75%;width:2px;background:rgba(255,255,255,.42)"></div>
+      <div style="position:absolute;top:50%;left:15.25%;right:15.25%;height:2px;background:rgba(255,255,255,.42)"></div>
+      <div style="position:absolute;top:24%;left:31%;width:16px;height:16px;border-radius:50%;background:#D7F23C;box-shadow:0 6px 14px rgba(13,27,46,.35)"></div>
+      <div style="position:absolute;top:calc(24% + 8px);left:calc(31% + 16px);width:22%;border-top:2px dashed rgba(215,242,60,.7);transform:rotate(14deg);transform-origin:left"></div>
+    </div>
+  </div>
+</sc-if>
+<sc-if value="{{ bg.ball }}">
+  <div style="position:absolute;top:0;left:0;right:0;height:clamp(260px,26cqw,320px);overflow:hidden">
+    <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(31,95,184,0) 0 47px,rgba(31,95,184,.07) 47px 49px)"></div>
+    <div style="position:absolute;top:-130px;right:-110px;width:clamp(300px,36cqw,480px);aspect-ratio:1;border-radius:50%;background:#D7F23C;overflow:hidden;box-shadow:inset -30px -40px 60px rgba(13,27,46,.10)">
+      <div style="position:absolute;top:0;left:-64%;width:100%;height:100%;border-radius:50%;border:10px solid rgba(255,255,255,.9)"></div>
+      <div style="position:absolute;top:0;left:64%;width:100%;height:100%;border-radius:50%;border:10px solid rgba(255,255,255,.9)"></div>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(180deg,rgba(244,246,249,0),#F4F6F9)"></div>
+  </div>
+</sc-if>
+<sc-if value="{{ bg.photo }}">
+  <div style="position:absolute;top:0;left:0;right:0;height:clamp(280px,26cqw,330px);overflow:hidden;background:#1B437D">
+    <div style="position:absolute;inset:0"><image-slot id="play-photo-{{ layoutName }}" shape="rect" placeholder="Drop a photo of a court at night"></image-slot></div>
+    <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(13,27,46,.55) 0%,rgba(13,27,46,.35) 45%,rgba(13,27,46,.75) 100%)"></div>
+  </div>
+</sc-if>
+<div style="max-width:1160px;margin:0 auto;padding:16px clamp(16px,3cqw,40px) 40px;display:flex;flex-direction:column;gap:18px;position:relative;pointer-events:none">
+  <sc-if value="{{ bg.sp3d }}"><div style="height:clamp(150px,20cqw,210px)"></div></sc-if>
+  <sc-if value="{{ bg.spPhoto }}"><div style="height:clamp(60px,8cqw,90px)"></div></sc-if>
+<sc-if value="{{ bg.flow }}">
+  <div style="position:relative;margin:-16px calc(50% - 50cqw) 0;pointer-events:auto">
+    <sc-if value="{{ seam.straddle }}"><div style="position:absolute;left:0;right:0;top:0;bottom:78px;background:#1F5FB8;overflow:hidden"><div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 22px,rgba(255,255,255,0) 22px 44px)"></div><div style="position:absolute;top:26px;bottom:-60px;right:-70px;aspect-ratio:2/1"><div style="position:absolute;inset:0;border:2px solid rgba(255,255,255,.42)">
+        <div style="position:absolute;top:0;bottom:0;left:50%;margin-left:-2px;width:4px;background:rgba(255,255,255,.42)"></div>
+        <div style="position:absolute;top:0;bottom:0;left:15.25%;width:2px;background:rgba(255,255,255,.42)"></div>
+        <div style="position:absolute;top:0;bottom:0;left:84.75%;width:2px;background:rgba(255,255,255,.42)"></div>
+        <div style="position:absolute;top:50%;left:15.25%;right:15.25%;height:2px;background:rgba(255,255,255,.42)"></div>
+        
+      </div><div style="position:absolute;top:24%;left:31%;width:16px;height:16px;border-radius:50%;background:#D7F23C"></div></div></div></sc-if>
+    <sc-if value="{{ seam.full }}"><div style="position:absolute;inset:0;background:#1F5FB8;overflow:hidden"><div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 22px,rgba(255,255,255,0) 22px 44px)"></div><sc-if value="{{ seam.topLines }}"><div style="position:absolute;top:26px;bottom:-60px;right:-70px;aspect-ratio:2/1"><div style="position:absolute;inset:0;border:2px solid rgba(255,255,255,.42)">
+        <div style="position:absolute;top:0;bottom:0;left:50%;margin-left:-2px;width:4px;background:rgba(255,255,255,.42)"></div>
+        <div style="position:absolute;top:0;bottom:0;left:15.25%;width:2px;background:rgba(255,255,255,.42)"></div>
+        <div style="position:absolute;top:0;bottom:0;left:84.75%;width:2px;background:rgba(255,255,255,.42)"></div>
+        <div style="position:absolute;top:50%;left:15.25%;right:15.25%;height:2px;background:rgba(255,255,255,.42)"></div>
+        
+      </div><div style="position:absolute;top:24%;left:31%;width:16px;height:16px;border-radius:50%;background:#D7F23C"></div></div></sc-if><sc-if value="{{ seam.court }}"><div style="position:absolute;bottom:-160px;right:-80px;height:320px;aspect-ratio:2/1"><div style="position:absolute;inset:0;border:2px solid rgba(255,255,255,.42)">
+        <div style="position:absolute;top:0;bottom:0;left:50%;margin-left:-2px;width:4px;background:rgba(255,255,255,.42)"></div>
+        <div style="position:absolute;top:0;bottom:0;left:15.25%;width:2px;background:rgba(255,255,255,.42)"></div>
+        <div style="position:absolute;top:0;bottom:0;left:84.75%;width:2px;background:rgba(255,255,255,.42)"></div>
+        <div style="position:absolute;top:50%;left:15.25%;right:15.25%;height:2px;background:rgba(255,255,255,.42)"></div>
+        
+      </div></div></sc-if></div></sc-if>
+    <sc-if value="{{ seam.court }}"><div style="position:absolute;left:0;right:0;top:100%;height:160px;overflow:hidden;pointer-events:none"><div style="position:absolute;bottom:0;right:-80px;height:320px;aspect-ratio:2/1"><div style="position:absolute;inset:0;border:2px solid rgba(31,95,184,.30)">
+        <div style="position:absolute;top:0;bottom:0;left:50%;margin-left:-2px;width:4px;background:rgba(31,95,184,.30)"></div>
+        <div style="position:absolute;top:0;bottom:0;left:15.25%;width:2px;background:rgba(31,95,184,.30)"></div>
+        <div style="position:absolute;top:0;bottom:0;left:84.75%;width:2px;background:rgba(31,95,184,.30)"></div>
+        <div style="position:absolute;top:50%;left:15.25%;right:15.25%;height:2px;background:rgba(31,95,184,.30)"></div>
+        <div style="position:absolute;top:72%;left:34%;width:18px;height:18px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 2px #0D1B2E,0 8px 14px rgba(13,27,46,.25)"></div>
+      </div></div><div style="position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(244,246,249,0),#F4F6F9)"></div></div></sc-if>
+    <div style="position:relative;max-width:1160px;margin:0 auto;padding:16px clamp(16px,3cqw,40px) 24px;display:flex;flex-direction:column;gap:18px">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;pointer-events:auto">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <div style="font:500 14px 'Manrope',sans-serif;color:#DCE8F8">Masa' al-khair, Hussain</div>
+      <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:0;font-size:clamp(32px,3.6cqw,48px);line-height:1;letter-spacing:-0.005em;font-weight:800;color:#FFFFFF">Find a court</h1>
+    </div>
+    <sc-if value="{{ hasNext }}">
+    <div onClick="{{ goBookings }}" style="cursor:pointer;background:#FFFFFF;color:#0D1B2E;border-radius:6px;padding:14px 18px;display:flex;align-items:center;gap:14px;min-width:260px;flex:1;max-width:420px">
+      <div style="width:10px;height:10px;border-radius:50%;background:#D7F23C;flex:none"></div>
+      <div style="flex:1;min-width:0"><div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7">Next game</div><div style="font:600 15px 'Manrope',sans-serif;margin-top:2px">{{ next.when }} · {{ next.club }}</div></div>
+      <div style="font:600 14px 'Manrope',sans-serif">→</div>
+    </div>
+    </sc-if>
+  </div>
+  <sc-if value="{{ fx.carousel }}">
+  <div style="display:flex;flex-direction:column;gap:10px;pointer-events:auto">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#FFFFFF">Free at {{ curTime }} · right now</div>
+          </div>
+    <div style="display:flex;gap:10px;overflow-x:auto;margin:0 calc(-1 * clamp(16px,3cqw,40px));padding:0 clamp(16px,3cqw,40px) 4px">
+      <sc-for list="{{ freeNow }}" as="c" hint-placeholder-count="4">
+        <div ref="{{ popIn }}" data-i="{{ $index }}" onClick="{{ c.open }}" style="flex:none;width:208px;background:#FFFFFF;border-radius:6px;overflow:hidden;cursor:pointer;box-shadow:0 14px 30px -14px rgba(13,27,46,.35);display:flex;flex-direction:column">
+          <div style="height:96px;background:repeating-linear-gradient(135deg,#EBEFF4 0 10px,#E6EBF1 10px 20px);position:relative;display:flex;align-items:flex-end;padding:8px">
+            <div style="position:absolute;top:8px;left:8px;font:500 10px 'IBM Plex Mono',monospace;color:#5B6778">club photo</div>
+            <div style="display:flex;align-items:center;gap:6px;background:#D7F23C;color:#0D1B2E;border-radius:3px;padding:4px 8px;font:800 12px 'Manrope',sans-serif;white-space:nowrap">{{ c.n }} free</div>
+          </div>
+          <div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px">
+            <div style="font:800 15px 'Manrope',sans-serif;color:#0D1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.name }}</div>
+            <div style="font:500 12px 'Manrope',sans-serif;color:#5B6778;white-space:nowrap">{{ c.area }} · from {{ c.price }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ fx.again }}">
+  <div ref="{{ popIn }}" data-i="1" style="pointer-events:auto;background:#0D1B2E;color:#FFFFFF;border-radius:6px;padding:16px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;position:relative;overflow:hidden">
+    <div style="position:absolute;left:-30px;top:-30px;width:72px;height:72px;border-radius:50%;background:#D7F23C;opacity:.9;overflow:hidden;pointer-events:none"><div style="position:absolute;top:0;left:-64%;width:100%;height:100%;border-radius:50%;border:6px solid rgba(255,255,255,.9)"></div></div>
+    <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;position:relative;padding-left:52px">
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#D7F23C">Your usual</div>
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:22px;line-height:1.05">{{ again.title }}</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="display:flex">
+          <sc-for list="{{ again.crew }}" as="p"><div style="width:28px;height:28px;border-radius:50%;background:#1B437D;border:2px solid #0D1B2E;margin-right:-8px;display:grid;place-items:center;font:700 10px 'Manrope',sans-serif;color:#FFFFFF">{{ p }}</div></sc-for>
+        </div>
+        <div style="font:500 13px 'Manrope',sans-serif;color:#C9D4E3;margin-left:10px">{{ again.sub }}</div>
+      </div>
+    </div>
+    <button onClick="{{ again.go }}" style="position:relative;z-index:1;background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;box-shadow:0 0 0 3px #0D1B2E;padding:13px 18px;font:800 14px 'Manrope',sans-serif;cursor:pointer;white-space:nowrap">Book {{ again.when }}</button>
+  </div>
+  </sc-if>
+      <sc-if value="{{ seam.net }}"><div style="height:30px"></div></sc-if>
+    </div>
+    <sc-if value="{{ seam.net }}">
+      <div style="position:absolute;left:0;right:0;bottom:-38px;height:76px;pointer-events:none;z-index:2">
+        <div style="position:absolute;left:0;right:0;top:56px;height:34px;background:linear-gradient(180deg,rgba(13,27,46,.14),rgba(13,27,46,0))"></div>
+        <div style="position:absolute;left:0;right:0;top:16px;height:40px;perspective:240px;overflow:hidden">
+          <div style="position:absolute;inset:0;transform-origin:top;transform:rotateX(38deg);background-image:repeating-linear-gradient(90deg,rgba(13,27,46,.62) 0 1.5px,transparent 1.5px 11px),repeating-linear-gradient(180deg,rgba(13,27,46,.62) 0 1.5px,transparent 1.5px 11px);border-bottom:3px solid #0D1B2E"></div>
+        </div>
+        <div style="position:absolute;left:0;right:0;top:0;height:17px;background:#FFFFFF;border-top:2px solid #0D1B2E;border-bottom:1px solid #C9D3DE;box-shadow:0 3px 8px rgba(13,27,46,.22);display:flex;align-items:center;gap:14px;padding-left:16px;overflow:hidden"><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span><span style="flex:none;font:800 9px/1 'Archivo',sans-serif;font-stretch:78%;letter-spacing:.24em;color:#0D1B2E;white-space:nowrap">PADELHUB</span><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#D7F23C;box-shadow:0 0 0 1.5px #0D1B2E"></span></div>
+        <div style="position:absolute;left:0;top:-30px;width:12px;height:110px;border-radius:6px 6px 2px 2px;background:linear-gradient(90deg,#0D1B2E 0 55%,#2A3B52 55% 75%,#0D1B2E 75%)"></div>
+        <div style="position:absolute;right:0;top:-30px;width:12px;height:110px;border-radius:6px 6px 2px 2px;background:linear-gradient(90deg,#0D1B2E 0 55%,#2A3B52 55% 75%,#0D1B2E 75%)"></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ seam.ball }}">
+      <div style="position:absolute;right:max(28px,calc(50% - 540px));bottom:-46px;width:92px;height:92px;border-radius:50%;background:#D7F23C;overflow:hidden;pointer-events:none;z-index:2;box-shadow:0 0 0 3px #0D1B2E,0 22px 30px -10px rgba(13,27,46,.45),inset -14px -16px 24px rgba(13,27,46,.12)"><div style="position:absolute;top:0;left:-64%;width:100%;height:100%;border-radius:50%;border:6px solid rgba(255,255,255,.92)"></div><div style="position:absolute;top:0;left:64%;width:100%;height:100%;border-radius:50%;border:6px solid rgba(255,255,255,.92)"></div></div>
+    </sc-if>
+  </div>
+  <sc-if value="{{ seam.net }}"><div style="height:44px"></div></sc-if>
+  <sc-if value="{{ seam.ball }}"><div style="height:34px"></div></sc-if>
+  <sc-if value="{{ seam.court }}"><div style="height:8px"></div></sc-if>
+</sc-if>
+  <sc-if value="{{ bg.lightHead }}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;pointer-events:auto">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <div style="font:500 14px 'Manrope',sans-serif;color:#5B6778">Masa' al-khair, Hussain</div>
+      <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:0;font-size:clamp(32px,3.6cqw,48px);line-height:1;letter-spacing:-0.005em;font-weight:800">Find a court</h1>
+    </div>
+    <sc-if value="{{ hasNext }}">
+    <div onClick="{{ goBookings }}" style="cursor:pointer;background:#1B437D;color:#FFFFFF;border-radius:6px;padding:14px 18px;display:flex;align-items:center;gap:14px;min-width:260px;flex:1;max-width:420px">
+      <div style="width:10px;height:10px;border-radius:50%;background:#D7F23C;flex:none"></div>
+      <div style="flex:1;min-width:0"><div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7">Next game</div><div style="font:600 15px 'Manrope',sans-serif;margin-top:2px">{{ next.when }} · {{ next.club }}</div></div>
+      <div style="font:600 14px 'Manrope',sans-serif">→</div>
+    </div>
+    </sc-if>
+  </div>
+  </sc-if>
+  <sc-if value="{{ bg.darkHead }}">
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;pointer-events:auto">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <div style="font:500 14px 'Manrope',sans-serif;color:#DCE8F8">Masa' al-khair, Hussain</div>
+      <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:0;font-size:clamp(32px,3.6cqw,48px);line-height:1;letter-spacing:-0.005em;font-weight:800;color:#FFFFFF">Find a court</h1>
+    </div>
+    <sc-if value="{{ hasNext }}">
+    <div onClick="{{ goBookings }}" style="cursor:pointer;background:#FFFFFF;color:#0D1B2E;border-radius:6px;padding:14px 18px;display:flex;align-items:center;gap:14px;min-width:260px;flex:1;max-width:420px">
+      <div style="width:10px;height:10px;border-radius:50%;background:#D7F23C;flex:none"></div>
+      <div style="flex:1;min-width:0"><div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.7">Next game</div><div style="font:600 15px 'Manrope',sans-serif;margin-top:2px">{{ next.when }} · {{ next.club }}</div></div>
+      <div style="font:600 14px 'Manrope',sans-serif">→</div>
+    </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ ex.carouselOut }}">
+  <div style="display:flex;flex-direction:column;gap:10px;pointer-events:auto">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px">
+      <sc-if value="{{ bg.darkHead }}"><div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#FFFFFF">Free at {{ curTime }} · right now</div></sc-if>
+      <sc-if value="{{ bg.lightHead }}"><div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778">Free at {{ curTime }} · right now</div></sc-if>
+    </div>
+    <div style="display:flex;gap:10px;overflow-x:auto;margin:0 calc(-1 * clamp(16px,3cqw,40px));padding:0 clamp(16px,3cqw,40px) 4px">
+      <sc-for list="{{ freeNow }}" as="c" hint-placeholder-count="4">
+        <div ref="{{ popIn }}" data-i="{{ $index }}" onClick="{{ c.open }}" style="flex:none;width:208px;background:#FFFFFF;border-radius:6px;overflow:hidden;cursor:pointer;box-shadow:0 14px 30px -14px rgba(13,27,46,.35);display:flex;flex-direction:column">
+          <div style="height:96px;background:repeating-linear-gradient(135deg,#EBEFF4 0 10px,#E6EBF1 10px 20px);position:relative;display:flex;align-items:flex-end;padding:8px">
+            <div style="position:absolute;top:8px;left:8px;font:500 10px 'IBM Plex Mono',monospace;color:#5B6778">club photo</div>
+            <div style="display:flex;align-items:center;gap:6px;background:#D7F23C;color:#0D1B2E;border-radius:3px;padding:4px 8px;font:800 12px 'Manrope',sans-serif;white-space:nowrap">{{ c.n }} free</div>
+          </div>
+          <div style="padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px">
+            <div style="font:800 15px 'Manrope',sans-serif;color:#0D1B2E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.name }}</div>
+            <div style="font:500 12px 'Manrope',sans-serif;color:#5B6778;white-space:nowrap">{{ c.area }} · from {{ c.price }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ ex.againOut }}">
+  <div ref="{{ popIn }}" data-i="1" style="pointer-events:auto;background:#0D1B2E;color:#FFFFFF;border-radius:6px;padding:16px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;position:relative;overflow:hidden">
+    <div style="position:absolute;left:-30px;top:-30px;width:72px;height:72px;border-radius:50%;background:#D7F23C;opacity:.9;overflow:hidden;pointer-events:none"><div style="position:absolute;top:0;left:-64%;width:100%;height:100%;border-radius:50%;border:6px solid rgba(255,255,255,.9)"></div></div>
+    <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px;position:relative;padding-left:52px">
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#D7F23C">Your usual</div>
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:22px;line-height:1.05">{{ again.title }}</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="display:flex">
+          <sc-for list="{{ again.crew }}" as="p"><div style="width:28px;height:28px;border-radius:50%;background:#1B437D;border:2px solid #0D1B2E;margin-right:-8px;display:grid;place-items:center;font:700 10px 'Manrope',sans-serif;color:#FFFFFF">{{ p }}</div></sc-for>
+        </div>
+        <div style="font:500 13px 'Manrope',sans-serif;color:#C9D4E3;margin-left:10px">{{ again.sub }}</div>
+      </div>
+    </div>
+    <button onClick="{{ again.go }}" style="position:relative;z-index:1;background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;box-shadow:0 0 0 3px #0D1B2E;padding:13px 18px;font:800 14px 'Manrope',sans-serif;cursor:pointer;white-space:nowrap">Book {{ again.when }}</button>
+  </div>
+  </sc-if>
+
+  <div style="pointer-events:auto;background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;box-shadow:0 12px 32px -12px rgba(13,27,46,.08);padding:18px;display:flex;flex-direction:column;gap:14px">
+    <input onInput="{{ onQ }}" placeholder="Search club or area, e.g. Saar" style="width:100%;padding:14px 16px;border-radius:4px;border:1px solid #DFE5EC;background:#F4F6F9;color:#0D1B2E;font:500 15px 'Manrope',sans-serif;outline:none">
+    <div style="display:flex;gap:8px;overflow-x:auto">
+      <sc-for list="{{ dates }}" as="d">
+        <sc-if value="{{ d.on }}"><button onClick="{{ d.pick }}" style="flex:none;width:58px;padding:9px 0;border-radius:4px;border:1px solid #0D1B2E;background:#1B437D;color:#FFFFFF;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font:500 11px 'Manrope',sans-serif;opacity:.8">{{ d.day }}</span><span style="font:700 18px 'Manrope',sans-serif">{{ d.num }}</span></button></sc-if>
+        <sc-if value="{{ d.off }}"><button onClick="{{ d.pick }}" style="flex:none;width:58px;padding:9px 0;border-radius:4px;border:1px solid #DFE5EC;background:#FFFFFF;color:#0D1B2E;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px"><span style="font:500 11px 'Manrope',sans-serif;color:#5B6778">{{ d.day }}</span><span style="font:700 18px 'Manrope',sans-serif">{{ d.num }}</span></button></sc-if>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:8px;overflow-x:auto;align-items:center">
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778;flex:none;width:48px">Time</div>
+      <sc-for list="{{ times }}" as="t">
+        <sc-if value="{{ t.on }}"><button onClick="{{ t.pick }}" style="flex:none;background:#1B437D;color:#FFFFFF;border:1px solid #0D1B2E;border-radius:4px;white-space:nowrap;padding:9px 14px;font:600 13px 'Manrope',sans-serif;cursor:pointer">{{ t.t }}</button></sc-if>
+        <sc-if value="{{ t.off }}"><button onClick="{{ t.pick }}" style="flex:none;background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;white-space:nowrap;padding:9px 14px;font:500 13px 'Manrope',sans-serif;cursor:pointer">{{ t.t }}</button></sc-if>
+      </sc-for>
+    </div>
+    <div style="display:flex;gap:8px;overflow-x:auto;align-items:center">
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778;flex:none;width:48px">Where</div>
+      <sc-for list="{{ govs }}" as="g">
+        <sc-if value="{{ g.on }}"><button onClick="{{ g.pick }}" style="flex:none;background:#1F5FB8;color:#FFFFFF;border:1px solid #1F5FB8;border-radius:4px;white-space:nowrap;padding:9px 14px;font:600 13px 'Manrope',sans-serif;cursor:pointer">{{ g.label }}</button></sc-if>
+        <sc-if value="{{ g.off }}"><button onClick="{{ g.pick }}" style="flex:none;background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;white-space:nowrap;padding:9px 14px;font:500 13px 'Manrope',sans-serif;cursor:pointer">{{ g.label }}</button></sc-if>
+      </sc-for>
+      <div style="width:1px;height:22px;background:#DFE5EC;flex:none"></div>
+      <sc-for list="{{ ctypes }}" as="g">
+        <sc-if value="{{ g.on }}"><button onClick="{{ g.pick }}" style="flex:none;background:#1F5FB8;color:#FFFFFF;border:1px solid #1F5FB8;border-radius:4px;white-space:nowrap;padding:9px 14px;font:600 13px 'Manrope',sans-serif;cursor:pointer">{{ g.label }}</button></sc-if>
+        <sc-if value="{{ g.off }}"><button onClick="{{ g.pick }}" style="flex:none;background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;white-space:nowrap;padding:9px 14px;font:500 13px 'Manrope',sans-serif;cursor:pointer">{{ g.label }}</button></sc-if>
+      </sc-for>
+    </div>
+  </div>
+
+
+  <sc-if value="{{ ex.heat }}">
+  <div style="pointer-events:auto;background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:20px;font-weight:800">Tonight at a glance</div>
+      <div style="display:flex;gap:10px;align-items:center;font:600 11px 'Manrope',sans-serif;color:#5B6778">
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#ECEFF3"></span>Full</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#BFD3EE"></span>1–2</span>
+        <span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;border-radius:2px;background:#1F5FB8"></span>3+</span>
+      </div>
+    </div>
+    <div style="overflow-x:auto;margin:0 -4px;padding:0 4px">
+      <div style="display:grid;grid-template-columns:minmax(96px,1.4fr) repeat(6,minmax(40px,1fr));gap:4px;min-width:340px">
+        <div></div>
+        <sc-for list="{{ heatCols }}" as="t">
+          <sc-if value="{{ t.on }}"><div style="font:800 11px 'Manrope',sans-serif;color:#0D1B2E;text-align:center;padding:3px 0;background:#D7F23C;border-radius:3px">{{ t.t }}</div></sc-if>
+          <sc-if value="{{ t.off }}"><div style="font:600 11px 'Manrope',sans-serif;color:#5B6778;text-align:center;padding:3px 0">{{ t.t }}</div></sc-if>
+        </sc-for>
+        <sc-for list="{{ heat }}" as="r">
+          <div onClick="{{ r.open }}" style="font:700 12px 'Manrope',sans-serif;color:#0D1B2E;display:flex;align-items:center;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.name }}</div>
+          <sc-for list="{{ r.cells }}" as="c">
+            <sc-if value="{{ c.l0 }}"><button onClick="{{ c.pick }}" style="height:34px;border:none;border-radius:3px;background:#ECEFF3;color:#5B6778;font:600 10px 'Manrope',sans-serif;cursor:pointer">Full</button></sc-if>
+            <sc-if value="{{ c.l1 }}"><button onClick="{{ c.pick }}" style="height:34px;border:none;border-radius:3px;background:#BFD3EE;color:#0D1B2E;font:800 13px 'Manrope',sans-serif;cursor:pointer" style-hover="background:#D7F23C">{{ c.n }}</button></sc-if>
+            <sc-if value="{{ c.l2 }}"><button onClick="{{ c.pick }}" style="height:34px;border:none;border-radius:3px;background:#1F5FB8;color:#FFFFFF;font:800 13px 'Manrope',sans-serif;cursor:pointer" style-hover="background:#D7F23C;color:#0D1B2E">{{ c.n }}</button></sc-if>
+          </sc-for>
+        </sc-for>
+      </div>
+    </div>
+    <div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">Free courts per club and time. Tap a cell to jump straight into that club.</div>
+  </div>
+  </sc-if>
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;pointer-events:auto">
+    <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:20px;font-weight:800;letter-spacing:-0.005em">{{ resultsTitle }}</div>
+    <div style="font:500 13px 'Manrope',sans-serif;color:#5B6778">90-minute slots · Bahrain time · pay at the club</div>
+  </div>
+  <sc-if value="{{ noResults }}">
+    <div style="pointer-events:auto;background:#F4FAD6;border-radius:6px;padding:22px;font:500 15px 'Manrope',sans-serif">No clubs match that. Try “All” governorates or clear the search.</div>
+  </sc-if>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;perspective:1200px;pointer-events:auto">
+    <sc-for list="{{ results }}" as="r" hint-placeholder-count="4">
+      <div ref="{{ popIn }}" data-i="{{ $index }}" onPointerMove="{{ tilt }}" onPointerLeave="{{ untilt }}" style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;box-shadow:0 12px 32px -12px rgba(13,27,46,.08);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s ease-out;transform-style:preserve-3d">
+        <div onClick="{{ r.open }}" style="height:132px;background:repeating-linear-gradient(135deg,#EBEFF4 0 10px,#E6EBF1 10px 20px);position:relative;cursor:pointer;display:flex;align-items:flex-end;justify-content:space-between;padding:12px">
+          <div style="position:absolute;top:12px;left:12px;font:500 10px 'IBM Plex Mono',monospace;color:#5B6778">club photo</div>
+          <div style="font:600 12px 'Manrope',sans-serif;background:#FFFFFF;border-radius:4px;padding:5px 10px">{{ r.type }}</div>
+          <div style="font:700 12px 'Manrope',sans-serif;background:#1B437D;color:#FFFFFF;border-radius:4px;padding:5px 10px">★ {{ r.rating }}</div>
+        </div>
+        <div style="padding:16px;display:flex;flex-direction:column;gap:10px;flex:1">
+          <div onClick="{{ r.open }}" style="cursor:pointer">
+            <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:20px;font-weight:800;letter-spacing:-0.005em">{{ r.name }}</div>
+            <div style="font:500 13px 'Manrope',sans-serif;color:#5B6778;margin-top:2px">{{ r.area }} · {{ r.gov }} · from {{ r.from }}</div>
+          </div>
+          <sc-if value="{{ r.hasFree }}">
+            <div style="font:600 13px 'Manrope',sans-serif;color:#1F5FB8;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#1F5FB8"></span>{{ r.freeLabel }}</div>
+          </sc-if>
+          <sc-if value="{{ r.noFree }}">
+            <div style="background:#ECEFF3;border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:4px">
+              <div style="font:700 13px 'Manrope',sans-serif;color:#1F5FB8">Full at {{ r.time }}</div>
+              <div style="font:500 12px 'Manrope',sans-serif;color:#0D1B2E">{{ r.nearest }}</div>
+            </div>
+          </sc-if>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto">
+            <sc-for list="{{ r.chips }}" as="c">
+              <button onClick="{{ c.pick }}" style="background:#E4EEFA;color:#1F5FB8;border:none;border-radius:4px;white-space:nowrap;padding:8px 12px;font:600 13px 'Manrope',sans-serif;cursor:pointer">{{ c.t }}</button>
+            </sc-for>
+            <sc-if value="{{ r.noFree }}"><button onClick="{{ r.wait }}" style="background:#FFFFFF;color:#1F5FB8;border:1px solid #D7F23C;border-radius:4px;padding:7px 12px;font:600 13px 'Manrope',sans-serif;cursor:pointer">Join waitlist</button></sc-if>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</div>
+</sc-if>
+
+<!-- CLUB PAGE + 3D COURT PICKER -->
+<sc-if value="{{ is.club }}">
+<div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden">
+<div style="max-width:1160px;margin:0 auto;padding:12px clamp(16px,3cqw,40px) 120px;display:flex;flex-direction:column;gap:18px">
+  <button onClick="{{ backToPlay }}" style="align-self:flex-start;background:none;border:none;color:#5B6778;font:600 14px 'Manrope',sans-serif;cursor:pointer;padding:4px 0">← All clubs</button>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px;align-items:start">
+    <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;box-shadow:0 12px 32px -12px rgba(13,27,46,.08);overflow:hidden;position:relative;height:clamp(300px,52cqh,440px)">
+      <x-import component-from-global-scope="padel-court" theme="padelpro" mode="picker" group="club" courts="{{ club.courts }}" booked="{{ pickerBooked }}" selected="{{ s.court }}" style="position:absolute;inset:0" hint-size="100%,100%"></x-import>
+      <div style="position:absolute;left:12px;top:12px;font:600 12px 'Manrope',sans-serif;background:#FFFFFF;border:1px solid #DFE5EC;border-radius:4px;white-space:nowrap;padding:7px 12px;pointer-events:none">{{ pickerHint }}</div>
+      <div style="position:absolute;left:12px;bottom:12px;display:flex;gap:10px;font:600 11px 'Manrope',sans-serif;background:#FFFFFF;border-radius:4px;white-space:nowrap;padding:7px 12px;pointer-events:none">
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:#1F5FB8"></span>Free</span>
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:#D7F23C"></span>Booked</span>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div>
+        <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778">{{ club.area }} · {{ club.gov }} · {{ club.type }}</div>
+        <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:6px 0 0;font-size:clamp(30px,3.4cqw,44px);line-height:1;letter-spacing:-0.005em;font-weight:800">{{ club.name }}</h1>
+        <div style="font:500 14px 'Manrope',sans-serif;color:#5B6778;margin-top:8px">★ {{ club.rating }} ({{ club.reviews }} reviews) · Open {{ club.hours }}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <sc-for list="{{ club.amen }}" as="a"><span style="background:#EBEFF4;border-radius:4px;white-space:nowrap;padding:6px 11px;font:500 12px 'Manrope',sans-serif">{{ a }}</span></sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778">1 · Pick a time · {{ dateLabel }}</div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+          <sc-for list="{{ slotChips }}" as="t">
+            <sc-if value="{{ t.on }}"><button onClick="{{ t.pick }}" style="background:#1B437D;color:#FFFFFF;border:1px solid #0D1B2E;border-radius:4px;padding:10px;cursor:pointer;text-align:left"><div style="font:700 16px 'Manrope',sans-serif">{{ t.t }}</div><div style="font:500 11px 'Manrope',sans-serif;opacity:.75">{{ t.sub }}</div></button></sc-if>
+            <sc-if value="{{ t.offFree }}"><button onClick="{{ t.pick }}" style="background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:10px;cursor:pointer;text-align:left;position:relative"><div style="font:700 16px 'Manrope',sans-serif">{{ t.t }}</div><div style="font:500 11px 'Manrope',sans-serif;color:#1F5FB8">{{ t.sub }}</div><sc-if value="{{ t.hot }}"><span style="position:absolute;top:8px;right:8px;background:#D7F23C;color:#0D1B2E;border-radius:4px;padding:2px 7px;font:700 10px 'Manrope',sans-serif">Hot</span></sc-if></button></sc-if>
+            <sc-if value="{{ t.offFull }}"><button onClick="{{ t.pick }}" style="background:#F4F6F9;color:#5B6778;border:1px dashed #DFE5EC;border-radius:4px;padding:10px;cursor:pointer;text-align:left"><div style="font:700 16px 'Manrope',sans-serif;text-decoration:line-through">{{ t.t }}</div><div style="font:500 11px 'Manrope',sans-serif;color:#1F5FB8">Full · waitlist</div></button></sc-if>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778">2 · Tap a court in 3D, or here</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <sc-for list="{{ courtChips }}" as="c">
+            <sc-if value="{{ c.on }}"><button onClick="{{ c.pick }}" style="background:#D7F23C;color:#0D1B2E;border:1px solid #D7F23C;border-radius:4px;white-space:nowrap;padding:9px 16px;font:600 13px 'Manrope',sans-serif;cursor:pointer">{{ c.label }}</button></sc-if>
+            <sc-if value="{{ c.offFree }}"><button onClick="{{ c.pick }}" style="background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;white-space:nowrap;padding:9px 16px;font:500 13px 'Manrope',sans-serif;cursor:pointer">{{ c.label }}</button></sc-if>
+            <sc-if value="{{ c.offBooked }}"><button onClick="{{ c.pick }}" style="background:#ECEFF3;color:#1F5FB8;border:1px solid #ECEFF3;border-radius:4px;white-space:nowrap;padding:9px 16px;font:500 13px 'Manrope',sans-serif;cursor:pointer">{{ c.label }} · taken</button></sc-if>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:20px;font-weight:800;letter-spacing:-0.005em">All courts · {{ dateLabel }}</div>
+      <div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">Peak from 20:30 · {{ club.peakLabel }}</div>
+    </div>
+    <div style="overflow-x:auto">
+      <div style="display:grid;grid-template-columns:84px repeat(6,minmax(64px,1fr));gap:6px;min-width:520px">
+        <div></div>
+        <sc-for list="{{ times }}" as="t"><div style="font:600 12px 'Manrope',sans-serif;color:#5B6778;text-align:center;padding:4px 0">{{ t.t }}</div></sc-for>
+        <sc-for list="{{ grid }}" as="row">
+          <div style="font:600 13px 'Manrope',sans-serif;display:flex;align-items:center">{{ row.label }}</div>
+          <sc-for list="{{ row.cells }}" as="c">
+            <sc-if value="{{ c.sel }}"><button onClick="{{ c.pick }}" style="height:40px;border-radius:3px;border:none;background:#D7F23C;color:#0D1B2E;font:700 12px 'Manrope',sans-serif;cursor:pointer">Yours</button></sc-if>
+            <sc-if value="{{ c.free }}"><button onClick="{{ c.pick }}" style="height:40px;border-radius:3px;border:none;background:#E4EEFA;color:#1F5FB8;font:600 12px 'Manrope',sans-serif;cursor:pointer" style-hover="background:#1F5FB8;color:#FFFFFF">{{ c.price }}</button></sc-if>
+            <sc-if value="{{ c.taken }}"><button onClick="{{ c.pick }}" style="height:40px;border-radius:3px;border:none;background:repeating-linear-gradient(135deg,#EBEFF4 0 6px,#F4F6F9 6px 12px);color:#5B6778;font:500 11px 'Manrope',sans-serif;cursor:pointer">Taken</button></sc-if>
+          </sc-for>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+    <sc-for list="{{ clubReviews }}" as="rv">
+      <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:6px">
+        <div style="font:700 13px 'Manrope',sans-serif;color:#1F5FB8">{{ rv.stars }}</div>
+        <div style="font:500 14px 'Manrope',sans-serif;line-height:1.45">{{ rv.text }}</div>
+        <div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">{{ rv.who }} · played here</div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</div>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:12px clamp(12px,3cqw,40px) 14px;background:linear-gradient(180deg,rgba(244,246,249,0),#F4F6F9 30%);display:flex;justify-content:center">
+  <div style="width:100%;max-width:1080px;background:#1B437D;color:#FFFFFF;border-radius:6px;padding:12px 12px 12px 18px;display:flex;align-items:center;gap:12px">
+    <div style="flex:1;min-width:0">
+      <div style="font:600 14px 'Manrope',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cta.title }}</div>
+      <div style="font:500 12px 'Manrope',sans-serif;opacity:.7">{{ cta.sub }}</div>
+    </div>
+    <sc-if value="{{ cta.ready }}"><button onClick="{{ toBook }}" style="background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:13px 22px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Continue</button></sc-if>
+    <sc-if value="{{ cta.notReady }}"><div style="background:#5B6778;color:#F4F6F9;border-radius:4px;padding:13px 18px;font:600 14px 'Manrope',sans-serif;opacity:.6">Continue</div></sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- BOOK: REVIEW + INVITE + SPLIT -->
+<sc-if value="{{ is.book }}">
+<div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden">
+<div style="max-width:1080px;margin:0 auto;padding:12px clamp(16px,3cqw,40px) 40px;display:flex;flex-direction:column;gap:18px">
+  <button onClick="{{ backToClub }}" style="align-self:flex-start;background:none;border:none;color:#5B6778;font:600 14px 'Manrope',sans-serif;cursor:pointer;padding:4px 0">← {{ bk.club }}</button>
+  <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:0;font-size:clamp(30px,3.4cqw,44px);line-height:1;letter-spacing:-0.005em;font-weight:800">Who's playing?</h1>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:#1B437D;color:#FFFFFF;border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px">
+        <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;opacity:.65">Your court</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:26px;font-weight:800;letter-spacing:-0.005em;line-height:1.05">{{ bk.club }}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font:500 14px 'Manrope',sans-serif">
+          <div><div style="opacity:.6;font-size:12px">Court</div>{{ bk.court }}</div>
+          <div><div style="opacity:.6;font-size:12px">Date</div>{{ bk.date }}</div>
+          <div><div style="opacity:.6;font-size:12px">Time</div>{{ bk.time }}</div>
+          <div><div style="opacity:.6;font-size:12px">Court price</div>{{ bk.price }}</div>
+        </div>
+        <sc-if value="{{ bk.hot }}"><div style="background:#D7F23C;color:#0D1B2E;border-radius:4px;padding:10px 12px;font:600 13px 'Manrope',sans-serif">22:00 is moving fast. Two other people are looking at this slot.</div></sc-if>
+      </div>
+      <div style="background:#F4FAD6;border-radius:6px;padding:16px;font:500 13px 'Manrope',sans-serif;line-height:1.5">You pay at the club, cash or card, like always. Free cancellation until 6 hours before.</div>
+    </div>
+    <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;box-shadow:0 12px 32px -12px rgba(13,27,46,.08);padding:20px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:20px;font-weight:800">Invite your friends</div><div style="font:600 12px 'Manrope',sans-serif;color:#5B6778">{{ bk.count }} of 4</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{ friendsAll }}" as="f">
+          <sc-if value="{{ f.on }}"><button onClick="{{ f.toggle }}" style="display:flex;align-items:center;gap:8px;background:#E4EEFA;color:#1F5FB8;border:1.5px solid #1F5FB8;border-radius:4px;padding:5px 12px 5px 5px;font:600 13px 'Manrope',sans-serif;cursor:pointer"><span style="width:26px;height:26px;border-radius:50%;background:#1F5FB8;color:#FFFFFF;display:grid;place-items:center;font:700 10px 'Manrope',sans-serif">{{ f.i }}</span>{{ f.n }} ✓</button></sc-if>
+          <sc-if value="{{ f.off }}"><button onClick="{{ f.toggle }}" style="display:flex;align-items:center;gap:8px;background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:5px 12px 5px 5px;font:500 13px 'Manrope',sans-serif;cursor:pointer"><span style="width:26px;height:26px;border-radius:50%;background:#EBEFF4;display:grid;place-items:center;font:700 10px 'Manrope',sans-serif">{{ f.i }}</span>+ {{ f.n }}</button></sc-if>
+        </sc-for>
+      </div>
+      <div style="height:1px;background:#DFE5EC"></div>
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778">Cost split</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ splitRows }}" as="p">
+          <div ref="{{ popIn }}" data-i="{{ $index }}" style="display:flex;align-items:center;gap:10px">
+            <div style="width:34px;height:34px;border-radius:50%;background:#EBEFF4;display:grid;place-items:center;font:700 12px 'Manrope',sans-serif">{{ p.i }}</div>
+            <div style="flex:1;font:600 14px 'Manrope',sans-serif">{{ p.n }}</div>
+            <div style="font:700 15px 'IBM Plex Mono',monospace">{{ p.share }}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">{{ bk.splitNote }}</div>
+      <button onClick="{{ confirmBook }}" style="background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:16px 22px;font:600 16px 'Manrope',sans-serif;cursor:pointer;margin-top:4px" style-hover="filter:brightness(1.08)">Confirm booking · {{ bk.price }}</button>
+    </div>
+  </div>
+</div>
+</div>
+</sc-if>
+
+<!-- CONFIRMATION with 3D celebration -->
+<sc-if value="{{ is.confirm }}">
+<div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));min-height:100%">
+  <div style="position:relative;min-height:clamp(300px,46cqh,100%);background:#F4F6F9">
+    <x-import component-from-global-scope="padel-court" theme="padelpro" mode="celebrate" style="position:absolute;inset:0" hint-size="100%,100%"></x-import>
+    <div style="position:absolute;top:14px;left:14px;font:600 12px 'Manrope',sans-serif;background:#FFFFFF;border-radius:4px;white-space:nowrap;padding:7px 12px;pointer-events:none">Tap for more confetti</div>
+  </div>
+  <div style="padding:24px clamp(18px,3cqw,48px) 32px;display:flex;flex-direction:column;gap:16px;justify-content:center">
+    <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#1F5FB8">Booking confirmed</div>
+    <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:0;font-size:clamp(36px,4.4cqw,60px);line-height:.95;letter-spacing:-0.005em;font-weight:800">Locked in, Hussain.</h1>
+    <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div><div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">Booking code</div><div style="font:700 26px 'IBM Plex Mono',monospace;letter-spacing:.04em">{{ last.code }}</div></div>
+        <div style="text-align:right"><div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">Your share</div><div style="font:700 18px 'IBM Plex Mono',monospace;color:#1F5FB8">{{ last.myShare }}</div></div>
+      </div>
+      <div style="height:1px;background:#DFE5EC"></div>
+      <div style="font:600 15px 'Manrope',sans-serif">{{ last.club }} · {{ last.court }}</div>
+      <div style="font:500 14px 'Manrope',sans-serif;color:#5B6778">{{ last.when }} · pay {{ last.price }} at the club</div>
+      <sc-if value="{{ last.hasInv }}">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <sc-for list="{{ last.inv }}" as="p"><span style="display:flex;align-items:center;gap:6px;background:#F4FAD6;border-radius:4px;padding:5px 10px 5px 5px;font:600 12px 'Manrope',sans-serif"><span style="width:22px;height:22px;border-radius:50%;background:#D7F23C;display:grid;place-items:center;font:700 9px 'Manrope',sans-serif">{{ p.i }}</span>{{ p.n }} · invite sent</span></sc-for>
+      </div>
+      </sc-if>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button onClick="{{ shareLast }}" style="flex:1;min-width:180px;background:#1F5FB8;color:#FFFFFF;border:none;border-radius:4px;padding:15px 20px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Share to WhatsApp</button>
+      <button onClick="{{ calLast }}" style="flex:1;min-width:150px;background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:14px 18px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Add to calendar</button>
+    </div>
+    <button onClick="{{ goBookings }}" style="align-self:flex-start;background:none;border:none;color:#1F5FB8;font:600 14px 'Manrope',sans-serif;cursor:pointer;padding:4px 0">View in My bookings →</button>
+  </div>
+</div>
+</div>
+</sc-if>
+
+<!-- MY BOOKINGS -->
+<sc-if value="{{ is.bookings }}">
+<div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden">
+<div style="max-width:960px;margin:0 auto;padding:16px clamp(16px,3cqw,40px) 40px;display:flex;flex-direction:column;gap:16px">
+  <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:0;font-size:clamp(32px,3.6cqw,48px);line-height:1;letter-spacing:-0.005em;font-weight:800">My bookings</h1>
+  <div style="display:flex;background:#EBEFF4;border-radius:4px;padding:4px;align-self:flex-start">
+    <sc-for list="{{ bookTabs }}" as="t">
+      <sc-if value="{{ t.on }}"><button onClick="{{ t.go }}" style="background:#FFFFFF;border:none;border-radius:4px;white-space:nowrap;padding:9px 18px;font:600 14px 'Manrope',sans-serif;color:#0D1B2E;cursor:pointer">{{ t.label }}</button></sc-if>
+      <sc-if value="{{ t.off }}"><button onClick="{{ t.go }}" style="background:transparent;border:none;border-radius:4px;white-space:nowrap;padding:9px 18px;font:500 14px 'Manrope',sans-serif;color:#5B6778;cursor:pointer">{{ t.label }}</button></sc-if>
+    </sc-for>
+  </div>
+  <sc-if value="{{ showUpcoming }}">
+    <sc-for list="{{ upList }}" as="b">
+      <div ref="{{ popIn }}" data-i="{{ $index }}" style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;box-shadow:0 12px 32px -12px rgba(13,27,46,.08);padding:18px;display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
+          <div>
+            <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:20px;font-weight:800;letter-spacing:-0.005em">{{ b.club }}</div>
+            <div style="font:500 14px 'Manrope',sans-serif;color:#5B6778;margin-top:2px">{{ b.court }} · {{ b.when }}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span style="font:600 12px 'IBM Plex Mono',monospace;color:#5B6778">{{ b.code }}</span>
+            <sc-if value="{{ b.ok }}"><span style="background:#E4EEFA;color:#1F5FB8;border-radius:4px;white-space:nowrap;padding:5px 10px;font:700 12px 'Manrope',sans-serif">{{ b.statusLabel }}</span></sc-if>
+            <sc-if value="{{ b.cancelled }}"><span style="background:#ECEFF3;color:#C8322B;border-radius:4px;white-space:nowrap;padding:5px 10px;font:700 12px 'Manrope',sans-serif">Cancelled</span></sc-if>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778">{{ b.splitHead }}</div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px">
+            <sc-for list="{{ b.players }}" as="p">
+              <div onClick="{{ p.toggle }}" style="display:flex;align-items:center;gap:10px;background:#F4F6F9;border-radius:4px;padding:8px 10px;cursor:pointer">
+                <div style="width:30px;height:30px;border-radius:50%;background:#EBEFF4;display:grid;place-items:center;font:700 11px 'Manrope',sans-serif;flex:none">{{ p.i }}</div>
+                <div style="flex:1;min-width:0"><div style="font:600 13px 'Manrope',sans-serif">{{ p.n }}</div><div style="font:600 12px 'IBM Plex Mono',monospace;color:#5B6778">{{ p.share }}</div></div>
+                <sc-if value="{{ p.paid }}"><span style="background:#1F5FB8;color:#FFFFFF;border-radius:4px;padding:4px 9px;font:700 11px 'Manrope',sans-serif">Paid</span></sc-if>
+                <sc-if value="{{ p.unpaid }}"><span style="border:1px dashed #5B6778;color:#5B6778;border-radius:4px;padding:3px 8px;font:600 11px 'Manrope',sans-serif">Owes</span></sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ b.ok }}">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button onClick="{{ b.share }}" style="background:#1F5FB8;color:#FFFFFF;border:none;border-radius:4px;padding:11px 16px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Share to WhatsApp</button>
+          <button onClick="{{ b.cal }}" style="background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:10px 16px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Add to calendar</button>
+          <button onClick="{{ b.cancel }}" style="background:none;color:#C8322B;border:none;padding:10px 6px;font:600 14px 'Manrope',sans-serif;cursor:pointer;margin-left:auto">Cancel booking</button>
+        </div>
+        </sc-if>
+      </div>
+    </sc-for>
+  </sc-if>
+  <sc-if value="{{ showPast }}">
+    <sc-for list="{{ pastList }}" as="b">
+      <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px">
+          <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:20px;font-weight:800;letter-spacing:-0.005em">{{ b.club }}</div>
+          <div style="font:500 14px 'Manrope',sans-serif;color:#5B6778;margin-top:2px">{{ b.court }} · {{ b.when }} · Completed</div>
+        </div>
+        <sc-if value="{{ b.canReview }}"><button onClick="{{ b.review }}" style="background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:12px 18px;font:700 14px 'Manrope',sans-serif;cursor:pointer">Rate your game</button></sc-if>
+        <sc-if value="{{ b.reviewed }}"><div style="font:700 15px 'Manrope',sans-serif;color:#1F5FB8">{{ b.starsTxt }}</div></sc-if>
+      </div>
+    </sc-for>
+  </sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- ALERTS -->
+<sc-if value="{{ is.alerts }}">
+<div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden">
+<div style="max-width:760px;margin:0 auto;padding:16px clamp(16px,3cqw,40px) 40px;display:flex;flex-direction:column;gap:12px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px">
+    <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:0;font-size:clamp(32px,3.6cqw,48px);line-height:1;letter-spacing:-0.005em;font-weight:800">Alerts</h1>
+    <button onClick="{{ markAll }}" style="background:none;border:none;color:#1F5FB8;font:600 14px 'Manrope',sans-serif;cursor:pointer">Mark all read</button>
+  </div>
+  <sc-for list="{{ notifList }}" as="n">
+    <div ref="{{ popIn }}" data-i="{{ $index }}" style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:16px;display:flex;gap:12px">
+      <sc-if value="{{ n.unread }}"><div style="width:10px;height:10px;border-radius:50%;background:#D7F23C;margin-top:6px;flex:none"></div></sc-if>
+      <sc-if value="{{ n.read }}"><div style="width:10px;height:10px;border-radius:50%;background:#DFE5EC;margin-top:6px;flex:none"></div></sc-if>
+      <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;gap:8px"><div style="font:700 15px 'Manrope',sans-serif">{{ n.title }}</div><div style="font:500 12px 'Manrope',sans-serif;color:#5B6778;flex:none">{{ n.time }}</div></div>
+        <div style="font:500 14px 'Manrope',sans-serif;color:#5B6778;line-height:1.45">{{ n.body }}</div>
+        <sc-if value="{{ n.pendingInvite }}">
+          <div style="display:flex;gap:8px;margin-top:4px">
+            <button onClick="{{ n.accept }}" style="background:#1F5FB8;color:#FFFFFF;border:none;border-radius:4px;padding:10px 18px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Accept</button>
+            <button onClick="{{ n.decline }}" style="background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;white-space:nowrap;padding:9px 16px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Decline</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ n.resolved }}"><div style="font:600 13px 'Manrope',sans-serif;color:#1F5FB8">{{ n.resolvedLabel }}</div></sc-if>
+        <sc-if value="{{ n.isFreed }}"><button onClick="{{ n.book }}" style="align-self:flex-start;background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:10px 18px;font:600 14px 'Manrope',sans-serif;cursor:pointer;margin-top:4px">Book it now</button></sc-if>
+        <sc-if value="{{ n.isReview }}"><button onClick="{{ n.review }}" style="align-self:flex-start;background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:10px 18px;font:700 14px 'Manrope',sans-serif;cursor:pointer;margin-top:4px">Rate it</button></sc-if>
+      </div>
+    </div>
+  </sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- REVIEW -->
+<sc-if value="{{ is.review }}">
+<div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden">
+<div style="max-width:560px;margin:0 auto;padding:16px clamp(16px,3cqw,40px) 40px;display:flex;flex-direction:column;gap:18px">
+  <button onClick="{{ goBookingsBack }}" style="align-self:flex-start;background:none;border:none;color:#5B6778;font:600 14px 'Manrope',sans-serif;cursor:pointer;padding:4px 0">← My bookings</button>
+  <sc-if value="{{ reviewOpen }}">
+    <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778">{{ rv.when }}</div>
+    <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:0;font-size:clamp(32px,3.6cqw,46px);line-height:1;letter-spacing:-0.005em;font-weight:800">How was {{ rv.club }}?</h1>
+    <div style="display:flex;gap:8px">
+      <sc-for list="{{ starList }}" as="st">
+        <sc-if value="{{ st.on }}"><button onClick="{{ st.set }}" style="width:56px;height:56px;border-radius:4px;border:none;background:#D7F23C;color:#0D1B2E;font:400 28px 'Manrope',sans-serif;cursor:pointer">★</button></sc-if>
+        <sc-if value="{{ st.off }}"><button onClick="{{ st.set }}" style="width:56px;height:56px;border-radius:4px;border:1px solid #DFE5EC;background:#FFFFFF;color:#DFE5EC;font:400 28px 'Manrope',sans-serif;cursor:pointer">★</button></sc-if>
+      </sc-for>
+    </div>
+    <div style="font:600 15px 'Manrope',sans-serif;min-height:20px">{{ starWord }}</div>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <textarea onInput="{{ onRText }}" maxlength="500" placeholder="Courts, lighting, staff, coffee… anything the next player should know" style="width:100%;min-height:130px;padding:14px 16px;border-radius:4px;border:1px solid #DFE5EC;background:#FFFFFF;color:#0D1B2E;font:500 15px 'Manrope',sans-serif;outline:none;resize:none"></textarea>
+      <div style="font:500 12px 'Manrope',sans-serif;color:#5B6778;text-align:right">{{ rCount }}</div>
+    </div>
+    <sc-if value="{{ canSubmitReview }}"><button onClick="{{ submitReview }}" style="background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:16px 22px;font:600 16px 'Manrope',sans-serif;cursor:pointer">Post review</button></sc-if>
+    <sc-if value="{{ cantSubmitReview }}"><div style="background:#EBEFF4;color:#5B6778;border-radius:4px;padding:16px 22px;font:600 16px 'Manrope',sans-serif;text-align:center">Pick a star rating</div></sc-if>
+    <div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">Only players with a completed booking can review, so ratings stay honest.</div>
+  </sc-if>
+  <sc-if value="{{ reviewDone }}">
+    <div ref="{{ popIn }}" data-i="0" style="background:#1F5FB8;color:#FFFFFF;border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:10px">
+      <div style="font:400 34px 'Manrope',sans-serif;color:#1F5FB8">{{ rv.starsTxt }}</div>
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:30px;font-weight:800;letter-spacing:-0.005em;line-height:1.05">Review posted.</div>
+      <div style="font:500 14px 'Manrope',sans-serif;opacity:.85">{{ rv.club }} is now rated {{ rv.newRating }}.</div>
+    </div>
+    <button onClick="{{ goPlay }}" style="background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:16px 22px;font:600 16px 'Manrope',sans-serif;cursor:pointer">Find your next game</button>
+  </sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- ME -->
+<sc-if value="{{ is.me }}">
+<div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden">
+<div style="max-width:620px;margin:0 auto;padding:16px clamp(16px,3cqw,40px) 40px;display:flex;flex-direction:column;gap:16px">
+  <div style="display:flex;align-items:center;gap:16px">
+    <div style="width:72px;height:72px;border-radius:50%;background:#1F5FB8;color:#FFFFFF;display:grid;place-items:center;font:700 24px 'Manrope',sans-serif">{{ meInit }}</div>
+    <div><div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:28px;font-weight:800;letter-spacing:-0.005em">{{ meName }}</div><div style="font:500 14px 'Manrope',sans-serif;color:#5B6778">{{ meEmail }} · +973 3312 4471</div></div>
+  </div>
+  <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:6px 18px">
+    <div onClick="{{ toggleEmail }}" style="display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #DFE5EC;cursor:pointer">
+      <div><div style="font:600 15px 'Manrope',sans-serif">Email notifications</div><div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">Confirmations, invites, waitlist alerts</div></div>
+      <sc-if value="{{ emailOn }}"><div style="width:46px;height:28px;border-radius:4px;background:#1F5FB8;padding:3px;display:flex;justify-content:flex-end"><div style="width:22px;height:22px;border-radius:50%;background:#FFFFFF"></div></div></sc-if>
+      <sc-if value="{{ emailOff }}"><div style="width:46px;height:28px;border-radius:4px;background:#DFE5EC;padding:3px;display:flex"><div style="width:22px;height:22px;border-radius:50%;background:#FFFFFF"></div></div></sc-if>
+    </div>
+    <div style="padding:14px 0;display:flex;flex-direction:column;gap:10px">
+      <div><div style="font:600 15px 'Manrope',sans-serif">Demo: switch role</div><div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">See PadelHub as a club manager or the platform admin</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <sc-for list="{{ roleChips }}" as="r">
+          <sc-if value="{{ r.on }}"><button onClick="{{ r.go }}" style="background:#1B437D;color:#FFFFFF;border:1px solid #0D1B2E;border-radius:4px;white-space:nowrap;padding:9px 16px;font:600 13px 'Manrope',sans-serif;cursor:pointer">{{ r.label }}</button></sc-if>
+          <sc-if value="{{ r.off }}"><button onClick="{{ r.go }}" style="background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;white-space:nowrap;padding:9px 16px;font:500 13px 'Manrope',sans-serif;cursor:pointer">{{ r.label }}</button></sc-if>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  <button onClick="{{ logout }}" style="align-self:flex-start;background:none;border:none;color:#C8322B;font:600 15px 'Manrope',sans-serif;cursor:pointer;padding:6px 0">Log out</button>
+</div>
+</div>
+</sc-if>
+
+<!-- CLUB MANAGER -->
+<sc-if value="{{ is.mgr }}">
+<div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden">
+<div style="max-width:1160px;margin:0 auto;padding:16px clamp(16px,3cqw,40px) 40px;display:flex;flex-direction:column;gap:18px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap">
+    <div>
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778">Saar Padel Club · Mon 2 Nov</div>
+      <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:4px 0 0;font-size:clamp(32px,3.6cqw,48px);line-height:1;letter-spacing:-0.005em;font-weight:800">{{ mgrTitle }}</h1>
+    </div>
+    <div style="display:flex;background:#EBEFF4;border-radius:4px;padding:4px">
+      <sc-for list="{{ mgrTabs }}" as="t">
+        <sc-if value="{{ t.on }}"><button onClick="{{ t.go }}" style="background:#FFFFFF;border:none;border-radius:4px;white-space:nowrap;padding:9px 18px;font:600 14px 'Manrope',sans-serif;color:#0D1B2E;cursor:pointer">{{ t.label }}</button></sc-if>
+        <sc-if value="{{ t.off }}"><button onClick="{{ t.go }}" style="background:transparent;border:none;border-radius:4px;white-space:nowrap;padding:9px 18px;font:500 14px 'Manrope',sans-serif;color:#5B6778;cursor:pointer">{{ t.label }}</button></sc-if>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-if value="{{ mgrToday }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px">
+      <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;overflow:hidden;position:relative;height:280px">
+        <x-import component-from-global-scope="padel-court" theme="padelpro" mode="picker" group="mgr" courts="4" booked="{{ liveCourts }}" bookedtext="In play" selected="-1" style="position:absolute;inset:0" hint-size="100%,100%"></x-import>
+        <div style="position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;font:600 12px 'Manrope',sans-serif;background:#FFFFFF;border-radius:4px;white-space:nowrap;padding:7px 12px;pointer-events:none"><span style="width:8px;height:8px;border-radius:50%;background:#D7F23C"></span>Live now · {{ liveCount }} of 4 courts in play</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <sc-for list="{{ mgrKpis }}" as="k">
+          <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px">
+            <div style="font:500 13px 'Manrope',sans-serif;color:#5B6778">{{ k.label }}</div>
+            <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:32px;font-weight:800;letter-spacing:-0.005em">{{ k.v }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background:#ECEFF3;border-radius:6px;padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:200px;font:600 14px 'Manrope',sans-serif;color:#0D1B2E">Khalid A. has 3 no-shows in the last 60 days.</div>
+      <button onClick="{{ flagView }}" style="background:#FFFFFF;color:#1F5FB8;border:none;border-radius:4px;white-space:nowrap;padding:9px 14px;font:600 13px 'Manrope',sans-serif;cursor:pointer">View history</button>
+    </div>
+    <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:20px;font-weight:800">Today's schedule</div>
+        <div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">Tap a booking to check in · tap an empty slot for a walk-in</div>
+      </div>
+      <div style="overflow-x:auto">
+        <div style="display:grid;grid-template-columns:76px repeat(6,minmax(112px,1fr));gap:6px;min-width:760px">
+          <div></div>
+          <sc-for list="{{ times }}" as="t"><div style="font:600 12px 'Manrope',sans-serif;color:#5B6778;padding:4px 6px">{{ t.t }}</div></sc-for>
+          <sc-for list="{{ tlRows }}" as="row">
+            <div style="font:600 13px 'Manrope',sans-serif;display:flex;align-items:center">{{ row.label }}</div>
+            <sc-for list="{{ row.cells }}" as="c">
+              <sc-if value="{{ c.has }}">
+                <button onClick="{{ c.click }}" style="height:62px;border-radius:3px;border:1px solid #DFE5EC;background:#F4F6F9;padding:8px;text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;color:#0D1B2E">
+                  <div style="font:600 12px 'Manrope',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%">{{ c.who }}</div>
+                  <div style="display:flex;align-items:center;gap:5px;font:600 11px 'Manrope',sans-serif;color:#5B6778">
+                    <sc-if value="{{ c.stBooked }}"><span style="width:7px;height:7px;border-radius:50%;background:#D7F23C"></span></sc-if>
+                    <sc-if value="{{ c.stIn }}"><span style="width:7px;height:7px;border-radius:50%;background:#1F5FB8"></span></sc-if>
+                    <sc-if value="{{ c.stDone }}"><span style="width:7px;height:7px;border-radius:50%;background:#0D1B2E"></span></sc-if>
+                    <sc-if value="{{ c.stNo }}"><span style="width:7px;height:7px;border-radius:50%;background:#D7F23C"></span></sc-if>
+                    {{ c.stLabel }}
+                  </div>
+                </button>
+              </sc-if>
+              <sc-if value="{{ c.empty }}"><button onClick="{{ c.click }}" style="height:62px;border-radius:3px;border:1px dashed #DFE5EC;background:transparent;color:#5B6778;font:600 18px 'Manrope',sans-serif;cursor:pointer" style-hover="background:#E4EEFA;color:#1F5FB8">+</button></sc-if>
+            </sc-for>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ mgrReports }}">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
+      <sc-for list="{{ repKpis }}" as="k">
+        <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:6px">
+          <div style="font:500 13px 'Manrope',sans-serif;color:#5B6778">{{ k.label }}</div>
+          <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:30px;font-weight:800;letter-spacing:-0.005em">{{ k.v }}</div>
+          <div style="font:600 12px 'Manrope',sans-serif;color:#1F5FB8">{{ k.d }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px">
+      <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:20px;font-weight:800">Peak hours · this week</div>
+        <div style="display:flex;align-items:flex-end;gap:10px;height:180px">
+          <sc-for list="{{ peakBars }}" as="b">
+            <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end">
+              <div style="font:600 11px 'Manrope',sans-serif;color:#5B6778">{{ b.v }}%</div>
+              <div ref="{{ growIn }}" style="width:100%;border-radius:3px;background:#D7F23C;height:{{ b.h }};transform-origin:bottom"></div>
+              <div style="font:600 11px 'Manrope',sans-serif">{{ b.t }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:20px;font-weight:800">Occupancy by court</div>
+        <sc-for list="{{ occBars }}" as="b">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="width:62px;font:600 13px 'Manrope',sans-serif">{{ b.label }}</div>
+            <div style="flex:1;height:14px;border-radius:4px;background:#EBEFF4;overflow:hidden"><div ref="{{ growX }}" style="height:100%;border-radius:4px;background:#1F5FB8;width:{{ b.w }};transform-origin:left"></div></div>
+            <div style="width:40px;text-align:right;font:700 13px 'IBM Plex Mono',monospace">{{ b.w }}</div>
+          </div>
+        </sc-for>
+        <button onClick="{{ exportCsv }}" style="align-self:flex-start;background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:10px 16px;font:600 14px 'Manrope',sans-serif;cursor:pointer;margin-top:auto">Export CSV</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</div>
+</sc-if>
+
+<!-- ADMIN -->
+<sc-if value="{{ is.admin }}">
+<div style="flex:1;min-height:0;overflow-y:auto;overflow-x:hidden">
+<div style="max-width:1080px;margin:0 auto;padding:16px clamp(16px,3cqw,40px) 40px;display:flex;flex-direction:column;gap:16px">
+  <div>
+    <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778">PadelHub operator · 14 clubs live</div>
+    <h1 style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;margin:4px 0 0;font-size:clamp(32px,3.6cqw,48px);line-height:1;letter-spacing:-0.005em;font-weight:800">Admin console</h1>
+  </div>
+  <div style="display:flex;gap:6px;overflow-x:auto">
+    <sc-for list="{{ admTabs }}" as="t">
+      <sc-if value="{{ t.on }}"><button onClick="{{ t.go }}" style="flex:none;background:#1B437D;color:#FFFFFF;border:1px solid #0D1B2E;border-radius:4px;white-space:nowrap;padding:9px 16px;font:600 13px 'Manrope',sans-serif;cursor:pointer">{{ t.label }}</button></sc-if>
+      <sc-if value="{{ t.off }}"><button onClick="{{ t.go }}" style="flex:none;background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;white-space:nowrap;padding:9px 16px;font:500 13px 'Manrope',sans-serif;cursor:pointer">{{ t.label }}</button></sc-if>
+    </sc-for>
+  </div>
+  <sc-if value="{{ admClubs }}">
+    <sc-if value="{{ noPending }}"><div style="background:#E4EEFA;color:#1F5FB8;border-radius:6px;padding:22px;font:600 15px 'Manrope',sans-serif">All caught up. No clubs waiting for approval.</div></sc-if>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px">
+      <sc-for list="{{ pendingList }}" as="c">
+        <div ref="{{ popIn }}" data-i="{{ $index }}" style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;box-shadow:0 12px 32px -12px rgba(13,27,46,.08);padding:18px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;gap:8px"><span style="background:#F4FAD6;border-radius:4px;white-space:nowrap;padding:4px 10px;font:700 11px 'Manrope',sans-serif">Pending approval</span><span style="font:500 12px 'Manrope',sans-serif;color:#5B6778">{{ c.when }}</span></div>
+          <div><div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:22px;font-weight:800;letter-spacing:-0.005em">{{ c.name }}</div><div style="font:500 13px 'Manrope',sans-serif;color:#5B6778;margin-top:2px">{{ c.gov }} · {{ c.courts }} courts · manager {{ c.mgr }}</div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><span style="background:#E4EEFA;color:#1F5FB8;border-radius:4px;white-space:nowrap;padding:5px 10px;font:600 12px 'Manrope',sans-serif">CR document ✓</span><span style="background:#E4EEFA;color:#1F5FB8;border-radius:4px;white-space:nowrap;padding:5px 10px;font:600 12px 'Manrope',sans-serif">Phone verified ✓</span></div>
+          <div style="display:flex;gap:8px">
+            <button onClick="{{ c.approve }}" style="flex:1;background:#1F5FB8;color:#FFFFFF;border:none;border-radius:4px;padding:12px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Approve</button>
+            <button onClick="{{ c.reject }}" style="flex:1;background:#FFFFFF;color:#C8322B;border:1px solid #DFE5EC;border-radius:4px;padding:11px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Reject</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ admUsers }}">
+    <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;overflow:hidden">
+      <sc-for list="{{ userList }}" as="u">
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid #DFE5EC;flex-wrap:wrap">
+          <div style="width:36px;height:36px;border-radius:50%;background:#EBEFF4;display:grid;place-items:center;font:700 12px 'Manrope',sans-serif;flex:none">{{ u.i }}</div>
+          <div style="flex:1;min-width:160px"><div style="font:600 14px 'Manrope',sans-serif">{{ u.name }}</div><div style="font:500 12px 'Manrope',sans-serif;color:#5B6778">{{ u.email }}</div></div>
+          <span style="background:#EBEFF4;border-radius:4px;white-space:nowrap;padding:5px 10px;font:600 12px 'Manrope',sans-serif">{{ u.role }}</span>
+          <sc-if value="{{ u.active }}"><button onClick="{{ u.toggle }}" style="background:#E4EEFA;color:#1F5FB8;border:none;border-radius:4px;white-space:nowrap;padding:8px 12px;font:600 12px 'Manrope',sans-serif;cursor:pointer;width:108px">Active</button></sc-if>
+          <sc-if value="{{ u.inactive }}"><button onClick="{{ u.toggle }}" style="background:#ECEFF3;color:#C8322B;border:none;border-radius:4px;white-space:nowrap;padding:8px 12px;font:600 12px 'Manrope',sans-serif;cursor:pointer;width:108px">Deactivated</button></sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+  <sc-if value="{{ admReviews }}">
+    <sc-if value="{{ reported }}">
+    <div style="background:#FFFFFF;border:1px solid #DFE5EC;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="background:#ECEFF3;color:#C8322B;border-radius:4px;white-space:nowrap;padding:4px 10px;font:700 11px 'Manrope',sans-serif">Reported · offensive language</span><span style="font:500 12px 'Manrope',sans-serif;color:#5B6778">Juffair Smash Arena · 2 reports</span></div>
+      <div style="font:700 14px 'Manrope',sans-serif;color:#1F5FB8">★☆☆☆☆</div>
+      <div style="font:500 15px 'Manrope',sans-serif;line-height:1.5">“[Comment hidden pending review: contains insults aimed at a staff member by name.]”</div>
+      <div style="display:flex;gap:8px"><button onClick="{{ removeReview }}" style="background:#C8322B;color:#FFFFFF;border:none;border-radius:4px;padding:11px 18px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Remove review</button><button onClick="{{ keepReview }}" style="background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:10px 16px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Keep</button></div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ noReported }}"><div style="background:#E4EEFA;color:#1F5FB8;border-radius:6px;padding:22px;font:600 15px 'Manrope',sans-serif">No reported reviews.</div></sc-if>
+  </sc-if>
+  <sc-if value="{{ admAudit }}">
+    <div style="background:#1B437D;color:#FFFFFF;border-radius:6px;padding:8px 18px">
+      <sc-for list="{{ auditList }}" as="a">
+        <div style="display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(244,246,249,.12);font:500 13px 'IBM Plex Mono',monospace;flex-wrap:wrap">
+          <span style="opacity:.6;width:44px">{{ a.t }}</span><span style="color:#1F5FB8;width:80px">{{ a.who }}</span><span style="flex:1;min-width:200px">{{ a.what }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<!-- MOBILE TAB BAR -->
+<sc-if value="{{ mobileTabs }}">
+<div style="flex:none;padding:8px 14px 26px;background:#FFFFFF;border-top:1px solid #DFE5EC;display:flex;gap:4px;position:relative;z-index:5">
+  <sc-for list="{{ tabs }}" as="t">
+    <button onClick="{{ t.go }}" style="flex:1;background:none;border:none;padding:6px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;position:relative">
+      <sc-if value="{{ t.active }}"><div style="width:40px;height:26px;border-radius:4px;background:#D7F23C;display:grid;place-items:center"><div style="width:8px;height:8px;border-radius:50%;background:#0D1B2E"></div></div></sc-if>
+      <sc-if value="{{ t.inactive }}"><div style="width:40px;height:26px;border-radius:4px;display:grid;place-items:center"><div style="width:8px;height:8px;border-radius:50%;border:1.5px solid #5B6778"></div></div></sc-if>
+      <sc-if value="{{ t.hasBadge }}"><span style="position:absolute;top:2px;right:calc(50% - 26px);min-width:18px;height:18px;border-radius:4px;background:#1B437D;color:#FFFFFF;font:700 10px 'Manrope',sans-serif;display:grid;place-items:center;padding:0 5px">{{ t.badge }}</span></sc-if>
+      <span style="font:600 11px 'Manrope',sans-serif;color:#0D1B2E">{{ t.label }}</span>
+    </button>
+  </sc-for>
+</div>
+</sc-if>
+
+<!-- SHEETS -->
+<sc-if value="{{ hasSheet }}">
+<div onClick="{{ closeSheet }}" style="position:absolute;inset:0;z-index:20;background:rgba(13,27,46,.5);display:flex;align-items:flex-end;justify-content:center;padding:12px;perspective:1200px">
+  <div ref="{{ sheetIn }}" onClick="{{ stop }}" style="width:100%;max-width:500px;background:#FFFFFF;border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4);margin-bottom:max(0px,calc(50cqh - 260px))">
+    <sc-if value="{{ sh.waitlist }}">
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#1F5FB8">Court taken</div>
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:26px;font-weight:800;letter-spacing:-0.005em;line-height:1.05">{{ sh.title }}</div>
+      <div style="font:500 15px 'Manrope',sans-serif;color:#5B6778;line-height:1.5">Join the waitlist and we'll alert you the second it's cancelled. {{ sh.waiting }} players are waiting. First to book gets it.</div>
+      <button onClick="{{ joinWait }}" style="background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:15px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Join waitlist</button>
+      <button onClick="{{ closeSheet }}" style="background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:14px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Pick another court</button>
+    </sc-if>
+    <sc-if value="{{ sh.race }}">
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#1F5FB8">Ah, so close</div>
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:26px;font-weight:800;letter-spacing:-0.005em;line-height:1.05">This slot was just taken.</div>
+      <div style="font:500 15px 'Manrope',sans-serif;color:#5B6778;line-height:1.5">Someone confirmed {{ sh.raceWhat }} a moment before you. Nothing was charged. Here's the closest thing:</div>
+      <button onClick="{{ raceNext }}" style="background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:15px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Take {{ sh.raceAlt }} instead</button>
+      <button onClick="{{ raceWait }}" style="background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:14px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Join the 22:00 waitlist</button>
+    </sc-if>
+    <sc-if value="{{ sh.cancel }}">
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:26px;font-weight:800;letter-spacing:-0.005em;line-height:1.05">Cancel {{ sh.cTitle }}?</div>
+      <sc-if value="{{ sh.late }}"><div style="background:#ECEFF3;border-radius:4px;padding:14px;font:600 14px 'Manrope',sans-serif;color:#C8322B;line-height:1.45">It's less than 6 hours to start. You can still cancel, but it'll be recorded as a late cancellation at this club.</div></sc-if>
+      <sc-if value="{{ sh.onTime }}"><div style="background:#E4EEFA;border-radius:4px;padding:14px;font:600 14px 'Manrope',sans-serif;color:#1F5FB8;line-height:1.45">Free cancellation until 6 hours before. You're well within it.</div></sc-if>
+      <div style="font:500 14px 'Manrope',sans-serif;color:#5B6778">Everyone on the booking and the slot's waitlist will be told.</div>
+      <button onClick="{{ doCancel }}" style="background:#C8322B;color:#FFFFFF;border:none;border-radius:4px;padding:15px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Yes, cancel it</button>
+      <button onClick="{{ closeSheet }}" style="background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:14px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Keep my booking</button>
+    </sc-if>
+    <sc-if value="{{ sh.share }}">
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:24px;font-weight:800;letter-spacing:-0.005em">Send it to the group</div>
+      <div style="background:#E4EEFA;border-radius:4px 16px 16px 4px;padding:14px;font:500 14px 'Manrope',sans-serif;line-height:1.5;color:#0D1B2E;white-space:pre-line">{{ sh.msg }}</div>
+      <button onClick="{{ openWa }}" style="background:#1F5FB8;color:#FFFFFF;border:none;border-radius:4px;padding:15px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Open WhatsApp</button>
+      <button onClick="{{ copyLink }}" style="background:#FFFFFF;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:14px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Copy link</button>
+    </sc-if>
+    <sc-if value="{{ sh.mgr }}">
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778">{{ sh.mWhen }}</div>
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:26px;font-weight:800;letter-spacing:-0.005em">{{ sh.mWho }}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        <sc-for list="{{ sh.mStatus }}" as="o">
+          <sc-if value="{{ o.on }}"><button onClick="{{ o.set }}" style="background:#1B437D;color:#FFFFFF;border:none;border-radius:4px;padding:14px 8px;font:600 14px 'Manrope',sans-serif;cursor:pointer">{{ o.label }}</button></sc-if>
+          <sc-if value="{{ o.off }}"><button onClick="{{ o.set }}" style="background:#F4F6F9;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:14px 8px;font:600 14px 'Manrope',sans-serif;cursor:pointer">{{ o.label }}</button></sc-if>
+        </sc-for>
+      </div>
+      <button onClick="{{ mgrCancel }}" style="background:none;color:#C8322B;border:none;padding:8px;font:600 14px 'Manrope',sans-serif;cursor:pointer">Cancel booking (court issue, never counted as late)</button>
+    </sc-if>
+    <sc-if value="{{ sh.walkin }}">
+      <div style="font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5B6778">{{ sh.mWhen }}</div>
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:26px;font-weight:800;letter-spacing:-0.005em">Add a walk-in or phone booking</div>
+      <input onInput="{{ onWalk }}" placeholder="Customer name" style="width:100%;padding:14px 16px;border-radius:4px;border:1px solid #DFE5EC;background:#F4F6F9;color:#0D1B2E;font:500 15px 'Manrope',sans-serif;outline:none">
+      <button onClick="{{ addWalk }}" style="background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:15px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Add to schedule</button>
+    </sc-if>
+    <sc-if value="{{ sh.reject }}">
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-size:26px;font-weight:800;letter-spacing:-0.005em">Reject {{ sh.rName }}?</div>
+      <div style="font:500 14px 'Manrope',sans-serif;color:#5B6778">The manager gets the reason and can fix and resubmit.</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{ sh.reasons }}" as="r">
+          <sc-if value="{{ r.on }}"><button onClick="{{ r.pick }}" style="text-align:left;background:#ECEFF3;color:#C8322B;border:1.5px solid #C8322B;border-radius:4px;padding:13px 14px;font:600 14px 'Manrope',sans-serif;cursor:pointer">{{ r.label }}</button></sc-if>
+          <sc-if value="{{ r.off }}"><button onClick="{{ r.pick }}" style="text-align:left;background:#F4F6F9;color:#0D1B2E;border:1px solid #DFE5EC;border-radius:4px;padding:13px 14px;font:500 14px 'Manrope',sans-serif;cursor:pointer">{{ r.label }}</button></sc-if>
+        </sc-for>
+      </div>
+      <button onClick="{{ doReject }}" style="background:#C8322B;color:#FFFFFF;border:none;border-radius:4px;padding:15px;font:600 15px 'Manrope',sans-serif;cursor:pointer">Reject with reason</button>
+    </sc-if>
+  </div>
+</div>
+</sc-if>
+
+<!-- TOAST -->
+<sc-if value="{{ hasToast }}">
+<div style="position:absolute;left:0;right:0;top:clamp(58px,9cqh,84px);z-index:30;display:flex;justify-content:center;padding:0 14px;pointer-events:none">
+  <div ref="{{ toastIn }}" style="pointer-events:auto;background:#1B437D;color:#FFFFFF;border-radius:6px;padding:12px 12px 12px 18px;display:flex;align-items:center;gap:12px;max-width:520px;box-shadow:0 20px 40px -16px rgba(0,0,0,.45)">
+    <div style="width:9px;height:9px;border-radius:50%;background:#D7F23C;flex:none"></div>
+    <div style="font:600 14px 'Manrope',sans-serif;line-height:1.35;flex:1">{{ toast.text }}</div>
+    <sc-if value="{{ toast.hasAction }}"><button onClick="{{ toast.act }}" style="flex:none;background:#D7F23C;color:#0D1B2E;border:none;border-radius:4px;padding:10px 16px;font:600 14px 'Manrope',sans-serif;cursor:pointer">{{ toast.label }}</button></sc-if>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:844},&quot;layout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;mobile&quot;,&quot;desktop&quot;],&quot;default&quot;:&quot;mobile&quot;,&quot;tsType&quot;:&quot;'mobile'|'desktop'&quot;},&quot;syncDevices&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;3D&quot;,&quot;Flat&quot;],&quot;default&quot;:&quot;3D&quot;,&quot;tsType&quot;:&quot;'3D'|'Flat'&quot;},&quot;playBg&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Plain&quot;,&quot;Live 3D court&quot;,&quot;Court lines&quot;,&quot;Giant ball&quot;,&quot;Photo&quot;],&quot;default&quot;:&quot;Court lines&quot;,&quot;tsType&quot;:&quot;'Plain'|'Live 3D court'|'Court lines'|'Giant ball'|'Photo'&quot;},&quot;stateKey&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;startScreen&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string&quot;},&quot;playExtras&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;None&quot;,&quot;Free now&quot;,&quot;Book again&quot;,&quot;Heatmap&quot;,&quot;Everything&quot;],&quot;default&quot;:&quot;Everything&quot;,&quot;tsType&quot;:&quot;'None'|'Free now'|'Book again'|'Heatmap'|'Everything'&quot;},&quot;seam&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;None&quot;,&quot;Net&quot;,&quot;Ball on the edge&quot;,&quot;Cards straddle&quot;,&quot;Court continues&quot;],&quot;default&quot;:&quot;Net&quot;,&quot;tsType&quot;:&quot;'None'|'Net'|'Ball on the edge'|'Cards straddle'|'Court continues'&quot;}}">
+class Component extends DCLogic {
+  static TIMES = ['16:00', '17:30', '19:00', '20:30', '22:00', '23:30'];
+  static ENDS = ['17:30', '19:00', '20:30', '22:00', '23:30', '01:00'];
+  static DATES = [['Today', '2'], ['Tue', '3'], ['Wed', '4'], ['Thu', '5'], ['Fri', '6'], ['Sat', '7'], ['Sun', '8']];
+  static GOVS = ['All', 'Capital', 'Muharraq', 'Northern', 'Southern'];
+  static CLUBS = [
+    { id: 'saar', name: 'Saar Padel Club', area: 'Saar', gov: 'Northern', type: 'Indoor', rating: 4.8, reviews: 212, courts: 4, price: 12, peak: 14, amen: ['Café', 'Showers', 'Racket hire', 'Parking'], hours: '7:00 – 01:00' },
+    { id: 'juffair', name: 'Juffair Smash Arena', area: 'Juffair', gov: 'Capital', type: 'Indoor', rating: 4.6, reviews: 148, courts: 3, price: 10.5, peak: 12.5, amen: ['Pro shop', 'Showers', 'Coaching'], hours: '8:00 – 01:00' },
+    { id: 'amwaj', name: 'Amwaj Beach Padel', area: 'Amwaj Islands', gov: 'Muharraq', type: 'Outdoor', rating: 4.7, reviews: 96, courts: 2, price: 9, peak: 11, amen: ['Sea view', 'Juice bar', 'Parking'], hours: '15:00 – 01:00' },
+    { id: 'riffa', name: 'Riffa Rally House', area: 'Riffa', gov: 'Southern', type: 'Indoor', rating: 4.5, reviews: 77, courts: 3, price: 9.5, peak: 11.5, amen: ['Café', 'Lockers'], hours: '9:00 – 00:00' },
+    { id: 'seef', name: 'Seef Glass Courts', area: 'Seef', gov: 'Capital', type: 'Indoor', rating: 4.4, reviews: 131, courts: 2, price: 11, peak: 13, amen: ['Mall parking', 'Showers'], hours: '10:00 – 01:00', full: true }
+  ];
+  static FRIENDS = [{ id: 'ali', n: 'Ali Hasan', i: 'AH' }, { id: 'fatima', n: 'Fatima Al-Sayed', i: 'FS' }, { id: 'yousif', n: 'Yousif Jaber', i: 'YJ' }, { id: 'maryam', n: 'Maryam Nasser', i: 'MN' }, { id: 'ziyad', n: 'Ziyad Alhajri', i: 'ZA' }];
+  static ONB = [['Every club, one screen', 'Live free courts at clubs in all four governorates. No more “any court tonight?” messages at midnight.'], ['Bring your four', 'Invite up to three friends. Everyone sees their exact share, down to the last fils.'], ['Never miss a freed slot', 'Join the waitlist on a full court. The moment someone cancels, you get the ping.']];
+  static REVIEWS = [{ stars: '★★★★★', text: 'Lights are perfect for late games and the glass is spotless. Booked at midnight, played at 22:00.', who: 'Noor H.' }, { stars: '★★★★☆', text: 'Great courts, karak at the café is a must. Parking gets busy on weekends.', who: 'Sayed M.' }];
+  static NS = '__ph_padelpro';
+
+  screenRef = React.createRef();
+  popIn = el => { if (!el || el.__a || !el.animate) return; el.__a = 1; const i = +(el.dataset.i || 0); el.animate([{ transform: 'perspective(900px) translateY(24px) rotateX(-18deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, delay: i * 70, easing: 'cubic-bezier(.2,.9,.25,1)', fill: 'backwards' }); };
+  sheetIn = el => { if (!el || el.__a || !el.animate) return; el.__a = 1; el.animate([{ transform: 'translateY(60%) rotateX(24deg) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'cubic-bezier(.2,1.1,.3,1)' }); };
+  toastIn = el => { if (!el || el.__a || !el.animate) return; el.__a = 1; el.animate([{ transform: 'perspective(700px) translateY(-30px) rotateX(50deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.2,1.2,.3,1)' }); };
+  netBall = el => {
+    if (!el || el.__a || !el.animate) return; el.__a = 1;
+    if ((this.props.motion ?? '3D') === 'Flat') { el.style.transform = 'translate(-6px,46px)'; return; }
+    el.animate([
+      { transform: 'translate(-190px,-34px) scale(.85)', opacity: 0, offset: 0 },
+      { transform: 'translate(-170px,-30px) scale(.95)', opacity: 1, offset: .06 },
+      { transform: 'translate(-95px,-10px) scale(1.45)', offset: .36 },
+      { transform: 'translate(-6px,46px) scale(1)', offset: .62 },
+      { transform: 'translate(-6px,48px) scale(1.12,.86)', offset: .65 },
+      { transform: 'translate(18px,34px) scale(1.12)', offset: .76 },
+      { transform: 'translate(38px,58px) scale(1)', offset: .88 },
+      { transform: 'translate(44px,58px) scale(1)', opacity: 1, offset: .94 },
+      { transform: 'translate(46px,58px) scale(1)', opacity: 0, offset: 1 }
+    ], { duration: 3600, iterations: Infinity, easing: 'linear' });
+  };
+  netShadow = el => {
+    if (!el || el.__a || !el.animate) return; el.__a = 1;
+    if ((this.props.motion ?? '3D') === 'Flat') { el.style.transform = 'translate(-6px,46px)'; return; }
+    el.animate([
+      { transform: 'translate(-170px,6px) scale(.7)', opacity: 0, offset: 0 },
+      { transform: 'translate(-150px,8px) scale(.7)', opacity: .5, offset: .06 },
+      { transform: 'translate(-70px,40px) scale(.55)', opacity: .35, offset: .36 },
+      { transform: 'translate(-6px,46px) scale(1.1)', opacity: 1, offset: .62 },
+      { transform: 'translate(20px,56px) scale(.8)', opacity: .7, offset: .76 },
+      { transform: 'translate(38px,58px) scale(1.05)', opacity: 1, offset: .88 },
+      { transform: 'translate(46px,58px) scale(1.05)', opacity: 0, offset: 1 }
+    ], { duration: 3600, iterations: Infinity, easing: 'linear' });
+  };
+  growIn = el => { if (!el || el.__a || !el.animate) return; el.__a = 1; el.animate([{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], { duration: 700, easing: 'cubic-bezier(.2,.9,.25,1)' }); };
+  growX = el => { if (!el || el.__a || !el.animate) return; el.__a = 1; el.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 800, easing: 'cubic-bezier(.2,.9,.25,1)' }); };
+  tilt = e => { const el = e.currentTarget, b = el.getBoundingClientRect(); const x = (e.clientX - b.left) / b.width - .5, y = (e.clientY - b.top) / b.height - .5; el.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateZ(8px)`; };
+  untilt = e => { e.currentTarget.style.transform = ''; };
+  onPick = e => {
+    const d = e.detail || {}; if (d.theme !== 'padelpro' || d.group !== 'club') return;
+    const s = this.s; if (s.screen !== 'club') return; this.pickCourt(d.index);
+  };
+
+  skey() { return Component.NS + (this.props.stateKey ? '_' + this.props.stateKey : '') + ((this.props.syncDevices ?? true) ? '' : '_' + (this.props.layout || 'mobile')); }
+  st() { const k = this.skey(); if (!window[k]) window[k] = { s: this.init(), subs: new Set(), kind: 'fwd' }; return window[k]; }
+  get s() { return this.st().s; }
+  set = (p, kind) => { const st = this.st(); const patch = typeof p === 'function' ? p(st.s) : p; st.s = Object.assign({}, st.s, patch); if (kind) st.kind = kind; st.subs.forEach(f => f()); };
+
+  componentDidMount() { this._sub = () => this.forceUpdate(); this._k = this.skey(); this.st().subs.add(this._sub); this._last = this.screenKey(); document.addEventListener('courtpick', this.onPick); }
+  componentWillUnmount() { const st = window[this._k]; st && st.subs.delete(this._sub); document.removeEventListener('courtpick', this.onPick); }
+  componentDidUpdate() {
+    const k = this.skey(); if (k !== this._k) { const o = window[this._k]; o && o.subs.delete(this._sub); this._k = k; this.st().subs.add(this._sub); }
+    const sk = this.screenKey(); if (sk !== this._last) { this._last = sk; this.animate(this.st().kind); }
+  }
+  screenKey() { const s = this.s; return s.screen + ':' + (s.screen === 'mgr' ? s.mgrTab : s.screen === 'admin' ? s.admTab : s.screen === 'bookings' ? s.bookTab : ''); }
+  animate(kind) {
+    const el = this.screenRef.current; if (!el || !el.animate) return;
+    if ((this.props.motion ?? '3D') === 'Flat') { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); return; }
+    const K = { fwd: 'perspective(1600px) translate3d(28%,0,-280px) rotateY(-34deg)', back: 'perspective(1600px) translate3d(-28%,0,-280px) rotateY(34deg)', flip: 'perspective(1600px) rotateY(-96deg) scale(.86)', rise: 'perspective(1600px) translate3d(0,22%,-220px) rotateX(30deg)', tab: 'perspective(1600px) translateZ(-220px) rotateX(8deg)', zoom: 'perspective(1600px) translateZ(380px)' };
+    const flip = kind === 'flip';
+    el.animate([{ transform: K[kind] || K.fwd, opacity: 0, filter: 'blur(5px)' }, { transform: 'none', opacity: 1, filter: 'blur(0px)' }], { duration: flip ? 950 : 640, easing: flip ? 'cubic-bezier(.17,1.3,.35,1)' : 'cubic-bezier(.2,.85,.2,1)' });
+  }
+
+  init() {
+    return {
+      screen: this.props.startScreen || 'intro', onb: -1, role: 'player', authTab: 'login', regMgr: false,
+      date: 0, time: 3, gov: 'All', ctype: 'Any', q: '', club: 0, court: -1, slot: -1, friends: ['ali', 'maryam'], raceShown: false,
+      sheet: '', sd: null, toast: null, waitlist: [], released: [], taken: [], emailOn: true, bookTab: 'upcoming', lastId: '',
+      bookings: [{ id: 'b1', club: 1, court: 1, d: 0, ti: 2, price: 10.5, hours: 3.5, code: 'PH-3XR8', status: 'confirmed', players: [{ n: 'You', i: 'HH', paid: true, you: true }, { n: 'Ali Hasan', i: 'AH', paid: false }, { n: 'Maryam Nasser', i: 'MN', paid: true }, { n: 'Yousif Jaber', i: 'YJ', paid: false }] }],
+      past: [{ id: 'p1', club: 2, court: 0, date: 'Thu 29 Oct', ti: 1, stars: 0 }],
+      notifs: [
+        { id: 'n1', kind: 'invite', title: 'Ali invited you to play', body: 'Riffa Rally House · Court 1 · Wed 4 Nov, 19:00 · your share BHD 2.375', time: '12 min', unread: true, state: '' },
+        { id: 'n2', kind: 'confirm', title: 'Booking confirmed', body: 'Juffair Smash Arena · Court 2 · Today 19:00 · PH-3XR8', time: '2 h', unread: true },
+        { id: 'n3', kind: 'review', title: 'How was Amwaj?', body: 'Rate your game from Thu 29 Oct. It takes ten seconds.', time: '3 d', unread: false }
+      ],
+      stars: 0, rtext: '', reviewDone: false,
+      mgrTab: 'today', walk: '',
+      tl: { '0-0': { who: 'Ahmed K. +3', st: 'done' }, '1-0': { who: 'Sara M. +1', st: 'done' }, '0-1': { who: 'Khalid A. +3', st: 'noshow' }, '2-1': { who: 'Noor H. +3', st: 'in' }, '1-2': { who: 'Walk-in · Jassim', st: 'in' }, '3-2': { who: 'Huda R. +3', st: 'booked' }, '0-3': { who: 'Ali H. +3', st: 'booked' }, '2-3': { who: 'Omar S. +2', st: 'booked' }, '1-4': { who: 'Fatima A. +3', st: 'booked' }, '3-4': { who: 'Mohamed B. +3', st: 'booked' }, '2-5': { who: 'Reem T. +1', st: 'booked' } },
+      admTab: 'clubs', reason: 0, reported: true,
+      pending: [{ id: 'sitra', name: 'Sitra Padel Yard', mgr: 'Jaffar Ebrahim', gov: 'Capital', courts: 3, when: 'Today 10:12' }, { id: 'hamad', name: 'Hamad Town Courts', mgr: 'Latifa Saleh', gov: 'Northern', courts: 2, when: 'Yesterday' }],
+      users: [{ id: 'u1', name: 'Hussain Humood', i: 'HH', email: 'hussain@padelhub.bh', role: 'Player', active: true }, { id: 'u2', name: 'Mariam Juma', i: 'MJ', email: 'mariam@saarpadel.bh', role: 'Club manager', active: true }, { id: 'u3', name: 'Khalid Ahmed', i: 'KA', email: 'khalid.a@gmail.com', role: 'Player', active: true }, { id: 'u4', name: 'Ziyad Alhajri', i: 'ZA', email: 'ziyad@padelhub.bh', role: 'Administrator', active: true }],
+      audit: [{ t: '15:02', who: 'ziyad', what: 'club.approve · Riffa Rally House' }, { t: '14:40', who: 'mariam.j', what: 'pricing.update · Saar Padel Club · weekend evenings' }, { t: '13:18', who: 'system', what: 'waitlist.notify · Seef Glass Courts · 4 players' }, { t: '11:05', who: 'abdulla', what: 'user.role · Khalid Ahmed → Player' }]
+    };
+  }
+
+  key(ci, c, ti, d) { return ci + '-' + c + '-' + ti + '-' + d; }
+  booked(ci, c, ti, d) {
+    const s = this.s, k = this.key(ci, c, ti, d), cl = Component.CLUBS[ci];
+    if (s.taken.includes(k)) return true; if (s.released.includes(k)) return false;
+    if (cl.full && ti >= 2 && ti <= 4) return true;
+    return (ci * 7 + c * 3 + ti * 5 + d * 2) % 4 === 0;
+  }
+  free(ci, ti, d) { const r = []; for (let c = 0; c < Component.CLUBS[ci].courts; c++) if (!this.booked(ci, c, ti, d)) r.push(c); return r; }
+  price(ci, ti) { const cl = Component.CLUBS[ci]; return ti >= 3 ? cl.peak : cl.price; }
+  bhd(n) { return 'BHD ' + n.toFixed(3); }
+  fils(f) { return 'BHD ' + (f / 1000).toFixed(3); }
+  dateLabel(d) { return d === 0 ? 'Today, 2 Nov' : Component.DATES[d][0] + ' ' + Component.DATES[d][1] + ' Nov'; }
+  range(ti) { return Component.TIMES[ti] + '–' + Component.ENDS[ti]; }
+  split(price, n) { const tot = Math.round(price * 1000), sh = Math.floor(tot / n), left = tot - sh * n; return { sh, me: sh + left, left }; }
+  toast(text, action, ms) { this.set({ toast: Object.assign({ text }, action || {}) }); clearTimeout(window[Component.NS + '_tt']); window[Component.NS + '_tt'] = setTimeout(() => this.set({ toast: null }), ms || 3200); }
+  go = (screen, kind, extra) => this.set(Object.assign({ screen, sheet: '' }, extra || {}), kind || 'fwd');
+  home(role) { return role === 'manager' ? 'mgr' : role === 'admin' ? 'admin' : 'play'; }
+  loginAs(role) { this.go(this.home(role), 'zoom', { role }); }
+
+  openClub(ci, ti) { this.go('club', 'fwd', { club: ci, slot: ti == null ? -1 : ti, court: -1 }); }
+  pickSlot(ti) { const s = this.s; const keep = s.court >= 0 && !this.booked(s.club, s.court, ti, s.date); this.set({ slot: ti, court: keep ? s.court : -1 }); }
+  pickCourt(c) { const s = this.s; if (s.slot >= 0 && this.booked(s.club, c, s.slot, s.date)) this.set({ court: c, sheet: 'waitlist' }); else this.set({ court: c }); }
+  joinWait(ci, c, ti, d) {
+    const s = this.s; ci = ci ?? s.club; c = c ?? s.court; ti = ti ?? s.slot; d = d ?? s.date;
+    const k = this.key(ci, c, ti, d), cl = Component.CLUBS[ci];
+    this.set({ sheet: '', waitlist: s.waitlist.concat([k]), court: -1 });
+    this.toast("You're on the waitlist. We'll ping you the moment it frees up.");
+    setTimeout(() => {
+      const s2 = this.s;
+      const n = { id: 'w' + Date.now(), kind: 'freed', title: 'A court just freed up!', body: `${cl.name} · Court ${c + 1} · ${this.dateLabel(d)}, ${Component.TIMES[ti]}. Everyone on the waitlist got this. First to book gets it.`, time: 'now', unread: true, ci, c, ti, d };
+      this.set({ notifs: [n].concat(s2.notifs), released: s2.released.concat([k]) });
+      this.toast(`Court ${c + 1} at ${cl.name} just freed up for ${Component.TIMES[ti]}`, { hasAction: true, label: 'Book now', act: () => this.bookFreed(n) }, 8000);
+    }, 5000);
+  }
+  bookFreed(n) { this.set({ toast: null }); this.go('book', 'rise', { club: n.ci, court: n.c, slot: n.ti, date: n.d }); }
+  confirmBook() {
+    const s = this.s;
+    if (s.slot === 4 && !s.raceShown) { this.set({ sheet: 'race', raceShown: true }); return; }
+    const cl = Component.CLUBS[s.club], price = this.price(s.club, s.slot), n = 1 + s.friends.length;
+    const code = 'PH-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const fr = s.friends.map(id => Component.FRIENDS.find(f => f.id === id));
+    const b = { id: 'b' + Date.now(), club: s.club, court: s.court, d: s.date, ti: s.slot, price, hours: s.date === 0 ? (s.slot - 0.5) * 1.5 + 1 : 30, code, status: 'confirmed', fresh: true, players: [{ n: 'You', i: 'HH', paid: false, you: true }].concat(fr.map(f => ({ n: f.n, i: f.i, paid: false, invited: true }))) };
+    const notif = { id: 'c' + Date.now(), kind: 'confirm', title: 'Booking confirmed', body: `${cl.name} · Court ${s.court + 1} · ${this.dateLabel(s.date)}, ${Component.TIMES[s.slot]} · ${code}`, time: 'now', unread: true };
+    this.go('confirm', 'flip', { lastId: b.id, bookings: [b].concat(s.bookings), notifs: [notif].concat(s.notifs), taken: s.taken.concat([this.key(s.club, s.court, s.slot, s.date)]) });
+  }
+  raceNext() { const s = this.s; let c = s.court; if (this.booked(s.club, c, 5, s.date)) c = this.free(s.club, 5, s.date)[0] ?? c; this.set({ slot: 5, court: c, sheet: '' }); setTimeout(() => this.confirmBook(), 60); }
+  bookingById(id) { return this.s.bookings.find(b => b.id === id); }
+  shareMsg(b) { const cl = Component.CLUBS[b.club], sp = this.split(b.price, b.players.length); return `Padel at ${cl.name}\nCourt ${b.court + 1} · ${this.dateLabel(b.d)} · ${this.range(b.ti)}\nYour share: ${this.fils(sp.sh)} (pay at the club)\npadelhub.bh/b/${b.code}`; }
+  updBooking(id, fn) { this.set(s => ({ bookings: s.bookings.map(b => b.id === id ? fn(b) : b) })); }
+
+  renderVals() {
+    const s = this.s, C = Component, isDesk = this.props.layout === 'desktop', isMob = !isDesk;
+    const chrome = s.screen !== 'intro' && s.screen !== 'auth';
+    const role = s.role;
+    const unread = s.notifs.filter(n => n.unread).length;
+    const curTab = s.screen === 'mgr' ? 'mgr:' + s.mgrTab : s.screen === 'admin' ? 'adm:' + s.admTab : (['club', 'book', 'confirm'].includes(s.screen) ? 'play' : s.screen === 'review' ? 'bookings' : s.screen);
+    const tabDefs = role === 'manager' ? [['mgr:today', 'Today'], ['mgr:reports', 'Reports'], ['alerts', 'Alerts'], ['me', 'Me']] : role === 'admin' ? [['adm:clubs', 'Clubs'], ['adm:users', 'Users'], ['adm:audit', 'Audit'], ['me', 'Me']] : [['play', 'Play'], ['bookings', 'Bookings'], ['alerts', 'Alerts'], ['me', 'Me']];
+    const goTab = id => { if (id.startsWith('mgr:')) this.go('mgr', 'tab', { mgrTab: id.slice(4) }); else if (id.startsWith('adm:')) this.go('admin', 'tab', { admTab: id.slice(4) }); else this.go(id, 'tab'); };
+    const tabs = tabDefs.map(([id, label]) => ({ label, active: curTab === id, inactive: curTab !== id, go: () => goTab(id), hasBadge: id === 'alerts' && unread > 0, badge: unread }));
+    const deskTabs = tabs.filter(t => t.label !== 'Alerts' && t.label !== 'Me');
+    if (role === 'admin') deskTabs.splice(2, 0, { label: 'Reviews', active: curTab === 'adm:reviews', inactive: curTab !== 'adm:reviews', go: () => goTab('adm:reviews') });
+    const is = {}; ['intro', 'auth', 'play', 'club', 'book', 'confirm', 'bookings', 'alerts', 'review', 'me', 'mgr', 'admin'].forEach(k => is[k] = s.screen === k);
+    const me = role === 'manager' ? ['Mariam Juma', 'MJ', 'mariam@saarpadel.bh', 'Club manager · Saar'] : role === 'admin' ? ['Ziyad Alhajri', 'ZA', 'ziyad@padelhub.bh', 'Administrator'] : ['Hussain Humood', 'HH', 'hussain@padelhub.bh', 'Player'];
+
+    // play
+    const cl = C.CLUBS[s.club];
+    const ql = s.q.trim().toLowerCase();
+    let totalFree = 0;
+    const results = C.CLUBS.map((c, ci) => ({ c, ci })).filter(({ c }) => (s.gov === 'All' || c.gov === s.gov) && (s.ctype === 'Any' || c.type === s.ctype) && (!ql || (c.name + ' ' + c.area).toLowerCase().includes(ql))).map(({ c, ci }) => {
+      const fr = this.free(ci, s.time, s.date); totalFree += fr.length;
+      const order = [s.time, s.time + 1, s.time - 1, s.time + 2, s.time - 2, s.time + 3].filter(t => t >= 0 && t < 6);
+      const freeTimes = order.filter(t => this.free(ci, t, s.date).length > 0);
+      const chips = freeTimes.slice(0, 3).sort((a, b) => a - b).map(t => ({ t: C.TIMES[t], pick: () => this.openClub(ci, t) }));
+      let nearest = '';
+      if (!fr.length) {
+        const here = freeTimes[0], other = C.CLUBS.findIndex((o, oi) => oi !== ci && this.free(oi, s.time, s.date).length > 0);
+        nearest = 'Nearest: ' + (here != null ? C.TIMES[here] + ' here' : 'nothing today') + (other >= 0 ? ' · or ' + C.TIMES[s.time] + ' at ' + C.CLUBS[other].name : '');
+      }
+      return { name: c.name, area: c.area, gov: c.gov, type: c.type, rating: c.rating.toFixed(1), from: this.bhd(c.price), hasFree: fr.length > 0, noFree: !fr.length, time: C.TIMES[s.time], freeLabel: `${fr.length} court${fr.length > 1 ? 's' : ''} free at ${C.TIMES[s.time]}`, nearest, chips, open: () => this.openClub(ci, fr.length ? s.time : null), wait: () => { this.set({ club: ci, court: 0, slot: s.time }); this.set({ sheet: 'waitlist' }); } };
+    });
+    const up = s.bookings.filter(b => b.status === 'confirmed');
+    const nb = up[up.length - 1];
+    const next = nb ? { when: (nb.d === 0 ? 'Today ' : C.DATES[nb.d][0] + ' ') + C.TIMES[nb.ti], club: C.CLUBS[nb.club].name } : null;
+
+    // club
+    const pickerBooked = s.slot >= 0 ? Array.from({ length: cl.courts }, (_, c) => c).filter(c => this.booked(s.club, c, s.slot, s.date)).join(',') : '';
+    const slotChips = C.TIMES.map((t, ti) => { const n = this.free(s.club, ti, s.date).length; return { t, on: s.slot === ti, offFree: s.slot !== ti && n > 0, offFull: s.slot !== ti && n === 0, hot: ti === 4 && !s.raceShown, sub: n ? `${n} free · ${this.bhd(this.price(s.club, ti))}` : 'Full', pick: () => this.pickSlot(ti) }; });
+    const courtChips = Array.from({ length: cl.courts }, (_, c) => { const bk = s.slot >= 0 && this.booked(s.club, c, s.slot, s.date); return { label: 'Court ' + (c + 1), on: s.court === c && !bk, offFree: s.court !== c && !bk, offBooked: bk, pick: () => this.pickCourt(c) }; });
+    const grid = Array.from({ length: cl.courts }, (_, c) => ({ label: 'Court ' + (c + 1), cells: C.TIMES.map((t, ti) => { const bk = this.booked(s.club, c, ti, s.date), sel = s.court === c && s.slot === ti && !bk; return { sel, free: !bk && !sel, taken: bk, price: this.price(s.club, ti).toFixed(3), pick: () => { this.set({ slot: ti }); this.pickCourt(c); } }; }) }));
+    const ready = s.slot >= 0 && s.court >= 0 && !this.booked(s.club, s.court, s.slot, s.date);
+    const cta = ready ? { ready, notReady: false, title: `Court ${s.court + 1} · ${this.range(s.slot)}`, sub: `${this.dateLabel(s.date)} · ${this.bhd(this.price(s.club, s.slot))} for the court` } : { ready: false, notReady: true, title: s.slot >= 0 ? 'Now tap a free court' : 'Pick a time, then a court', sub: 'Free courts glow when you pick a time' };
+    const pickerHint = s.slot < 0 ? 'Pick a time to see which courts are free' : `${C.TIMES[s.slot]} · ${this.free(s.club, s.slot, s.date).length} of ${cl.courts} courts free`;
+
+    // book
+    const bkPrice = s.slot >= 0 ? this.price(s.club, s.slot) : 0;
+    const np = 1 + s.friends.length, sp = this.split(bkPrice, np);
+    const friendsAll = C.FRIENDS.map(f => { const on = s.friends.includes(f.id); return { n: f.n.split(' ')[0], i: f.i, on, off: !on, toggle: () => this.set(st => ({ friends: on ? st.friends.filter(x => x !== f.id) : (st.friends.length >= 3 ? st.friends : st.friends.concat([f.id])) })) }; });
+    const splitRows = [{ n: 'You (booker)', i: 'HH', share: this.fils(sp.me) }].concat(s.friends.map(id => { const f = C.FRIENDS.find(x => x.id === id); return { n: f.n, i: f.i, share: this.fils(sp.sh) }; }));
+    const bk = { club: cl.name, court: 'Court ' + (s.court + 1) + ' · ' + cl.type, date: this.dateLabel(s.date), time: s.slot >= 0 ? this.range(s.slot) : '', price: this.bhd(bkPrice), count: np, hot: s.slot === 4 && !s.raceShown, splitNote: sp.left ? `${sp.left} leftover fils go to you, so the shares add up to exactly ${this.bhd(bkPrice)}.` : `Split evenly. Shares add up to exactly ${this.bhd(bkPrice)}.` };
+
+    // confirm
+    const lb = this.bookingById(s.lastId);
+    const last = lb ? (() => { const p = this.split(lb.price, lb.players.length); const inv = lb.players.filter(x => !x.you); return { code: lb.code, club: C.CLUBS[lb.club].name, court: 'Court ' + (lb.court + 1), when: this.dateLabel(lb.d) + ' · ' + this.range(lb.ti), price: this.bhd(lb.price), myShare: this.fils(p.me), inv, hasInv: inv.length > 0 }; })() : {};
+
+    // bookings
+    const upList = s.bookings.map(b => {
+      const p = this.split(b.price, b.players.length), c = C.CLUBS[b.club];
+      return { club: c.name, court: 'Court ' + (b.court + 1), when: this.dateLabel(b.d) + ' · ' + this.range(b.ti), code: b.code, ok: b.status === 'confirmed', cancelled: b.status === 'cancelled', statusLabel: b.invited ? 'Invited by Ali' : 'Confirmed',
+        splitHead: b.invited ? 'Players & shares' : 'Players · tap to mark paid at club',
+        players: b.players.map((x, i) => ({ n: x.n, i: x.i, share: this.fils(i === 0 ? p.me : p.sh), paid: x.paid, unpaid: !x.paid, toggle: () => { if (b.invited || b.status !== 'confirmed') return; this.updBooking(b.id, bb => Object.assign({}, bb, { players: bb.players.map((y, j) => j === i ? Object.assign({}, y, { paid: !y.paid }) : y) })); } })),
+        share: () => this.set({ sheet: 'share', sd: b.id }), cal: () => this.toast(`PadelHub-${b.code}.ics downloaded`), cancel: () => this.set({ sheet: 'cancel', sd: b.id }) };
+    });
+    const pastList = s.past.map(b => ({ club: C.CLUBS[b.club].name, court: 'Court ' + (b.court + 1), when: b.date + ' · ' + this.range(b.ti), canReview: !b.stars, reviewed: !!b.stars, starsTxt: '★★★★★'.slice(0, b.stars) + '☆☆☆☆☆'.slice(0, 5 - b.stars), review: () => this.go('review', 'rise', { stars: 0, rtext: '', reviewDone: false }) }));
+
+    // alerts
+    const notifList = s.notifs.map(n => ({ title: n.title, body: n.body, time: n.time, unread: n.unread, read: !n.unread, pendingInvite: n.kind === 'invite' && !n.state, resolved: n.kind === 'invite' && !!n.state, resolvedLabel: n.state === 'accepted' ? 'Accepted · added to My bookings' : 'Declined · Ali can invite someone else', isFreed: n.kind === 'freed', isReview: n.kind === 'review' && !s.past[0].stars,
+      accept: () => { const nb2 = { id: 'b-riffa', club: 3, court: 0, d: 2, ti: 2, price: 9.5, hours: 50, code: 'PH-R4AL', status: 'confirmed', invited: true, players: [{ n: 'Ali Hasan', i: 'AH', paid: false }, { n: 'You', i: 'HH', paid: false, you: true }, { n: 'Fatima Al-Sayed', i: 'FS', paid: false }, { n: 'Yousif Jaber', i: 'YJ', paid: false }] }; this.set(st => ({ notifs: st.notifs.map(x => x.id === n.id ? Object.assign({}, x, { state: 'accepted', unread: false }) : x), bookings: st.bookings.concat([nb2]) })); this.toast('Added to My bookings. Your share is BHD 2.375.'); },
+      decline: () => this.set(st => ({ notifs: st.notifs.map(x => x.id === n.id ? Object.assign({}, x, { state: 'declined', unread: false }) : x) })),
+      book: () => this.bookFreed(n), review: () => this.go('review', 'rise', { stars: 0, rtext: '', reviewDone: false }) }));
+
+    // review
+    const pb = s.past[0], pc = C.CLUBS[pb.club];
+    const words = ['', 'Not great', 'It was okay', 'Good game', 'Really good', 'Loved it'];
+    const rv = { club: pc.name, when: pb.date + ' · Court ' + (pb.court + 1), starsTxt: '★★★★★'.slice(0, pb.stars || s.stars) + '☆☆☆☆☆'.slice(0, 5 - (pb.stars || s.stars)), newRating: ((pc.rating * pc.reviews + (pb.stars || 5)) / (pc.reviews + 1)).toFixed(2) };
+
+    // manager
+    const liveKeys = Object.keys(s.tl).filter(k => s.tl[k].st === 'in').map(k => +k.split('-')[0]);
+    const stName = { booked: 'Booked', in: 'Checked in', done: 'Completed', noshow: 'No-show' };
+    const tlRows = [0, 1, 2, 3].map(c => ({ label: 'Court ' + (c + 1), cells: C.TIMES.map((t, ti) => { const k = c + '-' + ti, b = s.tl[k]; return b ? { has: true, empty: false, who: b.who, stLabel: stName[b.st], stBooked: b.st === 'booked', stIn: b.st === 'in', stDone: b.st === 'done', stNo: b.st === 'noshow', click: () => this.set({ sheet: 'mgr', sd: k }) } : { has: false, empty: true, click: () => this.set({ sheet: 'walkin', sd: k, walk: '' }) }; }) }));
+    const tlv = Object.values(s.tl);
+    const mgrKpis = [{ label: 'Bookings today', v: String(tlv.length) }, { label: 'Checked in', v: String(tlv.filter(x => x.st === 'in').length) }, { label: 'Completed', v: String(tlv.filter(x => x.st === 'done').length) }, { label: 'No-shows', v: String(tlv.filter(x => x.st === 'noshow').length) }];
+    const peak = [34, 48, 71, 96, 88, 52];
+
+    // sheets
+    const sh = { waitlist: s.sheet === 'waitlist', race: s.sheet === 'race', cancel: s.sheet === 'cancel', share: s.sheet === 'share', mgr: s.sheet === 'mgr', walkin: s.sheet === 'walkin', reject: s.sheet === 'reject' };
+    if (sh.waitlist) { sh.title = `Court ${s.court + 1} is taken at ${C.TIMES[Math.max(0, s.slot)]}`; sh.waiting = 2 + (s.court + s.slot) % 4; }
+    if (sh.race) { sh.raceWhat = `Court ${s.court + 1} at 22:00`; sh.raceAlt = `23:30 · ${this.bhd(this.price(s.club, 5))}`; }
+    if (sh.cancel || sh.share) { const b = this.bookingById(s.sd); if (b) { sh.cTitle = `${C.CLUBS[b.club].name}, ${b.d === 0 ? 'today' : C.DATES[b.d][0]} ${C.TIMES[b.ti]}`; sh.late = b.hours < 6; sh.onTime = b.hours >= 6; sh.msg = this.shareMsg(b); } }
+    if (sh.mgr || sh.walkin) { const [c, ti] = String(s.sd).split('-').map(Number); sh.mWhen = `Court ${c + 1} · ${this.range(ti)}`; const b = s.tl[s.sd]; if (b) { sh.mWho = b.who; sh.mStatus = [['in', 'Check in'], ['done', 'Completed'], ['noshow', 'No-show']].map(([k, label]) => ({ label, on: b.st === k, off: b.st !== k, set: () => { this.set(st => ({ tl: Object.assign({}, st.tl, { [s.sd]: Object.assign({}, b, { st: k }) }), sheet: '' })); this.toast(`${b.who.split(' +')[0]} marked ${stName[k].toLowerCase()}`); } })); } }
+    if (sh.reject) { const c = s.pending.find(p => p.id === s.sd); sh.rName = c ? c.name : ''; sh.reasons = ['Missing CR document', 'Address or location unclear', 'Duplicate of an existing club'].map((label, i) => ({ label, on: s.reason === i, off: s.reason !== i, pick: () => this.set({ reason: i }) })); }
+
+    const playBg = this.props.playBg ?? 'Court lines';
+    const bg = { court3d: playBg === 'Live 3D court', lines: playBg === 'Court lines', ball: playBg === 'Giant ball', photo: playBg === 'Photo' };
+    const exs = this.props.playExtras ?? 'Everything';
+    const ex = { carousel: exs === 'Free now' || exs === 'Everything', again: exs === 'Book again' || exs === 'Everything', heat: exs === 'Heatmap' || exs === 'Everything' };
+    const sm = this.props.seam ?? 'Net';
+    bg.flow = bg.lines && sm !== 'None';
+    const seam = { net: sm === 'Net', ball: sm === 'Ball on the edge', straddle: sm === 'Cards straddle', court: sm === 'Court continues' };
+    seam.full = bg.flow && !seam.straddle; seam.topLines = !seam.court;
+    const fx = { carousel: ex.carousel && bg.flow, again: ex.again && bg.flow };
+    ex.carouselOut = ex.carousel && !bg.flow; ex.againOut = ex.again && !bg.flow;
+    bg.linesTall = bg.lines && ex.carousel && !bg.flow; bg.linesShort = bg.lines && !ex.carousel && !bg.flow;
+    const freeNow = C.CLUBS.map((c, ci) => ({ c, ci, n: this.free(ci, s.time, s.date).length })).filter(x => x.n > 0).sort((a, b) => b.n - a.n).map(x => ({ name: x.c.name, area: x.c.area, n: x.n, price: this.bhd(x.c.price), open: () => this.openClub(x.ci, s.time) }));
+    const heat = C.CLUBS.map((c, ci) => ({ name: c.name.replace(/ (Padel Club|Smash Arena|Beach Padel|Rally House|Glass Courts)$/, ''), open: () => this.openClub(ci, null), cells: C.TIMES.map((t, ti) => { const n = this.free(ci, ti, s.date).length; return { n, l0: n === 0, l1: n > 0 && n < 3, l2: n >= 3, pick: () => { this.set({ time: ti }); this.openClub(ci, ti); } }; }) }));
+    const heatCols = C.TIMES.map((t, i) => ({ t, on: i === s.time, off: i !== s.time }));
+    const agCourt = this.booked(1, 1, 2, 1) ? (this.free(1, 2, 1)[0] ?? 1) : 1;
+    const again = { title: 'Juffair Smash Arena · Tue 19:00', sub: 'with Ali, Maryam & Yousif · 6 games together', crew: ['AH', 'MN', 'YJ'], when: 'Tue 3 Nov', go: () => this.go('book', 'rise', { club: 1, date: 1, slot: 2, court: agCourt, friends: ['ali', 'maryam', 'yousif'] }) };
+    bg.darkHead = (bg.lines || bg.photo) && !bg.flow; bg.lightHead = !(bg.lines || bg.photo); bg.sp3d = bg.court3d; bg.spPhoto = bg.photo;
+    return {
+      s, is, isDesktop: isDesk, bg, ex, fx, seam, netBall: this.netBall, netShadow: this.netShadow, freeNow, heat, heatCols, again, curTime: C.TIMES[s.time], layoutName: isDesk ? 'desktop' : 'mobile',
+      mobileSpacer: isMob && s.screen !== 'intro', desktopNav: isDesk && chrome, mobileTabs: isMob && chrome,
+      tabs, deskTabs, unread, hasUnread: unread > 0, meName: me[0], meInit: me[1], meEmail: me[2], roleLabel: me[3],
+      goHome: () => this.go(this.home(role), 'tab'), goAlerts: () => this.go('alerts', 'tab'), goMe: () => this.go('me', 'tab'),
+      // intro
+      introView: s.onb + 1, introSplash: s.onb < 0, introOnb: s.onb >= 0, onbNum: s.onb + 1,
+      onbTitle: s.onb >= 0 ? C.ONB[s.onb][0] : '', onbBody: s.onb >= 0 ? C.ONB[s.onb][1] : '', onbCta: s.onb === 2 ? "Let's go" : 'Next',
+      onbDots: [0, 1, 2].map(i => ({ on: i === s.onb, off: i !== s.onb })),
+      startOnb: () => this.set({ onb: 0 }), nextOnb: () => s.onb >= 2 ? this.go('auth', 'zoom', { authTab: 'register' }) : this.set({ onb: s.onb + 1 }),
+      goAuth: () => this.go('auth', 'zoom'), goIntro: () => this.go('intro', 'back', { onb: -1 }),
+      // auth
+      isLogin: s.authTab === 'login', isRegister: s.authTab === 'register', isRegMgr: s.authTab === 'register' && s.regMgr,
+      authTitle: s.authTab === 'login' ? 'Ahlan! Welcome back.' : 'Join PadelHub', authSub: s.authTab === 'login' ? 'Log in to book, invite and track your games.' : 'Free for players. Clubs join after a quick check.',
+      authCta: s.authTab === 'login' ? 'Log in' : 'Create account',
+      authTabs: [['login', 'Log in'], ['register', 'Register']].map(([k, label]) => ({ label, on: s.authTab === k, off: s.authTab !== k, go: () => this.set({ authTab: k }) })),
+      regRoles: [[false, 'Player', 'Book and play'], [true, 'Club manager', 'List your club']].map(([m, label, sub]) => ({ label, sub, on: s.regMgr === m, off: s.regMgr !== m, go: () => this.set({ regMgr: m }) })),
+      authSubmit: () => { if (s.authTab === 'register') { this.toast('Verification email sent. Check your inbox.'); this.loginAs(s.regMgr ? 'manager' : 'player'); } else this.loginAs('player'); },
+      forgot: () => this.toast('Reset link sent. It expires in 30 minutes.'),
+      demoPlayer: () => this.loginAs('player'), demoMgr: () => this.loginAs('manager'), demoAdmin: () => this.loginAs('admin'),
+      // play
+      onQ: e => this.set({ q: e.target.value }),
+      dates: C.DATES.map((d, i) => ({ day: d[0], num: d[1], on: i === s.date, off: i !== s.date, pick: () => this.set({ date: i }) })),
+      times: C.TIMES.map((t, i) => ({ t, on: i === s.time, off: i !== s.time, pick: () => this.set({ time: i }) })),
+      govs: C.GOVS.map(g => ({ label: g, on: s.gov === g, off: s.gov !== g, pick: () => this.set({ gov: g }) })),
+      ctypes: ['Any', 'Indoor', 'Outdoor'].map(g => ({ label: g, on: s.ctype === g, off: s.ctype !== g, pick: () => this.set({ ctype: g }) })),
+      results, noResults: !results.length, resultsTitle: `${results.length} clubs · ${totalFree} courts free at ${C.TIMES[s.time]}`,
+      hasNext: !!next, next: next || {}, goBookings: () => this.go('bookings', 'fwd', { bookTab: 'upcoming' }), goBookingsBack: () => this.go('bookings', 'back', { bookTab: 'past' }), goPlay: () => this.go('play', 'back'),
+      popIn: this.popIn, sheetIn: this.sheetIn, toastIn: this.toastIn, growIn: this.growIn, growX: this.growX, tilt: this.tilt, untilt: this.untilt, screenRef: this.screenRef,
+      // club
+      club: Object.assign({}, cl, { rating: cl.rating.toFixed(1), peakLabel: this.bhd(cl.peak) }), dateLabel: this.dateLabel(s.date), pickerBooked, pickerHint, slotChips, courtChips, grid, cta,
+      clubReviews: C.REVIEWS, backToPlay: () => this.go('play', 'back'), toBook: () => this.go('book', 'fwd'),
+      // book
+      bk, friendsAll, splitRows, backToClub: () => this.go('club', 'back'), confirmBook: () => this.confirmBook(),
+      last, shareLast: () => this.set({ sheet: 'share', sd: s.lastId }), calLast: () => lb && this.toast(`PadelHub-${lb.code}.ics downloaded`),
+      // bookings
+      bookTabs: [['upcoming', 'Upcoming'], ['past', 'Past']].map(([k, label]) => ({ label, on: s.bookTab === k, off: s.bookTab !== k, go: () => this.set({ bookTab: k }, 'tab') })),
+      showUpcoming: s.bookTab === 'upcoming', showPast: s.bookTab === 'past', upList, pastList,
+      // alerts
+      notifList, markAll: () => this.set(st => ({ notifs: st.notifs.map(n => Object.assign({}, n, { unread: false })) })),
+      // review
+      rv, reviewOpen: !s.reviewDone, reviewDone: s.reviewDone, starWord: words[s.stars],
+      starList: [1, 2, 3, 4, 5].map(n => ({ on: n <= s.stars, off: n > s.stars, set: () => this.set({ stars: n }) })),
+      onRText: e => this.set({ rtext: e.target.value.slice(0, 500) }), rCount: s.rtext.length + ' / 500',
+      canSubmitReview: s.stars > 0, cantSubmitReview: s.stars === 0,
+      submitReview: () => { this.set(st => ({ reviewDone: true, past: st.past.map((p, i) => i === 0 ? Object.assign({}, p, { stars: st.stars }) : p), notifs: st.notifs.filter(n => n.kind !== 'review') }), 'rise'); },
+      // me
+      emailOn: s.emailOn, emailOff: !s.emailOn, toggleEmail: () => this.set({ emailOn: !s.emailOn }),
+      roleChips: [['player', 'Player'], ['manager', 'Club manager'], ['admin', 'Admin']].map(([k, label]) => ({ label, on: role === k, off: role !== k, go: () => this.loginAs(k) })),
+      logout: () => this.go('intro', 'back', { onb: -1, role: 'player' }),
+      // manager
+      mgrToday: s.mgrTab === 'today', mgrReports: s.mgrTab === 'reports', mgrTitle: s.mgrTab === 'today' ? 'Today' : 'Reports',
+      mgrTabs: [['today', 'Today'], ['reports', 'Reports']].map(([k, label]) => ({ label, on: s.mgrTab === k, off: s.mgrTab !== k, go: () => this.set({ mgrTab: k }, 'tab') })),
+      liveCourts: liveKeys.join(','), liveCount: liveKeys.length, mgrKpis, tlRows, flagView: () => this.toast('Khalid A. · no-shows on 12 Oct, 21 Oct, 1 Nov'),
+      repKpis: [{ label: 'Occupancy', v: '72%', d: '+6% vs last week' }, { label: 'Bookings', v: '126', d: '+14 vs last week' }, { label: 'No-show rate', v: '4.1%', d: '−1.2% vs last week' }, { label: 'Est. revenue', v: 'BHD 1,512.000', d: 'From completed bookings' }],
+      peakBars: C.TIMES.map((t, i) => ({ t, v: peak[i], h: peak[i] + '%' })), occBars: [81, 74, 69, 62].map((v, i) => ({ label: 'Court ' + (i + 1), w: v + '%' })),
+      exportCsv: () => this.toast('saar-padel-report-week-45.csv downloaded'),
+      onWalk: e => this.set({ walk: e.target.value }),
+      addWalk: () => { const name = s.walk.trim() || 'Guest'; this.set(st => ({ tl: Object.assign({}, st.tl, { [st.sd]: { who: 'Walk-in · ' + name, st: 'booked' } }), sheet: '' })); this.toast(`Walk-in for ${name} added`); },
+      mgrCancel: () => { this.set(st => { const tl = Object.assign({}, st.tl); delete tl[st.sd]; return { tl, sheet: '' }; }); this.toast('Booking cancelled. Players and waitlist notified.'); },
+      // admin
+      admTabs: [['clubs', 'Pending clubs'], ['users', 'Users'], ['reviews', 'Reviews'], ['audit', 'Audit log']].map(([k, label]) => ({ label, on: s.admTab === k, off: s.admTab !== k, go: () => this.set({ admTab: k }, 'tab') })),
+      admClubs: s.admTab === 'clubs', admUsers: s.admTab === 'users', admReviews: s.admTab === 'reviews', admAudit: s.admTab === 'audit',
+      noPending: !s.pending.length,
+      pendingList: s.pending.map(p => Object.assign({}, p, { approve: () => { this.set(st => ({ pending: st.pending.filter(x => x.id !== p.id), audit: [{ t: 'now', who: 'ziyad', what: 'club.approve · ' + p.name }].concat(st.audit) })); this.toast(`${p.name} is live. ${p.mgr} has been notified.`); }, reject: () => this.set({ sheet: 'reject', sd: p.id, reason: 0 }) })),
+      userList: s.users.map(u => Object.assign({}, u, { inactive: !u.active, toggle: () => this.set(st => ({ users: st.users.map(x => x.id === u.id ? Object.assign({}, x, { active: !x.active }) : x), audit: [{ t: 'now', who: 'ziyad', what: (u.active ? 'user.deactivate · ' : 'user.reactivate · ') + u.name }].concat(st.audit) })) })),
+      reported: s.reported, noReported: !s.reported,
+      removeReview: () => { this.set(st => ({ reported: false, audit: [{ t: 'now', who: 'ziyad', what: 'review.remove · Juffair Smash Arena' }].concat(st.audit) })); this.toast('Review removed. Club rating recalculated.'); },
+      keepReview: () => this.set({ reported: false }),
+      auditList: s.audit,
+      doReject: () => { const p = s.pending.find(x => x.id === s.sd); this.set(st => ({ pending: st.pending.filter(x => x.id !== st.sd), sheet: '', audit: [{ t: 'now', who: 'ziyad', what: 'club.reject · ' + (p ? p.name : '') }].concat(st.audit) })); this.toast('Rejected. The manager got your reason and can resubmit.'); },
+      // sheets
+      hasSheet: !!s.sheet, sh, closeSheet: () => this.set({ sheet: '' }), stop: e => e.stopPropagation(),
+      joinWait: () => this.joinWait(), raceNext: () => this.raceNext(), raceWait: () => this.joinWait(s.club, s.court, 4, s.date),
+      doCancel: () => { const b = this.bookingById(s.sd); this.updBooking(s.sd, bb => Object.assign({}, bb, { status: 'cancelled' })); this.set({ sheet: '' }); this.toast(b && b.hours < 6 ? 'Cancelled (late). Slot released, 3 waitlisted players notified.' : 'Cancelled. Slot released, waitlist notified.'); },
+      openWa: () => { this.set({ sheet: '' }); this.toast('Opening WhatsApp with your message…'); }, copyLink: () => { this.set({ sheet: '' }); this.toast('Link copied'); },
+      hasToast: !!s.toast, toast: s.toast ? { text: s.toast.text, hasAction: !!s.toast.hasAction, label: s.toast.label, act: s.toast.act } : {}
+    };
+  }
+}
+</script>
+</body>
+</html>

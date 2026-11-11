@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     email_backend: Literal["smtp", "memory"] = "smtp"
     rate_limit_enabled: bool = True
     trusted_proxy_hops: int = 0  # proxies in front of the API that append to X-Forwarded-For
+    # a CDN's own client-IP header (Cloudflare: CF-Connecting-IP). Only safe when the server accepts traffic from
+    # that CDN alone (Cloudflare Tunnel, or a firewall allowing only its ranges); otherwise anyone can forge it
+    client_ip_header: str | None = None
 
     demo_mode: bool = True
     # dev servers; the same app opened as 127.0.0.1 is a different origin for the CSRF check

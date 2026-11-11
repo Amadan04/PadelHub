@@ -9,7 +9,9 @@ from app.core.errors import AppError
 from app.core.time import ensure_utc
 from app.db.collections import oid
 from app.models.clubs import AlternativesOut, AvailabilityOut, ClubDetail, ReviewPage, SearchOut, StatsOut
+from app.models.play import GlanceOut
 from app.services import clubs as svc
+from app.services import play
 
 router = APIRouter(tags=["clubs"])
 
@@ -31,6 +33,16 @@ async def search_clubs(
 @router.get("/clubs/stats", response_model=StatsOut)
 async def club_stats(_: object = Depends(public)) -> StatsOut:
     return await svc.stats()
+
+
+@router.get("/clubs/glance", response_model=GlanceOut)
+async def clubs_glance(
+    date: str | None = Query(default=None, max_length=10),
+    time: str = Query(default="20:30", pattern=r"^([01]\d|2[0-3]):[0-5]\d$"),
+    _: object = Depends(public),
+) -> GlanceOut:
+    """Play tab heatmap (P-29): free courts per club for six slots around `time`."""
+    return await play.glance(svc.parse_date(date), time)
 
 
 @router.get("/clubs/{slug}/reviews", response_model=ReviewPage)

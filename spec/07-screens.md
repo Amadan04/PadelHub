@@ -53,6 +53,8 @@ Opened from WhatsApp. Guest/other users: ticket-style card with club, court, dat
 ## Player
 
 ### 1d · Find a court — `/play` · Adapted
+
+> **Design update (P-29, `design_update_play_tab/CHANGES.md`):** the header sits on a full-bleed court-blue band (stripes + top-down court drawing, height set by its content) that ends in a **net** (branded tape, perspective mesh, posts, cast shadow); the band holds the greeting, H1, a white Next-game panel, a **"Free at {time} · right now"** carousel (clubs with ≥ 1 free court at the chosen date+time, most free first → club page at that slot) and the **"Your usual"** card (most frequent completed game with the same crew, 3+ times → "Who's playing?" for the next free date with the crew invited; hidden otherwise). Between the filters and the results: **"Tonight at a glance"** heatmap (free courts per club for six slots around the chosen time; a tap picks that time and opens the club). Every page with the app chrome has the soft gradient background. APIs: `GET /clubs/glance`, `GET /me/usual`. The list below still describes the filters and results.
 - Greeting (mono eyebrow) "Masa' al-khair, {firstName}" (Sabah al-khair before 12:00; guests: none) · H1 "Find a court".
 - **Next game** panel (`court-deep`, players only, if any upcoming): "Next game {Today 19:00} · {club}" → booking.
 - Filter card: search input ("Search clubs or areas"), **7-day date strip** (58px tiles, day + date, today first), **Time** chips every 30 min from 06:00 to 23:30 in a horizontally scrollable row (D4a), default = next half hour ≥ now + 30 min, scrolled into view; **Where** chips All / Capital / Muharraq / Northern / Southern; **Any / Indoor / Outdoor** chips. All filters in the URL.
