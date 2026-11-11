@@ -1,0 +1,76 @@
+import { motion, useReducedMotionConfig } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
+import { useClubsSearch, type SearchFilters } from '@/features/clubs/api'
+import { listItemMotion } from '@/lib/motion'
+import { formatBhd, parseBhd } from '@/lib/money'
+import { bahrainYmd, dayLabel } from '@/lib/time'
+
+/**
+ * "Free at {time} · right now" (design_update_play_tab §1.2): clubs with at least one free court at the chosen
+ * date and time, most free courts first. Ignores the area/type/search filters on purpose: it is the island-wide
+ * view. Tapping a card opens the club with that time picked.
+ */
+export function FreeNow({ date, time }: Pick<SearchFilters, 'date' | 'time'>) {
+  const navigate = useNavigate()
+  const reduced = useReducedMotionConfig() ?? false
+  const search = useClubsSearch({ date, time, gov: 'All', type: 'Any', q: '' })
+  const clubs = (search.data?.items ?? [])
+    .filter((c) => c.matchedSlot.freeCourts > 0)
+    .sort((a, b) => b.matchedSlot.freeCourts - a.matchedSlot.freeCourts)
+  if (!clubs.length) return null
+  const when = date === bahrainYmd() ? 'right now' : dayLabel(date)
+  return (
+    <section aria-labelledby="free-now-h" className="flex flex-col gap-2.5">
+      <h2 id="free-now-h" className="eyebrow m-0 text-white">
+        Free at {search.data?.summary.time ?? time} · {when}
+      </h2>
+      <ul className="-mx-[clamp(16px,3cqw,40px)] m-0 flex list-none gap-2.5 overflow-x-auto px-[clamp(16px,3cqw,40px)] pt-0 pb-1">
+        {clubs.map((c, i) => (
+          <motion.li key={c.id} {...listItemMotion(i, reduced)} className="flex-none">
+            <button
+              type="button"
+              onClick={() =>
+                navigate(`/clubs/${c.slug}?date=${date}&slot=${encodeURIComponent(c.matchedSlot.start)}`, {
+                  state: { t: 'fwd' },
+                })
+              }
+              aria-label={`${c.name}, ${c.matchedSlot.freeCourts} courts free, ${c.area}, from ${formatBhd(parseBhd(c.fromPrice))}`}
+              className="flex w-[208px] flex-col overflow-hidden rounded-card bg-surface text-left text-ink shadow-[0_14px_30px_-14px_rgb(13_27_46/0.35)]"
+            >
+              <span
+                className="relative flex h-24 items-end p-2"
+                style={
+                  c.photo
+                    ? {
+                        backgroundImage: `url(${c.photo.url})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                      }
+                    : {
+                        background:
+                          'repeating-linear-gradient(135deg, var(--color-fill) 0 10px, var(--color-stripe) 10px 20px)',
+                      }
+                }
+              >
+                {!c.photo && (
+                  <span className="absolute top-2 left-2 font-mono text-[10px] font-medium text-muted">
+                    club photo
+                  </span>
+                )}
+                <span className="rounded-cell bg-lime px-2 py-1 text-xs font-extrabold whitespace-nowrap text-ink">
+                  {c.matchedSlot.freeCourts} free
+                </span>
+              </span>
+              <span className="flex flex-col gap-[3px] px-3 pt-2.5 pb-3">
+                <span className="truncate text-[15px] font-extrabold">{c.name}</span>
+                <span className="text-xs font-medium whitespace-nowrap text-muted">
+                  {c.area} · from {formatBhd(parseBhd(c.fromPrice))}
+                </span>
+              </span>
+            </button>
+          </motion.li>
+        ))}
+      </ul>
+    </section>
+  )
+}

@@ -60,7 +60,7 @@ async def change_password(
     ok = await asyncio.to_thread(verify_password, current, user.doc["passwordHash"])
     if not ok:
         raise _field_error("currentPassword", "That's not your current password.", "INVALID_CREDENTIALS", 400)
-    problem = password_problem(new)
+    problem = password_problem(new, user.doc.get("username", ""), user.doc.get("email", ""))
     if problem:
         raise _field_error("newPassword", problem)
     if current == new:

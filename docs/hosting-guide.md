@@ -121,6 +121,7 @@ Fill in the file like this:
 | `DEMO_MODE`, `VITE_DEMO_MODE` | `true` for the course demo (demo login buttons and test-card hint) |
 | `MONGO_IMAGE` | `mongo:8.0`, **unless** `uname -r` showed a kernel from **6.19 up to 7.0.13**: then `mongo:7.0` (MongoDB 8 refuses to start on those kernels, bug SERVER-121912) |
 | `PADELHUB_IMAGE` | leave `padelhub:local` (the image is built on the server) |
+| `CLIENT_IP_HEADER` | empty, **unless** the site runs behind Cloudflare (orange cloud or Cloudflare Tunnel): then `CF-Connecting-IP`, so the login limits count each visitor separately. Only when the server accepts web traffic from Cloudflare alone (a Tunnel, or a firewall that allows only [Cloudflare's IP ranges](https://www.cloudflare.com/ips/) on 80/443); otherwise anyone could fake it |
 
 Save (Ctrl+O, Enter, Ctrl+X), then lock the file down:
 

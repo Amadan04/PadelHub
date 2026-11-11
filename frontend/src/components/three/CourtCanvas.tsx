@@ -7,12 +7,14 @@ import { canUseWebGL } from './webgl'
 const CourtStage = lazy(() => import('./CourtStage'))
 
 const POSTER = { avif: '/court-poster.avif', webp: '/court-poster.webp' }
+const MAX_RETRIES = 3
 
 /**
  * Lazy 3D court (spec/08): shows the static poster first (hero/celebrate), mounts the WebGL canvas when the
  * browser is idle and it is on screen, then cross-fades it in. No WebGL, a low-memory device or repeated
- * frame drops keep the poster. Rendering pauses off-screen and in hidden tabs. The canvas is aria-hidden; a
- * visually-hidden live summary states what it shows.
+ * frame drops keep the poster. A lost WebGL context remounts the canvas (up to 3 times), then shows the
+ * poster. Rendering pauses off-screen and in hidden tabs. The canvas is aria-hidden; a visually-hidden live
+ * summary states what it shows.
  */
 export function CourtCanvas({
   className,
@@ -30,6 +32,17 @@ export function CourtCanvas({
   const [mount, setMount] = useState(false)
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
+  // a lost WebGL context (GPU reset, driver hiccup, too many contexts) remounts a fresh canvas a few times
+  // before giving up; without this the picker went blank (white box) for the rest of the visit
+  const [attempt, setAttempt] = useState(0)
+  const retries = useRef(0)
+  const onFail = (reason: 'lost' | 'slow') => {
+    setReady(false)
+    if (reason === 'lost' && retries.current < MAX_RETRIES) {
+      retries.current += 1
+      setAttempt((n) => n + 1)
+    } else setFailed(true)
+  }
   const [visible, setVisible] = useState(true)
   const [hidden, setHidden] = useState(typeof document !== 'undefined' && document.hidden)
 
@@ -60,7 +73,9 @@ export function CourtCanvas({
     }
   }, [])
 
-  const showPoster = poster && scene.mode !== 'picker'
+  // the picker has no poster while loading (it would flash a different view), but if 3D fails for good it
+  // shows the poster rather than an empty box; the court buttons beside it still work
+  const showPoster = poster && (scene.mode !== 'picker' || failed)
   const frameloop = !visible || hidden ? 'never' : scene.mode === 'picker' ? 'demand' : 'always'
 
   return (
@@ -103,11 +118,12 @@ export function CourtCanvas({
         >
           <Suspense fallback={null}>
             <CourtStage
+              key={attempt}
               {...scene}
               reducedMotion={reduced}
               frameloop={frameloop}
               onReady={() => setReady(true)}
-              onFail={() => setFailed(true)}
+              onFail={onFail}
             />
           </Suspense>
         </div>

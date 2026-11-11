@@ -17,9 +17,9 @@ def req(xff: str | None, peer: str = "10.0.0.9") -> Request:
 @pytest.fixture
 def hops() -> Iterator[object]:
     settings = get_settings()
-    old = settings.trusted_proxy_hops
+    old = settings.trusted_proxy_hops, settings.client_ip_header
     yield settings
-    settings.trusted_proxy_hops = old
+    settings.trusted_proxy_hops, settings.client_ip_header = old
 
 
 def test_header_ignored_without_trusted_proxies(hops: object) -> None:
@@ -38,3 +38,22 @@ def test_short_header_falls_back_to_peer(hops: object) -> None:
     get_settings().trusted_proxy_hops = 2
     assert client_ip(req("76.76.21.1")) == "10.0.0.9"
     assert client_ip(req(None)) == "10.0.0.9"
+
+
+def test_cdn_client_ip_header(hops: object) -> None:
+    get_settings().trusted_proxy_hops = 1
+    get_settings().client_ip_header = "CF-Connecting-IP"
+    r = Request(
+        {
+            "type": "http",
+            "headers": [(b"cf-connecting-ip", b"198.51.100.4"), (b"x-forwarded-for", b"172.70.1.1")],
+            "client": ("10.0.0.9", 1234),
+        }
+    )
+    assert client_ip(r) == "198.51.100.4"
+    # missing or garbage header: back to X-Forwarded-For
+    assert client_ip(req("172.70.1.1")) == "172.70.1.1"
+    bad = Request(
+        {"type": "http", "headers": [(b"cf-connecting-ip", b"not-an-ip"), (b"x-forwarded-for", b"172.70.1.1")]}
+    )
+    assert client_ip(bad) == "172.70.1.1"

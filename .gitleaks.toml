@@ -3,6 +3,6 @@
 useDefault = true
 
 [allowlist]
-description = "Idempotency keys in backend tests (key=\"key-12345678\") are request ids, not secrets"
+description = "Test fixtures: idempotency keys in backend tests (key=\"key-12345678\") are request ids, and my-falconwing-9 is a made-up password in the password-policy test"
 regexTarget = "match"
-regexes = ['''key="key-[0-9]+"''']
+regexes = ['''key="key-[0-9]+"''', '''my-falconwing-9''']

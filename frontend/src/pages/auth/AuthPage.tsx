@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { z } from 'zod'
@@ -8,7 +8,17 @@ import type { Governorate } from '@/api/types'
 import { safeNext } from '@/lib/safeNext'
 import { usePageTitle } from '@/app/usePageTitle'
 import { homeFor, useAuth } from '@/auth/context'
-import { Button, Field, FieldShell, inputClass, Notice, PhoneInput, Segmented } from '@/components/ui'
+import {
+  Button,
+  Field,
+  FieldShell,
+  inputClass,
+  Notice,
+  PasswordStrength,
+  PhoneInput,
+  Segmented,
+} from '@/components/ui'
+import { passwordProblem } from '@/lib/password'
 import { useToast } from '@/components/ui/toast-context'
 import { cn } from '@/lib/cn'
 import { AuthCard } from './AuthCard'
@@ -44,7 +54,7 @@ const registerSchema = z
       .regex(/^[a-z0-9_.]{3,20}$/, '3–20 letters, numbers, dots or underscores.'),
     email: z.string().trim().email('Enter a valid email.'),
     phone,
-    password: z.string().min(8, 'At least 8 characters.').max(128),
+    password: z.string(),
     acceptTerms: z.literal(true, { message: 'Please accept to continue.' }),
     clubName: z.string().trim().optional(),
     governorate: z.string().optional(),
@@ -54,6 +64,8 @@ const registerSchema = z
     clubPhone: z.string().trim().optional(),
   })
   .superRefine((v, ctx) => {
+    const problem = passwordProblem(v.password, [v.username, v.email])
+    if (problem) ctx.addIssue({ code: 'custom', path: ['password'], message: problem })
     if (v.role !== 'club_manager') return
     const need: Array<[keyof typeof v, string, boolean]> = [
       ['clubName', "Enter your club's name.", (v.clubName ?? '').length >= 2],
@@ -68,16 +80,6 @@ const registerSchema = z
 
 type LoginValues = z.infer<typeof loginSchema>
 type RegisterValues = z.infer<typeof registerSchema>
-
-function strength(pw: string): string {
-  if (pw.length < 8) return '8+ characters'
-  let s = 0
-  if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) s++
-  if (/\d/.test(pw)) s++
-  if (/[^A-Za-z0-9]/.test(pw)) s++
-  if (pw.length >= 12) s++
-  return ['Okay', 'Okay', 'Good', 'Strong', 'Very strong'][s] ?? 'Okay'
-}
 
 function lockoutMessage(err: ApiError): string {
   const until = err.details.until
@@ -97,6 +99,7 @@ function LoginForm({ next }: { next: string | null }) {
   const { login } = useAuth()
   const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null)
+  const fails = useRef<Record<string, number>>({})
   const form = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { identifier: '', password: '' },
@@ -108,7 +111,15 @@ function LoginForm({ next }: { next: string | null }) {
       navigate(next ?? homeFor(u.role), { replace: true, state: { t: 'zoom' } })
     } catch (e) {
       const err = e as ApiError
-      setError(err.code === 'ACCOUNT_LOCKED' || err.status === 423 ? lockoutMessage(err) : err.message)
+      if (err.code === 'ACCOUNT_LOCKED' || err.status === 423) return setError(lockoutMessage(err))
+      if (err.code === 'INVALID_CREDENTIALS') {
+        // the API locks an account after 5 wrong passwords in a row (D12); say so before it happens
+        const n = (fails.current[v.identifier.trim().toLowerCase()] ?? 0) + 1
+        fails.current[v.identifier.trim().toLowerCase()] = n
+        if (n >= 2)
+          return setError(`${err.message} After 5 wrong tries in a row the account is locked for 15 minutes.`)
+      }
+      setError(err.message)
     }
   }
   const { errors, isSubmitting } = form.formState
@@ -297,7 +308,7 @@ function RegisterForm({
         label="Password"
         type="password"
         autoComplete="new-password"
-        hint={pw ? `Strength: ${strength(pw)}` : '8+ characters'}
+        hint={<PasswordStrength password={pw} personal={[form.watch('username'), form.watch('email')]} />}
         error={errors.password?.message}
         {...form.register('password')}
       />

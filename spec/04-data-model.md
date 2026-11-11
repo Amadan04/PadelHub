@@ -26,6 +26,7 @@ Differences from the PR1 model are marked **Δ** (they go into 412 PR2).
 | `prefs.emailNotifications` **Δ** | bool | default true |
 | `noShowCounts` | — | not stored; computed (BR-95) |
 | `createdAt`, `updatedAt` | Date | |
+| `avatarUpdatedAt` **Δ** | Date \| null | when the profile picture last changed; null = none (P-27) |
 | ~~`wallet`~~ **Δ** | — | removed (D1) |
 | ~~`refreshTokenHash`~~ **Δ** | — | moved to `sessions` (multiple devices) |
 
@@ -90,6 +91,9 @@ Shares are kept as integer fils inside the booking for fast display; the ledger 
 
 ### `notifications` **Δ**
 `_id, userId, type (BR-70), title, body, data {bookingId?, clubId?, courtId?, slotStart?, invitationId?}, actionState (pending | accepted | declined | done) | null, read bool, createdAt, emailStatus (sent | skipped | failed)`.
+
+### `avatars` **Δ** (P-27)
+`_id (= the user's _id), image (binData, ≤ 100 KB), contentType (image/webp | image/jpeg | image/png), size int, updatedAt`. One per user, kept out of `users` so the document every request reads stays small. Deleted with the account (BR-112).
 
 ### `reviews`
 `_id, clubId, bookingId, userId (was playerId), rating 1–5, comment ≤ 500, reports[] {userId, reason, at} (max 50), reportCount int, status (visible | removed), removedBy, createdAt, updatedAt`.

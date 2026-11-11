@@ -22,6 +22,10 @@ import { cn } from '@/lib/cn'
 import { listItemMotion } from '@/lib/motion'
 import { parseBhd, formatBhd } from '@/lib/money'
 import { addDays, bahrainYmd, dayTile, hhmm } from '@/lib/time'
+import { CourtBand } from './CourtBand'
+import { FreeNow } from './FreeNow'
+import { Heatmap } from './Heatmap'
+import { YourUsual } from './YourUsual'
 
 function greeting(now: Date = new Date()): string {
   const h = Number(
@@ -85,7 +89,7 @@ function NextGame() {
     <button
       type="button"
       onClick={() => navigate(`/bookings?open=${b.id}`, { state: { t: 'fwd' } })}
-      className="flex max-w-[420px] min-w-[260px] flex-1 items-center gap-3.5 rounded-card bg-court-deep px-[18px] py-3.5 text-left text-white"
+      className="flex max-w-[420px] min-w-[260px] flex-1 items-center gap-3.5 rounded-card bg-surface px-[18px] py-3.5 text-left text-ink"
     >
       <span aria-hidden="true" className="size-2.5 flex-none rounded-full bg-lime" />
       <span className="min-w-0 flex-1">
@@ -263,7 +267,11 @@ function ClubResult({
   )
 }
 
-/** 1d Find a court: filters live in the URL (shareable, reload-safe). */
+/**
+ * 1d Find a court: filters live in the URL (shareable, reload-safe). Layout from design_update_play_tab: a blue
+ * court band (header, free-now carousel, your usual) with the net on its edge, then filters, the at-a-glance
+ * heatmap and the results.
+ */
 export default function Play() {
   usePageTitle('Find a court')
   const { user } = useAuth()
@@ -290,167 +298,179 @@ export default function Play() {
   const firstName = user?.name.split(' ')[0]
 
   return (
-    <div className="page flex flex-col gap-[18px]" style={{ maxWidth: 1160 }}>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          {user && (
-            <div className="text-sm font-medium text-muted">
-              {greeting()}, {firstName}
-            </div>
-          )}
-          <h1 className="t-h1 m-0">Find a court</h1>
+    <div className="flex flex-col">
+      <CourtBand>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            {user && (
+              <div className="text-sm font-medium text-on-court">
+                {greeting()}, {firstName}
+              </div>
+            )}
+            <h1 className="t-h1 m-0 text-white">Find a court</h1>
+          </div>
+          <NextGame />
         </div>
-        <NextGame />
-      </div>
-      <VerifyBanner />
+        <FreeNow date={f.date} time={f.time} />
+        <YourUsual />
+      </CourtBand>
+      {/* room for the net: it hangs 38 px below the band and must never cover the filters */}
+      <div aria-hidden="true" className="h-11" />
+      <div className="page flex flex-col gap-[18px] !pt-0" style={{ maxWidth: 1160 }}>
+        <VerifyBanner />
 
-      <section
-        aria-label="Filters"
-        className="flex flex-col gap-3.5 rounded-card border border-border bg-surface p-[18px] shadow-card"
-      >
-        <label className="sr-only" htmlFor="club-search">
-          Search clubs or areas
-        </label>
-        <input
-          id="club-search"
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Search club or area, e.g. Saar"
-          className="min-h-11 w-full rounded-control border border-border-strong bg-bg px-4 py-[13px] text-[15px] font-medium"
-        />
-        <div role="group" aria-label="Date" className="flex gap-2 overflow-x-auto pb-0.5">
-          {days.map((d) => {
-            const [day, num] = dayTile(d)
-            const on = d === f.date
-            return (
-              <button
-                key={d}
-                type="button"
-                aria-pressed={on}
-                aria-label={`${day} ${num}`}
-                onClick={() => set({ date: d })}
-                className={cn(
-                  'flex w-[58px] flex-none flex-col items-center gap-0.5 rounded-control border py-[9px]',
-                  on ? 'border-ink bg-court-deep text-white' : 'border-border bg-surface',
-                )}
-              >
-                <span className={cn('text-[11px] font-medium', on ? 'opacity-80' : 'text-muted')}>{day}</span>
-                <span className="text-lg font-bold">{num}</span>
-              </button>
-            )
-          })}
-        </div>
-        <div
-          ref={timeRow}
-          role="group"
-          aria-label="Time"
-          className="flex items-center gap-2 overflow-x-auto pb-0.5"
+        <section
+          aria-label="Filters"
+          className="flex flex-col gap-3.5 rounded-card border border-border bg-surface p-[18px] shadow-card"
         >
-          <span className="eyebrow w-12 flex-none text-muted" aria-hidden="true">
-            Time
-          </span>
-          {TIME_CHIPS.map((t) => (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={t === f.time}
-              onClick={() => set({ time: t })}
-              className={filterChip(t === f.time, 'deep')}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-        <div
-          role="group"
-          aria-label="Where and court type"
-          className="flex items-center gap-2 overflow-x-auto pb-0.5"
-        >
-          <span className="eyebrow w-12 flex-none text-muted" aria-hidden="true">
-            Where
-          </span>
-          {GOV_CHIPS.map((g) => (
-            <button
-              key={g}
-              type="button"
-              aria-pressed={g === f.gov}
-              onClick={() => set({ gov: g })}
-              className={filterChip(g === f.gov, 'court')}
-            >
-              {g}
-            </button>
-          ))}
-          <span aria-hidden="true" className="h-[22px] w-px flex-none bg-border" />
-          {TYPE_CHIPS.map((t) => (
-            <button
-              key={t}
-              type="button"
-              aria-pressed={t === f.type}
-              onClick={() => set({ type: t })}
-              className={filterChip(t === f.type, 'court')}
-            >
-              {t}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="t-section m-0" aria-live="polite">
-          {data
-            ? `${data.summary.clubs} club${data.summary.clubs === 1 ? '' : 's'} · ${data.summary.freeCourts} court${data.summary.freeCourts === 1 ? '' : 's'} free at ${data.summary.time}`
-            : 'Finding courts…'}
-        </h2>
-        <div className="text-[13px] font-medium text-muted">
-          90-minute slots · Bahrain time · pay by card or at the club
-        </div>
-      </div>
-
-      {search.isError && !data && (
-        <Notice tone="danger" className="flex items-center gap-3">
-          <span className="flex-1">{(search.error as ApiError).message}</span>
-          <Button size="sm" variant="ghost" onClick={() => void search.refetch()}>
-            Retry
-          </Button>
-        </Notice>
-      )}
-      {data && data.items.length === 0 && (
-        <div className="rounded-card bg-lime-tint p-[22px] text-[15px] font-medium">
-          {f.gov === 'All' && f.type === 'Any' && !f.q
-            ? `No club is open at ${f.time} that day. Try a later time.`
-            : 'No clubs match that. Try “All” governorates or clear the search.'}
-        </div>
-      )}
-      <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4 [perspective:1200px]">
-        {!data &&
-          search.isPending &&
-          [0, 1, 2, 3].map((i) => (
-            <div key={i} className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
-              <Skeleton height={132} />
-              <Skeleton height={20} className="w-2/3" />
-              <Skeleton height={14} className="w-1/2" />
-            </div>
-          ))}
-        {data?.items.map((c, i) => (
-          <ClubResult
-            key={c.id}
-            c={c}
-            i={i}
-            date={f.date}
-            time={f.time}
-            onWait={(club) =>
-              setWait({
-                clubId: club.id,
-                clubName: club.name,
-                slotStart: club.matchedSlot.start,
-                courtId: null,
-              })
-            }
+          <label className="sr-only" htmlFor="club-search">
+            Search clubs or areas
+          </label>
+          <input
+            id="club-search"
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search club or area, e.g. Saar"
+            className="min-h-11 w-full rounded-control border border-border-strong bg-bg px-4 py-[13px] text-[15px] font-medium"
           />
-        ))}
+          <div role="group" aria-label="Date" className="flex gap-2 overflow-x-auto pb-0.5">
+            {days.map((d) => {
+              const [day, num] = dayTile(d)
+              const on = d === f.date
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={`${day} ${num}`}
+                  onClick={() => set({ date: d })}
+                  className={cn(
+                    'flex w-[58px] flex-none flex-col items-center gap-0.5 rounded-control border py-[9px]',
+                    on ? 'border-ink bg-court-deep text-white' : 'border-border bg-surface',
+                  )}
+                >
+                  <span className={cn('text-[11px] font-medium', on ? 'opacity-80' : 'text-muted')}>
+                    {day}
+                  </span>
+                  <span className="text-lg font-bold">{num}</span>
+                </button>
+              )
+            })}
+          </div>
+          <div
+            ref={timeRow}
+            role="group"
+            aria-label="Time"
+            className="flex items-center gap-2 overflow-x-auto pb-0.5"
+          >
+            <span className="eyebrow w-12 flex-none text-muted" aria-hidden="true">
+              Time
+            </span>
+            {TIME_CHIPS.map((t) => (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={t === f.time}
+                onClick={() => set({ time: t })}
+                className={filterChip(t === f.time, 'deep')}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          <div
+            role="group"
+            aria-label="Where and court type"
+            className="flex items-center gap-2 overflow-x-auto pb-0.5"
+          >
+            <span className="eyebrow w-12 flex-none text-muted" aria-hidden="true">
+              Where
+            </span>
+            {GOV_CHIPS.map((g) => (
+              <button
+                key={g}
+                type="button"
+                aria-pressed={g === f.gov}
+                onClick={() => set({ gov: g })}
+                className={filterChip(g === f.gov, 'court')}
+              >
+                {g}
+              </button>
+            ))}
+            <span aria-hidden="true" className="h-[22px] w-px flex-none bg-border" />
+            {TYPE_CHIPS.map((t) => (
+              <button
+                key={t}
+                type="button"
+                aria-pressed={t === f.type}
+                onClick={() => set({ type: t })}
+                className={filterChip(t === f.type, 'court')}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <Heatmap date={f.date} time={f.time} onPickTime={(time) => set({ time })} />
+
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="t-section m-0" aria-live="polite">
+            {data
+              ? `${data.summary.clubs} club${data.summary.clubs === 1 ? '' : 's'} · ${data.summary.freeCourts} court${data.summary.freeCourts === 1 ? '' : 's'} free at ${data.summary.time}`
+              : 'Finding courts…'}
+          </h2>
+          <div className="text-[13px] font-medium text-muted">
+            90-minute slots · Bahrain time · pay by card or at the club
+          </div>
+        </div>
+
+        {search.isError && !data && (
+          <Notice tone="danger" className="flex items-center gap-3">
+            <span className="flex-1">{(search.error as ApiError).message}</span>
+            <Button size="sm" variant="ghost" onClick={() => void search.refetch()}>
+              Retry
+            </Button>
+          </Notice>
+        )}
+        {data && data.items.length === 0 && (
+          <div className="rounded-card bg-lime-tint p-[22px] text-[15px] font-medium">
+            {f.gov === 'All' && f.type === 'Any' && !f.q
+              ? `No club is open at ${f.time} that day. Try a later time.`
+              : 'No clubs match that. Try “All” governorates or clear the search.'}
+          </div>
+        )}
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(300px,1fr))] gap-4 [perspective:1200px]">
+          {!data &&
+            search.isPending &&
+            [0, 1, 2, 3].map((i) => (
+              <div key={i} className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
+                <Skeleton height={132} />
+                <Skeleton height={20} className="w-2/3" />
+                <Skeleton height={14} className="w-1/2" />
+              </div>
+            ))}
+          {data?.items.map((c, i) => (
+            <ClubResult
+              key={c.id}
+              c={c}
+              i={i}
+              date={f.date}
+              time={f.time}
+              onWait={(club) =>
+                setWait({
+                  clubId: club.id,
+                  clubName: club.name,
+                  slotStart: club.matchedSlot.start,
+                  courtId: null,
+                })
+              }
+            />
+          ))}
+        </div>
+        <WaitlistSheet target={wait} onClose={() => setWait(null)} />
       </div>
-      <WaitlistSheet target={wait} onClose={() => setWait(null)} />
     </div>
   )
 }

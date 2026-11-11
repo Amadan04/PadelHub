@@ -44,9 +44,11 @@ describe('CourtCanvas fallback', () => {
     expect(container.querySelector('canvas')).toBeNull()
     expect(screen.getByText('Padel court, four players rallying.')).toHaveAttribute('aria-live', 'polite')
   })
-  it('picker mode has no poster (the DOM chips and grid are the fallback)', () => {
+  it('picker mode without 3D shows the poster instead of an empty box (the court buttons still work)', () => {
+    // jsdom has no WebGL, so the picker gives up on 3D straight away
     const { container } = render(<CourtCanvas mode="picker" courtStates={['free', 'booked']} />)
-    expect(container.querySelector('img')).toBeNull()
+    expect(container.querySelector('picture img')).toHaveAttribute('src', '/court-poster.webp')
+    expect(container.querySelector('canvas')).toBeNull()
   })
   it("keeps the caller's position class (relative would override absolute and collapse the box)", () => {
     const { container, rerender } = render(<CourtCanvas mode="hero" className="absolute inset-0" />)
