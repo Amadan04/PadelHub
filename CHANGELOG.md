@@ -4,6 +4,13 @@ All notable changes, by build phase (`spec/11-build-plan.md`). Dates are Bahrain
 
 ## [Unreleased]
 
+### Fixes and changes after team testing
+- **3D court picker no longer turns into a white box.** When the browser drops the 3D graphics context (GPU reset, driver hiccup), the canvas is rebuilt up to 3 times, then the court picture is shown; before, the picker stayed blank for the rest of the visit.
+- **Continue bar on the club page stays put on phones.** The page wrapper kept a permanent GPU layer (`will-change: transform` and perspective) that made the sticky bar jump and miss taps while scrolling; it is now applied only while a page transition runs.
+- **Password policy (P-26):** at least one letter and one number, and not the username or email; a strength bar and rule checklist on sign-up, reset and change password.
+- **Login attempts:** the login form warns after the second wrong password that 5 in a row lock the account for 15 minutes. `CLIENT_IP_HEADER` (P-28) makes the per-IP limits work behind Cloudflare.
+- **Profile pictures (P-27):** add, change or remove a photo on the Me page; it shows in the top bar.
+
 ### Self-hosting (spec T17)
 - One production image (`Dockerfile`): the built React app served by the FastAPI process, on one origin.
 - `deploy/compose.yaml`: MongoDB 8 replica set with access control and three users, one-off schema setup, Caddy with automatic HTTPS, hourly backups.

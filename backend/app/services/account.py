@@ -32,6 +32,7 @@ def tombstone(user_id: Any) -> dict[str, Any]:
         "emailVerified": False,
         "clubId": None,
         "prefs": {"emailNotifications": False, "reduceMotion": None},
+        "avatarUpdatedAt": None,
     }
 
 
@@ -92,6 +93,7 @@ async def delete_account(user: CurrentUser, password: str, ip: str | None) -> No
         await C.tokens().delete_many({"userId": user.id}, session=s)
         await C.waitlist().delete_many({"userId": user.id}, session=s)
         await C.notifications().delete_many({"userId": user.id}, session=s)
+        await C.avatars().delete_one({"_id": user.id}, session=s)
         await audit.record(
             s,
             actor_id=user.id,

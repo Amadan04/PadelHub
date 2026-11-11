@@ -41,6 +41,7 @@ async def user_out(user: dict[str, Any], session: Session | None = None) -> User
         club=club,
         initials=initials(user["name"]),
         prefs=dict(user.get("prefs") or {"emailNotifications": True}),
+        avatarUpdatedAt=user.get("avatarUpdatedAt"),
     )
 
 

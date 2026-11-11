@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth, ROLE_LABEL, homeFor } from '@/auth/context'
+import { Avatar } from '@/components/ui'
+import { useMyAvatar } from '@/features/me/avatar'
 import { cn } from '@/lib/cn'
 import { desktopTabs, hasChrome, isActive, mobileTabs } from './nav'
 import { PageTransition } from './PageTransition'
@@ -24,6 +26,7 @@ function Logo({ onClick }: { onClick: () => void }) {
 
 function TopNav() {
   const { user } = useAuth()
+  const avatar = useMyAvatar(user)
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const unread = useUnread().data?.count ?? 0
@@ -78,12 +81,7 @@ function TopNav() {
               <span className="block text-[13px] font-semibold">{user.name}</span>
               <span className="block text-[11px] font-medium text-muted">{ROLE_LABEL[user.role]}</span>
             </span>
-            <span
-              aria-hidden="true"
-              className="grid size-[38px] place-items-center rounded-full bg-court text-[13px] font-bold text-white"
-            >
-              {user.initials}
-            </span>
+            <Avatar initials={user.initials} src={avatar} size={38} tone="court" />
           </Link>
         </>
       )}

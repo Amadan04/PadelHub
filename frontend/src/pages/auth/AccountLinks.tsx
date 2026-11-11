@@ -8,7 +8,8 @@ import { api, type ApiError } from '@/api/client'
 import type { User } from '@/api/types'
 import { usePageTitle } from '@/app/usePageTitle'
 import { useAuth } from '@/auth/context'
-import { Button, Field, Notice } from '@/components/ui'
+import { Button, Field, Notice, PasswordStrength } from '@/components/ui'
+import { passwordProblem } from '@/lib/password'
 import { useToast } from '@/components/ui/toast-context'
 import { AuthCard } from './AuthCard'
 
@@ -68,7 +69,13 @@ export function ForgotPassword() {
 }
 
 const resetSchema = z
-  .object({ password: z.string().min(8, 'At least 8 characters.').max(128), confirm: z.string() })
+  .object({
+    password: z.string().superRefine((pw, ctx) => {
+      const problem = passwordProblem(pw)
+      if (problem) ctx.addIssue({ code: 'custom', message: problem })
+    }),
+    confirm: z.string(),
+  })
   .refine((v) => v.password === v.confirm, { path: ['confirm'], message: "The passwords don't match." })
 
 export function ResetPassword() {
@@ -116,7 +123,7 @@ export function ResetPassword() {
           label="New password"
           type="password"
           autoComplete="new-password"
-          hint="8+ characters"
+          hint={<PasswordStrength password={form.watch('password') ?? ''} />}
           error={form.formState.errors.password?.message}
           {...form.register('password')}
         />

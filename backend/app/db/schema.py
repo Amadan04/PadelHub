@@ -130,6 +130,17 @@ VALIDATORS: dict[str, dict[str, Any]] = {
             "createdAt": DATE,
             "updatedAt": DATE_OR_NULL,
             "deletedAt": DATE_OR_NULL,
+            "avatarUpdatedAt": DATE_OR_NULL,
+        },
+    ),
+    # P-27: one small profile picture per user, _id = the user's id; the API caps it at 100 KB
+    "avatars": doc(
+        ["image", "contentType", "size", "updatedAt"],
+        {
+            "image": {"bsonType": "binData"},
+            "contentType": {"enum": ["image/webp", "image/jpeg", "image/png"]},
+            "size": {"bsonType": "int", "minimum": 1, "maximum": 102400},
+            "updatedAt": DATE,
         },
     ),
     "sessions": doc(

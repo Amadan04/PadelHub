@@ -1,3 +1,4 @@
+from datetime import datetime
 from typing import Literal
 
 from pydantic import EmailStr, Field, model_validator
@@ -76,6 +77,8 @@ class UserOut(Out):
     club: ClubSummary | None = None
     initials: str
     prefs: dict[str, bool | None]
+    # when the profile picture last changed (null: none); clients load it from GET /me/avatar
+    avatarUpdatedAt: datetime | None = None
 
 
 class AuthOut(Out):

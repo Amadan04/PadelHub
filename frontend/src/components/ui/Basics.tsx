@@ -22,8 +22,11 @@ export function Avatar({
   size = 32,
   label,
   className,
+  src,
 }: {
   initials: string
+  /** a profile picture; the initials show until it loads or when there is none */
+  src?: string | null
   tone?: 'fill' | 'court' | 'lime'
   size?: number
   label?: string
@@ -39,7 +42,7 @@ export function Avatar({
       className={cn('inline-grid flex-none place-items-center rounded-full font-bold', bg, className)}
       style={{ width: size, height: size, fontSize: font }}
     >
-      {initials}
+      {src ? <img src={src} alt="" className="size-full rounded-full object-cover" /> : initials}
     </span>
   )
 }

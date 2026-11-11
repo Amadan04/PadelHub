@@ -8,7 +8,7 @@ from app.auth.deps import CurrentUser, logged_in, player
 from app.core.net import client_ip
 from app.models.auth import AuthOut, UserOut
 from app.models.common import In, Name, Phone, Username
-from app.services import account, profile
+from app.services import account, avatars, profile
 from app.services.users import user_out
 
 router = APIRouter(prefix="/me", tags=["me"])
@@ -23,6 +23,11 @@ class ProfileIn(In):
 class PasswordIn(In):
     currentPassword: str = Field(min_length=1, max_length=128)
     newPassword: str = Field(min_length=1, max_length=128)
+
+
+class AvatarIn(In):
+    # a data URL; 100 KB of image is ~137 000 base64 characters
+    image: str = Field(min_length=1, max_length=140_000)
 
 
 class DeleteIn(In):
@@ -81,3 +86,20 @@ async def delete_me(body: DeleteIn, request: Request, response: Response, user: 
     """BR-112: anonymise the account (blocked while booker of upcoming bookings) and end the session."""
     await account.delete_account(user, body.password, client_ip(request))
     response.delete_cookie("ph_rt", path="/api/v1/auth")
+
+
+@router.get("/avatar", responses={200: {"content": {"image/webp": {}}}, 404: {}})
+async def get_avatar(user: CurrentUser = Depends(logged_in)) -> Response:
+    """The caller's own profile picture (P-27). The client adds ?v=<avatarUpdatedAt> so a cached copy is fine."""
+    data, kind, _ = await avatars.get_avatar(user)
+    return Response(content=data, media_type=kind, headers={"Cache-Control": "private, max-age=86400"})
+
+
+@router.put("/avatar", response_model=UserOut)
+async def put_avatar(body: AvatarIn, user: CurrentUser = Depends(logged_in)) -> UserOut:
+    return await user_out(await avatars.set_avatar(user, body.image))
+
+
+@router.delete("/avatar", response_model=UserOut)
+async def delete_avatar(user: CurrentUser = Depends(logged_in)) -> UserOut:
+    return await user_out(await avatars.remove_avatar(user))
