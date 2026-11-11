@@ -141,8 +141,8 @@ jobs:
               echo "$k=$(openssl rand -hex 32)"
             done
           } > .env
-      - name: Build and start the self-hosted stack
-        run: docker compose up -d --build --wait
+      - name: Build and start the self-hosted stack (with the optional Caddy profile)
+        run: docker compose --profile caddy up -d --build --wait
       - name: Smoke test through Caddy (HTTPS)
         run: |
           docker compose run --rm -T setup python -m app.cli seed --reset --password "$(openssl rand -hex 12)"
@@ -152,8 +152,10 @@ jobs:
           test "$(curl -sk -o /dev/null -w '%{http_code}' https://localhost/api/v1/nope)" = 404
           curl -fsSk https://localhost/api/v1/clubs | grep -q '"items"'
           curl -sSkI https://localhost/ | grep -qi '^strict-transport-security'
+      - name: Smoke test the loopback port (what a Cloudflare Tunnel and the deploy workflow use)
+        run: curl -fsS http://127.0.0.1:8088/api/v1/health
       - if: failure()
-        run: docker compose logs --no-color
+        run: docker compose --profile caddy logs --no-color
 
   secrets:
     name: Secret scan
