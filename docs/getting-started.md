@@ -110,7 +110,7 @@ npx playwright install chromium firefox webkit     # once
 npx playwright test --project=chromium-desktop     # one browser at a time on a laptop
 ```
 
-The full list of checks (lint, types, coverage, bundle size) is in the [README](../README.md#tests-and-checks). GitHub runs all of them on every pull request.
+The full list of checks (lint, types, coverage, bundle size) is in the [README](../README.md#tests-and-checks). GitHub runs all of them on every pull request, except the browser tests: those run only when started by hand (Actions → CI → Run workflow).
 
 ## When something goes wrong
 
