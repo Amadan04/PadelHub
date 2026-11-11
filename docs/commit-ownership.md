@@ -158,6 +158,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-09 | `3a3c035` | docs: getting-started and hosting guides | Abdulla | owned | Getting-started + hosting guides |
 | 2026-11-09 | `d2df2c0` | test(e2e): run each axe route in its own context; poster path in Firefox | Abdulla | owned | E2E fix (Firefox axe crash) |
 | 2026-11-09 | `5c77fa3` | Merge PR #1: PadelHub v1.0, full app, tests and self-hosting | Abdulla | shared | Merge PR #1 into main |
+| 2026-11-11 | `ab056ef` | fix: 3D picker recovery, steady Continue bar, password policy, login limits, profile pictures | Abdulla | owned | Team-testing fixes (P-26–P-28, FR24) |
 
 ## Totals by owner
 

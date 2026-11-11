@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<meta name="ext-resource-dependency" content="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" data-resource-id="three">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Manrope:wght@400..800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<script src="padel-court.js"></script>
+<script src="image-slot.js"></script>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" data-bg-color="#1F5FB8"><rect width="100" height="100" fill="#1F5FB8"></rect><rect x="30" y="22" width="40" height="56" fill="none" stroke="#FFFFFF" stroke-width="3"></rect><line x1="30" y1="50" x2="70" y2="50" stroke="#FFFFFF" stroke-width="3"></line><circle cx="58" cy="38" r="6" fill="#D7F23C"></circle></svg></template>
+<style>html,body{margin:0;background:#E9EDF2} *{box-sizing:border-box;scrollbar-width:none} ::-webkit-scrollbar{width:0;height:0} a{color:#1F5FB8} a:hover{color:#0D1B2E}</style>
+</helmet>
+<section data-screen-label="Turn 6 · Merge blue and white" style="padding:72px 72px 40px;display:flex;flex-direction:column;gap:36px;font-family:'Manrope',sans-serif;color:#0D1B2E;border-bottom:1px solid #D3DAE3">
+  <div style="display:flex;flex-direction:column;gap:8px;max-width:940px">
+    <div style="font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#5B6778">Turn 6 · built on <a href="#5d">5d</a></div>
+    <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:44px;line-height:1">One page, not two halves</div>
+    <div style="font-size:16px;line-height:1.5;color:#5B6778">Four ways to join the blue court band and the white content below. In all four, the blue now grows with its content instead of having a fixed height. Everything else is exactly <a href="#5d">5d</a>.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:72px">
+    <div id="6a" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">6a</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1;white-space:nowrap">The net</div>
+        <div style="font-size:14px;color:#5B6778;max-width:680px">The edge between blue and white becomes a padel net: white tape, mesh fading into the page, posts at both sides, and the ball flying over it. Blue court on one side, the rest of the app on the other.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Court lines" play-extras="Everything" seam="Net" state-key="6a" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Court lines" play-extras="Everything" seam="Net" state-key="6a" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+    <div id="6b" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">6b</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1;white-space:nowrap">Ball on the edge</div>
+        <div style="font-size:14px;color:#5B6778;max-width:680px">A big lime ball sits right on the seam, half on the blue and half on the white, with a shadow falling onto the page. One bold object joins the two.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Court lines" play-extras="Everything" seam="Ball on the edge" state-key="6b" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Court lines" play-extras="Everything" seam="Ball on the edge" state-key="6b" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+    <div id="6c" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">6c</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1;white-space:nowrap">Cards straddle</div>
+        <div style="font-size:14px;color:#5B6778;max-width:680px">The blue ends halfway through the “Your usual” card, so the card sits across both areas and visibly links the header to the content below.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Court lines" play-extras="Everything" seam="Cards straddle" state-key="6c" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Court lines" play-extras="Everything" seam="Cards straddle" state-key="6c" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+    <div id="6d" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">6d</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1;white-space:nowrap">Court continues</div>
+        <div style="font-size:14px;color:#5B6778;max-width:680px">The court drawing keeps going past the edge: white lines on the blue, then pale blue lines on the white, with the ball landing in the white half. It reads as one court under the whole page.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Court lines" play-extras="Everything" seam="Court continues" state-key="6d" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Court lines" play-extras="Everything" seam="Court continues" state-key="6d" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section data-screen-label="Turn 5 · Fuller Play tab" style="padding:72px 72px 40px;display:flex;flex-direction:column;gap:36px;font-family:'Manrope',sans-serif;color:#0D1B2E;border-bottom:1px solid #D3DAE3">
+  <div style="display:flex;flex-direction:column;gap:8px;max-width:940px">
+    <div style="font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#5B6778">Turn 5 · 3b Play tab</div>
+    <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:44px;line-height:1">Fill it with things worth tapping</div>
+    <div style="font-size:16px;line-height:1.5;color:#5B6778">The emptiness came from the content, not the background: one search card and a list. These keep the court lines and giant ball you liked, and add real modules built from the same live availability, so every new element is a shortcut to a booking. Each option has its own state.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:72px">
+    <div id="5a" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">5a</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1;white-space:nowrap">Court lines + free right now</div>
+        <div style="font-size:14px;color:#5B6778;max-width:640px">The blue band stretches down to hold a swipeable row of clubs with courts free at your chosen time. You can book in one tap before touching a filter.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Court lines" play-extras="Free now" seam="None" state-key="5a" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Court lines" play-extras="Free now" seam="None" state-key="5a" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+    <div id="5b" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">5b</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1;white-space:nowrap">Giant ball + your usual</div>
+        <div style="font-size:14px;color:#5B6778;max-width:640px">A personal “book it again” card for your regular game with your crew, sitting under the ball header. The quickest path for repeat players.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Giant ball" play-extras="Book again" seam="None" state-key="5b" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Giant ball" play-extras="Book again" seam="None" state-key="5b" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+    <div id="5c" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">5c</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1;white-space:nowrap">Tonight at a glance</div>
+        <div style="font-size:14px;color:#5B6778;max-width:640px">A clubs × times heatmap of free courts above the results. Busy and quiet times are visible at once, and any cell is a shortcut into that club.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Court lines" play-extras="Heatmap" seam="None" state-key="5c" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Court lines" play-extras="Heatmap" seam="None" state-key="5c" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+    <div id="5d" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">5d</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1;white-space:nowrap">Everything</div>
+        <div style="font-size:14px;color:#5B6778;max-width:640px">All three modules together: free right now, your usual, and the heatmap. The fullest version, and closest to a sports app home feed.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Court lines" play-extras="Everything" seam="None" state-key="5d" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Court lines" play-extras="Everything" seam="None" state-key="5d" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section data-screen-label="Turn 4 · Play tab backgrounds" style="padding:72px 72px 40px;display:flex;flex-direction:column;gap:36px;font-family:'Manrope',sans-serif;color:#0D1B2E;border-bottom:1px solid #D3DAE3">
+  <div style="display:flex;flex-direction:column;gap:8px;max-width:920px">
+    <div style="font:600 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#5B6778">Turn 4 · 3b Play tab</div>
+    <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:44px;line-height:1">Four ways to fill the Play tab</div>
+    <div style="font-size:16px;line-height:1.5;color:#5B6778">Each option opens straight on Play and has its own state, so you can click around in one without moving the others. Filters, cards and booking work as before. The original plain version is still below.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:72px">
+    <div id="4a" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">4a</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1">Live 3D court</div>
+        <div style="font-size:14px;color:#5B6778;max-width:620px">The same realistic court from the splash, running quietly behind the header and fading into the page. Keeps the 3D theme going after login.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Live 3D court" play-extras="None" seam="None" state-key="4a" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Live 3D court" play-extras="None" seam="None" state-key="4a" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+    <div id="4b" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">4b</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1">Court lines</div>
+        <div style="font-size:14px;color:#5B6778;max-width:620px">A court-blue band with a top-down padel court drawn in white lines and a lime ball on its way over the net. Flat, fast, very on-brand.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Court lines" play-extras="None" seam="None" state-key="4b" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Court lines" play-extras="None" seam="None" state-key="4b" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+    <div id="4c" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">4c</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1">Giant ball</div>
+        <div style="font-size:14px;color:#5B6778;max-width:620px">A huge lime padel ball cropped off the top-right corner, over faint court stripes. Loud and playful, and it costs nothing to render.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Giant ball" play-extras="None" seam="None" state-key="4c" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Giant ball" play-extras="None" seam="None" state-key="4c" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+    <div id="4d" style="display:flex;flex-direction:column;gap:18px">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font:700 14px 'IBM Plex Mono',monospace;background:#0D1B2E;color:#D7F23C;border-radius:4px;padding:5px 9px">4d</div>
+        <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:24px;line-height:1">Photo</div>
+        <div style="font-size:14px;color:#5B6778;max-width:620px">A full-width photo of a real club (drop one in) under a navy wash, with the header in white. Feels most like a real venue.</div>
+      </div>
+      <div style="display:flex;gap:48px;align-items:flex-start">
+        <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+          <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+            <dc-import name="PadelHub Padel Pro" layout="mobile" play-bg="Photo" play-extras="None" seam="None" state-key="4d" start-screen="play" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+            <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+            <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+          </div>
+        </div>
+        <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+          <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+            <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+            <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+          </div>
+          <dc-import name="PadelHub Padel Pro" layout="desktop" play-bg="Photo" play-extras="None" seam="None" state-key="4d" start-screen="play" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section data-screen-label="3b · Ball Lime" style="padding:72px;display:flex;flex-direction:column;gap:32px;font-family:'Manrope',sans-serif;color:#0D1B2E">
+  <div style="display:flex;align-items:center;gap:14px">
+    <div style="font:700 15px 'IBM Plex Mono',monospace;background:#D7F23C;color:#0D1B2E;border-radius:4px;padding:6px 10px">3b</div>
+    <div style="display:flex;flex-direction:column;gap:2px">
+      <div style="font-family:'Archivo',sans-serif;font-stretch:78%;text-transform:uppercase;font-weight:800;font-size:32px;line-height:1">PadelHub · Ball Lime</div>
+      <div style="font-size:14px;color:#5B6778">Final direction · phone and desktop share one state · drag the 3D court on the splash</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:48px;align-items:flex-start">
+    <div style="width:414px;height:868px;border-radius:62px;background:#0D1B2E;padding:12px;position:relative;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.45)">
+      <div style="width:390px;height:844px;border-radius:50px;overflow:hidden;position:relative;background:#F4F6F9">
+        <dc-import name="PadelHub Padel Pro" layout="mobile" sync-devices="{{ syncDevices }}" motion="{{ motion }}" style="width:390px;height:844px;display:block" hint-size="390px,844px"></dc-import>
+        <div style="position:absolute;top:0;left:0;right:0;height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 32px 0 38px;pointer-events:none;z-index:40;font:600 15px 'Manrope',sans-serif;color:#0D1B2E"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><span style="width:17px;height:10px;border-radius:2px;background:#0D1B2E"></span><span style="width:24px;height:11px;border-radius:3px;border:1.5px solid #0D1B2E;padding:1px"><span style="display:block;width:70%;height:100%;background:#0D1B2E;border-radius:1px"></span></span></span></div>
+        <div style="position:absolute;top:11px;left:50%;margin-left:-62px;width:124px;height:36px;border-radius:20px;background:#000;z-index:41;pointer-events:none"></div>
+        <div style="position:absolute;bottom:8px;left:50%;margin-left:-67px;width:134px;height:5px;border-radius:3px;background:#0D1B2E;z-index:41;pointer-events:none;opacity:.8"></div>
+      </div>
+    </div>
+    <div style="width:1280px;height:800px;border-radius:14px;overflow:hidden;background:#FFFFFF;flex:none;box-shadow:0 40px 80px -30px rgba(13,27,46,.35);display:flex;flex-direction:column;border:1px solid #D3DAE3">
+      <div style="height:40px;flex:none;background:#ECEFF3;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #D3DAE3">
+        <span style="width:12px;height:12px;border-radius:50%;background:#E0675A"></span><span style="width:12px;height:12px;border-radius:50%;background:#E6B44A"></span><span style="width:12px;height:12px;border-radius:50%;background:#6BB46A"></span>
+        <div style="flex:1;display:flex;justify-content:center"><div style="background:#FFFFFF;border-radius:6px;padding:5px 80px;font:500 12px 'Manrope',sans-serif;color:#5B6778">padelhub.bh</div></div>
+      </div>
+      <dc-import name="PadelHub Padel Pro" layout="desktop" sync-devices="{{ syncDevices }}" motion="{{ motion }}" style="width:1280px;height:760px;display:block" hint-size="1280px,760px"></dc-import>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;syncDevices&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;3D&quot;,&quot;Flat&quot;],&quot;default&quot;:&quot;3D&quot;,&quot;tsType&quot;:&quot;'3D'|'Flat'&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { syncDevices: this.props.syncDevices ?? true, motion: this.props.motion ?? '3D' };
+  }
+}
+</script>
+</body>
+</html>

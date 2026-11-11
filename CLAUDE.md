@@ -2,7 +2,7 @@
 
 PadelHub is a multi-club padel court booking web app for Bahrain. It's **one codebase submitted to two AUBH courses**: COSC 412 (Databases: MongoDB design, transactions, security, backup) and COSC 485 (Web Engineering: full app, UI/UX, testing, deployment).
 
-**Building the app? Start with `spec/README.md`.** `spec/` is the build source of truth (decisions, architecture, business rules, data model, API, screens, 3D, security, testing, phased plan). `spec/00-decisions.md` overrides everything else; if something is unclear or sources disagree, ask and record the answer there. The design reference is `design_handoff_padelhub/` (never import from it or edit it).
+**Building the app? Start with `spec/README.md`.** `spec/` is the build source of truth (decisions, architecture, business rules, data model, API, screens, 3D, security, testing, phased plan). `spec/00-decisions.md` overrides everything else; if something is unclear or sources disagree, ask and record the answer there. The design reference is `design_handoff_padelhub/`, plus `design_update_play_tab/` for the Play tab update (never import from or edit either).
 
 Read before working:
 - `docs/README.md`: index of everything

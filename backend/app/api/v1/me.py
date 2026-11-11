@@ -8,7 +8,8 @@ from app.auth.deps import CurrentUser, logged_in, player
 from app.core.net import client_ip
 from app.models.auth import AuthOut, UserOut
 from app.models.common import In, Name, Phone, Username
-from app.services import account, avatars, profile
+from app.models.play import UsualOut
+from app.services import account, avatars, play, profile
 from app.services.users import user_out
 
 router = APIRouter(prefix="/me", tags=["me"])
@@ -103,3 +104,9 @@ async def put_avatar(body: AvatarIn, user: CurrentUser = Depends(logged_in)) -> 
 @router.delete("/avatar", response_model=UserOut)
 async def delete_avatar(user: CurrentUser = Depends(logged_in)) -> UserOut:
     return await user_out(await avatars.remove_avatar(user))
+
+
+@router.get("/usual", response_model=UsualOut | None)
+async def my_usual(user: CurrentUser = Depends(player)) -> UsualOut | None:
+    """Play tab "Your usual" (P-29): the most frequent completed game with the same crew, or null."""
+    return await play.usual(user.id)

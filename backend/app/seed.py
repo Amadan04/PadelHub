@@ -3,8 +3,9 @@
 Everything is placed relative to "today" in Bahrain, so the demo always shows live data: the design's five
 approved clubs (Seef mostly full 19:00–22:00), two pending clubs, players, one manager per club, the admin,
 about 150 bookings over the past four weeks and the next seven days with a consistent payments ledger, the
-demo player's upcoming Juffair game PH-3XR8, a pending invite from Ali at Riffa, a completed Amwaj game to
-review, Seef waitlist entries, reviews (one reported at Juffair) and audit entries.
+demo player's upcoming Juffair game PH-3XR8 and four past weekly games with the same crew (Your usual), a
+pending invite from Ali at Riffa, a completed Amwaj game to review, Seef waitlist entries, reviews (one reported
+at Juffair) and audit entries.
 
 The same seed always produces the same documents for the same day (fixed RNG, no `secrets`).
 """
@@ -589,6 +590,12 @@ class Seeder:
             timedelta(minutes=12),
             action="pending",
         )
+
+        # "Your usual" on Play (P-29): the same crew at Juffair, same weekday and time, for the past 4 weeks
+        for weeks in range(1, 5):
+            self.book(
+                "juffair", 1, game_day - timedelta(days=7 * weeks), "19:00", "hussain", ["ali", "maryam", "yousif"]
+            )
 
         amwaj_day = self.today - timedelta(days=4)
         a = self.book("amwaj", 0, amwaj_day, "17:30", "hussain", ["ali", "noor", "sayed"], mode="full_card")

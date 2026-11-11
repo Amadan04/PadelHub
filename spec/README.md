@@ -29,6 +29,7 @@ Status: **ready to build** (8 Nov 2026). Open items that don't block the start a
 1. `spec/00-decisions.md`
 2. the rest of `spec/`
 3. `design_handoff_padelhub/` (visual truth: tokens, layout, copy, motion) — except where 00/07 say "Adapted"
+   - `design_update_play_tab/` overrides it for the Play tab only (P-29; read its `CHANGES.md`)
 4. `docs/` summaries, then the submitted originals in `docs/*/submitted/` (for what was promised to the courses)
 
 When something is unclear or two sources disagree and this folder doesn't settle it: **stop and ask**, then record the answer in 00.

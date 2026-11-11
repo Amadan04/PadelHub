@@ -1,7 +1,7 @@
 import * as RadioGroup from '@radix-ui/react-radio-group'
 import { useQueryClient } from '@tanstack/react-query'
 import { useMemo, useRef, useState } from 'react'
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { idempotencyKey, NETWORK_ERROR, type ApiError } from '@/api/client'
 import { qk } from '@/api/keys'
 import { usePageTitle } from '@/app/usePageTitle'
@@ -53,7 +53,11 @@ export default function BookPage() {
   const avail = useAvailability(slug, date)
   usePageTitle("Who's playing?")
 
-  const [invitees, setInvitees] = useState<Invitee[]>([])
+  const location = useLocation()
+  // "Your usual" on Play hands over its crew as invitees (P-29); the player can still remove them
+  const [invitees, setInvitees] = useState<Invitee[]>(
+    () => (location.state as { invite?: Invitee[] } | null)?.invite?.slice(0, 3) ?? [],
+  )
   const [modePicked, setModePicked] = useState<PayMode | null>(null)
   const [paying, setPaying] = useState(false)
   const [busy, setBusy] = useState(false)

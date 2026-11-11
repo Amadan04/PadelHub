@@ -69,6 +69,13 @@ function setup(path: string, body: SearchOut = result) {
     'fetch',
     vi.fn((url: string) => {
       calls.push(url)
+      if (url.includes('/clubs/glance'))
+        return Promise.resolve(
+          new Response(JSON.stringify({ date: '2026-11-12', columns: [], selected: '20:30', rows: [] }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          }),
+        )
       if (url.endsWith('/auth/refresh'))
         return Promise.resolve(
           new Response(JSON.stringify({ error: { code: 'UNAUTHORIZED', message: 'x' } }), { status: 401 }),
@@ -120,6 +127,9 @@ describe('Find a court', () => {
       vi.fn((url: string) => {
         if (url.endsWith('/auth/refresh'))
           return json({ user: { name: 'Layla Test', role: 'player' }, accessToken: 't' })
+        if (url.includes('/me/usual')) return json(null)
+        if (url.includes('/clubs/glance'))
+          return json({ date: '2026-11-12', columns: [], selected: '20:30', rows: [] })
         if (url.includes('/bookings?'))
           return json({
             items: [game('x', 'cancelled', 'Mon 9 Nov, 19:00'), game('y', 'confirmed', 'Tue 10 Nov, 20:30')],
