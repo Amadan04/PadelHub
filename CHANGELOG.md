@@ -4,6 +4,11 @@ All notable changes, by build phase (`spec/11-build-plan.md`). Dates are Bahrain
 
 ## [Unreleased]
 
+### Automatic deployment (P-31)
+- `deploy.yml`: after CI passes on `main`, a self-hosted runner on the server deploys the tested commit, checks health and rolls back on failure. Manual redeploys from the Actions tab.
+- `deploy/compose.yaml`: app published on `127.0.0.1:8088` for a Cloudflare Tunnel, Caddy behind `--profile caddy`, app container read-only with no capabilities.
+- CI browser tests run only when started by hand (P-30).
+
 ### Play tab: court band, net seam, quick-book modules, heatmap (P-29)
 - Full-bleed court-blue band with a court-line drawing; the header, a white Next-game panel, a "Free at {time} · right now" carousel and a "Your usual" card sit on it, and a padel net (branded tape, perspective mesh, posts, shadow) marks its bottom edge.
 - "Tonight at a glance": free courts per club for six slots around the chosen time; a tap picks the time and opens the club.
