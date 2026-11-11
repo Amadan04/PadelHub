@@ -136,8 +136,16 @@ Rules for `.env`:
 
 ## Step 5: Start it
 
+Behind a **Cloudflare Tunnel** (no public ports; cloudflared sends the traffic to `http://127.0.0.1:8088`):
+
 ```bash
 docker compose up -d --build
+```
+
+With **public ports 80/443 and Caddy** fetching the certificate instead:
+
+```bash
+docker compose --profile caddy up -d --build
 ```
 
 The first run builds the image (5–10 minutes on a small server). Then check:
@@ -146,7 +154,7 @@ The first run builds the image (5–10 minutes on a small server). Then check:
 docker compose ps
 ```
 
-You should see `mongo` and `app` as **healthy**, `caddy` and `backup` as **running**, and `setup` as **exited (0)**.
+You should see `mongo` and `app` as **healthy**, `backup` (and `caddy`, with the profile) as **running**, and `setup` as **exited (0)**. The app answers on the server itself at `http://127.0.0.1:8088` (change it with `APP_PORT` in `.env`); that port is never reachable from outside the machine.
 
 ## Step 6: Load the demo data
 
@@ -191,7 +199,55 @@ cd deploy
 docker compose up -d --build
 ```
 
-This keeps the database. Only the app image is rebuilt and swapped.
+This keeps the database. Only the app image is rebuilt and swapped. With automatic deployment set up (below), this happens by itself after every merge to `main`.
+
+## Automatic deployment
+
+After CI passes on `main`, GitHub Actions deploys the new version to the server by itself ([`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml)). The server needs no open ports: a **self-hosted GitHub runner** on the server connects out to GitHub and waits for jobs. Secrets stay in `deploy/.env` on the server; nothing secret is stored in GitHub.
+
+What each deploy does, in `/home/ziyad/padelhub-deploy/deploy`:
+
+1. Moves the clone to exactly the commit CI tested (`git checkout --detach <commit>`), after checking that the commit is on `main`. Only tracked files change: `deploy/.env` and `deploy/backups/` are never touched.
+2. Keeps the running image as `padelhub:previous`.
+3. Checks the compose file, then runs `docker compose up -d --build` (the `setup` service applies schema changes and indexes first).
+4. Waits up to 2 minutes for `app` to be healthy and checks `http://127.0.0.1:8088/api/v1/health`.
+5. If anything fails: prints the last 100 log lines of `app` and `setup`, puts the previous image and commit back, restarts, and marks the run as failed.
+6. Removes unused images.
+
+Deploys run one at a time and never for pull requests. To redeploy by hand: GitHub → **Actions → Deploy → Run workflow** (branch `main`).
+
+### One-time setup on the server (Ziyad)
+
+1. **The deploy clone**, separate from any other copy of the repo:
+
+   ```bash
+   git clone https://github.com/Amadan04/PadelHub.git /home/ziyad/padelhub-deploy
+   cd /home/ziyad/padelhub-deploy/deploy
+   cp .env.example .env && nano .env && chmod 600 .env     # as in Step 4, or move your existing .env here
+   docker compose up -d --build                             # first start by hand, as in Step 5
+   ```
+
+   Moving from an older clone? Stop it first (`docker compose down` in the old `deploy` folder; the database volume is kept because the project name `padelhub-prod` stays the same), copy its `deploy/.env` and `deploy/backups/` into the new clone, then start the new one.
+
+2. **The runner.** Abdulla sends you a registration token privately (it expires after about an hour). On the server, as the user `ziyad`:
+
+   ```bash
+   mkdir -p ~/actions-runner && cd ~/actions-runner
+   # download and unpack the Linux x64 runner: copy the commands under "Download" on the
+   # Settings → Actions → Runners → New self-hosted runner page (they include the current version)
+   ./config.sh --url https://github.com/Amadan04/PadelHub --token <TOKEN> \
+     --name padelhub-prod --labels padelhub-deploy --unattended
+   sudo ./svc.sh install ziyad     # run as a service, so it starts again after a reboot
+   sudo ./svc.sh start
+   ```
+
+   The user `ziyad` must be able to run `docker` without `sudo` (Step 2 adds it to the `docker` group). The runners page on GitHub should now show **padelhub-prod** as **Idle**.
+
+3. **Check it:** GitHub → Actions → Deploy → Run workflow on `main`, and watch the run go green.
+
+Don't share this runner with any other repository: only this repo's deploy job should ever run on the production machine.
+
+**If a deploy fails,** the site keeps running the previous version. Open the failed run in Actions to see the `app` and `setup` logs it printed (it never prints secrets), fix the cause, merge the fix, and the next CI run deploys it.
 
 ### Backups
 
