@@ -165,6 +165,8 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-11 | `0e8dbac` | ci: run the browser tests only when started by hand | Abdulla | owned | CI: E2E manual-only (P-30) |
 | 2026-11-11 | `5ea9266` | Merge PR #9: run the browser tests only when started by hand | Abdulla | shared | Merge PR #9 into main |
 | 2026-11-11 | `05c2d9c` | deploy: publish the app on loopback for a tunnel, Caddy behind a profile, harden the app container | Abdulla | owned | Deploy stack for the Cloudflare Tunnel (P-31) |
+| 2026-11-11 | `fb18783` | ci: deploy automatically through a self-hosted runner after CI passes on main | Abdulla | owned | Automatic deployment (P-31) |
+| 2026-11-11 | `e17f816` | Merge PR #10: automatic deployment through a self-hosted runner | Abdulla | shared | Merge PR #10 into main |
 
 ## Totals by owner
 
