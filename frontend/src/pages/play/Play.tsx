@@ -18,6 +18,7 @@ import {
   type ClubCard,
   type SearchFilters,
 } from '@/features/clubs/api'
+import { useUsual } from '@/features/play/api'
 import { cn } from '@/lib/cn'
 import { listItemMotion } from '@/lib/motion'
 import { parseBhd, formatBhd } from '@/lib/money'
@@ -73,15 +74,46 @@ function useFilters(): [SearchFilters, (patch: Partial<SearchFilters>) => void] 
   return [f, set]
 }
 
-function NextGame() {
-  const { user } = useAuth()
-  const navigate = useNavigate()
-  const next = useQuery({
+function useNextGame(enabled: boolean) {
+  return useQuery({
     queryKey: ['bookings', 'upcoming', 'next'],
     queryFn: ({ signal }) =>
       api<BookingPage>('/bookings', { signal, query: { scope: 'upcoming', limit: 10 } }),
-    enabled: user?.role === 'player',
+    enabled,
   })
+}
+
+/** Longest the page waits for the player's own modules before drawing anyway (a slow or retried request). */
+const HOLD_MS = 2500
+
+/**
+ * True once everything that decides the court band's height is known: the session (greeting, verify banner)
+ * and, for a player, the next game and "Your usual". Until then the page draws nothing, so the band and
+ * everything below it appear once, at their final place, instead of being pushed down as each module arrives
+ * (CLS, NFR01). The free-now carousel and the heatmap hold their own space while they load.
+ */
+function useBandSettled(): boolean {
+  const { user, status } = useAuth()
+  const player = user?.role === 'player'
+  const next = useNextGame(player)
+  const usual = useUsual(player)
+  const settled = status !== 'loading' && (!player || (!next.isPending && !usual.isPending))
+  const [timedOut, setTimedOut] = useState(false)
+  // once drawn, the page stays drawn (a later sign-in must not blank it while the new modules load)
+  const [shown, setShown] = useState(false)
+  if ((settled || timedOut) && !shown) setShown(true)
+  useEffect(() => {
+    if (settled) return
+    const t = window.setTimeout(() => setTimedOut(true), HOLD_MS)
+    return () => window.clearTimeout(t)
+  }, [settled])
+  return shown || settled || timedOut
+}
+
+function NextGame() {
+  const { user } = useAuth()
+  const navigate = useNavigate()
+  const next = useNextGame(user?.role === 'player')
   // "upcoming" also lists cancelled games (My bookings shows them with a chip); the next game is a confirmed one
   const b = next.data?.items.find((x) => x.status === 'confirmed')
   if (!b) return null
@@ -284,13 +316,16 @@ export default function Play() {
     return () => window.clearTimeout(t)
   }, [q]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const settled = useBandSettled()
+
   useEffect(() => {
     const el = timeRow.current?.querySelector<HTMLElement>('[aria-pressed="true"]')
     el?.scrollIntoView?.({ block: 'nearest', inline: 'center' })
-  }, [f.time])
+  }, [f.time, settled])
 
   const data = search.data
   const firstName = user?.name.split(' ')[0]
+  if (!settled) return null
 
   return (
     <div className="flex flex-col">
