@@ -31,7 +31,7 @@ jobs:
       ENV: test
       MONGODB_DB: padelhub_test
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
       - name: Start single-node replica set
         run: |
           docker run -d --name rs -p 27017:27017 "$MONGO_IMAGE" mongod --replSet rs0 --bind_ip_all
@@ -71,7 +71,7 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
       - uses: pnpm/action-setup@v5.0.0
         with:
           package_json_file: frontend/package.json  # packageManager pins the pnpm version
@@ -98,7 +98,7 @@ jobs:
     timeout-minutes: 40
     needs: [backend, frontend]
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
       - name: Start stack
         run: |
           RATE_LIMIT_ENABLED=false docker compose up -d --build --wait  # every E2E request comes from one IP
@@ -131,7 +131,7 @@ jobs:
       run:
         working-directory: deploy
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
       - name: Throwaway secrets for the smoke test
         run: |
           {
@@ -165,7 +165,7 @@ jobs:
       contents: read
       pull-requests: read  # gitleaks lists the PR's commits
     steps:
-      - uses: actions/checkout@v6.1.0
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
       - uses: gitleaks/gitleaks-action@v3.0.0
