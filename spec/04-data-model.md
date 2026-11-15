@@ -109,6 +109,8 @@ Shares are kept as integer fils inside the booking for fast display; the ledger 
 
 ## Indexes
 
+34 indexes besides `_id`, defined in `backend/app/db/schema.py` and pinned by `backend/tests/integration/test_indexes.py`. Each one serves a query or enforces a rule. The index audit (P-33) dropped four that no query used: the text indexes on `users` and `clubs` (search matches substrings as you type, which `$text` can't), the `clubs.location` 2dsphere index (no geo query, D3) and `payments {clubId, createdAt}` (reports aggregate bookings). `setup-db` drops them from existing databases.
+
 | Collection | Index | Options | Serves |
 |---|---|---|---|
 | bookings | `{courtId:1, slotStart:1}` | **unique, partial `status:"confirmed"`** (`uniq_confirmed_slot`) | BR-33 guard + availability |
@@ -118,14 +120,10 @@ Shares are kept as integer fils inside the booking for fast display; the ledger 
 | bookings | `{code:1}` | unique | `/b/:code` |
 | bookings | `{status:1, slotEnd:1}` **Δ** | | Auto-complete job |
 | users | `{email:1}`, `{username:1}` **Δ**, `{phone:1}` **Δ** | unique | Login, search, UC1 |
-| users | `{name:"text", email:"text", username:"text"}` **Δ** | | Admin user search |
-| clubs | `{location:"2dsphere"}` | | kept (D3) |
-| clubs | `{name:"text", area:"text", address:"text"}` | | Keyword search |
 | clubs | `{status:1, governorate:1}` **Δ** | | Search filter |
 | clubs | `{slug:1}` | unique | URLs |
 | courts | `{clubId:1, isActive:1}` | | |
 | payments | `{bookingId:1, createdAt:1}` **Δ** | | Booking ledger |
-| payments | `{clubId:1, createdAt:-1}` **Δ** | | Club reports |
 | waitlist_entries | `{clubId:1, courtId:1, slotStart:1, userId:1}` | unique | BR-60 (`courtId` null = any court) |
 | waitlist_entries | `{clubId:1, slotStart:1}` | | Notify on free, hot |
 | waitlist_entries | `{userId:1, slotStart:1}` | | My waitlists |
@@ -135,7 +133,7 @@ Shares are kept as integer fils inside the booking for fast display; the ledger 
 | reviews | `{clubId:1, status:1, createdAt:-1}` | | Club page |
 | reviews | `{reportCount:-1, createdAt:-1}` partial `{status:"visible", reportCount:{$gt:0}}` | | Admin queue |
 | audit_logs | `{timestamp:1}` | TTL 1 year | |
-| audit_logs | `{actorId:1, timestamp:-1}`, `{collection:1, documentId:1}` | | Filters |
+| audit_logs | `{actorId:1, timestamp:-1}`, `{collection:1, documentId:1}`, `{action:1, timestamp:-1}` | | Filters |
 | sessions / tokens / booking_day_counters / idempotency_keys | `{expiresAt:1}` / `{createdAt:1}` | TTL | Cleanup |
 | sessions | `{refreshTokenHash:1}` unique; tokens `{tokenHash:1}` unique | | Lookup |
 
