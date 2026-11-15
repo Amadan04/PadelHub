@@ -4,7 +4,7 @@ import { DAYS, settingsApi, type Band } from '@/features/manager/settings'
 import { bandPrice, fmtMin, missingPrice, slotStarts } from '@/features/manager/slots'
 import { cn } from '@/lib/cn'
 import { BandsEditor } from './BandsEditor'
-import { errorText, useSettings } from './context'
+import { errorText, useHoldWhileDirty, useSettings } from './context'
 import { SectionCard } from './parts'
 
 const TONES = ['bg-lime-tint', 'bg-lime', 'bg-court-tint', 'bg-court text-white', 'bg-ink text-white']
@@ -16,6 +16,7 @@ export function PricingSection() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const dirty = JSON.stringify(normalizeSafe(bands)) !== JSON.stringify(normalizeSafe(club.priceBands))
+  useHoldWhileDirty(dirty)
   const problem = bandsError(bands) ?? missingPrice(bands, club.weeklySchedule)
   const prices = [
     ...new Set(club.weeklySchedule.flatMap((e) => slotStarts(e).map((s) => bandPrice(bands, e.day, s)))),

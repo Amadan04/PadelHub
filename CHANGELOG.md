@@ -4,30 +4,25 @@ All notable changes, by build phase (`spec/11-build-plan.md`). Dates are Bahrain
 
 ## [Unreleased]
 
-### Automatic deployment (P-31)
-- `deploy.yml`: after CI passes on `main`, a self-hosted runner on the server deploys the tested commit, checks health and rolls back on failure. Manual redeploys from the Actions tab.
-- `deploy/compose.yaml`: app published on `127.0.0.1:8088` for a Cloudflare Tunnel, Caddy behind `--profile caddy`, app container read-only with no capabilities.
-- CI browser tests run only when started by hand (P-30).
+## [1.1.0] — 2026-11-16
 
-### Play tab: court band, net seam, quick-book modules, heatmap (P-29)
-- Full-bleed court-blue band with a court-line drawing; the header, a white Next-game panel, a "Free at {time} · right now" carousel and a "Your usual" card sit on it, and a padel net (branded tape, perspective mesh, posts, shadow) marks its bottom edge.
-- "Tonight at a glance": free courts per club for six slots around the chosen time; a tap picks the time and opens the club.
-- "Your usual" books the next free date of the player's repeat game with the same crew already invited.
-- New read-only endpoints `GET /clubs/glance` and `GET /me/usual`; the seed adds a repeat game for the demo player.
-- The soft gradient background now sits behind every page with the app chrome.
+Everything merged after 1.0.0: team-testing fixes and the Play tab (PR #8), browser tests started by hand (PR #9), automatic deployment (PR #10), the audit fixes (PR #11, deployed 15 Nov at `94f39f2`) and the follow-up fixes below.
 
-### Fixes and changes after team testing
-- **3D court picker no longer turns into a white box.** When the browser drops the 3D graphics context (GPU reset, driver hiccup), the canvas is rebuilt up to 3 times, then the court picture is shown; before, the picker stayed blank for the rest of the visit.
-- **Continue bar on the club page stays put on phones.** The page wrapper kept a permanent GPU layer (`will-change: transform` and perspective) that made the sticky bar jump and miss taps while scrolling; it is now applied only while a page transition runs.
-- **Password policy (P-26):** at least one letter and one number, and not the username or email; a strength bar and rule checklist on sign-up, reset and change password.
-- **Login attempts:** the login form warns after the second wrong password that 5 in a row lock the account for 15 minutes. `CLIENT_IP_HEADER` (P-28) makes the per-IP limits work behind Cloudflare.
-- **Profile pictures (P-27):** add, change or remove a photo on the Me page; it shows in the top bar.
+### Audit fixes (PR #11)
+- **Performance:** 3D loads after the page settles, a smaller first bundle, a prerendered static shell and pre-baked textures; the hero poster is a hashed asset with a 1-year cache. Mobile Lighthouse Performance on the deployed site: home 53 → 88, club page 57 → 90, login 90 → 93 (P-36).
+- **Accessibility and HTML:** accessible names start with the visible text (WCAG 2.5.3), a hidden "Court" header in the heatmap corner, valid heatmap markup on `/play`; E2E axe sweeps now include `wcag21a` and `wcag22aa`. axe 0 violations and W3C 0 errors on every audited page. A real `robots.txt`; a guest session refresh answers 204 instead of 401.
+- **API:** the default rate limit (120/min) is enforced with `Retry-After`; HEAD works on GET routes; a repeated `Idempotency-Key` replays the first response; cards are charged once; a write-skew fence on bookings (P-37, P-38, P-42).
+- **Database:** four unused indexes dropped (34 secondary indexes, pinned by a test, P-33); the API user has the custom `padelhubApp` role with no drop, index or schema rights; server-side JavaScript disabled with `--noscripting` (P-35, P-39).
+- **Backups:** archives are encrypted with AES-256 when `BACKUP_PASSPHRASE` is set, with an off-site hook and single-collection restore (P-34, P-40).
+- **CI:** GitHub Actions moved to Node 24 versions; a gitleaks allowlist for the test idempotency key.
+- **Docs:** README install guide, traceability of every UC, FR and NFR, course deliverables with shared evidence.
 
-### Self-hosting (spec T17)
-- One production image (`Dockerfile`): the built React app served by the FastAPI process, on one origin.
-- `deploy/compose.yaml`: MongoDB 8 replica set with access control and three users, one-off schema setup, Caddy with automatic HTTPS, hourly backups.
-- CI builds the image and smoke-tests the stack over HTTPS; `release.yml` publishes the image to GHCR on version tags. Vercel, Render and Atlas configs removed.
-- The E2E suite runs against the self-hosted stack (`E2E_BASE_URL`, `E2E_IGNORE_HTTPS_ERRORS`).
+### Follow-up fixes
+- **Club settings keep unsaved edits** when the club data refetches in the background.
+- **`/play` layout shift:** the page reserves space for its panels while they load.
+- **Walk-in fence:** manager walk-in bookings get the same write-skew fence as player bookings (next PR).
+- **Safe void after an ambiguous commit:** a card charge is voided safely when the outcome of a booking commit is unknown (next PR).
+- **Development ports on localhost:** the development Compose file publishes its ports on `127.0.0.1` only (next PR).
 
 ## [1.0.0] — 2026-11-08
 

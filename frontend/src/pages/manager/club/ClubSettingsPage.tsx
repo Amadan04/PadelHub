@@ -33,7 +33,8 @@ const SECTIONS: Section[] = [
 
 function Current({ section }: { section: Section }) {
   const { club, generation } = useSettings()
-  // remount on a new version so drafts start from the saved settings
+  // remount on a new version so drafts start from the saved settings; while a form has unsaved
+  // edits the version is held (useHoldWhileDirty), so a refetch on window focus doesn't wipe them
   return <section.Component key={`${section.key}-${club.version}-${generation}`} />
 }
 

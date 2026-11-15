@@ -1,5 +1,5 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen, within } from '@testing-library/react'
+import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { AuthProvider } from '@/auth/AuthProvider'
@@ -174,6 +174,78 @@ describe('Club settings', () => {
     await user.click(within(sheet).getByRole('button', { name: 'Load latest' }))
     const fresh = await screen.findByRole('form', { name: 'Policies' })
     expect(within(fresh).getByLabelText('Cancellation deadline (hours)')).toHaveValue('12')
+  })
+
+  it('a refetch on window focus keeps unsaved edits and their version, so saving shows the conflict', async () => {
+    const user = userEvent.setup()
+    const latest = { ...club, version: 4, area: 'Budaiya', address: 'Building 200' }
+    let gets = 0
+    const { calls } = setup('/manager/club/profile', (url, init) => {
+      const method = init?.method ?? 'GET'
+      if (url.endsWith('/manager/club') && method === 'GET') {
+        gets += 1
+        // another window saved after this one loaded
+        return gets > 1
+          ? new Response(JSON.stringify(latest), { headers: { 'Content-Type': 'application/json' } })
+          : undefined
+      }
+      if (method === 'PATCH')
+        return err(
+          409,
+          'VERSION_CONFLICT',
+          "Someone else changed these settings. Here's the latest version.",
+          {
+            latest,
+          },
+        )
+      return undefined
+    })
+    const form = await screen.findByRole('form', { name: 'Profile' })
+    await user.clear(within(form).getByLabelText('Area'))
+    await user.type(within(form).getByLabelText('Area'), 'Saar North')
+
+    // the user switches tabs and comes back: TanStack Query refetches and gets version 4
+    act(() => {
+      focusManager.setFocused(false)
+      focusManager.setFocused(true)
+    })
+    await waitFor(() => expect(gets).toBe(2))
+    act(() => focusManager.setFocused(undefined))
+
+    const still = screen.getByRole('form', { name: 'Profile' })
+    expect(within(still).getByLabelText('Area')).toHaveValue('Saar North')
+    expect(within(still).getByLabelText('Address')).toHaveValue('Building 100')
+    await user.click(within(still).getByRole('button', { name: 'Save' }))
+
+    const sheet = await screen.findByRole('dialog', { name: 'Someone else changed these settings.' })
+    expect(calls.find((c) => c.method === 'PATCH')?.body).toEqual({ version: 3, area: 'Saar North' })
+    await user.click(within(sheet).getByRole('button', { name: 'Load latest' }))
+    const fresh = await screen.findByRole('form', { name: 'Profile' })
+    await waitFor(() => expect(within(fresh).getByLabelText('Area')).toHaveValue('Budaiya'))
+  })
+
+  it('a refetch with no unsaved edits shows the latest settings', async () => {
+    let gets = 0
+    setup('/manager/club/profile', (url, init) => {
+      if (!url.endsWith('/manager/club') || (init?.method ?? 'GET') !== 'GET') return undefined
+      gets += 1
+      return gets > 1
+        ? new Response(JSON.stringify({ ...club, version: 4, area: 'Budaiya' }), {
+            headers: { 'Content-Type': 'application/json' },
+          })
+        : undefined
+    })
+    await screen.findByRole('form', { name: 'Profile' })
+    act(() => {
+      focusManager.setFocused(false)
+      focusManager.setFocused(true)
+    })
+    await waitFor(() =>
+      expect(within(screen.getByRole('form', { name: 'Profile' })).getByLabelText('Area')).toHaveValue(
+        'Budaiya',
+      ),
+    )
+    act(() => focusManager.setFocused(undefined))
   })
 
   it('hours: live preview, then bookings off the new grid need confirming (BR-07)', async () => {

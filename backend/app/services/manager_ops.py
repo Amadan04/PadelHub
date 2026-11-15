@@ -20,6 +20,7 @@ from app.models.manager import WalkInIn
 from app.services import audit
 from app.services.bookings import (
     check_bookable,
+    fence_and_recheck,
     load_court_and_club,
     new_code,
     parse_slot_start,
@@ -324,6 +325,9 @@ async def add_walk_in(user: CurrentUser, data: WalkInIn, ip: str | None) -> dict
     booking: dict[str, Any] = {}
 
     async def work(s: Session) -> None:
+        # the same P-38 fence as an app booking: a block or schedule change committing meanwhile conflicts with
+        # this transaction instead of both succeeding (a walk-in inside a maintenance block or on a closed day)
+        await fence_and_recheck(s, club["_id"], court["_id"], slot.start, now)
         booking.clear()
         booking.update(
             {

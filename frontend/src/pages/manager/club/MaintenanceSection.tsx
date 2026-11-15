@@ -6,7 +6,7 @@ import { inputClass } from '@/components/ui/styles'
 import { settingsApi, type ConflictBooking } from '@/features/manager/settings'
 import { bahrainYmd, dayLabel, hhmm } from '@/lib/time'
 import { ConflictBookingsSheet, SectionCard } from './parts'
-import { errorText, useSettings } from './context'
+import { errorText, useHoldWhileDirty, useSettings } from './context'
 
 /** "2026-11-12T16:00" typed in Bahrain time -> UTC ISO */
 function bahrainLocalToIso(v: string): string {
@@ -27,6 +27,9 @@ function BlockSheet({ onClose }: { onClose: () => void }) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState<{ courts: string[]; bookings: ConflictBooking[] } | null>(null)
+  useHoldWhileDirty(
+    courtId !== 'all' || from !== `${today}T08:00` || to !== `${today}T12:00` || reason !== '',
+  )
 
   async function submit(courts: string[], cancelAffected: boolean) {
     if (!reason.trim()) return setError('Give a reason players will see.')
