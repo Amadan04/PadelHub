@@ -60,7 +60,7 @@ Differences from the PR1 model are marked **Δ** (they go into 412 PR2).
 | `createdAt`, `updatedAt`, `approvedAt` | Date | |
 
 ### `courts`
-`_id, clubId, name, number (1..n display order), type (indoor | outdoor), surface, priceBands[] | null (override), blocks[] {_id, from, to, reason, createdBy} (max 50; past ones pruned), isActive, version, createdAt`. **Δ** `waitlist[]` and `pricing[]` removed.
+`_id, clubId, name, number (1..n display order), type (indoor | outdoor), surface, priceBands[] | null (override), blocks[] {_id, from, to, reason, createdBy} (max 50; past ones pruned), isActive, version, fence (int counter that bookings and settings changes bump inside their transactions so they conflict, P-38), createdAt`. **Δ** `waitlist[]` and `pricing[]` removed.
 
 ### `bookings`
 | Field | Type | Notes |
@@ -145,12 +145,12 @@ All use `with_transaction`, `writeConcern: majority`, `readConcern: majority` (s
 
 | Name | Writes | Conflict handling |
 |---|---|---|
-| **T1 Create booking** | bookings insert → day counter conditional `$inc` (upsert, `count < 2`) → [gateway charge] → payments insert → notifications insert → own waitlist entry delete → audit insert | E11000 on guard → 409 `SLOT_TAKEN`; counter no match → 409 `DAILY_LIMIT`; decline → 402 `CARD_DECLINED`; all roll back |
+| **T1 Create booking** | court `$inc fence` + re-read club and court, BR-06 re-checked (P-38) → bookings insert → day counter conditional `$inc` (upsert, `count < 2`) → [gateway charge, once per request: `ChargeOnce`, refunded if the transaction finally fails, P-37] → payments insert → notifications insert → own waitlist entry delete → audit insert | E11000 on guard → 409 `SLOT_TAKEN`; counter no match → 409 `DAILY_LIMIT`; decline → 402 `CARD_DECLINED`; all roll back |
 | **T2 Cancel** | booking status (filter `status:"confirmed"`) → refunds → counter `$inc -1` → notifications (players + waitlist) → audit | 0 matched → 409 `ALREADY_CANCELLED` |
-| **T3 Pay share / mark cash** | payments insert → booking `players.$.paidFils` `$inc` (filter on current value and `status: "confirmed"`) → notification → audit | stale → abort, 409 "This booking just changed. Try again."; no server-side retry (P-32) |
+| **T3 Pay share / mark cash** | [charge once per request, P-37] → payments insert → booking `players.$.paidFils` `$inc` (filter on current value and `status: "confirmed"`) → notification → audit | stale → abort, 409 "This booking just changed. Try again."; no server-side retry (P-32) |
 | **T4 Invite response** | booking `players.$.inviteStatus` (filter `pending`) → recalc shares (BR-43) → [charge] → payment → notifications → audit | |
 | **T5 Review** | review insert/update/delete → club `$inc ratingSum/ratingCount` → audit | E11000 → 409 `ALREADY_REVIEWED` |
-| **T6 Club settings** | club/court update filtered by `version` + `$inc version` → audit | 0 matched → 409 `VERSION_CONFLICT` |
+| **T6 Club settings** | club/court update filtered by `version` + `$inc version` → club changes also `$inc fence` on every court of the club (P-38) → audit | 0 matched → 409 `VERSION_CONFLICT` |
 | **T7 Maintenance block with cancellations** | court blocks push → T2 for each affected booking (club role) → audit | |
 | **T8 Role / status change** | user update → sessions revoke → club `managerIds` update → audit | |
 

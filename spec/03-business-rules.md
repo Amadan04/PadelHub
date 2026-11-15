@@ -34,7 +34,7 @@ Each rule has an ID (`BR-xx`). Code comments and tests reference these IDs. All 
 - **BR-32 Daily limit** (D10): max 2 confirmed bookings as booker per business date. Enforced atomically with a per-user-per-day counter in the booking transaction.
 - **BR-33 Double-booking guard:** unique partial index on `{courtId, slotStart}` where `status: "confirmed"`. A duplicate → 409 `SLOT_TAKEN` + BR-22 alternatives. Nothing is charged.
 - **BR-34 Booking code:** `PH-` + 4 chars from `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (no 0/O/1/I/L), unique; retry on collision.
-- **BR-35 Idempotency:** `POST /bookings` requires an `Idempotency-Key` header (UUID). Same key + same user within 24 h → same response; prevents double charges on retries.
+- **BR-35 Idempotency:** `POST /bookings` requires an `Idempotency-Key` header (UUID). Same key + same user within 24 h → same response; prevents double charges on retries. The key is reserved before the work starts, so a duplicate sent while the first is still running waits for it and gets the same response (or 409 `IDEMPOTENCY_IN_PROGRESS` after 10 s); a server error releases the key so a retry runs again.
 - **BR-36 Booking statuses:** `confirmed → cancelled | completed | no_show`. `checkedInAt` is a timestamp on a confirmed booking, not a status. Only confirmed bookings hold the slot.
 - **BR-37 Auto-complete** (D11): confirmed and `now ≥ slotEnd + 30 min` → `completed`. Managers can still change completed ↔ no_show until 7 days after the slot (audit logged).
 
