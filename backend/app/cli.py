@@ -1,6 +1,6 @@
 """Command line: `python -m app.cli <command>`.
 
-python -m app.cli setup-db             validators + indexes (idempotent)
+python -m app.cli setup-db             validators + indexes + the app user's role (idempotent)
 python -m app.cli seed --reset         demo dataset (D13); refuses in production unless --password is given
 """
 
@@ -9,7 +9,8 @@ import asyncio
 import os
 
 from app.core.config import get_settings
-from app.db.client import close_client, get_db
+from app.db.client import close_client, get_client, get_db
+from app.db.roles import ensure_app_role
 from app.db.schema import apply_schema
 from app.seed import DEMO_PASSWORD, seed
 
@@ -17,6 +18,7 @@ from app.seed import DEMO_PASSWORD, seed
 async def _setup() -> None:
     report = await apply_schema(get_db())
     print(f"{len(report)} collections, {sum(report.values())} indexes ready")
+    print(await ensure_app_role(get_client(), get_settings().mongodb_db))
 
 
 async def _seed(reset: bool, password: str | None) -> None:
