@@ -9,8 +9,8 @@ flowchart LR
 R3F 3D · TanStack Query"]
   end
   subgraph Server["Self-hosted server (Docker Compose, deploy/)"]
-    CADDY["Caddy
-HTTPS (Let's Encrypt) · gzip/zstd"]
+    CADDY["cloudflared tunnel (live)
+or Caddy (--profile caddy)"]
     subgraph App["app container (one image)"]
       STATIC["Built SPA
 (index.html, /assets)"]
@@ -26,12 +26,16 @@ auth + keyfile")]
     BK["backup container
 hourly mongodump"]
   end
-  SMTP["Gmail SMTP"]
+  CF["Cloudflare edge
+TLS · padelhub.devziyad.top"]
+  SMTP["Brevo SMTP relay"]
   GHA["GitHub Actions
-CI · image smoke test · GHCR release"]
+CI · image smoke test · GHCR release
+Deploy via self-hosted runner"]
 
-  SPA -- HTTPS same origin --> CADDY
-  CADDY -- HTTP, internal network --> API
+  SPA -- HTTPS same origin --> CF
+  CF -- outbound-only tunnel --> CADDY
+  CADDY -- HTTP 127.0.0.1:8088 --> API
   API --> STATIC
   API --> GW
   API -- least-privilege user --> DB
@@ -40,10 +44,10 @@ CI · image smoke test · GHCR release"]
   GHA -. publishes image .-> App
 ```
 
-- The browser never talks to MongoDB. Every request goes through the API, which checks the JWT, the role and ownership, validates input, then reads or writes. Only Caddy publishes ports; MongoDB is on the internal Docker network only.
+- The browser never talks to MongoDB. Every request goes through the API, which checks the JWT, the role and ownership, validates input, then reads or writes. The app is published on `127.0.0.1:8088` only; on the live site `cloudflared` (outbound-only Cloudflare Tunnel) forwards to it and TLS ends at Cloudflare, so the server has no inbound ports. With the Caddy alternative (`--profile caddy`) Caddy publishes 80/443 instead. MongoDB is on the internal Docker network only.
 - **Same origin:** the API process serves the built SPA as well as `/api/v1` (`app/core/spa.py`), so the refresh cookie is first-party (`SameSite=Lax`, `Secure`, `HttpOnly`, `Path=/api/v1/auth`) with no rewrite proxy. CORS allowlist only for local dev.
 - The **card gateway is a module inside the API** (`app/payments/gateway.py`) behind an interface, so it could be swapped for a real provider. It never sees or stores more than it needs (see [09](09-security.md)).
-- Hosting changed from Vercel + Render + Atlas to self-hosting on 9 Nov 2026 ([00](00-decisions.md) T17).
+- Hosting changed from Vercel + Render + Atlas to self-hosting on 9 Nov 2026 ([00](00-decisions.md) T17); the Cloudflare Tunnel and automatic deployment through a self-hosted GitHub runner followed on 11 Nov (P-31).
 
 ## Environments
 
@@ -51,7 +55,7 @@ CI · image smoke test · GHCR release"]
 |---|---|---|---|---|---|
 | Local | Vite dev server `:5173` (proxy `/api` → `:8000`) | `uvicorn` or Docker Compose (`docker-compose.yml`) | MongoDB 8 single-node replica set in Docker (transactions need a replica set) | Mailpit in Docker | — |
 | Local trial of production | Same image as production, `https://localhost` (Caddy local CA) | | | | `deploy/compose.yaml` |
-| Production | Served by the API container | Self-hosted Docker (`deploy/compose.yaml`), image built on the server or pulled from GHCR | MongoDB 8 container, data in a Docker volume | Gmail SMTP app password | `main` / `v*` tags |
+| Production | Served by the API container | Self-hosted Docker (`deploy/compose.yaml`), image built on the server or pulled from GHCR | MongoDB 8 container, data in a Docker volume | Brevo SMTP relay (`smtp-relay.brevo.com:587`, STARTTLS) | `main`, deployed automatically after CI by `deploy.yml` (P-31); `v*` tags publish the image to GHCR |
 
 Config via environment variables only (`.env` locally and `deploy/.env` on the server, never committed; `.env.example` and `deploy/.env.example` document every key). Listed in [09](09-security.md#secrets).
 
@@ -90,14 +94,14 @@ PadelHub/
 │  ├─ tests/                  unit/, integration/ (real Mongo replica set), conftest.py
 │  ├─ load/                   k6 scripts (booking race, availability)
 │  ├─ Dockerfile, pyproject.toml, uv.lock
-├─ padelhub_db/               setup_db.py (validators + indexes), seed.py (v2, D13), backup.sh, restore.sh, fixtures/
+├─ padelhub_db/               setup_db.py, seed.py (wrappers around app.cli), check_integrity.py, backup.sh, restore.sh
 ├─ spec/                      this folder
 ├─ docs/                      course docs, evidence/ (test and audit outputs)
 ├─ design_handoff_padelhub/   reference only
 ├─ deploy/                    self-hosted production: compose.yaml (mongo, setup, app, caddy, backup), Caddyfile, mongo/
 ├─ Dockerfile                 production image: built SPA + API
 ├─ docker-compose.yml         local dev: mongo (replica set), mailpit, api
-└─ .github/workflows/         ci.yml (incl. image smoke test), release.yml (image to GHCR on v* tags)
+└─ .github/workflows/         ci.yml (incl. image smoke test), deploy.yml (self-hosted runner), release.yml (image to GHCR on v* tags)
 ```
 
 The handoff folder sits outside `frontend/` and `backend/`, so Vite, ESLint, TS, Vitest, Ruff and Pytest never see it. Root `.prettierignore` lists it too.
@@ -164,8 +168,8 @@ Cancel transaction: set `cancelled` (frees the partial unique index) → compute
 | What | How | When |
 |---|---|---|
 | Logical backup | `backup` container (`deploy/compose.yaml`): `mongodump` with the backup-role user, `--gzip --archive` + SHA-256 into `deploy/backups/`, newest 168 kept (7 days) | Hourly |
-| Off-site copy | Archives encrypted with `age` before they leave the server (README "Self-hosting") | Daily, by the operator |
-| Restore drill | `padelhub_db/restore.sh` → `mongorestore --drop --nsInclude` into a scratch DB → smoke test script → screenshots in `docs/evidence/` | Before 412 PR2 and final |
+| Off-site copy | Archives copied off the server by hand, encrypted with `age` before they go to cloud storage (README "Maintenance" → Backups) | Daily, by the operator |
+| Restore drill | `padelhub_db/restore.sh` → `mongorestore --drop --nsInclude` into a scratch DB → document counts compared → `padelhub_db/check_integrity.py` → `docs/evidence/restore-drill.md` | Before 412 PR2 and final |
 | Ledger rebuild | `payments` is append-only; a script recomputes each booking's paid totals from it and compares | In the drill |
 
 RTO < 30 min, RPO < 1 h (as submitted).

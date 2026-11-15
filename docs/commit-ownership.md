@@ -169,6 +169,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-11 | `e17f816` | Merge PR #10: automatic deployment through a self-hosted runner | Abdulla | shared | Merge PR #10 into main |
 | 2026-11-15 | `37c359e` | docs: README install guide with versions, download links, deployment and maintenance | Abdulla | owned | README: install guide, versions, deployment, maintenance |
 | 2026-11-15 | `b791fb0` | docs: trace every use case, FR and NFR to code and tests | Abdulla | shared | Requirements traceability (all owners' features) |
+| 2026-11-15 | `fe96105` | docs: update test counts and coverage to the 15 Nov measurement | Abdulla | shared | Coverage evidence, P-25, challenges log |
 
 ## Totals by owner
 
