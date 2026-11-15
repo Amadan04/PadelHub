@@ -1,0 +1,230 @@
+
+### collections
+> db.getCollectionNames()
+[
+  'audit_logs',
+  'avatars',
+  'booking_day_counters',
+  'bookings',
+  'clubs',
+  'courts',
+  'idempotency_keys',
+  'notifications',
+  'payments',
+  'reviews',
+  'sessions',
+  'tokens',
+  'users',
+  'waitlist_entries'
+]
+
+### counts
+> document count per collection
+audit_logs                    4
+avatars                       0
+booking_day_counters          0
+bookings                    157
+clubs                         7
+courts                       19
+idempotency_keys              0
+notifications                 6
+payments                    177
+reviews                      27
+sessions                      0
+tokens                        0
+users                        22
+waitlist_entries              4
+
+### validator
+> db.getCollectionInfos({name: 'bookings'})[0].options  (validator excerpt)
+validationLevel: strict   validationAction: error
+$jsonSchema.bsonType: object   additionalProperties: false
+$jsonSchema.required: ["code","clubId","courtId","slotStart","slotEnd","businessDate","status","price","payMode","players","source","createdAt"]
+{
+  status: {
+    enum: [
+      'confirmed',
+      'cancelled',
+      'completed',
+      'no_show'
+    ]
+  },
+  payMode: {
+    enum: [
+      'full_card',
+      'share_card',
+      'at_club'
+    ]
+  },
+  price: {
+    bsonType: 'decimal'
+  },
+  slotStart: {
+    bsonType: 'date'
+  },
+  businessDate: {
+    bsonType: 'string',
+    pattern: '^\\d{4}-\\d{2}-\\d{2}$'
+  },
+  code: {
+    bsonType: 'string',
+    pattern: '^PH-[A-Z2-9]{4}$'
+  },
+  players: {
+    bsonType: 'array',
+    minItems: 1,
+    maxItems: 4,
+    items: '{ ... player sub-schema ... }'
+  },
+  source: {
+    enum: [
+      'app',
+      'walk_in',
+      'phone'
+    ]
+  }
+}
+
+### validator-reject
+> db.bookings.insertOne({ status: 'maybe', price: 'free' })   // bypassing the API
+MongoServerError: Document failed validation
+code: 121 (DocumentValidationFailure)
+
+### indexes
+> db.bookings.getIndexes()
+_id_                 {"_id":1}                                        
+uniq_confirmed_slot  {"courtId":1,"slotStart":1}                      unique  partialFilterExpression: {"status":"confirmed"}
+booker_newest        {"bookerId":1,"slotStart":-1}                    
+player_newest        {"players.userId":1,"slotStart":-1}              
+club_day             {"clubId":1,"businessDate":1,"status":1}         
+uniq_code            {"code":1}                                       unique
+status_end           {"status":1,"slotEnd":1}                         
+
+> index count per collection
+audit_logs                5  _id_, ttl_1y, actor_time, target, action_time
+avatars                   1  _id_
+booking_day_counters      2  _id_, ttl_expires
+bookings                  7  _id_, uniq_confirmed_slot, booker_newest, player_newest, club_day, uniq_code, status_end
+clubs                     5  _id_, geo_location, club_text, status_gov, uniq_slug
+courts                    2  _id_, club_active
+idempotency_keys          2  _id_, ttl_24h
+notifications             4  _id_, user_newest, user_unread, ttl_180d
+payments                  3  _id_, booking_ledger, club_ledger
+reviews                   4  _id_, uniq_booking_user, club_reviews, reported_queue
+sessions                  5  _id_, uniq_refresh, session_user, session_family, ttl_expires
+tokens                    3  _id_, uniq_token, ttl_expires
+users                     5  _id_, uniq_email, uniq_username, uniq_phone, user_text
+waitlist_entries          4  _id_, uniq_waitlist, club_slot, user_slot
+
+### explain-availability
+> db.bookings.find({ clubId: {$in: [<saar>]}, businessDate: '2026-11-22', status: {$in: ['confirmed','completed','no_show']} }).explain('executionStats')
+winningPlan:        PROJECTION_SIMPLE <- FETCH <- IXSCAN (club_day)
+nReturned:          4
+totalKeysExamined:  5
+totalDocsExamined:  4
+executionTimeMillis:1
+rejectedPlans:      1
+
+> double-booking guard lookup: db.bookings.find({courtId, slotStart, status:'confirmed'}).explain()
+winningPlan:        FETCH <- IXSCAN (uniq_confirmed_slot)
+nReturned: 1  keysExamined: 1  docsExamined: 1
+
+> player's bookings list: db.bookings.find({'players.userId': <noor>}).sort({slotStart:-1}).explain()
+winningPlan:        LIMIT <- FETCH <- IXSCAN (player_newest)
+nReturned: 20  keysExamined: 20  docsExamined: 20
+
+### sample-booking
+> db.bookings.findOne({ status: 'confirmed', 'players.1': {$exists: true} })
+{
+  _id: ObjectId('67000000000000000000008d'),
+  code: 'PH-S7FC',
+  clubId: ObjectId('670000000000000000000010'),
+  courtId: ObjectId('670000000000000000000012'),
+  slotStart: ISODate('2026-11-15T17:30:00.000Z'),
+  slotEnd: ISODate('2026-11-15T19:00:00.000Z'),
+  businessDate: '2026-11-15',
+  status: 'confirmed',
+  checkedInAt: ISODate('2026-11-15T17:35:00.000Z'),
+  price: Decimal128('14.000'),
+  payMode: 'at_club',
+  bookerId: ObjectId('670000000000000000000002'),
+  players: [
+    {
+      userId: ObjectId('670000000000000000000002'),
+      email: null,
+      name: 'Ali Hasan',
+      role: 'booker',
+      inviteStatus: 'accepted',
+      shareFils: 3500,
+      paidFils: 0,
+      cashFils: 0,
+      coveredByBooker: false,
+      invitationId: null,
+      respondedAt: ISODate('2026-11-14T18:00:07.440Z')
+    },
+    {
+      userId: ObjectId('670000000000000000000003'),
+      email: null,
+      name: 'Fatima Al-Sayed',
+      role: 'invitee',
+      inviteStatus: 'accepted',
+      shareFils: 3500,
+      paidFils: 0,
+      cashFils: 0,
+      coveredByBooker: false,
+      invitationId: ObjectId('67000000000000000000008a'),
+      respondedAt: ISODate('2026-11-14T18:00:07.440Z')
+    },
+    {
+      userId: ObjectId('670000000000000000000004'),
+      email: null,
+      name: 'Yousif Jaber',
+      role: 'invitee',
+      inviteStatus: 'accepted',
+      shareFils: 3500,
+      paidFils: 0,
+      cashFils: 0,
+      coveredByBooker: false,
+      invitationId: ObjectId('67000000000000000000008b'),
+      respondedAt: ISODate('2026-11-14T18:00:07.440Z')
+    },
+    {
+      userId: ObjectId('670000000000000000000005'),
+      email: null,
+      name: 'Maryam Nasser',
+      role: 'invitee',
+      inviteStatus: 'accepted',
+      shareFils: 3500,
+      paidFils: 0,
+      cashFils: 0,
+      coveredByBooker: false,
+      invitationId: ObjectId('67000000000000000000008c'),
+      respondedAt: ISODate('2026-11-14T18:00:07.440Z')
+    }
+  ],
+  walkIn: null,
+  source: 'app',
+  cancelledAt: null,
+  cancelledBy: null,
+  cancelledByRole: null,
+  lateCancellation: null,
+  cancelReason: null,
+  reminderSentAt: null,
+  reviewPromptSentAt: null,
+  statusChangedAt: null,
+  createdAt: ISODate('2026-11-13T10:30:00.000Z'),
+  updatedAt: null
+}
+
+### password-hash
+> db.users.find({}, {email:1, role:1, passwordHash:1}).limit(4)   // hash truncated for the report
+ziyad@padelhub.bh          admin         passwordHash: $2b$12$… (60 chars)
+reem@amwajpadel.bh         club_manager  passwordHash: $2b$12$… (60 chars)
+abbas@juffairsmash.bh      club_manager  passwordHash: $2b$12$… (60 chars)
+mariam@saarpadel.bh        club_manager  passwordHash: $2b$12$… (60 chars)
+
+### replica-set
+> rs.status() (summary)
+set: rs0   members: 1   primary: localhost:27017
+featureCompatibilityVersion: {"version":"8.0"}
+mongod version: 8.0.34

@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Auth security demo · local API, RATE_LIMIT_ENABLED=true</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1252px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">Auth security demo · local API, RATE_LIMIT_ENABLED=true</span></div>
+<pre><span class="cmd">$ cd backend &amp;&amp; uv run python ../docs/deliverables/_shared/evidence/scripts/auth_security.py</span>
+# Auth security demo - 2026-11-15 21:01:24 (UTC+3) - http://localhost:8000 - RATE_LIMIT_ENABLED=true
+
+## 1. Lockout: 5 wrong passwords for fatima@padelhub.bh (per-account counter, D12)
+  1  login fatima, wrong password #1              -&gt; <span class="y">401</span>  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  2  login fatima, wrong password #2              -&gt; <span class="y">401</span>  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  3  login fatima, wrong password #3              -&gt; <span class="y">401</span>  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  4  login fatima, wrong password #4              -&gt; <span class="y">401</span>  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  5  login fatima, wrong password #5              -&gt; <span class="y">423</span>  ACCOUNT_LOCKED       Too many attempts. Try again in 15 minutes.
+       lockUntil = 2026-11-15T18:16:25.361259+00:00
+
+   waiting 61 s so the per-IP rate limit window (5/minute) resets ...
+  6  login fatima, CORRECT password while locked  -&gt; <span class="y">423</span>  ACCOUNT_LOCKED       Too many attempts. Try again later.
+
+## 2. Rate limit: 6 rapid logins from one IP (auth limit 5/minute;20/hour)
+  7  login unknown user, request #1               -&gt; <span class="y">401</span>  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  8  login unknown user, request #2               -&gt; <span class="y">401</span>  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  9  login unknown user, request #3               -&gt; <span class="y">401</span>  INVALID_CREDENTIALS  Email/username or password is incorrect.
+ 10  login unknown user, request #4               -&gt; <span class="y">401</span>  INVALID_CREDENTIALS  Email/username or password is incorrect.
+ 11  login unknown user, request #5               -&gt; <span class="y">401</span>  INVALID_CREDENTIALS  Email/username or password is incorrect.
+ 12  login unknown user, request #6               -&gt; <span class="y">429</span>  RATE_LIMITED         Too many requests. Wait a moment and try again.
+       Retry-After header: None
+
+## 3. Password policy on /auth/register (server is the authority, spec BR-110)
+ 13  register, password 7 chars                   -&gt; <span class="y">422</span>  VALIDATION_ERROR     Some fields are invalid.
+       detail: {"fields": [{"field": "password", "message": "String should have at least 8 characters.", "type": "string_too_short"}]}
+ 14  register, password no digit                  -&gt; <span class="y">422</span>  VALIDATION_ERROR     Use at least one letter and one number.
+       detail: {"fields": [{"field": "password", "message": "Use at least one letter and one number."}]}
+ 15  register, password common password           -&gt; <span class="y">422</span>  VALIDATION_ERROR     That password is too common. Pick something harder to guess.
+       detail: {"fields": [{"field": "password", "message": "That password is too common. Pick something harder to guess."}]}
+ 16  register, password contains username         -&gt; <span class="y">422</span>  VALIDATION_ERROR     Don't use your username or email in your password.
+       detail: {"fields": [{"field": "password", "message": "Don't use your username or email in your password."}]}
+
+## 4. Refresh-token cookie flags on a successful login (noor@padelhub.bh)
+ 17  login noor, correct password                 -&gt; <span class="g">200</span>  <span class="g">ok</span>                   
+       Set-Cookie: ph_rt=&lt;redacted 256-bit token&gt;; HttpOnly; Max-Age=604800; Path=/api/v1/auth; SameSite=lax
+       body: accessToken=&lt;JWT 256 chars, header eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9&gt; (kept in memory by the SPA, not a cookie)
+       Cache-Control: no-store
+       Note: Secure is added when ENV is production/preview (app/api/v1/auth.py: secure=s.env in ('production','preview')); this local run is ENV=local over http.
+</pre></div></body></html>

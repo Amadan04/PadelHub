@@ -74,3 +74,7 @@ async def test_login_rate_limited(api: AsyncClient) -> None:
     codes = [await _login(api, f"ghost{i}@example.com", "wrong-pass-1") for i in range(6)]
     assert codes[:5] == [401] * 5
     assert codes[5] == 429
+    r = await api.post("/api/v1/auth/login", json={"identifier": "ghost@example.com", "password": "wrong-pass-1"})
+    assert r.status_code == 429
+    assert r.json()["error"]["code"] == "RATE_LIMITED"
+    assert 1 <= int(r.headers["retry-after"]) <= 60  # the 5/minute window, in whole seconds

@@ -1,0 +1,9 @@
+> mongodump --uri "mongodb://localhost:27017/?directConnection=true" --db padelhub --gzip --archive=/tmp/backups/padelhub-20261115T183405Z.archive.gz   (same command as deploy/mongo/backup-loop.sh)
+2026-11-15T18:34:07.142+0000	done dumping `padelhub.audit_logs` (25 documents)
+2026-11-15T18:34:07.146+0000	done dumping `padelhub.users` (22 documents)
+2026-11-15T18:34:07.148+0000	done dumping `padelhub.tokens` (0 documents)
+2026-11-15T18:34:07.157+0000	done dumping `padelhub.avatars` (0 documents)
+-rw-r--r-- 1 root root 40082 Nov 15 18:34 padelhub-20261115T183405Z.archive.gz
+-rw-r--r-- 1 root root   103 Nov 15 18:34 padelhub-20261115T183405Z.archive.gz.sha256
+b463b5fbdba6ebadb49a131628302d31e6c67717e1b215957687fe1755ac56c2  padelhub-20261115T183405Z.archive.gz
+backup took 804 ms

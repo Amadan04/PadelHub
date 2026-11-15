@@ -1,0 +1,73 @@
+
+> padelhub-frontend@0.1.0 coverage C:\Users\abdul\PadelHub\frontend
+> vitest run --coverage
+
+
+ RUN  v5.1.0 C:/Users/abdul/PadelHub/frontend
+      Coverage enabled with v8
+
+ ❯ src/auth/AuthProvider.test.tsx (3 tests | 1 failed) 22167ms
+   ❯ AuthProvider (3)
+     × is a guest without a session, logs in and out 16808ms
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: navigation to another Document
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/auth/AuthProvider.test.tsx > AuthProvider > is a guest without a session, logs in and out
+Error: Test timed out in 15000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/auth/AuthProvider.test.tsx:59:3
+     57|   })
+     58|
+     59|   it('is a guest without a session, logs in and out', async () => {
+       |   ^
+     60|     const fetchMock = vi.fn((url: string) => {
+     61|       if (url.endsWith('/auth/refresh'))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/abdul/PadelHub/frontend/src/pages/bookings/BookingCard.test.tsx.
+ ❯ node_modules/.pnpm/vitest@5.1.0_@types+node@22_cc921d0ac9df7d22d263285a9c643888/node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:94
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.0_@types+node@22_cc921d0ac9df7d22d263285a9c643888/node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> node_modules/.pnpm/vitest@5.1.0_@types+node@22_cc921d0ac9df7d22d263285a9c643888/node_modules/vitest/dist/chunks/index.Di8au7q4.js:5429:58
+ ❯ listOnTimeout node:internal/timers:588:17
+ ❯ process.processTimers node:internal/timers:523:7
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Failed to start forks worker for test files C:/Users/abdul/PadelHub/frontend/src/api/client.test.ts.
+ ❯ node_modules/.pnpm/vitest@5.1.0_@types+node@22_cc921d0ac9df7d22d263285a9c643888/node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:94
+ ❯ Pool.schedule node_modules/.pnpm/vitest@5.1.0_@types+node@22_cc921d0ac9df7d22d263285a9c643888/node_modules/vitest/dist/chunks/index.Di8au7q4.js:5932:5
+
+Caused by: Error: [vitest-pool-runner]: Timeout waiting for worker to respond
+ ❯ Timeout.<anonymous> node_modules/.pnpm/vitest@5.1.0_@types+node@22_cc921d0ac9df7d22d263285a9c643888/node_modules/vitest/dist/chunks/index.Di8au7q4.js:5429:58
+ ❯ listOnTimeout node:internal/timers:588:17
+ ❯ process.processTimers node:internal/timers:523:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed | 27 passed (28)
+      Tests  1 failed | 115 passed (116)
+     Errors  2 errors
+   Start at  21:22:01
+   Duration  117.50s (environment 36%, setup 23%, import 21%, tests 16%, worker 3%, transform 1%)
+
+Environment  jsdom was created 28 times · 267.77s total, 36% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+ ELIFECYCLE  Command failed with exit code 1.
+exit=1 duration=120s

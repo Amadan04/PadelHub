@@ -1,0 +1,1102 @@
+{
+  "cssvalidation" : {
+     "uri"       : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+     "checkedby" : "http://www.w3.org/2005/07/css-validator",
+     "csslevel"  : "css3",
+     "date"      : "2026-11-15T06:10:54Z",
+     "timestamp" : "1794766254268",
+     "validity"  : false,
+     "result"    : {
+		"errorcount"   : 60,
+		"warningcount" : 68
+                   }
+       ,
+     "errors"    : [
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "noexistence-at-all",
+	"message" : "Property \u201Cmargin-trim\u201D doesn't exist : "
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "#root",
+        "type"    : "noexistence-at-all",
+	"message" : "Property \u201Ccontainer-type\u201D doesn't exist : "
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ".-mx-\\[clamp\\(16px\\,3cqw\\,40px\\)\\]",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ".px-\\[clamp\\(12px\\,3cqw\\,40px\\)\\]",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ".px-\\[clamp\\(16px\\,3cqw\\,40px\\)\\]",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ".px-\\[clamp\\(18px\\,3cqw\\,48px\\)\\]",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ".px-\\[clamp\\(24px\\,5cqw\\,72px\\)\\]",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ".pl-\\[clamp\\(16px\\,5cqw\\,72px\\)\\]",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ".pl-\\[clamp\\(28px\\,5cqw\\,72px\\)\\]",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ".transition-colors",
+        "type"    : "value",
+	"message" : "\u201C--tw-gradient-from\u201D is not a \u201Ctransition-property\u201D value : "
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ":root",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ":root",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ":root",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ":root",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+ 
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : ":root",
+        "type"    : "generator.unrecognize",
+	"message" : "Parse Error"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+     ,
+  
+      { 
+	"source" : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+	"line"  : 1, 
+	"context" : "",
+        "type"    : "at-rule",
+	"message" : "Unrecognized at-rule \u201C@property\u201D"
+      }
+                   ]
+       ,
+     "warnings"   : [
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-hyphens\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-moz-orient\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-text-size-adjust\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-tap-highlight-color\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-text-decoration\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-text-decoration\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-text-decoration\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-text-decoration\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-text-decoration\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C:-moz-focusring\u201D is a vendor extended pseudo-class",
+         "type"    :  "vendor-ext-pseudo-class",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-appearance\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-search-decoration\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-appearance\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-date-and-time-value\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-datetime-edit\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-datetime-edit-fields-wrapper\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-datetime-edit\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-datetime-edit-year-field\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-datetime-edit-month-field\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-datetime-edit-day-field\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-datetime-edit-hour-field\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-datetime-edit-minute-field\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-datetime-edit-second-field\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-datetime-edit-millisecond-field\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-datetime-edit-meridiem-field\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-calendar-picker-indicator\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C:-moz-ui-invalid\u201D is a vendor extended pseudo-class",
+         "type"    :  "vendor-ext-pseudo-class",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201Cbutton\u201D is not defined by any specification as an allowed value for \u201Cappearance\u201D, but is supported in multiple browsers",
+         "type"    :  "value-unofficial",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201Cbutton\u201D is not defined by any specification as an allowed value for \u201Cappearance\u201D, but is supported in multiple browsers",
+         "type"    :  "value-unofficial",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-inner-spin-button\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C::-webkit-outer-spin-button\u201D is a vendor extended pseudo-element",
+         "type"    :  "vendor-ext-pseudo-element",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-font-smoothing\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-moz-osx-font-smoothing\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-webkit-text-size-adjust\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201C-moz-text-size-adjust\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201Cauto\u201D is not defined by any specification as an allowed value for \u201Cpointer-events\u201D, but is supported in multiple browsers",
+         "type"    :  "value-unofficial",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "\u201Ccolor,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events\u201D is a vendor extension",
+         "type"    :  "vendor-extension",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+     ,
+      {
+         "source"  : "https://padelhub.devziyad.top/assets/index-Dr08XznX.css",
+         "line"    : 1,
+         "message" :  "Due to their dynamic nature, CSS variables are currently not statically checked",
+         "type"    :  "css-variable",
+         "level"   : 0
+      }
+                     ]
+    }
+}

@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { MotionConfig } from 'framer-motion'
+import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion'
 import { useState, type ReactNode } from 'react'
 import { RouterProvider } from 'react-router-dom'
 import { makeQueryClient } from '@/api/queryClient'
@@ -40,13 +40,17 @@ function Session({ children }: { children: ReactNode }) {
 export function App() {
   const [queryClient] = useState(makeQueryClient)
   const [router] = useState(makeRouter)
+  // LazyMotion + `m` components: only framer-motion's DOM animation features ship (the app uses no layout or
+  // drag animations), which keeps the first bundle smaller (NFR01)
   return (
-    <QueryClientProvider client={queryClient}>
-      <ToastProvider>
-        <Session>
-          <RouterProvider router={router} future={{ v7_startTransition: true }} />
-        </Session>
-      </ToastProvider>
-    </QueryClientProvider>
+    <LazyMotion features={domAnimation} strict>
+      <QueryClientProvider client={queryClient}>
+        <ToastProvider>
+          <Session>
+            <RouterProvider router={router} future={{ v7_startTransition: true }} />
+          </Session>
+        </ToastProvider>
+      </QueryClientProvider>
+    </LazyMotion>
   )
 }

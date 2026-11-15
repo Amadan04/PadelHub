@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { motion, useReducedMotionConfig } from 'framer-motion'
+import { m as motion, useReducedMotionConfig } from 'framer-motion'
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { api, type ApiError } from '@/api/client'
@@ -200,11 +200,6 @@ function ClubResult({
               }
         }
       >
-        {!c.photo && (
-          <span className="absolute top-3 left-3 font-mono text-[10px] font-medium text-muted">
-            club photo
-          </span>
-        )}
         <span className="rounded-control bg-surface px-2.5 py-[5px] text-xs font-semibold">{c.type}</span>
         <span className="rounded-control bg-court-deep px-2.5 py-[5px] text-xs font-bold text-white">
           ★ {c.rating?.toFixed(1) ?? 'New'}
@@ -343,7 +338,6 @@ export default function Play() {
                   key={d}
                   type="button"
                   aria-pressed={on}
-                  aria-label={`${day} ${num}`}
                   onClick={() => set({ date: d })}
                   className={cn(
                     'flex w-[58px] flex-none flex-col items-center gap-0.5 rounded-control border py-[9px]',
@@ -352,7 +346,8 @@ export default function Play() {
                 >
                   <span className={cn('text-[11px] font-medium', on ? 'opacity-80' : 'text-muted')}>
                     {day}
-                  </span>
+                  </span>{' '}
+                  {/* the space between the flex items isn't drawn; it makes the name "Mon 16", not "Mon16" */}
                   <span className="text-lg font-bold">{num}</span>
                 </button>
               )

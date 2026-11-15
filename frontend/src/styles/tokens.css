@@ -32,6 +32,10 @@
   --font-body: 'Manrope Variable', 'Manrope', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
+  /* the root size is 15px, so Tailwind's 0.75rem would be 11.25px: below the 12px legible minimum (Lighthouse) */
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+
   --radius-*: initial;
   --radius-cell: 3px;
   --radius-control: 4px;

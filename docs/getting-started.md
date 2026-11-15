@@ -74,7 +74,7 @@ Every demo account uses the password **`PadelHub2026`**. The login page also has
 | Club manager | `mariam@saarpadel.bh` (Saar Padel Club) |
 | Administrator | `ziyad@padelhub.bh` |
 
-The full list is in the [README](../README.md#demo-accounts).
+The full list is in the [README](../README.md#6-demo-accounts-and-test-cards).
 
 Payments are simulated: no real money moves. Test card `4242 4242 4242 4242`, any future expiry date, any CVC. The card `4000 0000 0000 0002` is always declined, so you can see the error state.
 
@@ -110,7 +110,7 @@ npx playwright install chromium firefox webkit     # once
 npx playwright test --project=chromium-desktop     # one browser at a time on a laptop
 ```
 
-The full list of checks (lint, types, coverage, bundle size) is in the [README](../README.md#tests-and-checks). GitHub runs all of them on every pull request, except the browser tests: those run only when started by hand (Actions → CI → Run workflow).
+The full list of checks (lint, types, coverage, bundle size) is in the [README](../README.md#7-running-the-tests). GitHub runs all of them on every pull request, except the browser tests: those run only when started by hand (Actions → CI → Run workflow).
 
 ## When something goes wrong
 

@@ -1,0 +1,31 @@
+
+✓ main CI · 42986037560
+Triggered via push about 4 days ago
+
+JOBS
+✓ Frontend (lint, types, tests, build) in 1m33s (ID 130407311244)
+✓ Secret scan in 6s (ID 130407311624)
+✓ Backend (lint, types, tests) in 1m58s (ID 130407311630)
+✓ Production image (build + smoke test) in 1m18s (ID 130408174661)
+- E2E (Playwright + axe) in 0s (ID 130408177398)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Frontend (lint, types, tests, build): .github#2
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, gitleaks/gitleaks-action@v2. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Secret scan: .github#2
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4, astral-sh/setup-uv@v6. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Backend (lint, types, tests): .github#2
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Production image (build + smoke test): .github#2
+
+
+ARTIFACTS
+gitleaks-results.sarif
+backend-coverage
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/Amadan04/PadelHub/actions/runs/42986037560

@@ -1,0 +1,73 @@
+### 1-before
+> document counts in 'padelhub' before the backup (2026-11-15 21:34:05)
+audit_logs                  25
+avatars                      0
+booking_day_counters        18
+bookings                   176
+clubs                        7
+courts                      19
+idempotency_keys            22
+notifications              146
+payments                   179
+reviews                     27
+sessions                    95
+tokens                       0
+users                       22
+waitlist_entries             6
+
+### 2-backup
+> mongodump --uri "mongodb://localhost:27017/?directConnection=true" --db padelhub --gzip --archive=/tmp/backups/padelhub-20261115T183405Z.archive.gz   (same command as deploy/mongo/backup-loop.sh)
+2026-11-15T18:34:07.142+0000	done dumping `padelhub.audit_logs` (25 documents)
+2026-11-15T18:34:07.146+0000	done dumping `padelhub.users` (22 documents)
+2026-11-15T18:34:07.148+0000	done dumping `padelhub.tokens` (0 documents)
+2026-11-15T18:34:07.157+0000	done dumping `padelhub.avatars` (0 documents)
+-rw-r--r-- 1 root root 40082 Nov 15 18:34 padelhub-20261115T183405Z.archive.gz
+-rw-r--r-- 1 root root   103 Nov 15 18:34 padelhub-20261115T183405Z.archive.gz.sha256
+b463b5fbdba6ebadb49a131628302d31e6c67717e1b215957687fe1755ac56c2  padelhub-20261115T183405Z.archive.gz
+backup took 804 ms
+
+### 3-disaster
+> db.reviews.drop()   // simulated loss: an operator drops the reviews collection by mistake
+drop -> true
+reviews count now: 0
+collection still listed: false
+> GET /api/v1/clubs/saar-padel-club/reviews
+items: 0
+
+### 4-restore
+> sha256sum -c padelhub-20261115T183405Z.archive.gz.sha256
+padelhub-20261115T183405Z.archive.gz: OK
+> mongorestore --uri "mongodb://localhost:27017/?directConnection=true" --gzip --archive=/tmp/backups/padelhub-20261115T183405Z.archive.gz --nsInclude=padelhub.reviews
+2026-11-15T18:34:10.121+0000	index: &idx.IndexDocument{Options:bson.M{"name":"uniq_booking_user", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"bookingId", Value:1}, bson.E{Key:"userId", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-15T18:34:10.121+0000	index: &idx.IndexDocument{Options:bson.M{"name":"club_reviews", "v":2}, Key:bson.D{bson.E{Key:"clubId", Value:1}, bson.E{Key:"status", Value:1}, bson.E{Key:"createdAt", Value:-1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-15T18:34:10.121+0000	index: &idx.IndexDocument{Options:bson.M{"name":"reported_queue", "v":2}, Key:bson.D{bson.E{Key:"reportCount", Value:-1}, bson.E{Key:"createdAt", Value:-1}}, PartialFilterExpression:(*bson.D)(0x27332d6a3590)}
+2026-11-15T18:34:10.242+0000	27 document(s) restored successfully. 0 document(s) failed to restore.
+restore took 744 ms
+
+### 5-after
+> document counts after the restore, compared with before
+audit_logs               before     25   after     25   match
+avatars                  before      0   after      0   match
+booking_day_counters     before     18   after     18   match
+bookings                 before    176   after    176   match
+clubs                    before      7   after      7   match
+courts                   before     19   after     19   match
+idempotency_keys         before     22   after     22   match
+notifications            before    146   after    146   match
+payments                 before    179   after    179   match
+reviews                  before     27   after     27   match
+sessions                 before     95   after     95   match
+tokens                   before      0   after      0   match
+users                    before     22   after     22   match
+waitlist_entries         before      6   after      6   match
+> reviews indexes + validator restored with the collection
+indexes: _id_, uniq_booking_user, club_reviews, reported_queue
+validator: $jsonSchema present, validationLevel=strict
+> GET /api/v1/clubs/saar-padel-club/reviews
+items: 10
+
+### 6-integrity
+> cd backend && uv run python ../padelhub_db/check_integrity.py --db padelhub
+checked 176 bookings, 125 card ledger rows, 7 clubs
+integrity OK: ledger rebuild matches every booking
+summary: backup 804 ms, restore 744 ms

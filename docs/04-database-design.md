@@ -4,8 +4,8 @@ Sources: COSC 412 Project Proposal (11 Oct) §3–5 and Progress Report 1 (27 Oc
 
 ## Setup
 
-- MongoDB **8.0** replica set (Atlas M0 during development and Progress Report 1; self-hosted single-node replica set with access control in production, spec T17). Database `padelhub`. App user `padelhub_app` with `readWrite` on `padelhub` only.
-- Scripts submitted with PR1 (folder `padelhub_db/`): `setup_db.py` (validators + 11 indexes), `seed.py` (115 deterministic mock docs as of 24 Oct 2026, 23:00 Bahrain time), `fixtures/*.json` (Extended JSON, importable with `mongoimport --jsonArray`), `crud_demo.js` (13 mongosh queries), `check_integrity.py`, `evidence/`, and a README with the run order.
+- MongoDB **8.0** replica set (Atlas M0 during development and Progress Report 1; self-hosted single-node replica set with access control in production, spec T17). Database `padelhub`. App user `padelhub_app` with `readWrite` on `padelhub` only (as submitted). Built: the custom role `padelhubApp` instead (find, insert, update, remove, list collections and indexes, stats on `padelhub`), so the API can't drop collections, the database or indexes, or change validators; `setup-db` (admin user) creates the role and moves older deployments to it (spec P-35).
+- Scripts submitted with PR1 (submitted with Progress Report 1; they are not in this repository): `setup_db.py` (validators + 11 indexes), `seed.py` (115 deterministic mock docs as of 24 Oct 2026, 23:00 Bahrain time), `fixtures/*.json` (Extended JSON, importable with `mongoimport --jsonArray`), `crud_demo.js` (13 mongosh queries), `check_integrity.py`, `evidence/`, and a README with the run order. In the repository the schema v2 lives in `backend/app/db/schema.py`, the app's seed in `backend/app/seed.py`, and `padelhub_db/` holds `setup_db.py` and `seed.py` (wrappers around `app.cli`), `check_integrity.py`, `backup.sh` and `restore.sh`.
 - Every collection has a `$jsonSchema` validator with `validationLevel: "strict"` and `validationAction: "error"`.
 
 ## Modeling rule
@@ -51,6 +51,8 @@ Embedded vs. referenced:
 | reviews | `{clubId:1, createdAt:-1}` | Compound | Club reviews |
 | audit_logs | `{timestamp:1}` TTL 31,536,000 s | TTL | Purge logs after 1 year |
 
+**What the app builds today (schema v2):** 34 indexes, listed with the query each serves in [spec/04-data-model.md](../spec/04-data-model.md#indexes). The index audit during the build (spec decision P-33) checked every index against the queries and `$indexStats`: the `2dsphere` index (no "clubs near me" query after D3, and no club has coordinates yet) and the text indexes (the search box matches part of a word as you type, e.g. "saa" finds "Saar", which `$text` can't do; searches use an escaped case-insensitive regex instead) were dropped, together with an unused payments-by-club index. `clubs.location` stays in the schema.
+
 **Known gap (PR1 §5):** completed or no-show bookings drop out of the partial index, so the DB alone would accept a new booking for that past slot. The API must refuse any slot that has already started.
 
 ## Concurrency (PR1 §8.1, Proposal §5.4)
@@ -85,7 +87,7 @@ Two layers: (1) FastAPI dependencies verify the JWT role claim and, for managers
 | Layer | Mechanism | Target |
 |---|---|---|
 | Logical backups | `mongodump --uri ... --gzip`, scheduled, stored off-site | Hourly during operating hours; 30-day retention |
-| Server backups | `backup` container: hourly `mongodump` (backup-role user), 7 days kept on the server; encrypted off-site copies | Hourly; 7-day retention |
+| Server backups | `backup` container: hourly `mongodump` (backup-role user), 7 days kept on the server, encrypted at rest with OpenSSL AES-256 when `BACKUP_PASSPHRASE` is set; off-site copy by a nightly rclone cron (30 days) or the `BACKUP_OFFSITE_CMD` hook | Hourly; 7-day retention on the server, 30 days off-site |
 | Restore | `mongorestore --drop` into staging + smoke tests | **Drill must be shown in PR2** |
 | HA | 3-node replica set, `retryWrites=true` | Continuous |
 | Audit | `audit_logs` with before/after, TTL 1 year | Continuous |

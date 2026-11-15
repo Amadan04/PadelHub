@@ -32,11 +32,12 @@ export function AuthProvider({
   // effect, the start-up refresh racing a 401 retry) would be refused and log the user out.
   const inflight = useRef<Promise<string | null> | null>(null)
   const refresh = useCallback((): Promise<string | null> => {
-    inflight.current ??= api<AuthResponse>('/auth/refresh', { method: 'POST', noRefresh: true })
+    // 204 (undefined) = no refresh cookie: a guest, without a 401 in the console on every public page
+    inflight.current ??= api<AuthResponse | undefined>('/auth/refresh', { method: 'POST', noRefresh: true })
       .then(
         (r) => {
-          apply(r)
-          return r.accessToken
+          apply(r ?? null)
+          return r?.accessToken ?? null
         },
         () => {
           apply(null)

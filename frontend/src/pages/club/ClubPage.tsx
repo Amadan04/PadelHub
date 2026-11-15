@@ -14,7 +14,7 @@ import { useAvailability, useClub, useClubReviews, type Availability } from '@/f
 import { cn } from '@/lib/cn'
 import { formatBhd, parseBhd } from '@/lib/money'
 import { useRovingRadio } from '@/lib/useRovingRadio'
-import { addDays, bahrainYmd, dayLabel, dayTile, hhmm, range } from '@/lib/time'
+import { addDays, bahrainYmd, dayLabel, dayTile, dayTileLabel, hhmm, range } from '@/lib/time'
 import { NotFound } from '@/pages/NotFound'
 import { AvailabilityGrid } from './AvailabilityGrid'
 
@@ -348,7 +348,7 @@ export default function ClubPage() {
                     key={d}
                     type="button"
                     aria-pressed={on}
-                    aria-label={dayLabel(d)}
+                    aria-label={dayTileLabel(d)}
                     onClick={() => set({ date: d })}
                     className={cn(
                       'flex w-12 flex-none flex-col items-center rounded-control border py-1.5',
@@ -357,7 +357,7 @@ export default function ClubPage() {
                   >
                     <span className={cn('text-[10px] font-medium', on ? 'opacity-80' : 'text-muted')}>
                       {day}
-                    </span>
+                    </span>{' '}
                     <span className="text-[15px] font-bold">{num}</span>
                   </button>
                 )

@@ -1,0 +1,14 @@
+## 3. Transaction rollback: card declined at charge time (inside the booking transaction)
+POST /payments/tokens (card 4000 ... 0002) -> 200  brand=visa last4=0002
+POST /bookings full_card slot=2026-11-17T20:30:00Z -> 402  CARD_DECLINED  'Your card was declined. Try another card.'
+collection              before   after
+bookings                   158     158
+payments                   177     177
+notifications                7       7
+audit_logs                   6       6
+booking_day_counters         1       1
+idempotency_keys            50      51
+DB: bookings for that court+slot after the decline: 0
+RESULT: PASS (expected 402 and no new booking/payment/notification/audit/counter rows)
+retry with 4242 ... 4242 -> 201 PH-PTAX  (slot was left free by the rollback)
+after the successful retry: bookings +1, payments +1, notifications +1, audit_logs +1

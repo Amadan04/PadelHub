@@ -1,0 +1,20 @@
+tests/integration/test_booking_race.py::test_fifty_simultaneous_requests_exactly_one_succeeds PASSED
+tests/integration/test_auth_hardening.py::test_lockout_after_five_failures_then_unlock PASSED
+tests/integration/test_auth_hardening.py::test_success_resets_failure_counter PASSED
+tests/integration/test_auth_hardening.py::test_refresh_token_reuse_revokes_family PASSED
+tests/integration/test_auth_hardening.py::test_token_version_bump_invalidates_access_tokens PASSED
+tests/integration/test_auth_hardening.py::test_login_rate_limited PASSED
+tests/test_input_guard.py::test_find_bad_key[doc0-None] PASSED
+tests/test_input_guard.py::test_find_bad_key[doc1-email/$ne] PASSED
+tests/test_input_guard.py::test_find_bad_key[doc2-$where] PASSED
+tests/test_input_guard.py::test_find_bad_key[doc3-a.b] PASSED
+tests/test_input_guard.py::test_find_bad_key[doc4-list[1]/$gt] PASSED
+tests/test_input_guard.py::test_find_bad_key[doc5-[2]/x/y.z] PASSED
+tests/test_input_guard.py::test_operator_injection_rejected PASSED
+tests/test_input_guard.py::test_clean_body_passes_through PASSED
+tests/test_input_guard.py::test_invalid_json_is_bad_request PASSED
+tests/test_input_guard.py::test_oversized_body_rejected PASSED
+tests/test_input_guard.py::test_extra_fields_forbidden PASSED
+tests/unit/test_rbac_policy.py::test_every_route_declares_a_policy PASSED
+tests/unit/test_rbac_policy.py::test_policy_names_are_known PASSED
+============================= 19 passed in 7.52s ==============================

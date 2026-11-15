@@ -1,0 +1,2 @@
+window A: saved
+window B: conflict sheet shown: true

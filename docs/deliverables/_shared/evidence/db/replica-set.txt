@@ -1,0 +1,4 @@
+> rs.status() (summary)
+set: rs0   members: 1   primary: localhost:27017
+featureCompatibilityVersion: {"version":"8.0"}
+mongod version: 8.0.34

@@ -1,0 +1,105 @@
+$ curl -sI https://padelhub.devziyad.top/
+HTTP/1.1 200 OK
+Date: Sun, 15 Nov 2026 18:00:48 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Accept-Ranges: bytes
+Cache-Control: no-cache
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+cross-origin-opener-policy: same-origin
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+last-modified: Wed, 11 Nov 2026 08:34:31 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-request-id: 77c23a164ca24e14
+cf-cache-status: DYNAMIC
+Speculation-Rules: "/cdn-cgi/speculation"
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=1KDvjMWwY5BSlSeT%2BOs0X3s%2Ft8PvU%2BECxQnJOxnG8fSyHQVx4NRK5mKfPf5KlJ91bhtfBcUbLl2HIu00KW1YX5cQfeGwLPLakmGuWkegR6YsdlKKtf3NgShAXj6%2F0bY3kdnCs6OVXqQ%3D"}]}
+Server: cloudflare
+CF-RAY: a5b02855a8266797-BAH
+alt-svc: h3=":443"; ma=86400
+
+$ curl -sI https://padelhub.devziyad.top/login
+HTTP/1.1 200 OK
+Date: Sun, 15 Nov 2026 18:00:48 GMT
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Accept-Ranges: bytes
+Cache-Control: no-cache
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+cross-origin-opener-policy: same-origin
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+last-modified: Wed, 11 Nov 2026 08:34:31 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-request-id: e1bf7bf29a254ea9
+cf-cache-status: DYNAMIC
+Speculation-Rules: "/cdn-cgi/speculation"
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=M%2BuEz2e9CjrXea%2BAn6kVTK5r5%2FtqPoupdWO4OZs9jTOgR2pNUPgLCh4rYTivaGJhD4fFjyq5aQyszjpdqi%2BKAbuBWpIfRRcfUxpoLGBY6dHt7%2Ffb1IEXBJzm9TtDkTvuXa5CmpuWRd0%3D"}]}
+Server: cloudflare
+CF-RAY: a5b028566f8216ea-BAH
+alt-svc: h3=":443"; ma=86400
+
+$ curl -sI https://padelhub.devziyad.top/api/v1/health
+HTTP/1.1 404 Not Found
+Date: Sun, 15 Nov 2026 18:00:48 GMT
+Content-Type: application/json
+Content-Length: 65
+Connection: keep-alive
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+cross-origin-opener-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-request-id: 0214bd559795445a
+cf-cache-status: DYNAMIC
+Speculation-Rules: "/cdn-cgi/speculation"
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Hm8n7PWyqw0r3lio0x7BZSKGOtXNgY%2FGfdS7ROW9F5Zw2O3NCX7Kcu0DQYETQstC3QWyjzOt510D7wx7jhfjA3rwMk4YQ%2F7%2FSzYgpBZ5m84S7qxpqznxBR%2BPTad9HTTSRrB9491XipM%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a5b02857081c70ca-BAH
+alt-svc: h3=":443"; ma=86400
+
+$ curl -sI https://padelhub.devziyad.top/api/v1/clubs
+HTTP/1.1 404 Not Found
+Date: Sun, 15 Nov 2026 18:00:48 GMT
+Content-Type: application/json
+Content-Length: 65
+Connection: keep-alive
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+cross-origin-opener-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-request-id: cdb25e646f454ef6
+cf-cache-status: DYNAMIC
+Speculation-Rules: "/cdn-cgi/speculation"
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Ymknhu%2Fv5TQFrRvzIudZ3K6bKnsehWxpqUrJdX%2BpoMcCWmTeAKFxt7Miw7s%2FD0I9e4BA3uWYaXSMwWa8jAVdeqI3DfHMvqZUxIhoxiwe7rpJ4TPkUh7H9rmUTY3jS%2BPQaUDR9sRMXRg%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a5b02857cfaff801-BAH
+alt-svc: h3=":443"; ma=86400
+
+$ curl -sI http://padelhub.devziyad.top/
+HTTP/1.1 301 Moved Permanently
+Date: Sun, 15 Nov 2026 18:00:48 GMT
+Content-Type: text/html; charset=UTF-8
+Connection: keep-alive
+Location: https://padelhub.devziyad.top/
+Speculation-Rules: "/cdn-cgi/speculation"
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=sZq6qezxJrT8x9ftcPYE7mMFR3Mz1s5oNOjW7M7vk2Qxg%2BaKtsyuvZrXe7eu%2FxSyWfsiwCEnC29B8lrfnvSTLiyDZBjKShaBVw3QoyHs9mDOrndwkrGVW4dmMmf%2F7%2B5MegEuuDHs3Bc%3D"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a5b028586f6fdcb7-BAH
+alt-svc: h3=":443"; ma=86400
+

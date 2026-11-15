@@ -1,0 +1,9 @@
+# Transaction retry check during the 50-player race (local stack, 15 Nov 2026, after seed --reset)
+# db.serverStatus().transactions before and after one full run of concurrency.py
+# (section 1 race = 50 requests; sections 2-4 add about 8 more transactions)
+before: started 62, committed 4, aborted 58
+after:  started 120, committed 8, aborted 112
+delta:  started 58, committed 4, aborted 54
+# 58 transactions for ~58 requests: no TransientTransactionError retries happened in this run.
+# Each loser aborted once and got E11000 -> 409 SLOT_TAKEN on its first attempt.
+# Race latency in this idle re-run: min 103, p50 392, p95 454, max 457 ms (wall 480 ms).

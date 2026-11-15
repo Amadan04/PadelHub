@@ -1,0 +1,546 @@
+[
+ {
+  "name": "01-home",
+  "url": "/",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "01-home-mobile",
+  "url": "/",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "02-register-password-strong",
+  "url": "/register",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "02-register-password-strong-mobile",
+  "url": "/register",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "02-register-password-weak",
+  "url": "/register",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "02-register-password-weak-mobile",
+  "url": "/register",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "03-login",
+  "url": "/login",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "03-login-mobile",
+  "url": "/login",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "03-login-wrong-tries-warning",
+  "url": "/login",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "04-play",
+  "url": "/play",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "04-play-full",
+  "url": "/play",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "04-play-full-mobile",
+  "url": "/play",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "04-play-mobile",
+  "url": "/play",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "05-search-results",
+  "url": "/play?date=2026-11-15&time=22%3A00&q=Saar",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "05-search-results-mobile",
+  "url": "/play?date=2026-11-15&time=22%3A00&q=Saar",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "06-club-page-3d-court",
+  "url": "/clubs/saar-padel-club?date=2026-11-17",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "06-club-page-3d-court-mobile",
+  "url": "/clubs/saar-padel-club?date=2026-11-17",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "06-club-page-full",
+  "url": "/clubs/saar-padel-club?date=2026-11-17",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "06-club-page-full-mobile",
+  "url": "/clubs/saar-padel-club?date=2026-11-17",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "07-slot-selected",
+  "url": "/clubs/saar-padel-club?date=2026-11-17&slot=2026-11-17T04%3A00%3A00Z&court=1",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "07-slot-selected-mobile",
+  "url": "/clubs/saar-padel-club?date=2026-11-17&slot=2026-11-17T04%3A00%3A00Z&court=1",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "08-checkout-full",
+  "url": "/clubs/saar-padel-club/book?date=2026-11-18&slot=2026-11-18T04%3A00%3A00Z&court=1",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "08-checkout-full-mobile",
+  "url": "/clubs/saar-padel-club/book?date=2026-11-19&slot=2026-11-19T04%3A00%3A00Z&court=1",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "08-checkout-invites-cost-split",
+  "url": "/clubs/saar-padel-club/book?date=2026-11-18&slot=2026-11-18T04%3A00%3A00Z&court=1",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "08-checkout-invites-cost-split-mobile",
+  "url": "/clubs/saar-padel-club/book?date=2026-11-19&slot=2026-11-19T04%3A00%3A00Z&court=1",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "09-checkout-card-sheet",
+  "url": "/clubs/saar-padel-club/book?date=2026-11-18&slot=2026-11-18T04%3A00%3A00Z&court=1",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "09-checkout-card-sheet-mobile",
+  "url": "/clubs/saar-padel-club/book?date=2026-11-19&slot=2026-11-19T04%3A00%3A00Z&court=1",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "10-booking-confirmed",
+  "url": "/bookings/6af9f925c1441bd1c8309b04/confirmed",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "10-booking-confirmed-mobile",
+  "url": "/bookings/6af9f937c1441bd1c8309b0e/confirmed",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "11-card-declined-nothing-booked",
+  "url": "/clubs/saar-padel-club/book?date=2026-11-20&slot=2026-11-20T04%3A00%3A00Z&court=3",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "12-my-bookings",
+  "url": "/bookings",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "12-my-bookings-mobile",
+  "url": "/bookings",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "13-notifications-invitation",
+  "url": "/alerts",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "13-notifications-invitation-mobile",
+  "url": "/alerts",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "14-invitation-accept",
+  "url": "/alerts",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "14-invitation-accept-mobile",
+  "url": "/alerts",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "15-cancel-booking-done",
+  "url": "/bookings",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "15-cancel-booking-done-mobile",
+  "url": "/bookings",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "15-cancel-booking-sheet",
+  "url": "/bookings",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "15-cancel-booking-sheet-mobile",
+  "url": "/bookings",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "16-waitlist-joined",
+  "url": "/clubs/saar-padel-club?date=2026-11-24",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "16-waitlist-joined-mobile",
+  "url": "/clubs/saar-padel-club?date=2026-11-25",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "16-waitlist-slot-full",
+  "url": "/clubs/saar-padel-club?date=2026-11-24",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "16-waitlist-slot-full-mobile",
+  "url": "/clubs/saar-padel-club?date=2026-11-25",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "17-notifications",
+  "url": "/alerts",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "17-notifications-mobile",
+  "url": "/alerts",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "18-profile-avatar",
+  "url": "/me",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "18-profile-avatar-mobile",
+  "url": "/me",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "18-profile-full",
+  "url": "/me",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "18-profile-full-mobile",
+  "url": "/me",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "20-manager-daily-schedule",
+  "url": "/manager",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "20-manager-daily-schedule-full",
+  "url": "/manager",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "20-manager-daily-schedule-mobile",
+  "url": "/manager",
+  "viewport": {
+   "width": 390,
+   "height": 844
+  }
+ },
+ {
+  "name": "21-manager-courts",
+  "url": "/manager/club/courts",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "22-manager-pricing",
+  "url": "/manager/club/pricing",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "23-manager-hours",
+  "url": "/manager/club/hours",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "24-manager-club-profile",
+  "url": "/manager/club/profile",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "25-manager-special-schedules",
+  "url": "/manager/club/special",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "26-manager-maintenance",
+  "url": "/manager/club/maintenance",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "27-manager-reports",
+  "url": "/manager/reports",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "27-manager-reports-full",
+  "url": "/manager/reports",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "30-admin-console",
+  "url": "/admin/clubs",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "31-admin-audit",
+  "url": "/admin/audit",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "31-admin-clubs",
+  "url": "/admin/clubs",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "31-admin-reviews",
+  "url": "/admin/reviews",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "31-admin-users",
+  "url": "/admin/users",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "32-admin-audit-log-full",
+  "url": "/admin/audit",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ },
+ {
+  "name": "60-xss-review-rendered-as-text",
+  "url": "/clubs/saar-padel-club",
+  "viewport": {
+   "width": 1440,
+   "height": 900
+  }
+ }
+]

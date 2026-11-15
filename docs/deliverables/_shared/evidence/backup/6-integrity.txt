@@ -1,0 +1,4 @@
+> cd backend && uv run python ../padelhub_db/check_integrity.py --db padelhub
+checked 176 bookings, 125 card ledger rows, 7 clubs
+integrity OK: ledger rebuild matches every booking
+summary: backup 804 ms, restore 744 ms

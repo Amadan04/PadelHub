@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>mongosh · throwaway MongoDB started with deploy/mongo/entrypoint.sh (access control on)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1152px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">mongosh · throwaway MongoDB started with deploy/mongo/entrypoint.sh (access control on)</span></div>
+<pre><span class="cmd">$ docker exec -i ph-evidence-mongo-auth bash -s &lt; scripts/db_users.sh</span>
+&gt; mongosh (no credentials) --eval "db.getSiblingDB(\"padelhub\").bookings.countDocuments()"
+Unauthorized: Command aggregate requires authentication
+
+&gt; mongosh -u root --authenticationDatabase admin --eval "db.getSiblingDB(\"admin\").getUsers()"   (no credentials shown)
+padelhub_app     db=admin  roles=[{"role":"readWrite","db":"padelhub"}]  mechanisms=["SCRAM-SHA-1","SCRAM-SHA-256"]
+padelhub_backup  db=admin  roles=[{"role":"backup","db":"admin"}]  mechanisms=["SCRAM-SHA-1","SCRAM-SHA-256"]
+root             db=admin  roles=[{"role":"root","db":"admin"}]  mechanisms=["SCRAM-SHA-1","SCRAM-SHA-256"]
+
+&gt; as padelhub_app (readWrite on padelhub only)
+ALLOWED  insert into padelhub.evidence_probe  -&gt; true
+ALLOWED  read padelhub.evidence_probe  -&gt; 1
+ALLOWED  drop padelhub.evidence_probe  -&gt; true
+DENIED   read admin.system.users  -&gt; Unauthorized
+DENIED   createUser in admin  -&gt; Unauthorized
+DENIED   insert into otherdb.t  -&gt; Unauthorized
+DENIED   shutdown server  -&gt; Unauthorized
+
+&gt; as padelhub_backup (built-in backup role)
+ALLOWED  read padelhub (listCollections)  -&gt; 0
+DENIED   insert into padelhub.bookings  -&gt; Unauthorized
+DENIED   drop padelhub.users  -&gt; Unauthorized
+DENIED   createUser in admin  -&gt; Unauthorized
+
+&gt; mongodump as padelhub_backup (what backup-loop.sh runs)
+exit=0  archive=137 bytes
+</pre></div></body></html>

@@ -1,0 +1,17 @@
+> db.getCollectionNames()
+[
+  'audit_logs',
+  'avatars',
+  'booking_day_counters',
+  'bookings',
+  'clubs',
+  'courts',
+  'idempotency_keys',
+  'notifications',
+  'payments',
+  'reviews',
+  'sessions',
+  'tokens',
+  'users',
+  'waitlist_entries'
+]

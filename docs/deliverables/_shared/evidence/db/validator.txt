@@ -1,0 +1,48 @@
+> db.getCollectionInfos({name: 'bookings'})[0].options  (validator excerpt)
+validationLevel: strict   validationAction: error
+$jsonSchema.bsonType: object   additionalProperties: false
+$jsonSchema.required: ["code","clubId","courtId","slotStart","slotEnd","businessDate","status","price","payMode","players","source","createdAt"]
+{
+  status: {
+    enum: [
+      'confirmed',
+      'cancelled',
+      'completed',
+      'no_show'
+    ]
+  },
+  payMode: {
+    enum: [
+      'full_card',
+      'share_card',
+      'at_club'
+    ]
+  },
+  price: {
+    bsonType: 'decimal'
+  },
+  slotStart: {
+    bsonType: 'date'
+  },
+  businessDate: {
+    bsonType: 'string',
+    pattern: '^\\d{4}-\\d{2}-\\d{2}$'
+  },
+  code: {
+    bsonType: 'string',
+    pattern: '^PH-[A-Z2-9]{4}$'
+  },
+  players: {
+    bsonType: 'array',
+    minItems: 1,
+    maxItems: 4,
+    items: '{ ... player sub-schema ... }'
+  },
+  source: {
+    enum: [
+      'app',
+      'walk_in',
+      'phone'
+    ]
+  }
+}

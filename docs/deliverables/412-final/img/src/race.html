@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Concurrency demo · C1 booking race</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 572px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">Concurrency demo · C1 booking race</span></div>
+<pre>## 1. Booking race: 50 players, same court + slot, fired together
+courtId=67000000000000000000001d  slotStart=2026-11-16T20:30:00Z  payMode=at_club
+status  code             count
+<span class="g">201</span>     created              1
+<span class="y">409</span>     SLOT_TAKEN          49
+5xx responses: 0
+latency ms: min 624  p50 1307  p95 2161  max 2270  (wall 2406 ms for all 50)
+DB: bookings for this court+slot: confirmed=1, any status=1
+winner: player #0 -&gt; booking PH-Z7MB
+RESULT: <span class="g">PASS</span> (expected 1 x <span class="g">201</span>, 49 x <span class="y">409</span> SLOT_TAKEN, 0 x 5xx, 1 confirmed row)
+a <span class="y">409</span> sample also carries 'alternatives' (other free slots) for the losing players</pre></div></body></html>

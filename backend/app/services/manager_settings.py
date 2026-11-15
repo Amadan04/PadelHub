@@ -29,7 +29,7 @@ from app.models.manager import (
     SpecialIn,
 )
 from app.services import audit, notifications
-from app.services.bookings import when_text
+from app.services.bookings import fence_courts, when_text
 from app.services.cancellation import cancel_in
 from app.services.pricing import validate_bands
 from app.services.slots import DaySchedule, describe_day, effective_schedule, find_slot, validate_day_entry
@@ -153,6 +153,7 @@ async def _versioned_club_update(s: Session, club: dict[str, Any], version: int,
     if res.modified_count != 1:
         fresh = await C.clubs().find_one({"_id": club["_id"]}, session=s)
         raise _stale(await club_out(fresh) if fresh else None)
+    await fence_courts(s, club["_id"])  # conflicts with a booking being made right now (P-38)
 
 
 def _booking_brief(b: dict[str, Any], courts: dict[ObjectId, int]) -> dict[str, Any]:

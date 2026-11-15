@@ -123,13 +123,42 @@ def _decode(token: str, owner: ObjectId) -> dict[str, object]:
 
 
 def charge(token: str, amount: int, owner: ObjectId) -> Charge:
-    """Deterministic and in-process, so it can run inside the booking transaction (spec/02 key flows)."""
+    """Deterministic and in-process. Call it through `ChargeOnce` from inside a transaction callback."""
     if amount <= 0:
         raise AppError("BAD_REQUEST", "Nothing to pay.", 400)
     body = _decode(token, owner)
     if not body.get("a"):
         raise AppError("CARD_DECLINED", "Your card was declined. Try another card.", 402)
     return Charge("sim_ch_" + secrets.token_hex(8), str(body["b"]), str(body["l"]), amount)
+
+
+class ChargeOnce:
+    """At most one card charge per request, even though the charge sits inside a transaction callback.
+
+    The driver re-runs the whole callback on a TransientTransactionError (`with_transaction`), and a write
+    conflict or a duplicate code re-runs it too. A real gateway would then take the money twice. This object
+    lives outside the callback: the first run charges, a re-run for the same amount gets the same charge back
+    (like a provider's idempotency key), and `void()` refunds it when the transaction finally fails, so a
+    customer is never charged for a booking that doesn't exist (authorise, then capture by committing).
+    """
+
+    def __init__(self, token: str, owner: ObjectId) -> None:
+        self.token = token
+        self.owner = owner
+        self.result: Charge | None = None
+
+    def charge(self, amount: int) -> Charge:
+        if self.result is not None:
+            if self.result.amount == amount:
+                return self.result
+            self.void()  # the re-run computed a different amount (data changed): release the first charge
+        self.result = charge(self.token, amount, self.owner)
+        return self.result
+
+    def void(self) -> None:
+        if self.result is not None:
+            refund(self.result.ref, self.result.amount)
+            self.result = None
 
 
 def refund(charge_ref: str, amount: int) -> str:

@@ -165,13 +165,30 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-11 | `0e8dbac` | ci: run the browser tests only when started by hand | Abdulla | owned | CI: E2E manual-only (P-30) |
 | 2026-11-11 | `5ea9266` | Merge PR #9: run the browser tests only when started by hand | Abdulla | shared | Merge PR #9 into main |
 | 2026-11-11 | `05c2d9c` | deploy: publish the app on loopback for a tunnel, Caddy behind a profile, harden the app container | Abdulla | owned | Deploy stack for the Cloudflare Tunnel (P-31) |
+| 2026-11-11 | `fb18783` | ci: deploy automatically through a self-hosted runner after CI passes on main | Abdulla | owned | Automatic deployment (P-31) |
+| 2026-11-11 | `e17f816` | Merge PR #10: automatic deployment through a self-hosted runner | Abdulla | shared | Merge PR #10 into main |
+| 2026-11-15 | `37c359e` | docs: README install guide with versions, download links, deployment and maintenance | Abdulla | owned | README: install guide, versions, deployment, maintenance |
+| 2026-11-15 | `b791fb0` | docs: trace every use case, FR and NFR to code and tests | Abdulla | shared | Requirements traceability (all owners' features) |
+| 2026-11-15 | `fe96105` | docs: update test counts and coverage to the 15 Nov measurement | Abdulla | shared | Coverage evidence, P-25, challenges log |
+| 2026-11-15 | `cda9966` | docs: align spec and guides with the live setup and the code | Abdulla | shared | Spec and guide drift (hosting, security, data model, decisions) |
+| 2026-11-15 | `fbad274` | docs: fill in the commit ownership totals | Abdulla | shared | Docs |
+| 2026-11-15 | `926b2e2` | feat(db): drop the four indexes no query uses and pin the index set | Abdulla | owned | Data model: index audit (P-33) |
+| 2026-11-15 | `781c8cf` | feat(backup): encrypt backup archives when a passphrase is set and add an off-site hook | Abdulla | backup | Backup for Hussain: encrypted backups, off-site hook, restore of .enc (P-34) |
+| 2026-11-15 | `eeb1474` | perf(frontend): load 3D after the page settles, smaller first bundle, no layout shift, accessible names | Abdulla | backup | Backup for Hussain: Lighthouse, CLS, WCAG 2.5.3, W3C fixes, robots.txt (P-36) |
+| 2026-11-15 | `8bbbe80` | fix(api): enforce the default rate limit, charge cards once, no booking write skew, safe duplicate requests | Abdulla | owned | Security and transactions: default rate limit, Retry-After, HEAD, idempotent duplicates, ChargeOnce, write-skew fence (P-37, P-38, P-42) |
+| 2026-11-15 | `eca351b` | feat(db): least-privilege role for the API user and no server-side JavaScript | Abdulla | owned | Data model / self-hosting: padelhubApp role, --noscripting (P-35, P-39) |
+| 2026-11-15 | `e48f9b3` | ci: move the GitHub Actions to versions that run on Node 24 | Abdulla | owned | CI: action versions for Node 24 |
+| 2026-11-15 | `90a5ce7` | feat(backup): one-collection restore; document the oplog choice, scaling MongoDB and the zip install | Abdulla | backup | Backup for Hussain: single-collection restore, oplog decision (P-40), scaling notes (P-41), README zip path |
 
 ## Totals by owner
 
-Filled in when the reports are written (count rows by owner and kind).
+Counted from the 172 rows above (up to `52ebeac`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
 
-| Owner | Owned | Backup | Shared |
-|---|---|---|---|
-| Abdulla | — | — | — |
-| Ziyad | — | — | — |
-| Hussain | — | — | — |
+| Owner | Owned | Backup | Shared | Total |
+|---|---|---|---|---|
+| Abdulla | 55 | 23 | 35 | 113 |
+| Ziyad | 21 | — | — | 21 |
+| Hussain | 38 | — | — | 38 |
+| **All** | **114** | **23** | **35** | **172** |
+
+"Backup" rows are Abdulla's work inside a teammate's area (spec/14 rule 5); "shared" rows are groundwork (spec, docs, CI, merges).

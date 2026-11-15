@@ -1,0 +1,15 @@
+> mongodump --uri "mongodb://localhost:27017/?directConnection=true" --db padelhub --gzip --archive=/tmp/backups/padelhub-20261115T183405Z.archive.gz   (same command as deploy/mongo/backup-loop.sh)
+-rw-r--r-- 1 root root 40082 Nov 15 18:34 padelhub-20261115T183405Z.archive.gz
+backup took 804 ms
+> db.reviews.drop()   // simulated loss: an operator drops the reviews collection by mistake
+drop -> true
+reviews count now: 0
+collection still listed: false
+> GET /api/v1/clubs/saar-padel-club/reviews
+items: 0
+> sha256sum -c padelhub-20261115T183405Z.archive.gz.sha256
+padelhub-20261115T183405Z.archive.gz: OK
+> mongorestore --uri "mongodb://localhost:27017/?directConnection=true" --gzip --archive=/tmp/backups/padelhub-20261115T183405Z.archive.gz --nsInclude=padelhub.reviews
+[3 index-rebuild log lines omitted: uniq_booking_user, club_reviews, reported_queue]
+2026-11-15T18:34:10.242+0000	27 document(s) restored successfully. 0 document(s) failed to restore.
+restore took 744 ms

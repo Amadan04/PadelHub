@@ -1,0 +1,31 @@
+# RBAC matrix · local API http://localhost:8000 · 2026-11-15T22:27:49
+# manager B = abbas@juffairsmash.bh (Juffair Smash Arena); club A = Saar Padel Club
+
+endpoint                                   anonymous      player   manager A   manager B       admin
+----------------------------------------------------------------------------------------------------
+[public read]
+GET  /clubs?day=today (search)                   200         200         200         200         200
+GET  /clubs/saar-padel-club                      200         200         200         200         200
+[self]
+GET  /me                                         401         200         200         200         200
+GET  /bookings (my bookings)                     401         200         200         200         200
+GET  /notifications                              401         200         200         200         200
+[other user's data]
+GET  /bookings/{someone else's}                  401         404         200         404         200
+DELETE /reviews/{someone else's}                 401         403         403         403         403
+[player create]
+POST /bookings (player-only)                     401         201         403         403         403
+[manager]
+GET  /manager/club                               401         403         200         200         403
+GET  /manager/today (daily schedule)             401         403         200         200         403
+GET  /manager/reports.csv                        401         403         200         200         403
+[other club]
+GET  /manager/bookings/{club A booking}          401         403         200         404         403
+PATCH /manager/courts/{club A court}             401         403         200         404         403
+[admin]
+GET  /admin/users                                401         403         403         403         200
+GET  /admin/audit                                401         403         403         403         200
+PATCH /admin/users/{id} (role change)            401         403         403         403         400
+
+401 = not logged in · 403 = logged in but role not allowed (FORBIDDEN) · 404 = resource not visible to this
+user (no existence leak) · 422 = allowed but body/state invalid · 409 = allowed, conflict · -1 = not run

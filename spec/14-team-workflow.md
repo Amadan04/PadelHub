@@ -20,7 +20,7 @@ Based on the COSC 485 SRS (§4.1, §7) and the COSC 412 proposal (§6.1). Items 
 
 | Area | Owner | Backup work (owner: Abdulla) |
 |---|---|---|
-| Repo, CI, Docker, Vercel/Render/Atlas, `.env`, release, README | **Abdulla** | — |
+| Repo, CI, Docker, self-hosting stack and auto-deploy (originally Vercel/Render/Atlas, replaced by T17), `.env`, release, README | **Abdulla** | — |
 | Data model, `setup_db.py`, validators, indexes, seed v2 | **Abdulla** (412 data modelling lead) | — |
 | UC1 Register/log in, auth flows, guards, verify/reset screens | **Hussain** | Auth hardening: refresh rotation + reuse detection, lockout |
 | UC2 Search & availability (API + Find a court + Club page) | **Ziyad** | Availability matrix aggregation + indexes |
@@ -36,7 +36,7 @@ Based on the COSC 485 SRS (§4.1, §7) and the COSC 412 proposal (§6.1). Items 
 | Design system: tokens, fonts, UI kit, AppShell, motion | **Hussain** | Motion presets + reduced motion; Sheet/Toast/CardInput |
 | 3D court (R3F port) | **Hussain** | Picker and celebrate modes, performance/fallback layer |
 | Splash, onboarding, Me | **Hussain** | Delete account + privacy pages |
-| Backup/restore scripts, restore drill | **Hussain** (412 backup owner) | `backup.yml` + encryption |
+| Backup/restore scripts, restore drill | **Hussain** (412 backup owner) | `backup.yml` + encryption (removed in `e97527a`; backups now run in the `backup` container, T17) |
 | RBAC, input validation, injection middleware | **Hussain** (412 auth/RBAC owner) | Route-policy test, ZAP/audit runs |
 | Transactions & concurrency, k6 | **Ziyad** | Booking-race Pytest |
 | Testing: Playwright, Lighthouse, axe, W3C, Vitest | **Hussain** | E2E for UC3–UC6 flows |

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>COSC 412 Progress Report 2: Database Integration and Security Plan (PadelHub)</title>
+<link rel="stylesheet" href="../_shared/report.css">
+<style>
+  html { font-size: 10pt; line-height: 1.34; }
+  h1 { font-size: 13pt; margin: 9pt 0 4pt; padding-bottom: 2pt; border-bottom-width: 2pt; }
+  h1.first { margin-top: 0; }
+  h2 { font-size: 10.5pt; margin: 6pt 0 2pt; }
+  p { margin: 0 0 4pt; }
+  ul, ol { margin: 0 0 4pt; padding-left: 14pt; }
+  li { margin: 0 0 1pt; }
+  code { font-size: 0.9em; padding: 0 1pt; }
+  table { font-size: 8.5pt; line-height: 1.28; margin: 2pt 0 6pt; }
+  th, td { padding: 1.5pt 4pt; }
+  caption { caption-side: top; text-align: left; font-size: 8.5pt; color: var(--muted); padding-bottom: 1.5pt; }
+  figure { margin: 3pt 0 6pt; }
+  figcaption { font-size: 8.5pt; margin-top: 2pt; }
+  pre { font-size: 8.5pt; line-height: 1.25; margin: 2pt 0 5pt; padding: 3pt 6pt; background: #f6f8fa; }
+  .ok { color: #11753a; font-weight: 700; text-align: center; } .part { color: #a36a00; font-weight: 700; text-align: center; } .no { color: #b3261e; font-weight: 700; text-align: center; }
+  td.c, th.c { text-align: center; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; align-items: start; }
+  .shot { border: 0.6pt solid var(--rule); width: 100%; display: block; }
+  .branch { border: 1pt dashed #a36a00; background: #fffaf0; padding: 3pt 7pt; margin: 4pt 0 6pt; font-size: 9.5pt; }
+  .branch ol { margin: 1pt 0 0; }
+  .teambox { border: 1.5pt solid #b3261e; background: #fff3c4; padding: 6pt 9pt; break-inside: avoid; }
+  .toc ol { padding-left: 0; margin: 0; list-style: none; }
+  .toc li { display: flex; align-items: baseline; margin: 3pt 0; }
+  .toc li.sub { padding-left: 14pt; }
+  .toc li a { color: var(--ink); text-decoration: none; }
+  .toc li .dots { flex: 1; border-bottom: 0.8pt dotted var(--muted); margin: 0 4pt; transform: translateY(-3pt); }
+  .cover .meta { font-size: 10pt; color: var(--muted); margin-top: 16pt; line-height: 1.6; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="course">American University of Bahrain<br>College of Engineering and Computing</div>
+  <div class="course" style="margin-top:14pt">COSC 412: Implementation of Database Systems<br>Final Project, Deliverable 3</div>
+  <div class="title">Progress Report 2</div>
+  <div class="subtitle" style="margin-bottom:6pt">Database Integration and Security Plan</div>
+  <div style="font-size:20pt;font-weight:700;margin-top:16pt">PadelHub</div>
+  <div class="subtitle">A Multi-Club Padel Court Booking System</div>
+  <table>
+    <tr><th>Team member</th><th>Student ID</th></tr>
+    <tr><td>Abdulla Madan</td><td>S2400025</td></tr>
+    <tr><td>Ziyad Alhajri</td><td>F2300078</td></tr>
+    <tr><td>Hussain Humood</td><td>F2300100</td></tr>
+  </table>
+  <div class="meta">Fall 2026 · Section 1<br>Submitted: 19 November 2026<br>
+  Live application: https://padelhub.devziyad.top<br>Repository: github.com/Amadan04/PadelHub (private; access on request)</div>
+</section>
+
+<section class="toc">
+  <h1 class="first">Contents</h1>
+  <ol>
+    <li><a href="#s1">1. Progress since Report 1</a><span class="dots"></span><span>3</span></li>
+    <li><a href="#s2">2. Architecture and MongoDB integration</a><span class="dots"></span><span>3</span></li>
+    <li><a href="#s3">3. API endpoints that access MongoDB</a><span class="dots"></span><span>3</span></li>
+    <li><a href="#s4">4. Authentication middleware and RBAC</a><span class="dots"></span><span>4</span></li>
+    <li><a href="#s5">5. Transactions and concurrency</a><span class="dots"></span><span>5</span></li>
+    <li><a href="#s6">6. Backup and recovery</a><span class="dots"></span><span>6</span></li>
+    <li><a href="#s7">7. Validation, sanitisation and security checklist</a><span class="dots"></span><span>6</span></li>
+    <li><a href="#s8">8. Critical analysis of reliability and security</a><span class="dots"></span><span>7</span></li>
+    <li><a href="#s9">9. Team contributions in this phase</a><span class="dots"></span><span>8</span></li>
+    <li><a href="#refs">References</a><span class="dots"></span><span>8</span></li>
+    <li><a href="#appA">Appendix A. Supporting screenshots</a><span class="dots"></span><span>9</span></li>
+  </ol>
+  <h2 style="margin-top:16pt">Figures</h2>
+  <ol>
+    <li class="sub">Figure 1. Request path from the browser to MongoDB, and the backup path<span class="dots"></span><span>3</span></li>
+    <li class="sub">Figure 2. The app during the rollback and lockout tests<span class="dots"></span><span>5</span></li>
+    <li class="sub">Figures A1–A2 (appendix)<span class="dots"></span><span>9</span></li>
+  </ol>
+  <p class="small" style="margin-top:14pt">The body is Sections 1–9 and the references (pages 3–8). Every result it reports is shown in the body. The appendix only repeats two of them as screenshots.</p>
+</section>
+
+<!-- ============================ 1 ============================ -->
+<h1 id="s1" class="first">1. Progress since Report 1</h1>
+<p>Report 1 (27 Oct) delivered the data model on MongoDB Atlas, with mongosh scripts. The database is now behind a working API. Every multi-document write runs in a majority-acknowledged transaction, each of the 94 API operations declares an access policy, and a race of 50 simultaneous bookings for one slot books exactly one. 218 backend tests pass against a real MongoDB replica set.</p>
+<p><b>What changed in the data model.</b> The model grew from 7 to 14 collections and from 11 to 38 indexes. It gained sessions, tokens, notifications, avatars, a daily booking counter and idempotency keys. The double-booking index and the version-checked update from Report 1 are unchanged. The wallet became a simulated card with an append-only <code>payments</code> ledger, and the embedded waitlist became its own collection. Prices became time bands, and reviews became one per player per booking.</p>
+<p><b>From Atlas to self-hosted MongoDB 8.</b> On 9 Nov the team moved production from Atlas, Vercel and Render to one Docker host that we control (decision T17 in our decision log, <code>spec/00-decisions.md</code>). The goal: one platform, no third-party accounts, API and web app on one origin. MongoDB 8.0 runs as a single-node replica set, because transactions need a replica set. We gave up Atlas's 3-node failover, managed TLS and encryption at rest; our free M0 tier had no snapshots. In their place we added keyFile authentication, two least-privilege users (app and backup) with root used only by a one-off setup container, no published database port, and our own backup container. Section 8 weighs the cost.</p>
+<p><b>FastAPI instead of Node/Express.</b> Both proposals chose FastAPI with the official async PyMongo driver (decision T7). The driver offers the same sessions, transactions and retryable writes as the Node driver. FastAPI dependencies play the role of Express middleware, and Pydantic replaces Joi or Zod.</p>
+
+<!-- ============================ 2 ============================ -->
+<h1 id="s2">2. Architecture and MongoDB integration</h1>
+<figure id="f1">
+<svg viewBox="0 0 1000 500" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d1b2e"/></marker></defs>
+  <g font-size="16" fill="#0d1b2e">
+    <!-- left -->
+    <rect x="4" y="4" width="290" height="92" rx="7" fill="#fff" stroke="#0d1b2e" stroke-width="1.8"/>
+    <rect x="4" y="4" width="290" height="28" rx="7" fill="#0d1b2e"/><rect x="4" y="24" width="290" height="8" fill="#0d1b2e"/>
+    <text x="16" y="24" fill="#fff" font-weight="700">Browser: React web app</text>
+    <text x="16" y="56">JWT (15 min) held in memory</text>
+    <text x="16" y="80">refresh token: HttpOnly cookie</text>
+    <line x1="149" y1="96" x2="149" y2="136" stroke="#0d1b2e" stroke-width="1.8" marker-end="url(#ar)"/>
+    <text x="158" y="122">HTTPS + HSTS</text>
+    <rect x="4" y="138" width="290" height="70" rx="7" fill="#fff" stroke="#c96a12" stroke-width="1.8"/>
+    <rect x="4" y="138" width="290" height="28" rx="7" fill="#f0821e"/><rect x="4" y="158" width="290" height="8" fill="#f0821e"/>
+    <text x="16" y="158" fill="#fff" font-weight="700">Cloudflare edge</text>
+    <text x="16" y="192">TLS ends here; sets client IP</text>
+    <line x1="149" y1="208" x2="149" y2="246" stroke="#0d1b2e" stroke-width="1.8" marker-end="url(#ar)"/>
+    <text x="158" y="233">tunnel</text>
+    <rect x="4" y="248" width="290" height="92" rx="7" fill="#fff" stroke="#1f5fb8" stroke-width="1.8"/>
+    <rect x="4" y="248" width="290" height="28" rx="7" fill="#1f5fb8"/><rect x="4" y="268" width="290" height="8" fill="#1f5fb8"/>
+    <text x="16" y="268" fill="#fff" font-weight="700">cloudflared (on the host)</text>
+    <text x="16" y="301">outbound only, no open ports</text>
+    <text x="16" y="325">forwards to 127.0.0.1:8088</text>
+    <path d="M294,294 L328,294" stroke="#0d1b2e" stroke-width="1.8" marker-end="url(#ar)"/>
+    <text x="8" y="382" fill="#3d4652">Only 127.0.0.1:8088 is published.</text>
+    <text x="8" y="406" fill="#3d4652">MongoDB has no published port.</text>
+    <text x="8" y="430" fill="#3d4652">All containers share one private</text>
+    <text x="8" y="454" fill="#3d4652">Docker network.</text>
+    <!-- app -->
+    <rect x="330" y="4" width="336" height="490" rx="8" fill="#f3f6fa" stroke="#0d1b2e" stroke-width="1.8"/>
+    <rect x="330" y="4" width="336" height="30" rx="8" fill="#0d1b2e"/><rect x="330" y="26" width="336" height="8" fill="#0d1b2e"/>
+    <text x="342" y="25" fill="#fff" font-weight="700">app container: FastAPI</text>
+    <text x="342" y="58" fill="#3d4652">non-root, read-only filesystem</text>
+    <g>
+      <rect x="342" y="70" width="312" height="60" rx="5" fill="#fff" stroke="#1f5fb8"/>
+      <text x="352" y="94" font-weight="700">1 Input guard middleware</text><text x="352" y="118">rejects $ or dotted keys (422)</text>
+      <rect x="342" y="138" width="312" height="60" rx="5" fill="#fff" stroke="#1f5fb8"/>
+      <text x="352" y="162" font-weight="700">2 Rate limits per client IP</text><text x="352" y="186">login: 5 per minute, 20 per hour</text>
+      <rect x="342" y="206" width="312" height="60" rx="5" fill="#fff" stroke="#1f5fb8"/>
+      <text x="352" y="230" font-weight="700">3 RBAC policy dependency</text><text x="352" y="254">user re-read from MongoDB</text>
+      <rect x="342" y="274" width="312" height="60" rx="5" fill="#fff" stroke="#1f5fb8"/>
+      <text x="352" y="298" font-weight="700">4 Pydantic request models</text><text x="352" y="322">extra=forbid, types, lengths</text>
+      <rect x="342" y="342" width="312" height="60" rx="5" fill="#fff" stroke="#1f5fb8"/>
+      <text x="352" y="366" font-weight="700">5 Services and run_txn</text><text x="352" y="390">ownership checks; majority txn</text>
+      <rect x="342" y="410" width="312" height="60" rx="5" fill="#0d1b2e"/>
+      <text x="352" y="434" font-weight="700" fill="#d7f23c">6 PyMongo async client</text><text x="352" y="458" fill="#fff">signs in as padelhub_app</text>
+    </g>
+    <!-- arrow app -> mongo -->
+    <path d="M654,440 L683,440 L683,110 L700,110" stroke="#0d1b2e" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
+    <!-- right -->
+    <rect x="702" y="4" width="294" height="186" rx="8" fill="#fff" stroke="#10603f" stroke-width="1.8"/>
+    <rect x="702" y="4" width="294" height="30" rx="8" fill="#10603f"/><rect x="702" y="26" width="294" height="8" fill="#10603f"/>
+    <text x="714" y="25" fill="#fff" font-weight="700">MongoDB 8.0, replica set</text>
+    <text x="714" y="60">single node, keyFile auth</text>
+    <text x="714" y="84">14 collections, $jsonSchema</text>
+    <text x="714" y="108">38 indexes, including the</text>
+    <text x="714" y="132" font-weight="700">uniq_confirmed_slot index</text>
+    <text x="714" y="160" fill="#3d4652">users: app, backup, root</text>
+    <rect x="702" y="208" width="240" height="64" rx="8" fill="#fff" stroke="#5b6573" stroke-width="1.5"/>
+    <text x="714" y="232" font-weight="700">setup (one-off, root)</text>
+    <text x="714" y="257">validators + indexes</text>
+    <path d="M822,208 L822,193" stroke="#0d1b2e" stroke-width="1.5" marker-end="url(#ar)"/>
+    <path d="M975,190 L975,290" stroke="#0d1b2e" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="702" y="292" width="294" height="92" rx="8" fill="#fff" stroke="#10603f" stroke-width="1.8"/>
+    <text x="714" y="316" font-weight="700">backup container (hourly)</text>
+    <text x="714" y="341">mongodump + SHA-256 file</text>
+    <text x="714" y="365">as padelhub_backup</text>
+    <path d="M849,384 L849,402" stroke="#0d1b2e" stroke-width="1.5" marker-end="url(#ar)"/>
+    <rect x="702" y="404" width="294" height="90" rx="8" fill="#f3f6fa" stroke="#5b6573" stroke-width="1.5" stroke-dasharray="6 3"/>
+    <text x="714" y="428" font-weight="700">backups folder on the host</text>
+    <text x="714" y="453">kept 7 days</text>
+    <text x="714" y="477">off-site copy made by hand</text>
+  </g>
+</svg>
+<figcaption>Figure 1. Request path from the browser to MongoDB (layers 1–6, in order) and the backup path, as deployed (<code>deploy/compose.yaml</code>).</figcaption>
+</figure>
+<p><b>Connection.</b> Each API process holds one <code>AsyncMongoClient</code> (<code>retryWrites=true</code>) signed in as <code>padelhub_app</code>. The setup container applies validators and indexes, because the app user cannot run <code>collMod</code>.</p>
+
+<!-- ============================ 3 ============================ -->
+<h1 id="s3">3. API endpoints that access MongoDB</h1>
+<table>
+<caption>Table 1. The 94 operations by router (<code>/api/v1</code>; Pub public, Any logged-in, P player, M manager, A admin). Full list: Swagger at <code>/api/docs</code> and <code>docs/deliverables/_shared/FACTS.md</code> §5.</caption>
+<thead><tr><th>Router</th><th class="c">Ops</th><th>Methods</th><th>Roles</th><th>Main collections written</th></tr></thead>
+<tr><td>auth</td><td class="c">8</td><td>POST</td><td>Pub, Any</td><td>users, clubs (a manager's pending club), sessions, tokens, audit_logs</td></tr>
+<tr><td>me</td><td class="c">9</td><td>GET PATCH PUT DELETE</td><td>Any, P</td><td>users, avatars, sessions; deletion anonymises bookings</td></tr>
+<tr><td>clubs (search, availability)</td><td class="c">7</td><td>GET</td><td>Pub</td><td>none (reads clubs, courts, bookings, reviews, waitlist_entries)</td></tr>
+<tr><td>bookings</td><td class="c">13</td><td>GET POST DELETE</td><td>P, Any, Pub</td><td>bookings, payments, booking_day_counters, idempotency_keys, notifications, tokens, waitlist_entries, audit_logs</td></tr>
+<tr><td>invitations, waitlist</td><td class="c">10</td><td>GET POST DELETE</td><td>P, Any, Pub</td><td>bookings, payments, tokens, waitlist_entries, idempotency_keys, notifications, audit_logs</td></tr>
+<tr><td>notifications</td><td class="c">4</td><td>GET POST</td><td>Any</td><td>notifications</td></tr>
+<tr><td>reviews</td><td class="c">5</td><td>GET POST PATCH DELETE</td><td>P, Any</td><td>reviews, clubs (rating counters), audit_logs</td></tr>
+<tr><td>manager</td><td class="c">21</td><td>GET POST PUT PATCH DELETE</td><td>M</td><td>clubs, courts, bookings, payments, booking_day_counters, waitlist_entries, notifications, audit_logs</td></tr>
+<tr><td>admin</td><td class="c">14</td><td>GET POST PATCH</td><td>A</td><td>clubs, users, sessions, reviews, bookings, payments, booking_day_counters, notifications, audit_logs</td></tr>
+<tr><td>health, payments</td><td class="c">3</td><td>GET POST</td><td>Pub, P</td><td>none (readiness pings MongoDB)</td></tr>
+</table>
+<table>
+<caption>Table 2. CRUD through the API, with the MongoDB operation behind each call and its evidence</caption>
+<tr><th>Op</th><th>API call</th><th>MongoDB operation</th><th>Evidence</th></tr>
+<tr><td>C</td><td><code>POST /bookings</code></td><td><code>insert_one</code> booking, payment, counter, notification and audit entry, all in one transaction</td><td>Table 5 (C1, C3); <code>test_bookings.py</code></td></tr>
+<tr><td>R</td><td><code>GET /clubs/{slug}/availability</code></td><td><code>find</code> on index <code>club_day</code>: <code>IXSCAN</code>, 5 keys and 4 documents examined, 1 ms</td><td><code>explain("executionStats")</code>, 15 Nov</td></tr>
+<tr><td>U</td><td><code>PATCH /manager/club</code></td><td><code>update_one({_id, version}, {$set, $inc: {version: 1}})</code></td><td>Table 5 (C2)</td></tr>
+<tr><td>D</td><td><code>DELETE /reviews/{id}</code></td><td><code>delete_one</code>, plus <code>$inc</code> to reverse the club's rating counters, in one transaction</td><td><code>test_reviews.py</code></td></tr>
+</table>
+<p>Bookings, users and clubs are never hard-deleted (they are cancelled, anonymised or suspended), and <code>payments</code> is append-only. Sessions, tokens, waitlist entries, notifications and avatars are deleted or expire by TTL.</p>
+
+<!-- ============================ 4 ============================ -->
+<h1 id="s4">4. Authentication middleware and RBAC</h1>
+<p><b>Authentication.</b> Passwords are hashed with bcrypt (cost 12). Login returns a 15-minute signed JWT and a 7-day refresh token in an <code>HttpOnly</code> cookie. Only a SHA-256 hash of the refresh token is stored. It rotates on every use, and reusing an old one revokes the whole session. Five wrong passwords in a row lock the account for 15 minutes (423, Figure 2), and login is limited to 5 attempts a minute and 20 an hour per IP (429).</p>
+<p><b>RBAC, deny by default.</b> Every route declares exactly one policy dependency: <code>public</code>, <code>logged_in</code> or <code>require_roles(…)</code>. A unit test fails the build if any route lacks one. The 94 routes split into 18 public, 25 for any logged-in user, 16 player, 21 manager and 14 admin. On each request the user is re-read from MongoDB. A deleted account gets 401 and a deactivated one 403. A token issued before a role change gets 401, because its version no longer matches <code>users.tokenVersion</code>. Bookings you do not own, or that are at another club, return 404 rather than 403, so their existence is not revealed. Managers act only on the club recorded for them in the database.</p>
+<table>
+<caption>Table 3. RBAC test: live status codes, 5 identities × 16 endpoints (<code>rbac_matrix.py</code>, 15 Nov). Manager A: Saar Padel Club; B: Juffair Smash Arena.</caption>
+<thead><tr><th>Endpoint</th><th class="c">Anonymous</th><th class="c">Player</th><th class="c">Manager A</th><th class="c">Manager B</th><th class="c">Admin</th></tr></thead>
+<tr><td><code>GET /clubs</code>, <code>GET /clubs/saar-padel-club</code></td><td class="c">200</td><td class="c">200</td><td class="c">200</td><td class="c">200</td><td class="c">200</td></tr>
+<tr><td><code>GET /me</code>, <code>/bookings</code> (own), <code>/notifications</code></td><td class="c">401</td><td class="c">200</td><td class="c">200</td><td class="c">200</td><td class="c">200</td></tr>
+<tr><td><code>GET /bookings/{another player's Saar booking}</code></td><td class="c">401</td><td class="c">404</td><td class="c">200</td><td class="c">404</td><td class="c">200</td></tr>
+<tr><td><code>DELETE /reviews/{someone else's}</code></td><td class="c">401</td><td class="c">403</td><td class="c">403</td><td class="c">403</td><td class="c">403*</td></tr>
+<tr><td><code>POST /bookings</code></td><td class="c">401</td><td class="c">201</td><td class="c">403</td><td class="c">403</td><td class="c">403</td></tr>
+<tr><td><code>GET /manager/club</code>, <code>/manager/today</code>, <code>/manager/reports.csv</code></td><td class="c">401</td><td class="c">403</td><td class="c">200</td><td class="c">200 (own)</td><td class="c">403</td></tr>
+<tr><td><code>GET /manager/bookings/{A}</code>, <code>PATCH /manager/courts/{A}</code></td><td class="c">401</td><td class="c">403</td><td class="c">200</td><td class="c">404</td><td class="c">403</td></tr>
+<tr><td><code>GET /admin/users</code>, <code>GET /admin/audit</code></td><td class="c">401</td><td class="c">403</td><td class="c">403</td><td class="c">403</td><td class="c">200</td></tr>
+<tr><td><code>PATCH /admin/users/{id}</code> (no-op body)</td><td class="c">401</td><td class="c">403</td><td class="c">403</td><td class="c">403</td><td class="c">400†</td></tr>
+</table>
+<p class="small">* Admins remove reviews through moderation (<code>/admin/reviews/{id}/remove</code>). † Authorised, but the empty change is refused.</p>
+<p><b>Database level</b> (probe on a MongoDB started with the production entrypoint; summary of <code>evidence/db-users-roles.txt</code>):</p>
+<pre>no credentials:  Unauthorized (command requires authentication)
+padelhub_app:     ALLOWED drop padelhub.*; DENIED admin.system.users, createUser, otherdb, shutdown
+padelhub_backup:  DENIED insert, drop, createUser; mongodump exit=0</pre>
+
+<!-- ============================ 5 ============================ -->
+<h1 id="s5">5. Transactions and concurrency</h1>
+<p>Every multi-document write goes through one helper, <code>run_txn</code>. It calls the driver's <code>with_transaction</code> with majority read and write concern and primary reads, and the driver retries the callback on transient errors. There are 36 transactional service functions: 33 behind API routes and 3 in the background jobs loop. The booking transaction runs in this order: insert the booking (the unique index stops a second confirmed booking), upsert the daily counter, charge the simulated card, then insert the payment, notifications and audit entry.</p>
+<table>
+<caption>Table 4. How each kind of conflict is detected and answered</caption>
+<tr><th>Mechanism</th><th>Used for</th><th>On conflict</th></tr>
+<tr><td>Unique partial index <code>{courtId, slotStart}</code>, only where <code>status: "confirmed"</code></td><td>Bookings, walk-ins</td><td>Write conflict, driver retry, then E11000 → abort, 409 SLOT_TAKEN with alternatives</td></tr>
+<tr><td>Conditional upsert <code>{_id: "user:day", count: {$lt: 2}}</code> with <code>$inc</code></td><td>Limit of 2 bookings a day</td><td>Duplicate <code>_id</code> → 409 DAILY_LIMIT; the whole booking rolls back</td></tr>
+<tr><td>Version filter <code>{_id, version}</code> with <code>$inc: {version: 1}</code></td><td>Club and court settings</td><td>409 VERSION_CONFLICT, returning the latest document</td></tr>
+<tr><td>Filters on current state (amount paid; <code>status: "confirmed"</code>); idempotency key on <code>POST /bookings</code></td><td>Payments, cancellation, retries</td><td>409, so nothing is refunded twice; a repeated key replays the stored response</td></tr>
+</table>
+<figure id="f2" class="cols" style="grid-template-columns: 1.06fr 1fr">
+  <div><img class="shot" src="img/ui-card-declined.png" alt="Card declined sheet"></div>
+  <div><img class="shot" src="img/ui-login-warning.png" alt="Login warning"><figcaption style="text-align:left;margin-top:5pt">Figure 2. The app during the tests. Left: the declined test card from C3, as the player sees it (card form and error, middle rows cut); nothing is booked. Right: the login form (password field cut) after wrong passwords warns of the 15-minute lock enforced in Section 4. Local stack, 15 Nov.</figcaption></div>
+</figure>
+<p><b>Simulated simultaneous updates.</b> The proposal promised a k6 test. On 8 Nov, Ziyad's k6 <code>race.js</code> (<code>backend/load/</code>) gave 1 created, 49 SLOT_TAKEN and 0 other. On 15 Nov we re-ran it as a Python asyncio burst (<code>concurrency.py</code>), which releases 50 verified players through one gate and then, unlike k6, queries MongoDB to check the outcome.</p>
+<table>
+<caption>Table 5. Concurrency and transaction results (local stack, MongoDB 8.0.34, rate limits off for the burst, 15 Nov)</caption>
+<thead><tr><th>#</th><th>Test</th><th>Result</th><th class="c">Verdict</th></tr></thead>
+<tr><td>C1</td><td>50 players <code>POST /bookings</code> for one court and slot at once</td><td><b>1 × 201, 49 × 409 SLOT_TAKEN, 0 × 5xx</b>; 1 confirmed row in MongoDB. p50 <span class="tbd-metric">1,307 ms</span>, p95 <span class="tbd-metric">2,161 ms</span>; all 50 done in <span class="tbd-metric">2.4 s</span></td><td class="ok">Pass</td></tr>
+<tr><td>C2</td><td>Two sessions of the same manager (as on two devices) <code>PATCH</code> the club with the same <code>version</code></td><td>One 200 (version 1→2), one <b>409 VERSION_CONFLICT</b> carrying version 2; only one write applied</td><td class="ok">Pass</td></tr>
+<tr><td>C3</td><td>Card 4000…0002 declined at the charge step, after the booking and counter writes</td><td><b>402</b>; bookings 158→158, counters 1→1, payments 177→177, no booking for the slot. A good card then books the slot (201)</td><td class="ok">Pass</td></tr>
+<tr><td>C4</td><td>The same <code>Idempotency-Key</code> twice in parallel, then replayed</td><td>201, then <b>409</b> for the parallel copy, then 201 with the same code; 1 booking</td><td class="part">Pass on data</td></tr>
+<tr><td>C5</td><td>pytest <code>test_fifty_simultaneous_requests_exactly_one_succeeds</code></td><td>Passes in CI on every push (MongoDB 7.0: the runner kernel cannot start 8.0) and locally on 8.0.34</td><td class="ok">Pass</td></tr>
+</table>
+<p>C3 rolls back the two writes made before the decline. Notifications and the audit entry come after the charge, so they were never written. <code>idempotency_keys</code> grew by one (50→51) by design: the key and its 402 response are saved after the abort, so a client retrying with the same key gets the same answer.</p>
+
+
+<!-- ============================ 6 ============================ -->
+<h1 id="s6">6. Backup and recovery</h1>
+<ul>
+  <li><b>Backup.</b> Hourly <code>mongodump --gzip --archive</code> as <code>padelhub_backup</code>, plus a SHA-256 file; 168 archives (7 days) kept on the host; off-site copies by hand, optionally <code>age</code>-encrypted.</li>
+  <li><b>RPO.</b> At most 1 hour for a dropped collection or a bad write. If the host is lost, the RPO is the age of the last manual off-site copy, which has no bound until an automatic off-site job exists.</li>
+  <li><b>Restore</b> (<code>padelhub_db/restore.sh</code>). The script verifies the SHA-256 and decrypts if needed. It then restores the whole database into <code>padelhub_restore</code> (restoring over live data needs an explicit flag), compares counts and runs <code>check_integrity.py</code>. That script checks that shares match prices and payments match the ledger.</li>
+</ul>
+<p><b>Restore drill of a dropped collection (15 Nov, local stack), as promised in the proposal.</b> <code>restore.sh</code> restores a whole database; over live data it would roll every collection back. The drill therefore ran <code>mongorestore --nsInclude=padelhub.reviews</code> directly, which brings back only the lost collection. Adding that option to <code>restore.sh</code> is planned. On 8 Nov, <code>restore.sh</code> itself restored a full encrypted archive into <code>padelhub_restore</code> (counts matched, 7 s); appending one byte made it stop with "checksum mismatch".</p>
+<table>
+<caption>Table 6. Restore drill steps and results (<code>backup_restore_drill.sh</code>)</caption>
+<tr><th>Step</th><th>Command</th><th>Result</th></tr>
+<tr><td>Backup</td><td><code>mongodump --gzip --archive</code>; <code>sha256sum</code></td><td>40,082-byte archive in 804 ms</td></tr>
+<tr><td>Disaster</td><td><code>db.reviews.drop()</code></td><td>Collection gone; the club page's reviews API returns 0 items</td></tr>
+<tr><td>Restore</td><td><code>sha256sum -c</code>; <code>mongorestore --nsInclude=…reviews</code></td><td>Checksum OK; "27 document(s) restored successfully. 0 document(s) failed", 744 ms</td></tr>
+<tr><td>Verify</td><td>Counts, indexes, validator, API, <code>check_integrity.py</code></td><td>All 14 collection counts match; 3 indexes and the strict validator are back; API shows the reviews; "integrity OK" over 176 bookings</td></tr>
+</table>
+
+<!-- ============================ 7 ============================ -->
+<h1 id="s7">7. Validation, sanitisation and security checklist</h1>
+<p>NoSQL injection smuggles an operator object (<code>{"$ne": null}</code>) or a dotted path into a query. We block it at five layers:</p><ol><li>a middleware rejects any key that starts with <code>$</code> or contains a dot (422) and any body over 256 KB (413);</li><li>Pydantic models with <code>extra="forbid"</code> check types and lengths;</li><li>services escape search text with <code>re.escape</code> and parse ids as ObjectIds;</li><li>strict <code>$jsonSchema</code> validators reject bad writes even when the API is bypassed (error 121);</li><li>React renders stored text as text, under a Content Security Policy (Figure A2).</li></ol>
+<table>
+<caption>Table 7. Injection tests against the local API (<code>injection.py</code>, 15 Nov; 13 cases, 6 shown)</caption>
+<tr><th>Attack</th><th>Sent</th><th>Response</th></tr>
+<tr><td>Operator injection on login</td><td><code>{"identifier": {"$gt": ""}, "password": {"$gt": ""}}</code></td><td>422 "Keys may not start with $ or contain a dot"</td></tr>
+<tr><td><code>$where</code> at top level</td><td><code>{"$where": "sleep(5000)", …}</code></td><td>422 (input guard)</td></tr>
+<tr><td>Nested operator, logged-in</td><td><code>POST /bookings {"courtId": {"$gt": ""}, …}</code></td><td>422 (input guard)</td></tr>
+<tr><td>Mass assignment</td><td>register with <code>"role": "admin"</code></td><td>422; still exactly 1 admin afterwards</td></tr>
+<tr><td>Bad id in path</td><td><code>GET /bookings/not-an-id';drop</code></td><td>404, never 500</td></tr>
+<tr><td>Stored XSS</td><td>review <code>&lt;script&gt;alert("xss")&lt;/script&gt;…</code></td><td>201; stored as a string and shown as plain text</td></tr>
+</table>
+<table>
+<caption>Table 8. Security checklist mapped to the MongoDB Security Checklist [2] and OWASP Top 10 [4]</caption>
+<tr><th>Area</th><th>Control</th><th class="c">Status</th><th>Standard</th></tr>
+<tr><td rowspan="2">Input validation</td><td>Operator and dot guard, size cap, strict models, escaped regex, avatar file-type check (Table 7)</td><td class="ok">Done</td><td>OWASP A03 Injection</td></tr>
+<tr><td>Strict <code>$jsonSchema</code> on all 14 collections</td><td class="ok">Done</td><td>OWASP A03</td></tr>
+<tr><td rowspan="4">Access control</td><td>Authentication on MongoDB (keyFile, SCRAM); no published port; <code>--bind_ip_all</code> only inside the private network</td><td class="ok">Done</td><td>Checklist: enable access control; limit network exposure</td></tr>
+<tr><td>Least-privilege DB users (the app user can still drop collections)</td><td class="part">Partial</td><td>Checklist: role-based access control</td></tr>
+<tr><td>Deny-by-default API RBAC, 404 on ownership, token revocation, lockout, rate limits (Table 3)</td><td class="ok">Done</td><td>OWASP A01, A07</td></tr>
+<tr><td>SCRAM-SHA-1 still allowed; server-side JavaScript (<code>$where</code>) not disabled on <code>mongod</code></td><td class="no">Open</td><td>Checklist: authentication; secure configuration</td></tr>
+<tr><td rowspan="2">Encryption</td><td>Browser to edge: TLS, HSTS for 1 year, HTTP redirected; passwords bcrypt; tokens stored as SHA-256; card numbers never stored</td><td class="ok">Done</td><td>OWASP A02</td></tr>
+<tr><td>TLS between the app and MongoDB; encryption at rest for data files and backups</td><td class="no">Open</td><td>Checklist: encrypt communication; encrypt data</td></tr>
+<tr><td>Auditing</td><td>App-level audit log written in the same transaction, secrets redacted; MongoDB's own auditing exists only in Enterprise edition</td><td class="part">Partial</td><td>Checklist: audit system activity; OWASP A09</td></tr>
+</table>
+
+<!-- ============================ 8 ============================ -->
+<h1 id="s8">8. Critical analysis of reliability and security</h1>
+<h2>8.1 Why a unique partial index and transactions, not locks</h2>
+<p>A lock document written inside a transaction would emulate a row lock, but it needs leases and crash clean-up, and a bug in it double-books silently. Instead the database decides. On a 90-minute grid, overlapping bookings share <code>{courtId, slotStart}</code>, so one unique partial index settles the race however many API processes run.</p>
+<p><b>How the race actually resolves.</b> When two transactions insert the same index key, the second hits a <i>write conflict</i> at the insert, not at commit. <code>with_transaction</code> retries it with back-off until the winner commits, and the retried insert then fails with E11000. The 49 losers therefore wait through retries and then compute alternative slots. Both likely explain the C1 p95 of 2.2 s, against 112 ms for normal browsing in the 8 Nov k6 load test. We will count retries per request next.</p>
+<p><b>Limits.</b></p>
+<ol>
+  <li>The grid's first slot is set per weekday and by special schedules. The booking transaction does not read or write the court or club document, so a booking that commits at the same moment as a schedule change or maintenance block is a <i>write skew</i>: neither transaction aborts. The fix is to touch the court document inside the booking transaction, so the two conflict.</li>
+  <li>The card charge, an external side effect, runs inside a callback the driver may retry. A transient error after the charge would charge again. The fix is an idempotent charge keyed by booking id.</li>
+    <li>If <code>bookings</code> were sharded, the unique index would have to start with Report 1's shard key <code>{clubId, courtId, slotStart}</code>. This is equivalent, because a court never changes club.</li>
+</ol>
+<h2>8.2 Read and write concern</h2>
+<p>Majority write concern means a confirmed booking survives a failover. Majority read concern, committed at majority, gives each transaction a consistent snapshot. <b>Limit:</b> on one node, "majority" is that node, so writes are journaled but there is no second copy. Real failover needs more than added members. The URI currently uses <code>directConnection=true</code>, so it must become a seed list with <code>replicaSet=rs0</code>, and the members must run on other hosts, because members on the same host do not survive losing that host.</p>
+<h2>8.3 Optimistic versioning and idempotency</h2>
+<p>Settings edits are human-paced, so a version check costs nothing until two collide; in C2 the loser gets the latest document instead of silently overwriting (a lost update). C4 found a real gap: a parallel duplicate gets SLOT_TAKEN instead of the replayed 201, because the key is saved after the transaction. The data stays correct; the fix is to reserve the key before the transaction.</p>
+<h2>8.4 Data-protection gaps, trade-offs and plan</h2>
+<table>
+<caption>Table 9. Known gaps, risks and mitigations</caption>
+<tr><th>Gap</th><th>Risk</th><th>Mitigation</th></tr>
+<tr><td>Backups on the host, unencrypted</td><td>Losing the host loses the database and every backup</td><td>Encrypted archives (branch item 3); scheduled off-site copy, 30 days</td></tr>
+<tr><td>No TLS to MongoDB; no encryption at rest</td><td>A compromised container can read traffic; a stolen disk exposes personal data (Community edition has no encrypted storage engine)</td><td><code>requireTLS</code> with a private CA; full-disk encryption on the host</td></tr>
+<tr><td>App user can drop collections</td><td>A bug or stolen credential drops data (Section 6 shows the cost)</td><td>Role with find, insert, update, remove only (branch item 1)</td></tr>
+<tr><td>Dumps are not point-in-time</td><td>A booking may be captured without its payment</td><td><code>check_integrity.py</code> after every restore; oplog dumps (branch item 5)</td></tr>
+<tr><td>Account lockout as denial of service</td><td>Anyone who knows an e-mail can keep that user locked out [5]</td><td>Lock per account + IP, or a CAPTCHA after 3 failures</td></tr>
+<tr><td>4 unused indexes (2 text, 1 geo, 1 payments)</td><td>Extra write cost, against Report 1's "no speculative indexes"</td><td>Drop them (branch item 2)</td></tr>
+</table>
+<div class="branch" style="break-inside:avoid"><b>In progress on a code branch (not merged; status as of 15 Nov):</b>
+<ol style="column-count:2;column-gap:14pt">
+  <li>least-privilege app role without drop: <i>in progress (branch)</i></li>
+  <li>drop the 4 unused indexes: <i>in progress (branch)</i></li>
+  <li>encrypt backups as they are written: <i>in progress (branch)</i></li>
+  <li>idempotent card charge keyed by booking id (8.1): <i>in progress (branch)</i></li>
+  <li>oplog-consistent dumps: <i>in progress (branch)</i></li>
+  <li>touch the court document in the booking transaction (write skew, 8.1): <i>in progress (branch), may land later</i></li>
+</ol></div>
+<h2>8.5 Compared with the proposal and Report 1</h2>
+<p>The wallet became a simulated card (it matches how clubs take money), the waitlist became its own collection (no unbounded array), and lockout fell from 30 to 15 minutes. Still open: the Table 8 items, a production restore drill (the 30-minute RTO is unmeasured), Report 1's nightly <code>$merge</code> into <code>club_daily_stats</code>, and 30-day off-site backups.</p>
+
+<!-- ============================ 9 ============================ -->
+<h1 id="s9">9. Team contributions in this phase</h1>
+<p>All commits use one git identity by team rule; <code>docs/commit-ownership.md</code> records each one's owner (163 rows). Owned: Abdulla 51, Hussain 38, Ziyad 21; Abdulla also has 20 "backup" commits in teammates' areas and 33 shared ones (spec, CI, merges). The proposal and Report 1 promised one reviewer per pull request, but the four merged pull requests have no recorded GitHub reviews. Merges were gated instead by CI on every pull request (lint, types, 218 backend tests, image smoke test, secret scan). From now on each pull request needs one approving review.</p>
+<table>
+<caption>Table 10. Who did what for this report's scope</caption>
+<tr><th>Member</th><th>Integration code</th><th>Security and reliability work</th></tr>
+<tr><td>Abdulla Madan</td><td><code>run_txn</code>; booking transaction and double-booking index; cancellation, invitations, waitlist; validators and indexes; self-hosted MongoDB, users, backup container</td><td>Booking-race pytest; route-policy test; token hardening; audit log; headers and ZAP scan</td></tr>
+<tr><td>Ziyad Alhajri</td><td>FastAPI scaffold; search and availability API; versioned manager settings (the C2 path); manager Today API</td><td>k6 race and load tests; phone-privacy test; runs the production server and deploy runner</td></tr>
+<tr><td>Hussain Humood</td><td>Input guard; authentication API (register, login, verify, reset); notifications; reviews; admin API and audit console</td><td>Input-guard tests; <code>backup.sh</code> and <code>restore.sh</code>; the 8 Nov encrypted restore drill and tamper test</td></tr>
+</table>
+
+<h2 id="refs">References</h2>
+<ol class="small" style="padding-left:14pt;font-size:8.5pt">
+  <li>MongoDB Docs, "Transactions" (write conflicts). https://www.mongodb.com/docs/manual/core/transactions/</li>
+  <li>MongoDB Docs, "Security Checklist". https://www.mongodb.com/docs/manual/administration/security-checklist/</li>
+  <li>MongoDB Docs, "Partial Indexes". https://www.mongodb.com/docs/manual/core/index-partial/</li>
+  <li>OWASP Top 10 (2021): A01, A02, A03, A07, A09. https://owasp.org/Top10/</li>
+  <li>NIST SP 800-63B, §5.2.2 "Rate Limiting (Throttling)". https://pages.nist.gov/800-63-3/sp800-63b.html</li>
+</ol>
+
+<!-- ============================ APPENDIX ============================ -->
+<section class="page-break">
+<h1 id="appA" class="first">Appendix A. Supporting screenshots</h1>
+<p class="small">These only repeat results that the body already reports.</p>
+<figure><img class="shot" src="img/ui-slot-full.png" alt="Slot full, waitlist offered" style="width:120mm;margin:0 auto"><figcaption>Figure A1. When every court is taken for a slot, the app offers the waitlist instead of a booking (local stack, 15 Nov).</figcaption></figure>
+<figure><img class="shot" src="img/ui-xss.png" alt="XSS review rendered as text" style="width:100mm;margin:0 auto"><figcaption>Figure A2. The stored-XSS review from Table 7 is shown on the club page as plain text; no script runs.</figcaption></figure>
+
+<div class="teambox" style="margin-top:14pt">
+<h2 style="margin-top:0;color:#b3261e">Items for the team before submission (delete this box)</h2>
+<ol>
+  <li>[[TODO-TEAM: if a restore drill is run on the production server before 19 Nov, add its date and timings to Section 6 and Table 9; otherwise leave the text as it is.]]</li>
+  <li>[[TODO-TEAM: confirm the pull-request review statement in Section 9. If reviews did happen in person, say so instead.]]</li>
+  <li>[[TODO-TEAM: when the branch merges, change each item in the Section 8.4 list from "in progress (branch)" to "done", and update Tables 8 and 9.]]</li>
+  <li>[[TODO-TEAM: fill in the section owners below.]]</li>
+</ol>
+<table>
+<tr><th>Section</th><th>Owner (wrote it / ran its evidence)</th></tr>
+<tr><td>1–2 Progress, architecture</td><td>[[TODO-TEAM]]</td></tr>
+<tr><td>3 Endpoints</td><td>[[TODO-TEAM]]</td></tr>
+<tr><td>4 Auth and RBAC (RBAC matrix run)</td><td>[[TODO-TEAM]]</td></tr>
+<tr><td>5 Transactions and concurrency (concurrency.py run)</td><td>[[TODO-TEAM]]</td></tr>
+<tr><td>6 Backup and recovery (15 Nov drill)</td><td>[[TODO-TEAM]]</td></tr>
+<tr><td>7 Validation and checklist (injection.py run)</td><td>[[TODO-TEAM]]</td></tr>
+<tr><td>8 Critical analysis</td><td>[[TODO-TEAM]]</td></tr>
+<tr><td>9 Team; compiling the report</td><td>[[TODO-TEAM]]</td></tr>
+</table>
+</div>
+</section>
+
+</body>
+</html>

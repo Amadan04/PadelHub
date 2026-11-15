@@ -4,8 +4,8 @@ Two scripts, run with the official k6 Docker image against the local stack (`doc
 
 | Script | What it proves | Pass criteria |
 |---|---|---|
-| `race.js` | 50 players book the same court and slot at the same instant (NFR04, BR-21) | exactly 1 × 201, 49 × 409 `SLOT_TAKEN`, 0 other |
-| `load.js` | 50 concurrent players browsing search, club detail and availability (NFR01, NFR03) | p95 < 500 ms, errors < 1 % |
+| `race.js` | 50 players book the same court and slot at the same instant (NFR03, BR-21) | exactly 1 × 201, 49 × 409 `SLOT_TAKEN`, 0 other |
+| `load.js` | 50 concurrent players browsing search, club detail and availability (NFR02) | p95 < 500 ms, errors < 1 % |
 
 The API must run with rate limiting off, because every k6 request comes from one IP:
 

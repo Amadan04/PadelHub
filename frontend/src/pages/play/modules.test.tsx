@@ -129,11 +129,12 @@ describe('Play tab modules', () => {
   it('free-now lists clubs with a free court, most free first, and opens the club at that time', async () => {
     const router = setup(null)
     const list = await screen.findByRole('list')
-    const cards = Array.from(list.querySelectorAll('button')).map((b) => b.getAttribute('aria-label'))
+    // no aria-label: the name is the visible text, so it contains what sighted users see (WCAG 2.5.3)
+    const cards = Array.from(list.querySelectorAll('button')).map((b) => b.textContent)
     expect(cards).toHaveLength(2)
-    expect(cards[0]).toMatch(/^Bravo Smash Arena, 3 courts free/)
-    expect(cards[1]).toMatch(/^Alpha Padel Club, 1 courts free/)
-    await userEvent.click(screen.getByRole('button', { name: /^Bravo Smash Arena, 3 courts free/ }))
+    expect(cards[0]).toMatch(/^3 freeBravo Smash Arena/)
+    expect(cards[1]).toMatch(/^1 freeAlpha Padel Club/)
+    await userEvent.click(screen.getByRole('button', { name: /^3 free ?Bravo Smash Arena/ }))
     expect(router.state.location.pathname).toBe('/clubs/b')
     expect(router.state.location.search).toContain('slot=2026-11-12T16%3A00%3A00Z')
   })
@@ -163,7 +164,7 @@ describe('Play tab modules', () => {
     expect(
       screen.getByRole('button', { name: 'Alpha Padel Club at 19:00: 4 courts free' }),
     ).toHaveTextContent('4')
-    expect(screen.getByLabelText('Alpha Padel Club at 20:30: not bookable')).toBeInTheDocument()
+    expect(screen.getByText('Alpha Padel Club at 20:30: not bookable')).toHaveClass('sr-only')
     expect(screen.getByRole('columnheader', { name: '19:00' })).toHaveAttribute('aria-current', 'time')
     expect(screen.getByRole('button', { name: 'Alpha' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Alpha Padel Club at 17:30: 2 courts free' }))

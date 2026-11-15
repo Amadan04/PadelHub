@@ -1,0 +1,23 @@
+axe-core 4.14.0 via @axe-core/playwright - https://padelhub.devziyad.top - tags wcag2a/aa, wcag21a/aa, wcag22aa, best-practice
+
+Page                        Viewport   Passes  Crit Serious  Mod Minor
+----------------------------------------------------------------------
+/                           desktop        33     0       0    0     0
+/login                      desktop        36     0       0    0     0
+/register                   desktop        39     0       0    0     0
+/clubs/saar-padel-club      desktop        43     0       1    0     1
+/play                       desktop        47     0       1    0     0
+/privacy                    desktop        37     0       0    0     0
+/terms                      desktop        37     0       0    0     0
+/                           mobile         33     0       0    0     0
+/login                      mobile         36     0       0    0     0
+/register                   mobile         39     0       0    0     0
+/clubs/saar-padel-club      mobile         41     0       1    0     1
+/play                       mobile         45     0       1    0     0
+/privacy                    mobile         32     0       0    0     0
+/terms                      mobile         32     0       0    0     0
+
+Violations:
+  /clubs/saar-padel-club: empty-table-header (minor) x1 - Table header text should not be empty
+  /clubs/saar-padel-club: label-content-name-mismatch (serious) x14 - Elements must have their visible text as part of their accessible name
+  /play: label-content-name-mismatch (serious) x11 - Elements must have their visible text as part of their accessible name

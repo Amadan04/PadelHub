@@ -5,16 +5,17 @@ import contextlib
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import APIRouter, FastAPI
+from fastapi import APIRouter, Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.v1 import admin, auth, bookings, clubs, health, invitations, manager, me, notifications, payments, reviews
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
+from app.core.head import HeadAsGetMiddleware
 from app.core.headers import SecurityHeadersMiddleware
 from app.core.input_guard import InputGuardMiddleware
 from app.core.logging import RequestContextMiddleware, configure_logging
-from app.core.ratelimit import install_rate_limits
+from app.core.ratelimit import default_rate_limit, install_rate_limits
 from app.core.spa import install_spa
 from app.db.client import close_client
 from app.services import jobs
@@ -61,6 +62,7 @@ def create_app() -> FastAPI:
     )
     install_error_handlers(app)
     install_rate_limits(app)
+    app.add_middleware(HeadAsGetMiddleware)  # innermost: logs and headers still see HEAD
     app.add_middleware(InputGuardMiddleware)
     app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_production)
     app.add_middleware(RequestContextMiddleware)
@@ -73,7 +75,7 @@ def create_app() -> FastAPI:
             allow_headers=["*"],
         )
 
-    v1 = APIRouter(prefix=API_PREFIX)
+    v1 = APIRouter(prefix=API_PREFIX, dependencies=[Depends(default_rate_limit)])
     for router in ROUTERS:
         v1.include_router(router)
     app.include_router(v1)

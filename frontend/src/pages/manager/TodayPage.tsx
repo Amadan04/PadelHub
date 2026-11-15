@@ -132,7 +132,7 @@ function Schedule({
                         <span className="flex w-full items-center gap-1 truncate text-xs font-semibold">
                           {cell.flagged && <Dot tone="danger" size={6} />}
                           <span className="truncate">{cell.label}</span>
-                        </span>
+                        </span>{' '}
                         <span className="flex items-center gap-[5px] text-[11px] font-semibold text-muted">
                           <Dot tone={DOT[cell.status]} size={7} />
                           {cell.statusLabel}

@@ -150,6 +150,19 @@ async def test_refresh_requires_csrf_header(api: AsyncClient) -> None:
     assert r.status_code == 403
 
 
+async def test_refresh_without_a_cookie_is_a_guest_not_an_error(api: AsyncClient) -> None:
+    # logged-out page loads check for a session; no cookie = 204 (no 401 in the console), and no cookie is set
+    r = await api.post("/api/v1/auth/refresh")
+    assert r.status_code == 204
+    assert r.content == b""
+    assert "set-cookie" not in r.headers
+    # the CSRF check still runs first
+    assert (await api.post("/api/v1/auth/refresh", headers={"X-Requested-With": "nope"})).status_code == 403
+    # a cookie that is present but unknown is still refused
+    api.cookies.set("ph_rt", "not-a-real-token", path="/api/v1/auth")
+    assert (await api.post("/api/v1/auth/refresh")).status_code == 401
+
+
 async def test_verify_email_single_use(api: AsyncClient) -> None:
     await register(api, verified=False)
     raw = _token_from(email.outbox[-1].text, "token=")

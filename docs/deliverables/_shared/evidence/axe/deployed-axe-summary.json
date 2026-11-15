@@ -1,0 +1,361 @@
+{
+  "base": "https://padelhub.devziyad.top",
+  "date": "2026-11-15T18:09:36.870Z",
+  "axeVersion": "4.14.0",
+  "results": [
+    {
+      "page": "/",
+      "viewport": "desktop",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/",
+      "passes": 33,
+      "incomplete": 1,
+      "violations": [],
+      "byImpact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-eCuBXQ3Dv+zIZaSxShYwrumMK9H5pyuuDQlRZRtZ/GE='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/login",
+      "viewport": "desktop",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/login",
+      "passes": 36,
+      "incomplete": 0,
+      "violations": [],
+      "byImpact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-OGV+FEsg6lhLwA9oDjuwUbXGIsd6mi93M6TUK6avdXA='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/register",
+      "viewport": "desktop",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/register",
+      "passes": 39,
+      "incomplete": 1,
+      "violations": [],
+      "byImpact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-+XBJROg3J8EgNN0DW7TEKP3GmsBVffWBss3iz/riE6s='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/clubs/saar-padel-club",
+      "viewport": "desktop",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/clubs/saar-padel-club",
+      "passes": 43,
+      "incomplete": 2,
+      "violations": [
+        {
+          "id": "empty-table-header",
+          "impact": "minor",
+          "nodes": 1,
+          "help": "Table header text should not be empty",
+          "targets": [
+            ".left-0[aria-label=\"Court\"][role=\"columnheader\"]"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 14,
+          "help": "Elements must have their visible text as part of their accessible name",
+          "targets": [
+            ".border-ink",
+            "button[aria-label=\"Tomorrow, 16 Nov\"]",
+            "button[aria-label=\"Tue 17 Nov\"]",
+            "button[aria-label=\"Wed 18 Nov\"]",
+            "button[aria-label=\"Thu 19 Nov\"]"
+          ]
+        }
+      ],
+      "byImpact": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 1
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-unHhsf1tJ8ToMl9z6pJYXk5CMTps5Z+KsJxBuOipT+U='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/play",
+      "viewport": "desktop",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/play",
+      "passes": 47,
+      "incomplete": 2,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 11,
+          "help": "Elements must have their visible text as part of their accessible name",
+          "targets": [
+            "li:nth-child(1) > .w-\\[208px\\].shadow-\\[0_14px_30px_-14px_rgb\\(13_27_46\\/0\\.35\\)\\].overflow-hidden",
+            "li:nth-child(2) > .w-\\[208px\\].shadow-\\[0_14px_30px_-14px_rgb\\(13_27_46\\/0\\.35\\)\\].overflow-hidden",
+            "li:nth-child(3) > .w-\\[208px\\].shadow-\\[0_14px_30px_-14px_rgb\\(13_27_46\\/0\\.35\\)\\].overflow-hidden",
+            "li:nth-child(4) > .w-\\[208px\\].shadow-\\[0_14px_30px_-14px_rgb\\(13_27_46\\/0\\.35\\)\\].overflow-hidden",
+            "button[aria-label=\"Today 15\"]"
+          ]
+        }
+      ],
+      "byImpact": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-jcsBCZj3fdZyqTKW4E/k/H2Ukyp6PnVYHlMuttg8Ge4='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/privacy",
+      "viewport": "desktop",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/privacy",
+      "passes": 37,
+      "incomplete": 1,
+      "violations": [],
+      "byImpact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-nqYlAF9w6eLY3A/gS7pXrwyGZUsHXmWGvzLElJwxaCg='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/terms",
+      "viewport": "desktop",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/terms",
+      "passes": 37,
+      "incomplete": 1,
+      "violations": [],
+      "byImpact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-n+y3BM5tLXlV/dtSH1wv8/SnD0kzYgasnTGfYA312jk='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/",
+      "viewport": "mobile",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/",
+      "passes": 33,
+      "incomplete": 1,
+      "violations": [],
+      "byImpact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-AWZfnKjrddlSDjEToL+n4e9liujbmY4u+hV+Yp6CS9E='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/login",
+      "viewport": "mobile",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/login",
+      "passes": 36,
+      "incomplete": 0,
+      "violations": [],
+      "byImpact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-e1YKup8gVwzbYJ1blyEXArbRwhmDm9+NSOHuR2xQqoE='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/register",
+      "viewport": "mobile",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/register",
+      "passes": 39,
+      "incomplete": 1,
+      "violations": [],
+      "byImpact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-TXPR0wIKhDWM4KowJJOqc8bh/lYakCx8HE0gU5sgNq8='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/clubs/saar-padel-club",
+      "viewport": "mobile",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/clubs/saar-padel-club",
+      "passes": 41,
+      "incomplete": 2,
+      "violations": [
+        {
+          "id": "empty-table-header",
+          "impact": "minor",
+          "nodes": 1,
+          "help": "Table header text should not be empty",
+          "targets": [
+            ".left-0[aria-label=\"Court\"][role=\"columnheader\"]"
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 14,
+          "help": "Elements must have their visible text as part of their accessible name",
+          "targets": [
+            ".border-ink",
+            "button[aria-label=\"Tomorrow, 16 Nov\"]",
+            "button[aria-label=\"Tue 17 Nov\"]",
+            "button[aria-label=\"Wed 18 Nov\"]",
+            "button[aria-label=\"Thu 19 Nov\"]"
+          ]
+        }
+      ],
+      "byImpact": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 1
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-Tek6+4DWMI7nUnt7W0/8ZZCW2dKgkvqNH3javBkcOfM='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/play",
+      "viewport": "mobile",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/play",
+      "passes": 45,
+      "incomplete": 2,
+      "violations": [
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 11,
+          "help": "Elements must have their visible text as part of their accessible name",
+          "targets": [
+            "li:nth-child(1) > .w-\\[208px\\].shadow-\\[0_14px_30px_-14px_rgb\\(13_27_46\\/0\\.35\\)\\].overflow-hidden",
+            "li:nth-child(2) > .w-\\[208px\\].shadow-\\[0_14px_30px_-14px_rgb\\(13_27_46\\/0\\.35\\)\\].overflow-hidden",
+            "li:nth-child(3) > .w-\\[208px\\].shadow-\\[0_14px_30px_-14px_rgb\\(13_27_46\\/0\\.35\\)\\].overflow-hidden",
+            "li:nth-child(4) > .w-\\[208px\\].shadow-\\[0_14px_30px_-14px_rgb\\(13_27_46\\/0\\.35\\)\\].overflow-hidden",
+            "button[aria-label=\"Today 15\"]"
+          ]
+        }
+      ],
+      "byImpact": {
+        "critical": 0,
+        "serious": 1,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-1WH5f9MfVM6NzbUudVM1rG5ld1GKxObsbeoLp7tLs2M='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/privacy",
+      "viewport": "mobile",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/privacy",
+      "passes": 32,
+      "incomplete": 1,
+      "violations": [],
+      "byImpact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-Aj3/C0Vn+Mk7qCxXZcw5GOePOAlLlRRDBp0sOO9aTN0='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    },
+    {
+      "page": "/terms",
+      "viewport": "mobile",
+      "status": 200,
+      "finalUrl": "https://padelhub.devziyad.top/terms",
+      "passes": 32,
+      "incomplete": 1,
+      "violations": [],
+      "byImpact": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0
+      },
+      "consoleErrors": [
+        "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-6OnHrDzXybTqmyXCfkgCtpDqGKnGXTmg9XEdUn6XWeg='), or a nonce ('nonce-...') is required to enable inline execution. The action has been blocked.",
+        "Loading the script 'https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092' violates the following Content Security Policy directive: \"script-src 'self'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked.",
+        "Failed to load resource: the server responded with a status of 401 ()"
+      ]
+    }
+  ]
+}

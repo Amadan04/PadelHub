@@ -1,0 +1,15 @@
+> document counts in 'padelhub' before the backup (2026-11-15 21:34:05)
+audit_logs                  25
+avatars                      0
+booking_day_counters        18
+bookings                   176
+clubs                        7
+courts                      19
+idempotency_keys            22
+notifications              146
+payments                   179
+reviews                     27
+sessions                    95
+tokens                       0
+users                       22
+waitlist_entries             6

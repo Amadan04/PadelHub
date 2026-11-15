@@ -1,0 +1,11 @@
+## 1. Booking race: 50 players, same court + slot, fired together
+courtId=67000000000000000000001d  slotStart=2026-11-16T20:30:00Z  payMode=at_club
+status  code             count
+201     created              1
+409     SLOT_TAKEN          49
+5xx responses: 0
+latency ms: min 624  p50 1307  p95 2161  max 2270  (wall 2406 ms for all 50)
+DB: bookings for this court+slot: confirmed=1, any status=1
+winner: player #0 -> booking PH-Z7MB
+RESULT: PASS (expected 1 x 201, 49 x 409 SLOT_TAKEN, 0 x 5xx, 1 confirmed row)
+a 409 sample also carries 'alternatives' (other free slots) for the losing players

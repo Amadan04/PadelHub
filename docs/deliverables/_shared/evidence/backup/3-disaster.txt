@@ -1,0 +1,6 @@
+> db.reviews.drop()   // simulated loss: an operator drops the reviews collection by mistake
+drop -> true
+reviews count now: 0
+collection still listed: false
+> GET /api/v1/clubs/saar-padel-club/reviews
+items: 0

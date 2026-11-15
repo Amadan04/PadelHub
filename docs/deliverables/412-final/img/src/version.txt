@@ -1,0 +1,6 @@
+## 2. Optimistic concurrency: two simultaneous edits of the same club document, same version
+GET /manager/club -> version 1, address 'Building 100, Road 2000, Saar'
+PATCH session A (Building 101)   -> 200  new version 2
+PATCH session B (Building 202)   -> 409  VERSION_CONFLICT  latest.version=2 latest.address='Saar, Building 101, Road 45'
+DB: clubs.version=2 address='Saar, Building 101, Road 45'  (exactly one write applied)
+RESULT: PASS (expected one 200 and one 409 VERSION_CONFLICT, version 1 -> 2)

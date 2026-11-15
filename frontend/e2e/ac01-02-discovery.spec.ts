@@ -10,7 +10,6 @@ test.describe('AC1 splash', () => {
   }) => {
     // warm the just-started preview server (this page's context still loads everything cold)
     await request.get('/')
-    await request.get('/court-poster.avif')
     // returning visitor: onboarding already seen (P-10)
     await page.addInitScript(() => localStorage.setItem('ph_onboarded', '1'))
     await page.goto('/')

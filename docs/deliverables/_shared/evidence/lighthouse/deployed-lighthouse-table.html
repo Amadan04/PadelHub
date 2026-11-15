@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lighthouse 12.6.0 - deployed public pages</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1202px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">Lighthouse 12.6.0 - deployed public pages</span></div>
+<pre><span class="cmd">$ npx -y lighthouse@12.6.0 https://padelhub.devziyad.top&lt;path&gt; [--preset=desktop] --output=json --output=html</span>
+Lighthouse 12.6.0 - https://padelhub.devziyad.top (logged out). mobile = default preset (Moto G Power, slow 4G, 4x CPU); desktop = --preset=desktop
+
+Run             URL                        Perf  A11y    BP  SEO      FCP      LCP       TBT     CLS
+----------------------------------------------------------------------------------------------------
+home-desktop    /                            68   100    93   91    0.5 s    0.9 s  1,590 ms   0.022
+home-mobile     /                            53   100    93   91    2.5 s    4.4 s  1,880 ms       0
+login-desktop   /login                      100   100    93   91    0.5 s    0.7 s      0 ms   0.005
+login-mobile    /login                       90   100    93   91    2.3 s    3.3 s      0 ms       0
+play-desktop    /play                        86   100    93   91    0.6 s    0.7 s      0 ms   0.276
+play-mobile     /play                        66   100    89   91    2.5 s    3.3 s     10 ms   0.634
+club-desktop    /clubs/saar-padel-club       70   100    93   91    0.6 s    0.9 s  1,200 ms       0
+club-mobile     /clubs/saar-padel-club       57   100    89   91    3.0 s    3.3 s  3,130 ms   0.015
+
+</pre></div></body></html>
