@@ -51,6 +51,8 @@ Embedded vs. referenced:
 | reviews | `{clubId:1, createdAt:-1}` | Compound | Club reviews |
 | audit_logs | `{timestamp:1}` TTL 31,536,000 s | TTL | Purge logs after 1 year |
 
+**What the app builds today (schema v2):** 34 indexes, listed with the query each serves in [spec/04-data-model.md](../spec/04-data-model.md#indexes). The index audit during the build (spec decision P-33) checked every index against the queries and `$indexStats`: the `2dsphere` index (no "clubs near me" query after D3, and no club has coordinates yet) and the text indexes (the search box matches part of a word as you type, e.g. "saa" finds "Saar", which `$text` can't do; searches use an escaped case-insensitive regex instead) were dropped, together with an unused payments-by-club index. `clubs.location` stays in the schema.
+
 **Known gap (PR1 §5):** completed or no-show bookings drop out of the partial index, so the DB alone would accept a new booking for that past slot. The API must refuse any slot that has already started.
 
 ## Concurrency (PR1 §8.1, Proposal §5.4)

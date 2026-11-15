@@ -5,7 +5,7 @@ Used by the API at startup (apply_schema) and by padelhub_db/setup_db.py.
 
 from typing import Any
 
-from pymongo import ASCENDING, DESCENDING, TEXT, IndexModel
+from pymongo import ASCENDING, DESCENDING, IndexModel
 
 OID = {"bsonType": "objectId"}
 OID_OR_NULL = {"bsonType": ["objectId", "null"]}
@@ -421,7 +421,6 @@ INDEXES: dict[str, list[IndexModel]] = {
         IndexModel([("email", ASCENDING)], name="uniq_email", unique=True),
         IndexModel([("username", ASCENDING)], name="uniq_username", unique=True),
         IndexModel([("phone", ASCENDING)], name="uniq_phone", unique=True),
-        IndexModel([("name", TEXT), ("email", TEXT), ("username", TEXT)], name="user_text"),
     ],
     "sessions": [
         IndexModel([("refreshTokenHash", ASCENDING)], name="uniq_refresh", unique=True),
@@ -434,15 +433,12 @@ INDEXES: dict[str, list[IndexModel]] = {
         IndexModel([("expiresAt", ASCENDING)], name="ttl_expires", expireAfterSeconds=0),
     ],
     "clubs": [
-        IndexModel([("location", "2dsphere")], name="geo_location", sparse=True),
-        IndexModel([("name", TEXT), ("area", TEXT), ("address", TEXT)], name="club_text"),
         IndexModel([("status", ASCENDING), ("governorate", ASCENDING)], name="status_gov"),
         IndexModel([("slug", ASCENDING)], name="uniq_slug", unique=True),
     ],
     "courts": [IndexModel([("clubId", ASCENDING), ("isActive", ASCENDING)], name="club_active")],
     "payments": [
         IndexModel([("bookingId", ASCENDING), ("createdAt", ASCENDING)], name="booking_ledger"),
-        IndexModel([("clubId", ASCENDING), ("createdAt", DESCENDING)], name="club_ledger"),
     ],
     "waitlist_entries": [
         IndexModel(
@@ -477,11 +473,20 @@ INDEXES: dict[str, list[IndexModel]] = {
     "idempotency_keys": [IndexModel([("createdAt", ASCENDING)], name="ttl_24h", expireAfterSeconds=24 * 3600)],
 }
 
+# Indexes that earlier versions created but no query uses (index audit, decision P-33). Each one only cost write
+# time and memory: the club and user searches need the substring matches that $text can't do, clubs store no
+# coordinates yet (D3), and reports aggregate bookings, not payments. `apply_schema` drops them where they exist.
+RETIRED_INDEXES: dict[str, list[str]] = {
+    "users": ["user_text"],
+    "clubs": ["geo_location", "club_text"],
+    "payments": ["club_ledger"],
+}
+
 COLLECTIONS = list(VALIDATORS)
 
 
 async def apply_schema(db: Any) -> dict[str, int]:
-    """Create missing collections, (re)apply validators and build indexes. Idempotent.
+    """Create missing collections, (re)apply validators, drop retired indexes and build indexes. Idempotent.
 
     `db` is a PyMongo AsyncDatabase. Returns {collection: index count} for reporting.
     """
@@ -492,6 +497,10 @@ async def apply_schema(db: Any) -> dict[str, int]:
             await db.create_collection(name, validator=validator, validationLevel="strict", validationAction="error")
         else:
             await db.command("collMod", name, validator=validator, validationLevel="strict", validationAction="error")
+        current = {ix["name"] async for ix in await db[name].list_indexes()}
+        for retired in RETIRED_INDEXES.get(name, []):
+            if retired in current:
+                await db[name].drop_index(retired)
         models = INDEXES.get(name, [])
         if models:
             await db[name].create_indexes(models)

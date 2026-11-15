@@ -25,7 +25,7 @@ Team: Abdulla Madan (S2400025) · Ziyad Alhajri (F2300078) · Hussain Humood (F2
 |---|---|
 | `frontend/` | React 18 + Vite + TypeScript single-page app (Tailwind CSS v4, React Router 6, TanStack Query 5, React Hook Form + Zod, Radix, framer-motion, three.js via React Three Fiber). Vitest unit tests in `src/`, Playwright acceptance tests in `e2e/` |
 | `backend/` | FastAPI (Python 3.12) REST API under `/api/v1`: Pydantic v2, PyMongo async, slowapi, bcrypt, PyJWT. Pytest suites in `tests/`, k6 scripts in `load/` |
-| `backend/app/db/schema.py` | The MongoDB schema: 14 collections with strict `$jsonSchema` validators and 38 indexes, applied by `python -m app.cli setup-db` |
+| `backend/app/db/schema.py` | The MongoDB schema: 14 collections with strict `$jsonSchema` validators and 34 indexes, applied by `python -m app.cli setup-db` |
 | `padelhub_db/` | Database scripts: `setup_db.py` and `seed.py` (wrappers around the app's CLI), `check_integrity.py` (ledger and invariant checks), `backup.sh` and `restore.sh` (backup and restore drill) |
 | `deploy/` | The production stack: `compose.yaml` (app, MongoDB replica set, setup, hourly backup, optional Caddy), `.env.example`, MongoDB entrypoint and backup loop |
 | `Dockerfile` | The production image: builds the frontend, then serves it and the API from one FastAPI process |

@@ -23,7 +23,7 @@ Each rule has an ID (`BR-xx`). Code comments and tests reference these IDs. All 
 ## Availability and search
 
 - **BR-20 Availability matrix** for (club, business date): courts × slots, each cell `free | booked | blocked | past`, with price and `hot`. Computed live from schedule, special schedules, blocks and confirmed bookings (FR05). Only the API builds it.
-- **BR-21 Search** (FR04) returns approved clubs matching governorate, indoor/outdoor (any court of that type), keyword (name, area; Mongo text index), with availability for the chosen date and time. A club "matches the time" if it has a slot starting within ±45 min of the chosen time (D4a); the closest such slot is the result's slot, its free-court count is shown.
+- **BR-21 Search** (FR04) returns approved clubs matching governorate, indoor/outdoor (any court of that type), keyword (name, area; case-insensitive substring match, P-33), with availability for the chosen date and time. A club "matches the time" if it has a slot starting within ±45 min of the chosen time (D4a); the closest such slot is the result's slot, its free-court count is shown.
 - **BR-22 Nearest times.** When a club has no free court at the matched slot: suggest the nearest free slot **at the same club** that date (closest start, ties → later), and **the same matched time at another club** (by rating). Shown on the card ("Full at 22:00 · Nearest: 23:30 here · or 22:00 at Riffa Rally House") and in the race sheet.
 - **BR-23 Hot** (D6): free courts = 1 and the club has ≥ 2 courts, or ≥ 2 waitlist entries at that club, date and slot time.
 

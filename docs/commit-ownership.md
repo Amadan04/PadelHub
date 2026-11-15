@@ -171,16 +171,17 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-15 | `b791fb0` | docs: trace every use case, FR and NFR to code and tests | Abdulla | shared | Requirements traceability (all owners' features) |
 | 2026-11-15 | `fe96105` | docs: update test counts and coverage to the 15 Nov measurement | Abdulla | shared | Coverage evidence, P-25, challenges log |
 | 2026-11-15 | `cda9966` | docs: align spec and guides with the live setup and the code | Abdulla | shared | Spec and guide drift (hosting, security, data model, decisions) |
+| 2026-11-15 | `fbad274` | docs: fill in the commit ownership totals | Abdulla | shared | Docs |
 
 ## Totals by owner
 
-Counted from the 163 rows above (up to `cda9966`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
+Counted from the 164 rows above (up to `fbad274`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
 
 | Owner | Owned | Backup | Shared | Total |
 |---|---|---|---|---|
-| Abdulla | 51 | 20 | 33 | 104 |
+| Abdulla | 51 | 20 | 34 | 105 |
 | Ziyad | 21 | — | — | 21 |
 | Hussain | 38 | — | — | 38 |
-| **All** | **110** | **20** | **33** | **163** |
+| **All** | **110** | **20** | **34** | **164** |
 
 "Backup" rows are Abdulla's work inside a teammate's area (spec/14 rule 5); "shared" rows are groundwork (spec, docs, CI, merges).
