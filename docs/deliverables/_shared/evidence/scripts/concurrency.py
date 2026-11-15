@@ -208,9 +208,12 @@ async def idempotency(fixture: dict) -> None:
         n = db.bookings.count_documents({"courtId": ObjectId(fixture["courtId"]), "slotStart": start})
         print(f"   DB: bookings for that court+slot: {n}")
         codes = {r.json().get("code") for r in (ra, rb, rc) if r.status_code == 201}
-        ok = n == 1 and len(codes) == 1
-        print(f"   RESULT: {'PASS' if ok else 'FAIL'} (expected one booking, every 2xx response carries the same code)")
-        OUT["idempotency"] = {"statuses": [ra.status_code, rb.status_code, rc.status_code], "db_rows": n, "pass": ok}
+        errs = [r.json().get("error", {}).get("code") for r in (ra, rb, rc) if r.status_code >= 400]
+        # since 94f39f2 (P-11) a parallel duplicate waits and replays the 201, or gets 409 IDEMPOTENCY_IN_PROGRESS;
+        # it must never be told SLOT_TAKEN for its own booking
+        ok = n == 1 and len(codes) == 1 and all(e == "IDEMPOTENCY_IN_PROGRESS" for e in errs)
+        print(f"   RESULT: {'PASS' if ok else 'FAIL'} (expected one booking, every 2xx carries the same code, no SLOT_TAKEN for the duplicate)")
+        OUT["idempotency"] = {"statuses": [ra.status_code, rb.status_code, rc.status_code], "codes": [r.json().get("code") or r.json().get("error", {}).get("code") for r in (ra, rb, rc)], "db_rows": n, "pass": ok}
 
 
 async def main() -> None:

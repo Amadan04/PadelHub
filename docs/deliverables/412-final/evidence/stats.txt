@@ -1,0 +1,31 @@
+# stats.js · 2026-11-16 00:42 +0300 · throwaway mongo:8.0 replica set, code at 94f39f2
+coll	count	avgObjSize	size	storageSize	nindexes	totalIndexSize
+audit_logs	4	218	873	4096	5	20480
+avatars	0	0	0	4096	1	4096
+booking_day_counters	0	0	0	4096	2	8192
+bookings	157	952	149488	4096	7	28672
+clubs	7	1349	9447	4096	3	12288
+courts	19	197	3747	4096	2	8192
+idempotency_keys	0	0	0	4096	2	8192
+notifications	6	338	2033	4096	4	16384
+payments	159	327	52104	4096	2	8192
+reviews	27	255	6893	4096	4	16384
+sessions	0	0	0	4096	5	20480
+tokens	0	0	0	4096	3	12288
+users	22	388	8550	4096	4	16384
+waitlist_entries	4	150	600	4096	4	16384
+{
+  _id_: 4096,
+  uniq_confirmed_slot: 4096,
+  booker_newest: 4096,
+  player_newest: 4096,
+  club_day: 4096,
+  uniq_code: 4096,
+  status_end: 4096
+}
+bookings bsonsize avg/max: [{"_id":null,"avg":952.1528662420383,"max":1316,"min":638}]
+payments bsonsize avg: [{"_id":null,"avg":327.6981132075472}]
+payments per booking: 1.0127388535031847
+audit avg: [{"_id":null,"avg":218.25}]
+notif avg: [{"_id":null,"avg":338.8333333333333}]
+version 8.0.34

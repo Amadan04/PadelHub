@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>curl -sI - padelhub.devziyad.top</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1052px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">curl -sI - padelhub.devziyad.top</span></div>
+<pre>$ curl -sI https://padelhub.devziyad.top/
+HTTP/1.1 <span class="g">200</span> <span class="g">OK</span>
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Cache-Control: no-cache
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+cross-origin-opener-policy: same-origin
+last-modified: Sun, 15 Nov 2026 20:33:17 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000; includeSubDomains
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-request-id: 2e5909d9cc56413b
+cf-cache-status: DYNAMIC
+Server: cloudflare
+
+$ curl -sI https://padelhub.devziyad.top/login
+HTTP/1.1 <span class="g">200</span> <span class="g">OK</span>
+Content-Type: text/html; charset=utf-8
+Connection: keep-alive
+Cache-Control: no-cache
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+cross-origin-opener-policy: same-origin
+last-modified: Sun, 15 Nov 2026 20:33:17 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000; includeSubDomains
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-request-id: 5e3cb0e77ba34133
+cf-cache-status: DYNAMIC
+Server: cloudflare
+
+$ curl -sI https://padelhub.devziyad.top/robots.txt
+HTTP/1.1 <span class="g">200</span> <span class="g">OK</span>
+Content-Type: text/plain; charset=utf-8
+Content-Length: 2676
+Connection: keep-alive
+Cache-Control: public, max-age=14400
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+Cross-Origin-Opener-Policy: same-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+X-Request-Id: b72f59d965e44ccb
+Age: 265
+Cf-Cache-Status: HIT
+Server: cloudflare
+
+$ curl -sI https://padelhub.devziyad.top/api/v1/health
+HTTP/1.1 <span class="g">200</span> <span class="g">OK</span>
+Content-Type: application/json
+Content-Length: 15
+Connection: keep-alive
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+cross-origin-opener-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-request-id: b73441313a014f88
+cf-cache-status: DYNAMIC
+Server: cloudflare
+
+$ curl -sI https://padelhub.devziyad.top/api/v1/clubs
+HTTP/1.1 <span class="g">200</span> <span class="g">OK</span>
+Content-Type: application/json
+Content-Length: 84
+Connection: keep-alive
+content-security-policy: default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'
+cross-origin-opener-policy: same-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-request-id: 9d5c6152583f43db
+cf-cache-status: DYNAMIC
+Server: cloudflare
+
+$ curl -sI http://padelhub.devziyad.top/
+HTTP/1.1 301 Moved Permanently
+Location: https://padelhub.devziyad.top/
+</pre></div></body></html>

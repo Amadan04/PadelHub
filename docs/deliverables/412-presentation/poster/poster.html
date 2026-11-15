@@ -16,7 +16,7 @@
   header .sub { color: var(--lime); font-size: 30pt; }
   header .meta { margin-top: 5mm; font-size: 19pt; color: #d6deea; }
   header .meta b { color: #fff; }
-  header .qr { background: #fff; padding: 4mm; border-radius: 4mm; text-align: center; color: var(--ink); font-size: 14pt; }
+  header .qr { background: #fff; padding: 4mm; border-radius: 4mm; text-align: center; color: var(--ink); font-size: 18pt; }
   header .qr img { width: 100%; display: block; }
   main { flex: 1; padding: 10mm 16mm 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9mm; }
   .col { display: flex; flex-direction: column; gap: 8mm; min-height: 0; }
@@ -29,11 +29,11 @@
   p { margin: 0 0 3mm; }
   ul { margin: 0; padding-left: 7mm; } li { margin: 0 0 1.5mm; }
   img.fig { width: 100%; display: block; border-radius: 2mm; border: 0.4mm solid var(--rule); background: #fff; }
-  .cap { font-size: 15pt; color: var(--muted); margin-top: 2mm; }
+  .cap { font-size: 18pt; color: var(--muted); margin-top: 2mm; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 2mm 0 3mm; }
   .stat { background: #fff; border-radius: 3mm; text-align: center; padding: 3mm 1mm; }
   .stat b { display: block; font: 700 54pt/1 Arial, sans-serif; }
-  .stat span { font-size: 16pt; color: var(--muted); }
+  .stat span { font-size: 18pt; color: var(--muted); }
   code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 18pt; }
   .term { background: var(--term); color: #e6edf3; border-radius: 3mm; padding: 4mm 5mm; font: 18pt/1.4 Consolas, "Courier New", monospace; white-space: pre; }
   .g { color: #7ee2a8; } .o { color: #f5b25c; }
@@ -41,11 +41,13 @@
   th { background: var(--ink); color: #fff; text-align: center; padding: 1.6mm 2mm; }
   th:first-child, td:first-child { text-align: left; }
   td { padding: 1.4mm 2mm; text-align: center; border-bottom: 0.3mm solid var(--rule); font-weight: 600; }
-  td.ep { font-family: Consolas, "Courier New", monospace; font-weight: 400; font-size: 15.5pt; }
+  td.ep { font-family: Consolas, "Courier New", monospace; font-weight: 400; font-size: 17pt; }
   .c2 { background: #dcf5e6; color: var(--ok); } .c3 { background: #fde8d4; color: #8a4a0e; } .c4 { background: #dce8fa; color: var(--court); font-style: italic; } .c1 { background: #eef0f3; color: var(--muted); }
   .honest { background: #fff4e5; border-radius: 3mm; padding: 3mm 4mm; margin-top: 3mm; }
   .honest b { color: var(--warn); }
-  footer { padding: 6mm 16mm 8mm; display: flex; justify-content: space-between; font-size: 15pt; color: var(--muted); }
+  .ch { margin: 0 0 3mm; } .ch b { display: block; }
+  .lime { background: var(--lime); }
+  footer { padding: 6mm 16mm 8mm; display: flex; justify-content: space-between; font-size: 18pt; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -64,7 +66,7 @@
     <div class="col">
       <section>
         <h2>The problem <span class="who Z">Ziyad</span></h2>
-        <p>Bahrain's padel clubs take bookings by WhatsApp, phone or paper: double bookings, no record of who paid, no way to compare clubs.</p>
+        <p>Bahrain's padel clubs take bookings by WhatsApp, phone or paper: double bookings and no record of who paid.</p>
         <p><b>Core DB challenge:</b> a court slot must never be sold twice, even when 50 players press Book together.</p>
         <p>Roles: <b>player</b>, <b>club manager</b> (own club only), <b>admin</b>. 5 live clubs, 14 courts, fixed 90-minute slots, BHD as Decimal128.</p>
       </section>
@@ -73,38 +75,44 @@
         <ul>
           <li>React SPA → Cloudflare tunnel → one FastAPI container (PyMongo async)</li>
           <li>MongoDB 8 single-node replica set <code>rs0</code>, keyFile auth, no published port; transactions need the replica set</li>
-          <li>3 DB users: app <code>readWrite</code>, backup <code>backup</code>, root for setup and restores</li>
+          <li>3 DB users: app has a custom CRUD-only role (drop, dropIndex, collMod → Unauthorized), backup <code>backup</code>, root for setup; <code>--noscripting</code></li>
           <li>Majority concerns already set: a 3-node set adds failover with no code change</li>
         </ul>
       </section>
-      <section style="flex:1">
+      <section>
         <h2>Schema: 14 collections <span class="who A">Abdulla</span></h2>
-        <img class="fig" src="../src/img/er-core.png" alt="ER diagram of the core collections">
-        <div class="cap">Core of the ER diagram. Embed bounded data read with its parent (players[] 1–4, priceBands ≤ 30, blocks ≤ 50); reference what grows (payments ledger, reviews, waitlist, audit). Strict <code>$jsonSchema</code> on all 14: a bad insert fails with code 121.</div>
+        <img class="fig" src="../src/img/er-core-v2.png" alt="ER diagram of clubs, courts and bookings with the double-booking guard index">
+        <div class="cap">Strict <code>$jsonSchema</code> on all 14 collections: a bad insert fails with code 121.</div>
+      </section>
+      <section>
+        <h2>Challenges and insights</h2>
+        <p class="ch"><span class="who A">Abdulla · concurrency</span><b>Only the database can serialise a race.</b>Unique partial index + court fence, one transaction.</p>
+        <p class="ch"><span class="who Z">Ziyad · scaling</span><b>The fence serialises a court, even other slots.</b>8 bookings, 8 slots: 22–28 retries. Next: fence per court-day.</p>
+        <p class="ch"><span class="who H">Hussain · security</span><b>Validate the shape before the meaning.</b>Guard + extra=forbid + <code>$jsonSchema</code> + CRUD-only DB role.</p>
       </section>
     </div>
 
     <div class="col">
       <section>
         <h2>Indexing <span class="who Z">Ziyad</span></h2>
-        <p><code>explain('executionStats')</code>: availability → <b>IXSCAN club_day</b> (5 keys, 4 docs, 1 ms); guard → <b>IXSCAN uniq_confirmed_slot</b> (1 key); My bookings → <b>IXSCAN player_newest</b>. 38 secondary indexes, 6 TTL.</p>
-        <div class="honest"><b>Honest:</b> club search is an escaped regex (IXSCAN on status, then 5 of 5 clubs filtered). 4 indexes have no query yet (2 text, 2dsphere, club_ledger).</div>
+        <p><code>explain('executionStats')</code>: availability → <b>IXSCAN club_day</b> (5 keys, 4 docs, 1 ms); guard → <b>IXSCAN uniq_confirmed_slot</b> (1 key); My bookings → <b>IXSCAN player_newest</b>. 34 secondary indexes, 6 TTL.</p>
+        <div class="honest"><b>Honest:</b> club search is an escaped regex (IXSCAN on status, then 5 of 5 clubs filtered). 4 unused indexes were dropped (2 text, 2dsphere, club_ledger).</div>
       </section>
       <section class="dark">
         <h2>50 players, one slot <span class="who A">Abdulla</span></h2>
-        <p>One <code>run_txn</code> (majority read/write): insert booking → day counter → charge → payment, notification, audit → commit. The unique partial index <code>{courtId, slotStart}</code> where <code>status: "confirmed"</code> decides the winner.</p>
+        <p>One <code>run_txn</code> (majority read/write): bump court fence → insert booking → day counter → charge once → payment, notification, audit → commit. The court fence puts the bookings in order; the unique partial index <code>{courtId, slotStart}</code> where <code>status: "confirmed"</code> guarantees one winner.</p>
         <div class="stats"><div class="stat"><b style="color:var(--ok)">1</b><span>201 created</span></div><div class="stat"><b style="color:var(--warn)">49</b><span>409 SLOT_TAKEN</span></div><div class="stat"><b style="color:var(--court)">0</b><span>5xx errors</span></div></div>
-        <p style="font-size:18pt;color:#d6deea">Exactly 1 confirmed row. No transaction retries measured (serverStatus). Limit: a real card charge inside a retried callback could repeat → authorise inside, capture after commit.</p>
+        <p style="font-size:20pt;color:#d6deea">Losers conflict on the court fence, are retried (263–372 retries per race), then hit E11000 → 409. 1 confirmed row; p95 1,134 ms (target 500 ms: open). Card charged once across retries. The fence also stops write skew between online bookings and blocks or schedule changes (walk-ins: fix in progress).</p>
       </section>
       <section>
         <h2>Versioning and rollback <span class="who Z">Ziyad</span></h2>
         <div class="term">update_one({_id, version: 1},
   {$set, $inc: {version: 1}})
-A saves → <span class="g">200, version 2</span>
-B saves → <span class="o">409 VERSION_CONFLICT</span></div>
-        <p style="margin-top:3mm">Declined card inside the booking transaction → <b>402</b>; bookings, payments, notifications, audit, counters all unchanged; retry with a good card → 201.</p>
+first save  → <span class="g">200, version 2</span>
+second save → <span class="o">409 VERSION_CONFLICT</span></div>
+        <p style="margin-top:3mm">Declined card inside the booking transaction → <b>402</b>; bookings, payments, notifications, audit, counters all unchanged; retry with a good card → 201. A duplicate Idempotency-Key gets the replayed 201, not a second booking.</p>
       </section>
-      <section style="flex:1">
+      <section>
         <h2>Scaling out <span class="who Z">Ziyad</span></h2>
         <ul>
           <li>Shard key must prefix every unique index: sharding bookings on <code>{clubId, slotStart}</code> means a new guard and a <code>booking_codes</code> collection for <code>uniq_code</code></li>
@@ -128,28 +136,33 @@ B saves → <span class="o">409 VERSION_CONFLICT</span></div>
       </section>
       <section>
         <h2>Injection defence <span class="who H">Hussain</span></h2>
-        <p><code>{"$gt": ""}</code>, <code>$where</code>, dotted keys → <b>422</b> (input guard) · <code>role: "admin"</code> → 422 (<code>extra=forbid</code>) · regex text escaped · strict <code>$jsonSchema</code>. 13 cases, 0 server errors.</p>
+        <p><code>{"$gt": ""}</code>, <code>$where</code>, dotted keys → <b>422</b> (input guard) · <code>role: "admin"</code> → 422 (<code>extra=forbid</code>) · regex text escaped · strict <code>$jsonSchema</code> · <code>--noscripting</code> refuses <code>$where</code> in MongoDB. 13 cases, 0 server errors. Default limit 120/min → 429 + Retry-After.</p>
       </section>
       <section>
         <h2>Backup and restore drill <span class="who H">Hussain</span></h2>
-        <div class="term">mongodump --gzip + sha256   <span class="g">804 ms</span>
-db.reviews.drop()          <span class="o">0 reviews</span>
-sha256sum -c               <span class="g">OK</span>
-mongorestore --nsInclude   <span class="g">27 docs</span>
-14 / 14 counts             <span class="g">match</span></div>
-        <div class="honest"><b>Limits:</b> no <code>--oplog</code> (not point-in-time); a one-collection restore can leave rating counters stale; RPO ≤ 1 h only while the host survives.</div>
+        <div class="term">backup (AES-256) + sha256   <span class="g">.enc</span>
+db.reviews.drop()           <span class="o">27 → 0</span>
+restore.sh COLLECTION=reviews <span class="g">2.3 s</span>
+reviews                     <span class="g">27</span>
+14 / 14 counts · integrity  <span class="g">OK</span></div>
+        <div class="honest"><b>Limits:</b> <code>--oplog</code> off on purpose (P-40) so one collection can be restored, so a dump is not point-in-time; RPO ≤ 1 h while the host survives; off-site copy not shown.</div>
       </section>
-      <section style="flex:1">
+      <section>
         <h2>Who built what</h2>
-        <p><span class="who A">Abdulla</span> schema, booking transaction, payments, Docker, CI/CD · 51 owned, 20 backup, 33 shared</p>
+        <p><span class="who A">Abdulla</span> schema, booking transaction, payments, Docker, CI/CD · 55 owned, 23 backup, 35 shared</p>
         <p><span class="who Z">Ziyad</span> slot grid, availability API, club settings and versioning, k6 tests · 21 owned, hosts production</p>
         <p><span class="who H">Hussain</span> auth API, input guard, backup scripts and drill, reviews, admin · 38 owned</p>
-        <p class="cap">All commits are made under Abdulla's identity by team rule; docs/commit-ownership.md records each commit's owner (163 rows, 15 Nov 2026).</p>
+        <p class="cap">All commits are made under Abdulla's identity by team rule; docs/commit-ownership.md records each commit's owner (172 commits, 15 Nov 2026).</p>
+      </section>
+      <section class="lime">
+        <h2>Conclusion</h2>
+        <p>MongoDB gave us documents that match how bookings are read, with ACID where several collections change together. The guarantees live in the database: a unique partial index, a fence, strict validators, a CRUD-only role.</p>
+        <p><b>Next:</b> 3-node replica set · fence per court and day · TLS and disk encryption · off-site copy proven on the server.</p>
       </section>
     </div>
   </main>
 
-  <footer><span>PadelHub · COSC 412 · Fall 2026 · Section 1</span><span>Evidence: local MongoDB 8.0 replica set, 15 Nov 2026 · repository github.com/Amadan04/PadelHub (private)</span></footer>
+  <footer><span>PadelHub · COSC 412 · Fall 2026 · Section 1</span><span>Evidence: local MongoDB 8.0 replica set, main 94f39f2, 15–16 Nov 2026</span></footer>
 </div>
 </body>
 </html>

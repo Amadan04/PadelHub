@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     app_base_url: str = "http://localhost:5173"
     log_level: str = "INFO"
 
-    mongodb_uri: str = "mongodb://localhost:27017/?replicaSet=rs0&directConnection=true"
+    mongodb_uri: str = "mongodb://127.0.0.1:27017/?replicaSet=rs0&directConnection=true"
     mongodb_db: str = "padelhub"
 
     jwt_secret: str = Field(default="dev-only-change-me-dev-only-change-me", min_length=32)

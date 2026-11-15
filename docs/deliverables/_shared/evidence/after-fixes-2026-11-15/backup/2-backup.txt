@@ -1,0 +1,15 @@
+> docker compose up -d backup   (deploy/mongo/backup-loop.sh as padelhub_backup, BACKUP_PASSPHRASE set)
+backups are encrypted (openssl aes-256-cbc, pbkdf2)
+backup written: deploy/backups/padelhub-20261115T212333Z.archive.gz.enc (23424 bytes)
+> ls -l deploy/backups
+23424 padelhub-20261115T212333Z.archive.gz.enc
+107 padelhub-20261115T212333Z.archive.gz.enc.sha256
+> cat padelhub-20261115T212333Z.archive.gz.enc.sha256
+e5084ce51bdd4e320f36559f7f8119dfda374c7875ecd2990b28e5bd0100b12a  padelhub-20261115T212333Z.archive.gz.enc
+> head -c 16 padelhub-20261115T212333Z.archive.gz.enc | xxd   (OpenSSL salted ciphertext, not a gzip stream)
+00000000: 5361 6c74 6564 5f5f ec75 4ab2 5d19 7e89  Salted__.uJ.].~.
+> gzip -t padelhub-20261115T212333Z.archive.gz.enc
+gzip: stdin: not in gzip format
+> openssl enc -d with a WRONG passphrase
+refused: bad decrypt
+backup written in about 1351 ms (container start + dump + encrypt + checksum)

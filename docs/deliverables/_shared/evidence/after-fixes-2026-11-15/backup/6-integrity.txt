@@ -1,0 +1,5 @@
+> integrity check from restore.sh (padelhub_db/check_integrity.py --db padelhub)
+integrity check:
+checked 157 bookings, 123 card ledger rows, 7 clubs
+integrity OK: ledger rebuild matches every booking
+restore drill finished in 2s

@@ -38,6 +38,7 @@ try {
   const sheet = B.getByText('Someone else changed these settings.')
   await sheet.waitFor({ timeout: 10000 })
   console.log('window B: conflict sheet shown:', await sheet.isVisible())
+  await B.waitForTimeout(800) // let the sheet's open animation finish before the screenshot
   await B.screenshot({ path: `${out}/rehearsal-ui-conflict.png` })
 } finally {
   await browser.close()

@@ -1,45 +1,45 @@
-# Concurrency + transactions demo · 2026-11-15T22:26:26 · http://localhost:8000 (local, RATE_LIMIT_ENABLED=false)
+# Concurrency + transactions demo · 2026-11-16T00:52:10 · http://localhost:8000 (local, RATE_LIMIT_ENABLED=false)
 
 ## 1. Booking race: 50 players, same court + slot, fired together
-   courtId=67000000000000000000001d  slotStart=2026-11-16T20:30:00Z  payMode=at_club
+   courtId=67000000000000000000001d  slotStart=2026-11-17T20:30:00Z  payMode=at_club
 
    status  code             count
    201     created              1
    409     SLOT_TAKEN          49
 
    5xx responses: 0
-   latency ms: min 220  p50 460  p95 552  max 558  (wall 571 ms for all 50)
+   latency ms: min 678  p50 2872  p95 3453  max 3663  (wall 3675 ms for all 50)
    DB: bookings for this court+slot: confirmed=1, any status=1
-   winner: player #0 -> booking PH-D392
+   winner: player #1 -> booking PH-ZX9X
    RESULT: PASS (expected 1 x 201, 49 x 409 SLOT_TAKEN, 0 x 5xx, 1 confirmed row)
    a 409 sample also carries 'alternatives' (other free slots) for the losing players
 
 ## 2. Optimistic concurrency: two simultaneous edits of the same club document, same version
    GET /manager/club -> version 1, address 'Building 100, Road 2000, Saar'
-   PATCH session A (Building 101)   -> 409  VERSION_CONFLICT  latest.version=2 latest.address='Saar, Building 202, Road 45'
-   PATCH session B (Building 202)   -> 200  new version 2
-   DB: clubs.version=2 address='Saar, Building 202, Road 45'  (exactly one write applied)
+   PATCH session A (Building 101)   -> 200  new version 2
+   PATCH session B (Building 202)   -> 409  VERSION_CONFLICT  latest.version=2 latest.address='Saar, Building 101, Road 45'
+   DB: clubs.version=2 address='Saar, Building 101, Road 45'  (exactly one write applied)
    RESULT: PASS (expected one 200 and one 409 VERSION_CONFLICT, version 1 -> 2)
 
 ## 3. Transaction rollback: card declined at charge time (inside the booking transaction)
    POST /payments/tokens (card 4000 ... 0002) -> 200  brand=visa last4=0002
-   POST /bookings full_card slot=2026-11-17T20:30:00Z -> 402  CARD_DECLINED  'Your card was declined. Try another card.'
+   POST /bookings full_card slot=2026-11-18T20:30:00Z -> 402  CARD_DECLINED  'Your card was declined. Try another card.'
 
    collection              before   after
    bookings                   158     158
-   payments                   192     192
+   payments                   159     159
    notifications                7       7
    audit_logs                   6       6
    booking_day_counters         1       1
    idempotency_keys            50      51
    DB: bookings for that court+slot after the decline: 0
    RESULT: PASS (expected 402 and no new booking/payment/notification/audit/counter rows)
-   retry with 4242 ... 4242 -> 201 PH-5VBB  (slot was left free by the rollback)
+   retry with 4242 ... 4242 -> 201 PH-USGD  (slot was left free by the rollback)
    after the successful retry: bookings +1, payments +1, notifications +1, audit_logs +1
 
 ## 4. Idempotency: the same Idempotency-Key twice, in parallel
-   request 1                  -> 201  PH-DAD8
-   request 2 (parallel)       -> 409  SLOT_TAKEN
-   request 3 (later replay)   -> 201  PH-DAD8
+   request 1                  -> 201  PH-V4SN
+   request 2 (parallel)       -> 201  PH-V4SN
+   request 3 (later replay)   -> 201  PH-V4SN
    DB: bookings for that court+slot: 1
-   RESULT: PASS (expected one booking, every 2xx response carries the same code)
+   RESULT: PASS (expected one booking, every 2xx carries the same code, no SLOT_TAKEN for the duplicate)

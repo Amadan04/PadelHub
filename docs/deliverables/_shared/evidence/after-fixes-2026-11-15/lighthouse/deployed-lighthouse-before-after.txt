@@ -1,0 +1,17 @@
+Lighthouse 12.6.0 on https://padelhub.devziyad.top (logged out): 15 Nov baseline (e17f816) -> re-run after fixes (94f39f2), 15 Nov 2026 23:38-23:48 UTC+3
+mobile = default preset (Moto G Power, slow 4G, 4x CPU); desktop = --preset=desktop
+
+Page                  Perf      A11y    BestPr      SEO        LCP s        TBT ms            CLS
+-------------------------------------------------------------------------------------------------
+home mobile         53->88  100->100    93->93   91->91     4.4->2.8    1,882->263   0.000->0.040
+home desktop       68->100  100->100    93->93   91->91     0.9->0.6      1,586->0   0.022->0.022
+login mobile        90->93  100->100    93->93   91->91     3.3->3.0          0->0   0.000->0.000
+login desktop     100->100  100->100    93->93   91->91     0.7->0.6          0->0   0.005->0.005
+play mobile         66->70  100->100    89->93   91->91     3.3->3.1        12->29   0.634->0.466
+play desktop        86->81  100->100    93->93   91->91     0.7->0.7          0->0   0.276->0.402
+club mobile         57->90  100->100    89->93   91->91     3.3->3.1     3,132->61   0.015->0.016
+club desktop       70->100  100->100    93->93   91->91     0.9->0.7      1,197->0   0.000->0.010
+
+Remaining: /play CLS (div.page moves, P-02); SEO 91 = robots.txt 1 error, Cloudflare's managed 'Content-Signal:' line
+(25 errors before); Best practices 93 = Cloudflare-injected scripts blocked by the CSP (P-07).
+login-desktop and play-desktop needed --chrome-flags=--headless after repeated NO_NAVSTART trace errors with --headless=new.

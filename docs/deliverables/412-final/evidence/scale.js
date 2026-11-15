@@ -19,7 +19,8 @@ for (let s = 0; s < N; s += B) {
     b._id = new ObjectId(); b.code = code(i); b.courtId = courts[c]; b.clubId = clubs[Math.floor(c / 4)];
     b.slotStart = st; b.slotEnd = new Date(st.getTime() + 5400000);
     b.businessDate = new Date(st.getTime() + 3 * 3600000).toISOString().slice(0, 10);
-    b.status = ['completed','completed','completed','completed','completed','completed','completed','completed','cancelled','no_show'][i % 10];
+    // the last 10 % of the year (from day 329) are future bookings: confirmed, so the double-booking guard is measured too
+    b.status = day >= 329 ? 'confirmed' : ['completed','completed','completed','completed','completed','completed','completed','completed','cancelled','no_show'][i % 10];
     docs.push(b);
   }
   d.bookings.insertMany(docs, {ordered: false});
@@ -30,4 +31,7 @@ const s = d.runCommand({collStats: 'bookings', scale: 1});
 print(JSON.stringify({count: s.count, avgObjSize: s.avgObjSize, size: s.size, storageSize: s.storageSize, totalIndexSize: s.totalIndexSize, indexSizes: s.indexSizes}, null, 1));
 const ss = db.serverStatus().wiredTiger.cache['maximum bytes configured'];
 print('wiredTiger cache max bytes: ' + ss);
-print(JSON.stringify(d.bookings.find({clubId: clubs[7], businessDate: '2026-06-15', status: {$in:['confirmed','completed','no_show']}}).explain('executionStats').executionStats, ['nReturned','totalKeysExamined','totalDocsExamined','executionTimeMillis']));
+print('confirmed: ' + d.bookings.countDocuments({status: 'confirmed'}));
+const g = d.bookings.findOne({status: 'confirmed'});
+print('guard lookup: ' + JSON.stringify(d.bookings.find({courtId: g.courtId, slotStart: g.slotStart, status: 'confirmed'}).explain('executionStats').executionStats, ['nReturned','totalKeysExamined','totalDocsExamined','executionTimeMillis']) + ' index ' + JSON.stringify(d.bookings.find({courtId: g.courtId, slotStart: g.slotStart, status: 'confirmed'}).explain().queryPlanner.winningPlan.inputStage.indexName));
+print('availability: ' + JSON.stringify(d.bookings.find({clubId: clubs[7], businessDate: '2026-06-15', status: {$in:['confirmed','completed','no_show']}}).explain('executionStats').executionStats, ['nReturned','totalKeysExamined','totalDocsExamined','executionTimeMillis']));

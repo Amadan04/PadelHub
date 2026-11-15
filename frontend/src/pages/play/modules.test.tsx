@@ -84,7 +84,7 @@ function BookProbe() {
   )
 }
 
-function setup(u: Usual | null) {
+function setup(u: Usual | null | Promise<Usual | null>, found: SearchOut = search) {
   const json = (b: unknown) =>
     Promise.resolve(
       new Response(JSON.stringify(b), { status: 200, headers: { 'Content-Type': 'application/json' } }),
@@ -97,10 +97,10 @@ function setup(u: Usual | null) {
           user: { name: 'Hussain Humood', role: 'player', emailVerified: true },
           accessToken: 't',
         })
-      if (url.includes('/me/usual')) return json(u)
+      if (url.includes('/me/usual')) return Promise.resolve(u).then(json)
       if (url.includes('/clubs/glance')) return json(glance)
       if (url.includes('/bookings?')) return json({ items: [], nextCursor: null })
-      return json(search)
+      return json(found)
     }),
   )
   const router = createMemoryRouter(
@@ -137,6 +137,25 @@ describe('Play tab modules', () => {
     await userEvent.click(screen.getByRole('button', { name: /^3 free ?Bravo Smash Arena/ }))
     expect(router.state.location.pathname).toBe('/clubs/b')
     expect(router.state.location.search).toContain('slot=2026-11-12T16%3A00%3A00Z')
+  })
+
+  it('free-now keeps its space with a "No court free" card when nothing is free (no layout shift)', async () => {
+    setup(null, { summary: { clubs: 0, freeCourts: 0, time: '19:00', date: '2026-11-12' }, items: [] })
+    const empty = await screen.findByTestId('free-now-empty')
+    expect(empty).toHaveTextContent('No court free')
+    expect(screen.getByRole('heading', { name: /Free at 19:00/ })).toBeInTheDocument()
+    expect(screen.queryByTestId('free-now-loading')).not.toBeInTheDocument()
+  })
+
+  it('draws the page only once the player modules are known, so the band never grows after first paint', async () => {
+    let answer: (u: Usual | null) => void = () => {}
+    setup(new Promise<Usual | null>((r) => (answer = r)))
+    // signed in, but "Your usual" hasn't answered yet: nothing is drawn that it could push down
+    await new Promise((r) => setTimeout(r, 50))
+    expect(screen.queryByRole('heading', { name: 'Find a court' })).not.toBeInTheDocument()
+    answer(usual)
+    expect(await screen.findByRole('heading', { name: 'Find a court' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Bravo Smash Arena · Tue 19:00' })).toBeInTheDocument()
   })
 
   it('Your usual is hidden without a pattern', async () => {

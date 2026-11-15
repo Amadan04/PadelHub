@@ -1,10 +1,21 @@
 # Demo override for the COSC 412 live demo (local stack only).
-# Use from the repo root:
-#   docker compose -f docker-compose.yml -f docs/deliverables/412-presentation/demo/compose.demo.yml up -d --build
+# Use from the repo root (Git Bash), after `export COMPOSE_PROJECT_NAME=padelhub`:
+#   docker compose -f docker-compose.yml -f docs/deliverables/412-presentation/demo/compose.demo.yml up -d
+# Ports: every published port is bound to 127.0.0.1, so the unauthenticated dev MongoDB, the API and Mailpit
+#   cannot be reached from the room's network (needs Docker Compose 2.24 or later for !override).
 # RATE_LIMIT_ENABLED=false: the 50-player race sends 50 requests from one IP.
 # JOBS_ENABLED=false: no background jobs write notifications during the restore drill.
 services:
+  mongo:
+    ports: !override
+      - "127.0.0.1:27017:27017"
+  mailpit:
+    ports: !override
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
   api:
+    ports: !override
+      - "127.0.0.1:8000:8000"
     environment:
       RATE_LIMIT_ENABLED: "false"
       JOBS_ENABLED: "false"

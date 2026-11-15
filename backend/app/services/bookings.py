@@ -17,7 +17,7 @@ from app.db import collections as C
 from app.db.transactions import Session, run_txn
 from app.models.bookings import BookingIn, BookingOut, ClubRef, CourtRef, PlayerOut, ShareOut
 from app.payments import gateway
-from app.services import audit, notifications, reviews, templates
+from app.services import audit, charges, notifications, reviews, templates
 from app.services.clubs import alternatives
 from app.services.pricing import slot_price
 from app.services.slots import effective_schedule, find_slot
@@ -289,9 +289,10 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
     try:
         await _run_create(work, club, slot.start)
     except BaseException:
-        if card:
-            card.void()  # the booking was not saved: give back a charge made by a run that rolled back
-        raise
+        # give back a charge made by a run that rolled back, but not when the commit went through although the
+        # driver reported an error (the booking and its payment row exist): then this is a success
+        if not await charges.void_unless_committed(card, booking.get("_id")):
+            raise
 
     await notifications.deliver(notif_ids)
     for addr, idx in email_invites:

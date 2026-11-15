@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>RBAC matrix - re-run after fixes</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1052px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">RBAC matrix - re-run after fixes</span></div>
+<pre><span class="cmd">$ uv run python evidence/scripts/rbac_matrix.py</span>
+# RBAC matrix · local API http://localhost:8000 · 2026-11-16T00:18:16
+# manager B = abbas@juffairsmash.bh (Juffair Smash Arena); club A = Saar Padel Club
+
+endpoint                                   anonymous      player   manager A   manager B       admin
+----------------------------------------------------------------------------------------------------
+[public read]
+GET  /clubs?day=today (search)                   <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>
+GET  /clubs/saar-padel-club                      <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>
+[self]
+GET  /me                                         <span class="y">401</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>
+GET  /bookings (my bookings)                     <span class="y">401</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>
+GET  /notifications                              <span class="y">401</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="g">200</span>
+[other user's data]
+GET  /bookings/{someone else's}                  <span class="y">401</span>         <span class="y">404</span>         <span class="g">200</span>         <span class="y">404</span>         <span class="g">200</span>
+DELETE /reviews/{someone else's}                 <span class="y">401</span>         <span class="y">403</span>         <span class="y">403</span>         <span class="y">403</span>         <span class="y">403</span>
+[player create]
+POST /bookings (player-only)                     <span class="y">401</span>         <span class="g">201</span>         <span class="y">403</span>         <span class="y">403</span>         <span class="y">403</span>
+[manager]
+GET  /manager/club                               <span class="y">401</span>         <span class="y">403</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="y">403</span>
+GET  /manager/today (daily schedule)             <span class="y">401</span>         <span class="y">403</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="y">403</span>
+GET  /manager/reports.csv                        <span class="y">401</span>         <span class="y">403</span>         <span class="g">200</span>         <span class="g">200</span>         <span class="y">403</span>
+[other club]
+GET  /manager/bookings/{club A booking}          <span class="y">401</span>         <span class="y">403</span>         <span class="g">200</span>         <span class="y">404</span>         <span class="y">403</span>
+PATCH /manager/courts/{club A court}             <span class="y">401</span>         <span class="y">403</span>         <span class="g">200</span>         <span class="y">404</span>         <span class="y">403</span>
+[admin]
+GET  /admin/users                                <span class="y">401</span>         <span class="y">403</span>         <span class="y">403</span>         <span class="y">403</span>         <span class="g">200</span>
+GET  /admin/audit                                <span class="y">401</span>         <span class="y">403</span>         <span class="y">403</span>         <span class="y">403</span>         <span class="g">200</span>
+PATCH /admin/users/{id} (role change)            <span class="y">401</span>         <span class="y">403</span>         <span class="y">403</span>         <span class="y">403</span>         <span class="y">400</span>
+
+<span class="y">401</span> = not logged in · <span class="y">403</span> = logged in but role not allowed (FORBIDDEN) · <span class="y">404</span> = resource not visible to this
+user (no existence leak) · <span class="y">422</span> = allowed but body/state invalid · <span class="y">409</span> = allowed, conflict · -1 = not run
+</pre></div></body></html>

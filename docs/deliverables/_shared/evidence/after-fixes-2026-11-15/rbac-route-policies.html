@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Route policies - re-run after fixes</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1052px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">Route policies - re-run after fixes</span></div>
+<pre><span class="cmd">$ ENV=test uv run python evidence/scripts/route_policies.py</span>
+method  path                                                      policy
+----------------------------------------------------------------------------------------------------
+GET     /admin/audit                                              roles:admin
+POST    /admin/bookings/{booking_id}/cancel                       roles:admin
+GET     /admin/clubs                                              roles:admin
+GET     /admin/clubs/{club_id}                                    roles:admin
+POST    /admin/clubs/{club_id}/approve                            roles:admin
+POST    /admin/clubs/{club_id}/reinstate                          roles:admin
+POST    /admin/clubs/{club_id}/reject                             roles:admin
+POST    /admin/clubs/{club_id}/suspend                            roles:admin
+GET     /admin/overview                                           roles:admin
+GET     /admin/reviews                                            roles:admin
+POST    /admin/reviews/{review_id}/keep                           roles:admin
+POST    /admin/reviews/{review_id}/remove                         roles:admin
+GET     /admin/users                                              roles:admin
+PATCH   /admin/users/{user_id}                                    roles:admin
+POST    /auth/forgot-password                                     public
+POST    /auth/login                                               public
+POST    /auth/logout                                              public
+POST    /auth/refresh                                             public
+POST    /auth/register                                            public
+POST    /auth/reset-password                                      public
+POST    /auth/verify-email                                        public
+POST    /auth/verify-email/resend                                 logged_in
+GET     /availability/alternatives                                public
+GET     /b/{code}                                                 public
+GET     /bookings                                                 logged_in
+POST    /bookings                                                 roles:player
+GET     /bookings/{booking_id}                                    logged_in
+GET     /bookings/{booking_id}/calendar.ics                       logged_in
+POST    /bookings/{booking_id}/cancel                             logged_in
+POST    /bookings/{booking_id}/invitees                           logged_in
+DELETE  /bookings/{booking_id}/invitees/{index}                   logged_in
+POST    /bookings/{booking_id}/leave                              logged_in
+GET     /bookings/{booking_id}/payments                           logged_in
+POST    /bookings/{booking_id}/payments                           logged_in
+POST    /bookings/{booking_id}/players/{index}/cash               logged_in
+GET     /bookings/{booking_id}/review                             roles:player
+POST    /bookings/{booking_id}/review                             roles:player
+GET     /bookings/{booking_id}/share                              logged_in
+GET     /clubs                                                    public
+GET     /clubs/glance                                             public
+GET     /clubs/stats                                              public
+GET     /clubs/{slug}                                             public
+GET     /clubs/{slug}/availability                                public
+GET     /clubs/{slug}/reviews                                     public
+GET     /health                                                   public
+GET     /health/ready                                             public
+GET     /invitations/claim                                        public
+POST    /invitations/claim                                        roles:player
+GET     /invitations/{invitation_id}                              logged_in
+POST    /invitations/{invitation_id}/accept                       roles:player
+POST    /invitations/{invitation_id}/decline                      roles:player
+POST    /manager/bookings                                         roles:club_manager
+GET     /manager/bookings/{booking_id}                            roles:club_manager
+POST    /manager/bookings/{booking_id}/cancel                     roles:club_manager
+POST    /manager/bookings/{booking_id}/status                     roles:club_manager
+GET     /manager/club                                             roles:club_manager
+PATCH   /manager/club                                             roles:club_manager
+PUT     /manager/club/pricing                                     roles:club_manager
+POST    /manager/club/resubmit                                    roles:club_manager
+PUT     /manager/club/schedule                                    roles:club_manager
+POST    /manager/club/special-schedules                           roles:club_manager
+DELETE  /manager/club/special-schedules/{special_id}              roles:club_manager
+PATCH   /manager/club/special-schedules/{special_id}              roles:club_manager
+GET     /manager/courts                                           roles:club_manager
+POST    /manager/courts                                           roles:club_manager
+PATCH   /manager/courts/{court_id}                                roles:club_manager
+POST    /manager/courts/{court_id}/blocks                         roles:club_manager
+DELETE  /manager/courts/{court_id}/blocks/{block_id}              roles:club_manager
+GET     /manager/flags                                            roles:club_manager
+GET     /manager/reports                                          roles:club_manager
+GET     /manager/reports.csv                                      roles:club_manager
+GET     /manager/today                                            roles:club_manager
+DELETE  /me                                                       roles:player
+GET     /me                                                       logged_in
+PATCH   /me                                                       logged_in
+DELETE  /me/avatar                                                logged_in
+GET     /me/avatar                                                logged_in
+PUT     /me/avatar                                                logged_in
+PATCH   /me/password                                              logged_in
+PATCH   /me/preferences                                           logged_in
+GET     /me/recent-players                                        roles:player
+GET     /me/usual                                                 roles:player
+GET     /notifications                                            logged_in
+POST    /notifications/read-all                                   logged_in
+GET     /notifications/unread-count                               logged_in
+POST    /notifications/{notification_id}/read                     logged_in
+POST    /payments/tokens                                          roles:player
+DELETE  /reviews/{review_id}                                      roles:player
+PATCH   /reviews/{review_id}                                      roles:player
+POST    /reviews/{review_id}/report                               logged_in
+GET     /users/search                                             roles:player
+GET     /waitlist                                                 roles:player
+POST    /waitlist                                                 roles:player
+DELETE  /waitlist/{entry_id}                                      roles:player
+
+routes: 94 · logged_in: 25 · roles:club_manager: 21 · public: 18 · roles:player: 16 · roles:admin: 14
+routes without a policy: 0
+</pre></div></body></html>

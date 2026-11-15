@@ -1,0 +1,9 @@
+
+✓ main Deploy · 43758665194
+Triggered via workflow_run about 3 minutes ago
+
+JOBS
+✓ Deploy to production in 1m3s (ID 132948274360)
+
+For more information about the job, try: gh run view --job=132948274360
+View this run on GitHub: https://github.com/Amadan04/PadelHub/actions/runs/43758665194

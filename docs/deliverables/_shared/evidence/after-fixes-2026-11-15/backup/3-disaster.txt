@@ -1,0 +1,6 @@
+> as padelhub_app (the API user): db.reviews.drop()
+Unauthorized (13): the API user cannot drop collections
+> as root (an operator mistake): db.reviews.drop()
+drop -> true
+reviews count now: 0
+collection still listed: false

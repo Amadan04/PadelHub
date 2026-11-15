@@ -35,9 +35,11 @@ This starts three containers:
 
 | Container | What it is | Address |
 |---|---|---|
-| `mongo` | MongoDB 8 (single-node replica set, needed for booking transactions) | `localhost:27017` |
-| `mailpit` | Catches every email the app sends, so nothing reaches real inboxes | http://localhost:8025 |
-| `api` | The FastAPI backend | http://localhost:8000/api/docs |
+| `mongo` | MongoDB 8 (single-node replica set, needed for booking transactions) | `127.0.0.1:27017` |
+| `mailpit` | Catches every email the app sends, so nothing reaches real inboxes | http://127.0.0.1:8025 |
+| `api` | The FastAPI backend | http://127.0.0.1:8000/api/docs |
+
+The ports are published on `127.0.0.1` only, so other computers on your network can't reach them (the development database has no password). Use the addresses above, from this computer.
 
 The first build downloads images and takes a few minutes. Check that all three are up:
 
@@ -78,7 +80,7 @@ The full list is in the [README](../README.md#6-demo-accounts-and-test-cards).
 
 Payments are simulated: no real money moves. Test card `4242 4242 4242 4242`, any future expiry date, any CVC. The card `4000 0000 0000 0002` is always declined, so you can see the error state.
 
-Emails (verification links, invites, reminders) appear in Mailpit at http://localhost:8025.
+Emails (verification links, invites, reminders) appear in Mailpit at http://127.0.0.1:8025.
 
 ## Everyday commands
 

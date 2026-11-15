@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>--noscripting: $where and $function rejected</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1152px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">--noscripting: $where and $function rejected</span></div>
+<pre>&gt; mongod command line (as root)
+argv: mongod --replSet rs0 --bind_ip_all --keyFile &lt;keyfile&gt; --dbpath /data/db --noscripting
+parsed security.javascriptEnabled: false
+&gt; db.users.find({$where: "sleep(5000) || true"})   (as root, so only --noscripting can stop it)
+Location6108304 (6108304): no globalScriptEngine in $where parsing
+&gt; db.users.aggregate([{$match: {$expr: {$function: {body: "function(){return true}", args: [], lang: "js"}}}}])
+Location31264 (31264): PlanExecutor <span class="r">error</span> during aggregation :: caused by :: Cannot run server-side javascript without the javascript engine enabled
+</pre></div></body></html>

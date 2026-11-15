@@ -1,4 +1,4 @@
-# Injection / validation · local API http://localhost:8000 · 2026-11-15T22:27:53
+# Injection / validation · local API http://localhost:8000 · 2026-11-16T00:52:32
 
 1. Login with an operator object as the email (classic NoSQL injection)
    sent: {"identifier": {"$gt": ""}, "password": {"$gt": ""}}
@@ -49,7 +49,7 @@
    -> 201 ok:  
 
    stored in MongoDB verbatim as a string: '<script>alert("xss")</script><img src=x onerror=alert(1)> Great courts!'
-   club page: /clubs/seef-glass-courts renders it as text via React (no dangerouslySetInnerHTML)
+   club page: /clubs/amwaj-beach-padel renders it as text via React (no dangerouslySetInnerHTML)
 
 13. Malformed JSON body
    sent: {not json

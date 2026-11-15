@@ -31,10 +31,33 @@ function PlaceholderCards() {
 }
 
 /**
+ * Shown instead of the cards when no club has a free court (late at night, a full evening) or the search failed.
+ * Same size as a card, so the band keeps the height it had while loading and nothing below it moves (CLS).
+ */
+function NoneFree({ failed }: { failed: boolean }) {
+  return (
+    <div className={ROW} data-testid="free-now-empty">
+      <p className={`${CARD} m-0 flex-none`}>
+        <span className="h-24 opacity-60" style={{ background: STRIPES }} />
+        <span className="flex flex-col gap-[3px] px-3 pt-2.5 pb-3">
+          <span className="truncate text-[15px] font-extrabold">
+            {failed ? 'Couldn’t load' : 'No court free'}
+          </span>
+          <span className="truncate text-xs font-medium text-muted">
+            {failed ? 'Try again in a moment' : 'Try a later time or day'}
+          </span>
+        </span>
+      </p>
+    </div>
+  )
+}
+
+/**
  * "Free at {time} · right now" (design_update_play_tab §1.2): clubs with at least one free court at the chosen
  * date and time, most free courts first. Ignores the area/type/search filters on purpose: it is the island-wide
- * view. Tapping a card opens the club with that time picked. While loading it holds the cards' space. The card's
- * accessible name is its visible text ("4 free Saar Padel Club Saar · from …", WCAG 2.5.3).
+ * view. Tapping a card opens the club with that time picked. While loading it holds the cards' space, and with no
+ * free court it keeps that space with one "No court free" card, so the band's height never changes after the
+ * first paint. The card's accessible name is its visible text ("4 free Saar Padel Club Saar · from …", WCAG 2.5.3).
  */
 export function FreeNow({ date, time }: Pick<SearchFilters, 'date' | 'time'>) {
   const navigate = useNavigate()
@@ -44,7 +67,6 @@ export function FreeNow({ date, time }: Pick<SearchFilters, 'date' | 'time'>) {
     .filter((c) => c.matchedSlot.freeCourts > 0)
     .sort((a, b) => b.matchedSlot.freeCourts - a.matchedSlot.freeCourts)
   const loading = search.isPending
-  if (!loading && !clubs.length) return null
   const when = date === bahrainYmd() ? 'right now' : dayLabel(date)
   return (
     <section aria-labelledby="free-now-h" className="flex flex-col gap-2.5">
@@ -53,6 +75,8 @@ export function FreeNow({ date, time }: Pick<SearchFilters, 'date' | 'time'>) {
       </h2>
       {loading ? (
         <PlaceholderCards />
+      ) : !clubs.length ? (
+        <NoneFree failed={!search.data} />
       ) : (
         <ul className={ROW}>
           {clubs.map((c, i) => (

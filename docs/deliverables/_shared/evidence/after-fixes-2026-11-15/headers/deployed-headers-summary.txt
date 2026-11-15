@@ -1,0 +1,23 @@
+Security headers on https://padelhub.devziyad.top  (curl, re-run after fixes, 15 Nov 2026, commit 94f39f2)
+
+Header                        /  and /login (SPA)                         /api/v1/health, /api/v1/clubs
+----------------------------  ------------------------------------------  ------------------------------------
+Strict-Transport-Security     max-age=31536000; includeSubDomains   OK    same                                OK
+Content-Security-Policy       default-src 'self'; script-src 'self';      default-src 'none'; frame-ancestors
+                              style-src 'self' 'unsafe-inline'; ...       'none'; base-uri 'none';
+                              frame-ancestors 'none'                OK    form-action 'none'                  OK
+X-Content-Type-Options        nosniff                               OK    nosniff                             OK
+X-Frame-Options               DENY                                  OK    DENY                                OK
+Referrer-Policy               strict-origin-when-cross-origin       OK    same                                OK
+Permissions-Policy            camera=(), microphone=(), geolocation=() OK  same                               OK
+Cross-Origin-Opener-Policy    same-origin                           OK    same-origin                         OK
+Cache-Control                 no-cache (index.html)                 OK    (none on public GETs)
+Server                        cloudflare (no origin version)        OK    cloudflare                          OK
+
+HTTP -> HTTPS                 http://padelhub.devziyad.top/ -> 301 Location: https://padelhub.devziyad.top/   OK
+
+Changes since the 15 Nov baseline
+- HEAD /api/v1/health and HEAD /api/v1/clubs -> 200 with the same headers (was 404; P-14 fixed by backend/app/core/head.py)
+- /robots.txt -> 200 text/plain, a real file ending "User-agent: * / Allow: / / Disallow: /api/" (was the SPA index.html; P-06)
+- /assets/court-poster-<hash>.avif -> Cache-Control: public, max-age=31536000, immutable (was /court-poster.avif, max-age=14400; P-01)
+- style-src still allows 'unsafe-inline' (accepted risk, P-15); script-src is strict 'self'.

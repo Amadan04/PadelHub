@@ -1,0 +1,3 @@
+14 collections, 34 indexes ready
+app role: skipped (no padelhub_app user, e.g. a local database without access control)
+seeded users 22, clubs 7, courts 19, bookings 157, payments 159, notifications 6, reviews 27, waitlist_entries 4, audit_logs 4

@@ -1,0 +1,28 @@
+# Default rate limit · 2026-11-16 00:18:36 · http://localhost:8000 · RATE_LIMIT_ENABLED=true
+# /api/v1/clubs/stats has no @limiter.limit decorator: DEFAULT_LIMIT = 120/minute per client IP
+
+125 sequential GET /api/v1/clubs/stats in 1.2 s
+   200  x 120
+   429  x 5
+
+first 429 at request #121:
+   HTTP 429
+   retry-after: 59
+   content-type: application/json
+   x-request-id: b49cc45662b342fa
+   body: {"error":{"code":"RATE_LIMITED","message":"Too many requests. Wait a moment and try again.","details":{}}}
+
+2 s later: HTTP 429  retry-after: 57  (counts down to the window reset)
+
+30 x GET /api/v1/health while /api/v1/clubs/stats is limited: {200: 30}  (health checks are exempt)
+
+RESULT: PASS (expected 120 x 200, request 121 -> 429 RATE_LIMITED with Retry-After)
+
+
+# Decorated route keeps its own limit: POST /api/v1/auth/login (AUTH_LIMIT 5/minute), unknown account
+   #1 -> 401  "code":"INVALID_CREDENTIALS"  retry-after: 
+   #2 -> 401  "code":"INVALID_CREDENTIALS"  retry-after: 
+   #3 -> 401  "code":"INVALID_CREDENTIALS"  retry-after: 
+   #4 -> 401  "code":"INVALID_CREDENTIALS"  retry-after: 
+   #5 -> 401  "code":"INVALID_CREDENTIALS"  retry-after: 
+   #6 -> 429  "code":"RATE_LIMITED"  retry-after: 58

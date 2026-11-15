@@ -1,0 +1,21 @@
+> index count per collection in padelhub (as root)
+audit_logs               4  ttl_1y, actor_time, target, action_time
+avatars                  0  
+booking_day_counters     1  ttl_expires
+bookings                 6  uniq_confirmed_slot, booker_newest, player_newest, club_day, uniq_code, status_end
+clubs                    2  status_gov, uniq_slug
+courts                   1  club_active
+idempotency_keys         1  ttl_24h
+notifications            3  user_newest, user_unread, ttl_180d
+payments                 1  booking_ledger
+reviews                  3  uniq_booking_user, club_reviews, reported_queue
+sessions                 4  uniq_refresh, session_user, session_family, ttl_expires
+tokens                   2  uniq_token, ttl_expires
+users                    3  uniq_email, uniq_username, uniq_phone
+waitlist_entries         3  uniq_waitlist, club_slot, user_slot
+
+secondary indexes: 34   (+ 14 _id indexes = 48 in total)
+retired users.user_text        present: false
+retired clubs.geo_location     present: false
+retired clubs.club_text        present: false
+retired payments.club_ledger   present: false

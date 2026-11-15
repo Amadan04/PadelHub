@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>axe-core - re-run after fixes</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1052px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">axe-core - re-run after fixes</span></div>
+<pre><span class="cmd">$ node evidence/scripts/deployed-public-audit.mjs</span>
+axe-core 4.14.0 via @axe-core/playwright - https://padelhub.devziyad.top - tags wcag2a/aa, wcag21a/aa, wcag22aa, best-practice - re-run after fixes (2026-11-15 20:38 UTC, commit 94f39f2)
+
+Page                        Viewport   Passes  Crit Serious  Mod Minor
+----------------------------------------------------------------------
+/                           desktop        33     0       0    0     0
+/login                      desktop        36     0       0    0     0
+/register                   desktop        39     0       0    0     0
+/clubs/saar-padel-club      desktop        40     0       0    0     0
+/play                       desktop        45     0       0    0     0
+/privacy                    desktop        37     0       0    0     0
+/terms                      desktop        37     0       0    0     0
+/                           mobile         33     0       0    0     0
+/login                      mobile         36     0       0    0     0
+/register                   mobile         39     0       0    0     0
+/clubs/saar-padel-club      mobile         38     0       0    0     0
+/play                       mobile         42     0       0    0     0
+/privacy                    mobile         32     0       0    0     0
+/terms                      mobile         32     0       0    0     0
+
+Violations:
+  none (0 violations on all 14 page/viewport runs)
+
+15 Nov baseline: club 1 serious (label-content-name-mismatch x14) + 1 minor (empty-table-header); play 1 serious (label-content-name-mismatch x11).
+
+Console errors: 2 per page load, both Cloudflare injections blocked by the CSP script-src 'self':
+  14 x inline script (Cloudflare challenge/JS injection) blocked
+  14 x static.cloudflareinsights.com/beacon.min.js blocked
+  other errors: 0 (the /api/v1/auth/refresh <span class="y">401</span> seen on 15 Nov is no longer logged)
+</pre></div></body></html>

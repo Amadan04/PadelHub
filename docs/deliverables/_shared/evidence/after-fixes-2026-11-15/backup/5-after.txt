@@ -1,0 +1,18 @@
+> document counts after the restore, compared with before
+audit_logs               before      4   after      4   match
+avatars                  before      0   after      0   match
+booking_day_counters     before      0   after      0   match
+bookings                 before    157   after    157   match
+clubs                    before      7   after      7   match
+courts                   before     19   after     19   match
+idempotency_keys         before      0   after      0   match
+notifications            before      6   after      6   match
+payments                 before    159   after    159   match
+reviews                  before     27   after     27   match
+sessions                 before      0   after      0   match
+tokens                   before      0   after      0   match
+users                    before     22   after     22   match
+waitlist_entries         before      4   after      4   match
+> reviews indexes + validator restored with the collection
+indexes: _id_, uniq_booking_user, club_reviews, reported_queue
+validator: $jsonSchema present, validationLevel=strict
