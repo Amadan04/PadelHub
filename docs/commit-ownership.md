@@ -177,16 +177,17 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-15 | `eeb1474` | perf(frontend): load 3D after the page settles, smaller first bundle, no layout shift, accessible names | Abdulla | backup | Backup for Hussain: Lighthouse, CLS, WCAG 2.5.3, W3C fixes, robots.txt (P-36) |
 | 2026-11-15 | `8bbbe80` | fix(api): enforce the default rate limit, charge cards once, no booking write skew, safe duplicate requests | Abdulla | owned | Security and transactions: default rate limit, Retry-After, HEAD, idempotent duplicates, ChargeOnce, write-skew fence (P-37, P-38, P-42) |
 | 2026-11-15 | `eca351b` | feat(db): least-privilege role for the API user and no server-side JavaScript | Abdulla | owned | Data model / self-hosting: padelhubApp role, --noscripting (P-35, P-39) |
+| 2026-11-15 | `e48f9b3` | ci: move the GitHub Actions to versions that run on Node 24 | Abdulla | owned | CI: action versions for Node 24 |
 
 ## Totals by owner
 
-Counted from the 169 rows above (up to `eca351b`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
+Counted from the 170 rows above (up to `e48f9b3`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
 
 | Owner | Owned | Backup | Shared | Total |
 |---|---|---|---|---|
-| Abdulla | 54 | 22 | 34 | 110 |
+| Abdulla | 55 | 22 | 34 | 111 |
 | Ziyad | 21 | — | — | 21 |
 | Hussain | 38 | — | — | 38 |
-| **All** | **113** | **22** | **34** | **169** |
+| **All** | **114** | **22** | **34** | **170** |
 
 "Backup" rows are Abdulla's work inside a teammate's area (spec/14 rule 5); "shared" rows are groundwork (spec, docs, CI, merges).
