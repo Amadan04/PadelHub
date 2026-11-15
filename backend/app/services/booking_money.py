@@ -81,7 +81,7 @@ async def pay(
         total = sum(a["amount"] for a in allocations)
         if total <= 0:
             raise AppError("CONFLICT", "Nothing is owed.", 409)
-        ch = gateway.charge(card_token, total, user.id)
+        ch = card.charge(total)  # a re-run of this callback reuses the charge
         for a in allocations:
             res = await C.bookings().update_one(
                 {
@@ -140,7 +140,12 @@ async def pay(
         )
 
     ids: list[ObjectId] = []
-    await run_txn(work)
+    card = gateway.ChargeOnce(card_token, user.id)
+    try:
+        await run_txn(work)
+    except BaseException:
+        card.void()
+        raise
     await notifications.deliver(ids)
 
 

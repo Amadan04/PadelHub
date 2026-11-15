@@ -240,6 +240,7 @@ VALIDATORS: dict[str, dict[str, Any]] = {
             "blocks": arr(BLOCK, 50),
             "isActive": BOOL,
             "version": INT,
+            "fence": {"bsonType": ["int", "long"]},  # bumped by bookings and settings changes (P-38)
             "createdAt": DATE,
             "updatedAt": DATE_OR_NULL,
         },

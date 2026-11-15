@@ -1,3 +1,4 @@
+import asyncio
 import uuid
 from collections.abc import Iterator
 from datetime import UTC, date, datetime, timedelta
@@ -251,6 +252,47 @@ async def test_idempotency_replays_and_rejects_mismatch(api: AsyncClient) -> Non
     assert (await book(api, u["token"], other, key="key-12345678")).status_code == 422
     missing = await api.post("/api/v1/bookings", json=body, headers=auth(u["token"]))
     assert missing.status_code == 400
+
+
+@pytest.mark.usefixtures("frozen")
+async def test_parallel_duplicates_with_one_key_get_the_same_booking(api: AsyncClient) -> None:
+    """A double tap sends the same key twice at once: both get the 201, never SLOT_TAKEN for their own booking."""
+    club = await make_club(courts=1)
+    u = await quick_user()
+    tok = await card(api, u["token"])
+    body = {
+        "courtId": str(club["courts"][0]["_id"]),
+        "slotStart": bh("19:00"),
+        "payMode": "full_card",
+        "cardToken": tok,
+    }
+    responses = await asyncio.gather(*(book(api, u["token"], body, key="double-tap-1234") for _ in range(4)))
+    assert [r.status_code for r in responses] == [201] * 4, [r.text for r in responses]
+    assert len({r.json()["id"] for r in responses}) == 1
+    assert sum(r.headers.get("idempotent-replay") == "true" for r in responses) == 3
+    assert await C.bookings().count_documents({}) == 1
+    assert await C.payments().count_documents({}) == 1
+
+
+@pytest.mark.usefixtures("frozen")
+async def test_key_is_released_when_the_request_fails_on_the_server(api: AsyncClient) -> None:
+    from app.services import idempotency
+
+    u = await quick_user()
+    user_id = (await C.users().find_one({}))["_id"]  # type: ignore[index]
+
+    async def boom() -> tuple[int, Any]:
+        raise RuntimeError("database went away")
+
+    async def ok() -> tuple[int, Any]:
+        return 201, {"ok": True}
+
+    with pytest.raises(RuntimeError):
+        await idempotency.run(user_id, "retry-key-123", {"a": 1}, boom)
+    assert await C.idempotency().count_documents({}) == 0  # released: the retry runs again
+    retried = await idempotency.run(user_id, "retry-key-123", {"a": 1}, ok)
+    assert retried.status_code == 201
+    assert u["token"]
 
 
 @pytest.mark.usefixtures("frozen")

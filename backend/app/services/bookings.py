@@ -6,6 +6,7 @@ from datetime import date, datetime, timedelta
 from typing import Any
 
 from bson import ObjectId
+from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
 
 from app.auth.deps import CurrentUser
@@ -48,6 +49,30 @@ async def load_court_and_club(court_id: ObjectId) -> tuple[dict[str, Any], dict[
     if not club:
         raise AppError("NOT_FOUND", "That club doesn't exist.", 404)
     return court, club
+
+
+async def fence_and_recheck(s: Session, club_id: ObjectId, court_id: ObjectId, start: datetime, now: datetime) -> None:
+    """Inside the booking transaction: bump the court's `fence` and re-check BR-06 against the club and court as
+    they are now (P-38).
+
+    Without it a booking could commit at the same moment as a maintenance block or a schedule change that reads
+    "no bookings affected" (write skew: neither transaction wrote what the other read). Every such change writes
+    the court document too (`add_block`, `update_court`, and `fence_courts` for club-wide settings), so one of the
+    two transactions now gets a write conflict, the driver re-runs it, and the re-run sees the other's result.
+    """
+    court = await C.courts().find_one_and_update(
+        {"_id": court_id}, {"$inc": {"fence": 1}}, session=s, return_document=ReturnDocument.AFTER
+    )
+    club = await C.clubs().find_one({"_id": club_id}, session=s)
+    if not court or not club:
+        raise AppError("NOT_FOUND", "That court doesn't exist.", 404)
+    check_bookable(club, court, start, now)
+
+
+async def fence_courts(s: Session, club_id: ObjectId) -> None:
+    """Club-wide settings changes (hours, special days, horizon) write every court of the club, so they conflict
+    with a booking in progress on any of them (see fence_and_recheck)."""
+    await C.courts().update_many({"clubId": club_id}, {"$inc": {"fence": 1}}, session=s)
 
 
 def check_bookable(club: dict[str, Any], court: dict[str, Any], start: datetime, now: datetime) -> Any:
@@ -155,10 +180,13 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
     notif_ids: list[ObjectId] = []
     booking: dict[str, Any] = {}
 
+    card = gateway.ChargeOnce(data.cardToken, user.id) if data.cardToken else None
+
     async def work(s: Session) -> None:
         nonlocal booking
         notif_ids.clear()
         email_invites.clear()
+        await fence_and_recheck(s, club["_id"], court["_id"], slot.start, now)
         booking = {
             "_id": ObjectId(),
             "code": new_code(),
@@ -191,8 +219,8 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
             upsert=True,
             session=s,
         )
-        if charge_now > 0 and data.cardToken:
-            ch = gateway.charge(data.cardToken, charge_now, user.id)  # declined -> CARD_DECLINED, rollback
+        if charge_now > 0 and card:
+            ch = card.charge(charge_now)  # declined -> CARD_DECLINED, rollback; a re-run reuses the charge
             await C.payments().insert_one(
                 {
                     "bookingId": booking["_id"],
@@ -258,6 +286,20 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
             ip=ip,
         )
 
+    try:
+        await _run_create(work, club, slot.start)
+    except BaseException:
+        if card:
+            card.void()  # the booking was not saved: give back a charge made by a run that rolled back
+        raise
+
+    await notifications.deliver(notif_ids)
+    for addr, idx in email_invites:
+        await send_email_invite(booking, idx, addr, user.name, club, court)
+    return booking
+
+
+async def _run_create(work: Any, club: dict[str, Any], slot_start: datetime) -> None:
     for attempt in range(5):
         try:
             await run_txn(work)
@@ -265,7 +307,7 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
         except DuplicateKeyError as exc:
             text = str(exc)
             if "uniq_confirmed_slot" in text:
-                alts = await alternatives(club["_id"], slot.start)
+                alts = await alternatives(club["_id"], slot_start)
                 raise AppError(
                     "SLOT_TAKEN",
                     "This slot was just taken.",
@@ -277,11 +319,6 @@ async def create_booking(user: CurrentUser, data: BookingIn, ip: str | None) -> 
             if "uniq_code" in text and attempt < 4:
                 continue
             raise
-
-    await notifications.deliver(notif_ids)
-    for addr, idx in email_invites:
-        await send_email_invite(booking, idx, addr, user.name, club, court)
-    return booking
 
 
 async def send_email_invite(

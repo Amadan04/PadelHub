@@ -86,11 +86,11 @@ async def respond(
         if not accept:
             await apply_recalc(s, b)
         elif pay_now:
-            if b["payMode"] != "share_card" or not card_token:
+            if b["payMode"] != "share_card" or not card:
                 raise AppError("BAD_REQUEST", "Card payment isn't needed for this booking.", 400)
             amount = owes(p["shareFils"], p["paidFils"], p["coveredByBooker"])
             if amount > 0:
-                ch = gateway.charge(card_token, amount, user.id)
+                ch = card.charge(amount)  # a re-run of this callback reuses the charge
                 await C.bookings().update_one(
                     {"_id": b["_id"]}, {"$inc": {f"players.{idx}.paidFils": amount}}, session=s
                 )
@@ -143,7 +143,13 @@ async def respond(
         )
         result = {"bookingId": b["_id"]}
 
-    await run_txn(work)
+    card = gateway.ChargeOnce(card_token, user.id) if card_token else None
+    try:
+        await run_txn(work)
+    except BaseException:
+        if card:
+            card.void()
+        raise
     await notifications.deliver(ids)
     return result
 
