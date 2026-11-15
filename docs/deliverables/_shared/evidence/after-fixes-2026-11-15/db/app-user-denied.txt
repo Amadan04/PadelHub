@@ -1,0 +1,13 @@
+> as padelhub_app: everyday API work vs destructive or schema commands
+ALLOWED  find in padelhub.clubs                               -> 7
+ALLOWED  update padelhub.clubs (touch updatedAt)              -> 1
+ALLOWED  insert + remove in padelhub.idempotency_keys         -> 1
+DENIED   db.reviews.drop()  (dropCollection)                  -> Unauthorized (13)
+DENIED   db.bookings.dropIndex("uniq_confirmed_slot")         -> Unauthorized (13)
+DENIED   db.bookings.createIndex({notes: 1})                  -> Unauthorized (13)
+DENIED   db.runCommand({collMod: "bookings", validator: {}})  -> Unauthorized (13)
+DENIED   db.dropDatabase()                                    -> Unauthorized (13)
+DENIED   read admin.system.users                              -> Unauthorized (13)
+DENIED   insert into otherdb.t                                -> Unauthorized (13)
+> after the attempts (as root)
+reviews still there: true (27 docs);  uniq_confirmed_slot still there: true;  bookings validator: present

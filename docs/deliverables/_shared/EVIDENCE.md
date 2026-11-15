@@ -4,6 +4,148 @@ Produced on **15 Nov 2026** from branch `deliverables` at commit **e17f816**. Th
 
 Paths below are relative to `docs/deliverables/_shared/`. The scripts that produced each artifact are in `evidence/scripts/`, and every command below can be re-run.
 
+## Re-run after fixes (15–16 Nov 2026)
+
+After the fixes were merged, everything was measured again on `main` at **94f39f2**, the commit that is now live at https://padelhub.devziyad.top. CI run 43758339612 and Deploy run 43758665194 both ran on that SHA. The run started on 15 Nov at 23:35 (UTC+3) and ended at about 00:25 on 16 Nov.
+
+- **New outputs:** everything is in `evidence/after-fixes-2026-11-15/`, with deployed screenshots in `screenshots/after-fixes-2026-11-15/`. The 15 Nov files below were left as they were, as history.
+- **Same rules as before.** The deployed site was only audited logged out (Lighthouse, axe, W3C, headers): no logins and no writes. Everything that logs in or writes data ran on the local stack.
+- **Script changes:**
+  - `deployed-public-audit.mjs` and `run_e2e.sh` can now write to another folder (`EVIDENCE_DIR`/`SHOT_DIR` and `E2E_OUT`/`E2E_CONFIG`).
+  - `concurrency.py` now fails C4 if the duplicate gets `SLOT_TAKEN`.
+  - New scripts: `rate_limit_default.py`, `db_prod_evidence.sh` and `backup_restore_prod.sh`.
+- **Time-of-day caveat.** The deployed audit ran at about 23:40 Bahrain time, when no club had free courts. Deployed /play therefore showed "0 clubs · 0 courts free" and no club cards. The heatmap still rendered.
+
+### Before / after
+
+A = `evidence/after-fixes-2026-11-15/`
+
+**Lighthouse 12.6.0, deployed** (`A/lighthouse/deployed-lighthouse-before-after.png`, `A/lighthouse/deployed-lighthouse-summary.png`)
+
+| Page | Perf | A11y | Best pr. | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| home, mobile | 53 → **88** | 100 → 100 | 93 → 93 | 91 → 91 | 4.4 → **2.8 s** | 1,882 → **263 ms** | 0 → 0.040 |
+| home, desktop | 68 → **100** | 100 → 100 | 93 → 93 | 91 → 91 | 0.9 → 0.6 s | 1,586 → **0 ms** | 0.022 → 0.022 |
+| login, mobile | 90 → **93** | 100 → 100 | 93 → 93 | 91 → 91 | 3.3 → 3.0 s | 0 → 0 ms | 0 → 0 |
+| login, desktop | 100 → 100 | 100 → 100 | 93 → 93 | 91 → 91 | 0.7 → 0.6 s | 0 → 0 ms | 0.005 → 0.005 |
+| play, mobile | 66 → 70 | 100 → 100 | 89 → **93** | 91 → 91 | 3.3 → 3.1 s | 12 → 29 ms | 0.634 → **0.466** (still > 0.1) |
+| play, desktop | 86 → **81** | 100 → 100 | 93 → 93 | 91 → 91 | 0.7 → 0.7 s | 0 → 0 ms | 0.276 → **0.402** (worse) |
+| club, mobile | 57 → **90** | 100 → 100 | 89 → **93** | 91 → 91 | 3.3 → 3.1 s | 3,132 → **61 ms** | 0.015 → 0.016 |
+| club, desktop | 70 → **100** | 100 → 100 | 93 → 93 | 91 → 91 | 0.9 → 0.7 s | 1,197 → **0 ms** | 0 → 0.010 |
+
+The login-desktop and play-desktop reports needed `--chrome-flags=--headless`, because `--headless=new` kept failing with `NO_NAVSTART` (a Lighthouse trace error, see N-01). All 8 reports are in `A/lighthouse/`.
+
+**Other deployed audits**
+
+| Metric | 15 Nov | After fixes | Evidence |
+|---|---|---|---|
+| axe 4.14 (wcag2a/aa, 21a/aa, 22aa, best-practice), 7 pages × 2 viewports | 0 critical; **3 serious** (club ×2 viewports, play ×2 → `label-content-name-mismatch` 14 + 11 nodes), **2 minor** (`empty-table-header`) | **0 violations on all 14 runs** | `A/axe/deployed-axe-summary.png` |
+| Console errors per deployed page | 3 (2 Cloudflare scripts blocked by the CSP + refresh 401) | **2**: the Cloudflare inline script and the beacon. The refresh 401 is gone because a guest refresh now answers 204. | `A/axe/deployed-axe-summary.txt` |
+| W3C Nu, server shell | 0 errors, 6 info | 0 errors, 6 info | `A/w3c/w3c-summary.png` |
+| W3C Nu, rendered DOM /, /login, /register, club, /privacy, /terms | 0 | 0 | same |
+| W3C Nu, rendered /play | **27 errors** | **0** (the heatmap now has `<col span="6">` and no aria-label on role-less spans) | same |
+| Security headers (HSTS, CSP, nosniff, XFO, Referrer, Permissions, COOP, http→https 301) | all present | all present, unchanged | `A/headers/deployed-headers-summary.png`, raw `A/headers/deployed-headers.txt` |
+| HEAD on API routes | 404 | **200** | `A/headers/deployed-headers.txt` |
+| /robots.txt | SPA index.html, 25 errors | real `text/plain` file (`Disallow: /api/`); **1 error** left (Cloudflare's `Content-Signal:` line) | same + Lighthouse |
+| Court poster caching | `/court-poster.avif`, max-age=14400 | `/assets/court-poster-<hash>.avif`, `max-age=31536000, immutable` | same |
+| Deployed screenshots | `screenshots/90–94-deployed-*` | `screenshots/after-fixes-2026-11-15/90–94-deployed-*` (desktop + mobile) | |
+
+**Tests on main 94f39f2**
+
+| Suite | 15 Nov | After fixes | Evidence |
+|---|---|---|---|
+| Backend pytest + coverage | 218 passed in 68.7 s; coverage 88.91 % (5,001 stmts) | **241 passed, 0 failed, 0 skipped in 79.2 s; coverage 89.09 %** (5,172 stmts, 409 missed) | `A/tests/backend-pytest-summary.png`, `backend-pytest.txt`, `backend-junit.xml`, `backend-coverage.json` |
+| Backend security subset (`-vv`) | 19 passed in 7.9 s | **36 passed in 23.0 s**. Adds default rate limit, charge-once, write-skew, app role, index set and HEAD. | `A/tests/backend-security-tests-verbose.png` |
+| Frontend Vitest + coverage | 124 passed in 24.9 s; stmts 70.13 / branch 65.41 / funcs 62.17 / lines 72.17 % | **125 passed (30 files) in 28.2 s; 70.25 / 65.51 / 62.25 / 72.28 %** | `A/tests/frontend-vitest-summary.png` |
+| Playwright chromium-desktop | 19/19 (4.6 min) | **19/19 (5.4 min)** | `A/tests/e2e/chromium-desktop.png`, `.txt`, `.json` |
+| Playwright webkit-mobile (iPhone 14) | 19/19 (3.3 min) | **19/19 (4.4 min)** | `A/tests/e2e/webkit-mobile.*` |
+| Playwright firefox-desktop | 19/19 (5.1 min) | **19/19 (5.1 min)** | `A/tests/e2e/firefox-desktop.*` |
+| Playwright chromium-mobile (Pixel 7) | 19/19 (3.0 min) | **19/19 (2.9 min)** | `A/tests/e2e/chromium-mobile.*` |
+| **Microsoft Edge** 157.0.4341.60 (`msedge` channel, chromium-desktop settings) | not run | **19/19 (3.5 min)** | `A/tests/e2e/msedge-desktop.png`, `.txt`, `.json`; UA proof `msedge-browser-check.txt` ("Edg/157") |
+| E2E total | 76/76 on 4 projects | **95/95 on 5 projects, 0 flaky**. The axe sweeps now include wcag21a + wcag22aa. | `A/tests/e2e-summary.png` |
+
+How Edge was run: the repo config has no Edge project, and the repo config was not edited. A temporary config in the scratch folder imports the repo config and adds one project: chromium-desktop's `use` plus `channel: 'msedge'`. It ran with `E2E_CONFIG=<it> run_e2e.sh msedge-desktop`. A copy of that config is kept as `A/tests/e2e/playwright.edge.config.ts.txt`.
+
+**Concurrency, RBAC, injection and rate limit (local stack)**
+
+| Check | 15 Nov | After fixes | Evidence |
+|---|---|---|---|
+| C1: 50-request burst on one slot | 1 × 201, 49 × 409 SLOT_TAKEN, 0 × 5xx, 1 row; p50 1,307 / p95 2,161 ms, wall 2.4 s | **1 × 201, 49 × 409 SLOT_TAKEN, 0 × 5xx, 1 row; p50 866 / p95 1,134 ms, wall 1.3 s**. PASS. | `A/concurrency.png`, `.txt`, `concurrency-results.json` |
+| C2: version conflict | 200 + 409 VERSION_CONFLICT, version 1→2 | same: 200 + 409 VERSION_CONFLICT carrying the latest document, version 1→2. PASS. | same |
+| C3: rollback on a declined card | 402; no new rows; the 4242 retry gives 201 | same: 402 CARD_DECLINED; bookings 158→158, payments 159→159, notifications 7→7, audit 6→6, counters 1→1; retry 201. PASS. | same |
+| C4: duplicate Idempotency-Key in parallel | 201, **409 SLOT_TAKEN**, 201 replay | **201 PH-WVRS, 201 PH-WVRS (replayed), 201 PH-WVRS**; 1 booking; no SLOT_TAKEN. PASS. | same |
+| RBAC matrix, 5 roles × 16 endpoints | see section D | **identical to 15 Nov** (every cell the same) | `A/rbac-matrix.png`, `.txt`, `.json` |
+| Route policies | 94 routes, 0 without a policy | 94 routes, 0 without a policy (public 18, logged_in 25, player 16, manager 21, admin 14) | `A/rbac-route-policies.png` |
+| Injection, 13 cases | all rejected or escaped | identical results (422 input guard / extra_forbidden / types; 404 bad id; 400 bad JSON; XSS stored as text; still 1 admin) | `A/injection.png`, `.txt`, `.json` |
+| Default limit on an undecorated route (`GET /clubs/stats`, 120/min) | not enforced (only decorated routes were limited) and no Retry-After | **120 × 200, then request #121 → 429 RATE_LIMITED with `Retry-After: 59`**; 2 s later `Retry-After: 57`; /health exempt (30 × 200) | `A/rate-limit-default.png`, `.txt` |
+| Auth limit (decorated) | 5 × 401 then 429, no Retry-After | 5 × 401 then 429 RATE_LIMITED, **`Retry-After: 58`** | same file |
+
+**Database**
+
+The production-style checks ran on a throwaway stack: `docker compose -p ph-evid-prod -f deploy/compose.yaml`, with random secrets in a scratch `.env` outside the repo. It used the production entrypoint (access control, keyfile, `--noscripting`) and was seeded through the `setup` image with a random seed password. The stack, its volume and its image were removed afterwards, and no secret appears in any output.
+
+| Check | 15 Nov | After fixes | Evidence |
+|---|---|---|---|
+| Indexes | 38 secondary (52 incl. `_id`) | **34 secondary (48 incl. `_id`)**. `user_text`, `geo_location`, `club_text` and `club_ledger` are gone (present: false). Same on the dev stack. | `A/db/indexes.png` (prod-style), `A/db-evidence.txt` (dev) |
+| API user's role | `padelhub_app` = built-in `readWrite`, **drop ALLOWED** | `padelhub_app` = custom **`padelhubApp`** only: find, insert, update, remove, listCollections, listIndexes, collStats, dbStats, killCursors. No destructive or schema actions are granted. | `A/db/users-roles.png` |
+| Drop/schema attempts as `padelhub_app` | drop allowed | `reviews.drop()`, `dropIndex("uniq_confirmed_slot")`, `createIndex`, `collMod`, `dropDatabase` → **Unauthorized (13)**. Normal find/update/insert/remove are allowed. Afterwards the collection, index and validator are all still there. | `A/db/app-user-denied.png` |
+| Server-side JavaScript | enabled | `mongod ... --noscripting` (`security.javascriptEnabled: false`). `$where` → **`no globalScriptEngine in $where parsing` (6108304)**, even as root; `$function` → "Cannot run server-side javascript" (31264). The dev compose also runs with `--noscripting`. | `A/db/noscripting.png` |
+| explain() on the hot queries | IXSCAN club_day (4/5/4), uniq_confirmed_slot (1/1/1), player_newest (20/20/20) | same plans and numbers, no COLLSCAN | `A/db/explain-availability.png` |
+
+**Backup and restore** (prod-style stack, real `backup` service with `BACKUP_PASSPHRASE` set, then `padelhub_db/restore.sh`)
+
+| Step | 15 Nov | After fixes | Evidence |
+|---|---|---|---|
+| Backup | plain `mongodump --gzip`, 40 KB, 804 ms (dev db) | **encrypted** `padelhub-20261115T212333Z.archive.gz.enc` (23,424 bytes) + `.sha256`. The file starts with `Salted__` (OpenSSL AES-256-CBC, PBKDF2). `gzip -t` → "not in gzip format", and a wrong passphrase → "bad decrypt". About 1.4 s including container start. | `A/backup/2-backup.png` |
+| Disaster | root drops reviews | `padelhub_app` `reviews.drop()` → Unauthorized; root `reviews.drop()` → true, count 0 | `A/backup/3-disaster.png` |
+| Restore | `mongorestore --nsInclude=padelhub.reviews` | `COLLECTION=reviews ALLOW_LIVE_RESTORE=yes padelhub_db/restore.sh <archive>.enc padelhub` → checksum ok, decrypted, reviews 27, **2.3 s** in total | `A/backup/4-restore.png` |
+| Counts before → after | 14/14 match | **14/14 match** (reviews 27→0→27, bookings 157, payments 159, users 22…); reviews indexes and the strict `$jsonSchema` validator are back | `A/backup/1-before.png`, `5-after.png` |
+| Integrity | OK (176 bookings) | **"checked 157 bookings, 123 card ledger rows, 7 clubs · integrity OK"** | `A/backup/6-integrity.png` |
+
+The brief asked for `deploy/mongo/restore.sh`, but the restore script is `padelhub_db/restore.sh`. The backup container's `/backups` was bind-mounted to a scratch folder rather than `deploy/backups`, and the log shows it as `deploy/backups/`.
+
+**CI/CD on 94f39f2** (`A/ci/runs-on-94f39f2.png`, `A/ci/ci-run-43758339612-card.png`, `A/ci/deploy-run-43758665194-card.png`, `A/ci/ci-runs.png`, `A/ci/deploy-runs.png`)
+
+| Run | Result |
+|---|---|
+| CI 43758339612 (push to main, `headSha` 94f39f2…) | **success** in 3m17s: Frontend 1m36s ✓, Backend 1m50s ✓, Secret scan 17s ✓, Production image (build + smoke) 1m19s ✓, E2E skipped (manual dispatch only) |
+| Deploy 43758665194 (workflow_run, `headSha` 94f39f2…) | **success**: "Deploy to production" 1m3s ✓ |
+| PR run 43757603201 (deliverables branch) | failure: gitleaks "Leaks detected". The double-tap idempotency key in the booking test was allowlisted in b4ab6e3, and the next PR run 43757947021 passed. |
+
+### Status of P-01 to P-19
+
+| # | Status | Evidence |
+|---|---|---|
+| P-01 Lighthouse Perf < 90 | **Mostly resolved.** Mobile Perf: home 53→88, club 57→90, login 90→93, play 66→70. Desktop is 100 on home, login and club. TBT on the 3D pages fell from 1.9 s / 3.1 s to 263 ms / 61 ms. The poster is now a hashed asset with a 1-year immutable cache. **Still open:** mobile LCP is 2.8–3.1 s on every page (target ≤ 2.5 s); /play mobile 70 and home mobile 88 are below 90. | Lighthouse table above |
+| P-02 /play CLS | **Still open.** Mobile 0.634 → 0.466; desktop 0.276 → **0.402** (worse). The culprit is still `div.page` in Play.tsx (one shift of 0.465 / 0.401). This run was at a time with 0 free courts, so an empty-state/skeleton height mismatch is the likely cause. | `A/lighthouse/deployed-play-*.report.json` (layout-shifts) |
+| P-03 W3C 27 errors on /play | **Resolved**: 0 errors | `A/w3c/w3c-summary.png` |
+| P-04 axe `label-content-name-mismatch` | **Resolved**: 0 serious on club and play, both viewports. The date strip label is now "Mon 16 Nov, tomorrow", which starts with the visible "Mon 16". The /play club cards weren't on screen at run time (0 free), so for them the proof is the removed aria-label in `FreeNow.tsx` plus the E2E axe sweeps, which now include wcag21a and pass on all 5 browsers. | `A/axe/deployed-axe-summary.png`, `A/tests/e2e-summary.png` |
+| P-05 axe `empty-table-header` | **Resolved**: 0 minor | same |
+| P-06 robots.txt / SEO 91 | **Partly resolved.** A real `frontend/public/robots.txt` is served (25 errors → 1). SEO is still 91, because Cloudflare's managed robots.txt adds a `Content-Signal:` line Lighthouse doesn't know. To fix: turn off "Manage robots.txt" / Content Signals in Cloudflare. | `A/headers/deployed-headers.txt`, Lighthouse |
+| P-07 Best Practices 89–93 | **Partly resolved.** Now 93 on every page. The refresh 401 is gone, and play/club mobile now pass the font-size audit (play 82 % legible). **Still open:** the CSP still blocks the Cloudflare-injected scripts (2 console errors per page); disable JS injection / Web Analytics for the host. | `A/axe/deployed-axe-summary.txt` |
+| P-08 "club photo" placeholder | **Resolved in code.** The placeholder text is removed from `Play.tsx`/`FreeNow.tsx`, and the deployed DOM has no "club photo". Not seen on screen, because /play had no club cards at 23:40. | `git diff e17f816..94f39f2 -- frontend/src/pages/play/` |
+| P-09 no Retry-After on 429 | **Resolved**: `Retry-After: 59` on the default limit and `58` on the auth limit | `A/rate-limit-default.png` |
+| P-10 refresh cookie Secure on production | **Still not observed live**, because the rules forbid logging in to production. Configuration evidence: `deploy/compose.yaml` hard-codes `ENV: production` for the app, and `auth.py` sets `secure=True` for production. | `deploy/compose.yaml` |
+| P-11 parallel duplicate gets SLOT_TAKEN | **Resolved**: the duplicate now gets the replayed 201 with the same code; 1 booking | `A/concurrency.png` (C4) |
+| P-12 burst latency p95 2.2 s | **Improved, still open**: p50 866 / p95 1,134 ms, still above the 500 ms p95 target (single local API process) | `A/concurrency.txt` |
+| P-13 app user can drop collections | **Resolved**: custom `padelhubApp` role; drop, dropIndex, createIndex, collMod and dropDatabase are all Unauthorized | `A/db/app-user-denied.png`, `A/db/users-roles.png` |
+| P-14 HEAD → 404 on API | **Resolved**: HEAD /api/v1/health and /api/v1/clubs → 200 on the deployed site | `A/headers/deployed-headers.txt` |
+| P-15 CSP `style-src 'unsafe-inline'` | **Still open** (accepted risk, unchanged) | `A/headers/deployed-headers-summary.png` |
+| P-16 flaky Vitest under load | **Not reproduced** (125/125 on an idle machine), but **still open**: no timeout or pool change was made, and it wasn't re-tested under load | `A/tests/frontend-vitest-summary.png` |
+| P-17 CI history / Node 20 actions | **Mostly resolved.** The actions were moved to Node 24 versions (e48f9b3), and CI + Deploy are green on 94f39f2. **Still open:** E2E is still manual-dispatch only and was skipped on the main push, and the Dependabot node 26 PR (#4) is still open. | `A/ci/*` |
+| P-18 E2E axe missing wcag21a | **Resolved**: both specs use wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, and they pass on all 5 browsers | `frontend/e2e/ac03-06-booking.spec.ts`, `ac12-keyboard-a11y.spec.ts` |
+| P-19 stale numbers in `docs/evidence/` | **Still open, moved on.** fe96105 updated the docs to the 15 Nov figures (218 / 124), and this run now has 241 backend and 125 frontend tests. Point readers at this manifest. | — |
+
+### New problems found in the re-run
+
+- **N-01 Lighthouse `NO_NAVSTART` on login-desktop and play-desktop with `--headless=new`.** This is a tooling issue, not an app issue. Those two reports were made with `--headless` instead, after up to 3 attempts.
+- **N-02 /play desktop CLS regressed (0.276 → 0.402)**, so desktop Perf for /play fell from 86 to 81. It may depend on the time of day (the empty state at night), so re-measure /play in the afternoon after fixing P-02.
+- **N-03 A gitleaks false positive blocked one PR run** (43757603201). It was fixed by an allowlist in b4ab6e3. Worth one line in the CI discussion.
+- **N-04 Dependabot PRs #2, #4 and #5 are open** (setup-uv 10, node 26 image, checkout 7). CI passed on #2 and #5. #4 is the node 26 base image noted in P-17.
+- **N-05 E2E took longer on two projects** (chromium-desktop 4.6 → 5.4 min, webkit-mobile 3.3 → 4.4 min). Every test still passed with no retries. This is likely machine noise rather than a regression, so it isn't flagged as a defect.
+
+---
+
 ## Where each artifact came from
 
 | Environment | Used for | Details |

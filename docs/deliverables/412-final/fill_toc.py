@@ -6,7 +6,7 @@ doc = pymupdf.open(pdf_path)
 pages = [[l.strip() for l in p.get_text().splitlines()] for p in doc]
 def page_of(h):
     for i, lines in enumerate(pages):
-        if i < 3: continue
+        if i < 2: continue
         if any(l.startswith(h) for l in lines): return i + 1
     return None
 missing = []

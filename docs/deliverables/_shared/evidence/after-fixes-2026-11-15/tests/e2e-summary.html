@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Playwright E2E - re-run after fixes</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1152px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">Playwright E2E - re-run after fixes</span></div>
+<pre><span class="cmd">$ bash evidence/scripts/run_e2e.sh chromium-desktop webkit-mobile firefox-desktop chromium-mobile &amp;&amp; E2E_CONFIG=&lt;scratch&gt;/playwright.edge.config.ts bash evidence/scripts/run_e2e.sh msedge-desktop</span>
+Version 1.65.0 · one project at a time, 1 worker · local stack (commit 94f39f2), RATE_LIMIT_ENABLED=false, seed --reset before each project
+19 tests = AC1-AC12 (spec/07) + 4 axe sweeps (now wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa) + smoke · re-run after fixes, 15-16 Nov 2026
+
+project            engine/device                                    result        duration   15 Nov
+chromium-desktop   Chromium, 1280x760                               19 <span class="g">passed</span>     (5.4m)     19 <span class="g">passed</span> (4.6m)
+webkit-mobile      WebKit (Safari engine), iPhone 14, 390x844       19 <span class="g">passed</span>     (4.4m)     19 <span class="g">passed</span> (3.3m)
+firefox-desktop    Firefox, 1280x760                                19 <span class="g">passed</span>     (5.1m)     19 <span class="g">passed</span> (5.1m)
+chromium-mobile    Chromium, Pixel 7, 390x844                       19 <span class="g">passed</span>     (2.9m)     19 <span class="g">passed</span> (3.0m)
+msedge-desktop     Microsoft Edge 157.0.4341.60 (channel msedge),   19 <span class="g">passed</span>     (3.5m)     (not run)
+                   chromium-desktop settings, 1280x760
+
+TOTAL: 95 / 95 <span class="g">passed</span>, 0 <span class="r">failed</span>, 0 flaky, 0 <span class="y">skipped</span>  (15 Nov: 76 / 76 on 4 projects)
+
+Edge: the repo config has no Edge project, so a temporary config outside the repo (copy kept as
+tests/e2e/playwright.edge.config.ts.txt) spreads the repo config and adds one project = chromium-desktop's
+'use' + channel 'msedge'. msedge-browser-check.txt: user agent "... Edg/157.0.0.0".
+</pre></div></body></html>

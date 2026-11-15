@@ -1,0 +1,22 @@
+# scale.js · 2026-11-16 00:42 +0300 · throwaway mongo:8.0 replica set, code at 94f39f2
+inserted 730000 in 64.0 s
+{
+ "count": 730000,
+ "avgObjSize": 952,
+ "size": 694967142,
+ "storageSize": 100007936,
+ "totalIndexSize": 173744128,
+ "indexSizes": {
+  "_id_": 19324928,
+  "uniq_confirmed_slot": 4227072,
+  "booker_newest": 21274624,
+  "player_newest": 52330496,
+  "club_day": 17403904,
+  "uniq_code": 39624704,
+  "status_end": 19558400
+ }
+}
+wiredTiger cache max bytes: 7768899584
+confirmed: 72000
+guard lookup: {"nReturned":1,"totalKeysExamined":1,"totalDocsExamined":1,"executionTimeMillis":0} index "uniq_confirmed_slot"
+availability: {"nReturned":30,"totalKeysExamined":31,"totalDocsExamined":30,"executionTimeMillis":0}

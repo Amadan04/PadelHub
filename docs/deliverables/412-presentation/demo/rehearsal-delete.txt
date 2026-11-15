@@ -1,5 +1,5 @@
-> noor@padelhub.bh deletes review 67000000000000000000027d (5 stars)
+> noor@padelhub.bh deletes review 67000000000000000000025e (4 stars)
   before: reviews doc exists=1  Saar Padel Club: ratingCount=10 ratingSum=48  audit 'review_deleted' rows=0
-> DELETE /api/v1/reviews/67000000000000000000027d -> 200
-> same DELETE again -> 404 
-  after:  reviews doc exists=0  Saar Padel Club: ratingCount=9 ratingSum=43  audit 'review_deleted' rows=1
+> DELETE /api/v1/reviews/67000000000000000000025e -> 200
+> same DELETE again -> 404 {"error":{"code":"NOT_FOUND","message":"That review doesn't exist.","details":{}}}
+  after:  reviews doc exists=0  Saar Padel Club: ratingCount=9 ratingSum=44  audit 'review_deleted' rows=1

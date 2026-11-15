@@ -1,0 +1,45 @@
+# Concurrency + transactions demo · 2026-11-16T00:18:02 · http://localhost:8000 (local, RATE_LIMIT_ENABLED=false)
+
+## 1. Booking race: 50 players, same court + slot, fired together
+   courtId=67000000000000000000001d  slotStart=2026-11-17T20:30:00Z  payMode=at_club
+
+   status  code             count
+   201     created              1
+   409     SLOT_TAKEN          49
+
+   5xx responses: 0
+   latency ms: min 220  p50 866  p95 1134  max 1259  (wall 1304 ms for all 50)
+   DB: bookings for this court+slot: confirmed=1, any status=1
+   winner: player #0 -> booking PH-ERV9
+   RESULT: PASS (expected 1 x 201, 49 x 409 SLOT_TAKEN, 0 x 5xx, 1 confirmed row)
+   a 409 sample also carries 'alternatives' (other free slots) for the losing players
+
+## 2. Optimistic concurrency: two simultaneous edits of the same club document, same version
+   GET /manager/club -> version 1, address 'Building 100, Road 2000, Saar'
+   PATCH session A (Building 101)   -> 409  VERSION_CONFLICT  latest.version=2 latest.address='Saar, Building 202, Road 45'
+   PATCH session B (Building 202)   -> 200  new version 2
+   DB: clubs.version=2 address='Saar, Building 202, Road 45'  (exactly one write applied)
+   RESULT: PASS (expected one 200 and one 409 VERSION_CONFLICT, version 1 -> 2)
+
+## 3. Transaction rollback: card declined at charge time (inside the booking transaction)
+   POST /payments/tokens (card 4000 ... 0002) -> 200  brand=visa last4=0002
+   POST /bookings full_card slot=2026-11-18T20:30:00Z -> 402  CARD_DECLINED  'Your card was declined. Try another card.'
+
+   collection              before   after
+   bookings                   158     158
+   payments                   159     159
+   notifications                7       7
+   audit_logs                   6       6
+   booking_day_counters         1       1
+   idempotency_keys            50      51
+   DB: bookings for that court+slot after the decline: 0
+   RESULT: PASS (expected 402 and no new booking/payment/notification/audit/counter rows)
+   retry with 4242 ... 4242 -> 201 PH-RYD8  (slot was left free by the rollback)
+   after the successful retry: bookings +1, payments +1, notifications +1, audit_logs +1
+
+## 4. Idempotency: the same Idempotency-Key twice, in parallel
+   request 1                  -> 201  PH-WVRS
+   request 2 (parallel)       -> 201  PH-WVRS
+   request 3 (later replay)   -> 201  PH-WVRS
+   DB: bookings for that court+slot: 1
+   RESULT: PASS (expected one booking, every 2xx carries the same code, no SLOT_TAKEN for the duplicate)

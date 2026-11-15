@@ -1,0 +1,4 @@
+# dw2.js · 2026-11-16 00:44 +0300 · throwaway mongo:8.0 replica set, code at 94f39f2
+{"nReturned":180,"totalKeysExamined":1800,"totalDocsExamined":1800,"executionTimeMillis":11}
+one day merge ms: 23
+day_status size: 3379200

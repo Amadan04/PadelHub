@@ -1,0 +1,44 @@
+PadelHub demo helpers: showBooking(code) · badInsert() · explainAvailability() · explainSearch() · guard()
+== showBooking
+> db.bookings.findOne({code: "PH-7N6S"}, {code, status, slotStart, price, payMode, "players.name", "players.shareFils"})
+{
+  _id: ObjectId('6afa29b4cabbc0bf8f71c9eb'),
+  code: 'PH-7N6S',
+  slotStart: ISODate('2026-11-17T20:30:00.000Z'),
+  status: 'confirmed',
+  price: Decimal128('11.000'),
+  payMode: 'at_club',
+  players: [
+    {
+      name: 'Load User 1',
+      shareFils: 11000
+    }
+  ]
+}
+== guard
+> db.bookings.getIndexes() (uniq_confirmed_slot)
+[
+  {
+    v: 2,
+    key: {
+      courtId: 1,
+      slotStart: 1
+    },
+    name: 'uniq_confirmed_slot',
+    unique: true,
+    partialFilterExpression: {
+      status: 'confirmed'
+    }
+  }
+]
+== badInsert
+> db.bookings.insertOne({status: "maybe", price: "free"})
+MongoServerError code 121: Document failed validation
+== explainAvailability
+> db.bookings.find({clubId: <saar-padel-club>, businessDate: "2026-11-17", status: {$in: ["confirmed","completed","no_show"]}}).explain("executionStats")
+winningPlan: {"stage":"FETCH","inputStage":{"stage":"IXSCAN","indexName":"club_day"}}
+nReturned 2 · keysExamined 3 · docsExamined 2 · 1 ms
+== explainSearch
+> db.clubs.find({status: "approved", $or: [{name: /saar/i}, {area: /saar/i}]}).explain("executionStats")
+winningPlan: {"stage":"FETCH","inputStage":{"stage":"IXSCAN","indexName":"status_gov"}}
+keysExamined 5 · docsExamined 5 (every approved club)

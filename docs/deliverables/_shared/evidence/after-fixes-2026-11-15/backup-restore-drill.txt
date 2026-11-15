@@ -1,0 +1,81 @@
+### 1-before
+> document counts in 'padelhub' before the backup (2026-11-16 00:23:32 +0300)
+audit_logs                   4
+avatars                      0
+booking_day_counters         0
+bookings                   157
+clubs                        7
+courts                      19
+idempotency_keys             0
+notifications                6
+payments                   159
+reviews                     27
+sessions                     0
+tokens                       0
+users                       22
+waitlist_entries             4
+
+### 2-backup
+> docker compose up -d backup   (deploy/mongo/backup-loop.sh as padelhub_backup, BACKUP_PASSPHRASE set)
+backups are encrypted (openssl aes-256-cbc, pbkdf2)
+backup written: deploy/backups/padelhub-20261115T212333Z.archive.gz.enc (23424 bytes)
+> ls -l deploy/backups
+23424 padelhub-20261115T212333Z.archive.gz.enc
+107 padelhub-20261115T212333Z.archive.gz.enc.sha256
+> cat padelhub-20261115T212333Z.archive.gz.enc.sha256
+e5084ce51bdd4e320f36559f7f8119dfda374c7875ecd2990b28e5bd0100b12a  padelhub-20261115T212333Z.archive.gz.enc
+> head -c 16 padelhub-20261115T212333Z.archive.gz.enc | xxd   (OpenSSL salted ciphertext, not a gzip stream)
+00000000: 5361 6c74 6564 5f5f ec75 4ab2 5d19 7e89  Salted__.uJ.].~.
+> gzip -t padelhub-20261115T212333Z.archive.gz.enc
+gzip: stdin: not in gzip format
+> openssl enc -d with a WRONG passphrase
+refused: bad decrypt
+backup written in about 1351 ms (container start + dump + encrypt + checksum)
+
+### 3-disaster
+> as padelhub_app (the API user): db.reviews.drop()
+Unauthorized (13): the API user cannot drop collections
+> as root (an operator mistake): db.reviews.drop()
+drop -> true
+reviews count now: 0
+collection still listed: false
+
+### 4-restore
+> COLLECTION=reviews ALLOW_LIVE_RESTORE=yes padelhub_db/restore.sh deploy/backups/padelhub-20261115T212333Z.archive.gz.enc padelhub
+checksum ok
+decrypted
+restoring 'padelhub.reviews' -> 'padelhub.reviews' ...
+collection counts (restored):
+  reviews 27
+integrity check:
+checked 157 bookings, 123 card ledger rows, 7 clubs
+integrity OK: ledger rebuild matches every booking
+restore drill finished in 2s
+restore.sh took 2276 ms in total (checksum, decrypt, mongorestore, counts, integrity check)
+
+### 5-after
+> document counts after the restore, compared with before
+audit_logs               before      4   after      4   match
+avatars                  before      0   after      0   match
+booking_day_counters     before      0   after      0   match
+bookings                 before    157   after    157   match
+clubs                    before      7   after      7   match
+courts                   before     19   after     19   match
+idempotency_keys         before      0   after      0   match
+notifications            before      6   after      6   match
+payments                 before    159   after    159   match
+reviews                  before     27   after     27   match
+sessions                 before      0   after      0   match
+tokens                   before      0   after      0   match
+users                    before     22   after     22   match
+waitlist_entries         before      4   after      4   match
+> reviews indexes + validator restored with the collection
+indexes: _id_, uniq_booking_user, club_reviews, reported_queue
+validator: $jsonSchema present, validationLevel=strict
+
+### 6-integrity
+> integrity check from restore.sh (padelhub_db/check_integrity.py --db padelhub)
+integrity check:
+checked 157 bookings, 123 card ledger rows, 7 clubs
+integrity OK: ledger rebuild matches every booking
+restore drill finished in 2s

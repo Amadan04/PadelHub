@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>explain(): IXSCAN on the hot queries (dev stack)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1052px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">explain(): IXSCAN on the hot queries (dev stack)</span></div>
+<pre><span class="cmd">$ mongosh padelhub --file db_evidence.js</span>
+&gt; db.bookings.find({ clubId: {$in: [&lt;saar&gt;]}, businessDate: '2026-11-23', status: {$in: ['confirmed','completed','no_show']} }).explain('executionStats')
+winningPlan:        PROJECTION_SIMPLE &lt;- FETCH &lt;- <span class="g">IXSCAN</span> (club_day)
+nReturned:          4
+totalKeysExamined:  5
+totalDocsExamined:  4
+executionTimeMillis:1
+rejectedPlans:      1
+
+&gt; double-booking guard lookup: db.bookings.find({courtId, slotStart, status:'confirmed'}).explain()
+winningPlan:        FETCH &lt;- <span class="g">IXSCAN</span> (uniq_confirmed_slot)
+nReturned: 1  keysExamined: 1  docsExamined: 1
+
+&gt; player's bookings list: db.bookings.find({'players.userId': &lt;noor&gt;}).sort({slotStart:-1}).explain()
+winningPlan:        LIMIT &lt;- FETCH &lt;- <span class="g">IXSCAN</span> (player_newest)
+nReturned: 20  keysExamined: 20  docsExamined: 20
+</pre></div></body></html>

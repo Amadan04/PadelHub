@@ -1,0 +1,372 @@
+{
+  "date": "2026-11-16T00:18:02",
+  "base": "http://localhost:8000",
+  "race": {
+    "players": 50,
+    "courtId": "67000000000000000000001d",
+    "slotStart": "2026-11-17T20:30:00Z",
+    "statuses": {
+      "201 created": 1,
+      "409 SLOT_TAKEN": 49
+    },
+    "server_errors": 0,
+    "latency_ms": {
+      "min": 219.6062000002712,
+      "p50": 865.747249998094,
+      "p95": 1134.054544998071,
+      "max": 1258.6976000020513,
+      "mean": 818.3886280003935
+    },
+    "wall_ms": 1304.275399998005,
+    "db_confirmed": 1,
+    "db_any_status": 1,
+    "pass": true,
+    "per_request": [
+      {
+        "player": 0,
+        "status": 201,
+        "code": "PH-ERV9",
+        "ms": 219.6
+      },
+      {
+        "player": 1,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1097.6
+      },
+      {
+        "player": 2,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 929.9
+      },
+      {
+        "player": 3,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1203.7
+      },
+      {
+        "player": 4,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 312.1
+      },
+      {
+        "player": 5,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 756.7
+      },
+      {
+        "player": 6,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 493.2
+      },
+      {
+        "player": 7,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 373.5
+      },
+      {
+        "player": 8,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 711.5
+      },
+      {
+        "player": 9,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1087.9
+      },
+      {
+        "player": 10,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 636.3
+      },
+      {
+        "player": 11,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 810.7
+      },
+      {
+        "player": 12,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1066.0
+      },
+      {
+        "player": 13,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 456.9
+      },
+      {
+        "player": 14,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 721.1
+      },
+      {
+        "player": 15,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 829.7
+      },
+      {
+        "player": 16,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 403.3
+      },
+      {
+        "player": 17,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 332.8
+      },
+      {
+        "player": 18,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1020.8
+      },
+      {
+        "player": 19,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 973.5
+      },
+      {
+        "player": 20,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 931.9
+      },
+      {
+        "player": 21,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 937.9
+      },
+      {
+        "player": 22,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 659.0
+      },
+      {
+        "player": 23,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 944.8
+      },
+      {
+        "player": 24,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 962.0
+      },
+      {
+        "player": 25,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 904.3
+      },
+      {
+        "player": 26,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1118.6
+      },
+      {
+        "player": 27,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1024.2
+      },
+      {
+        "player": 28,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 592.2
+      },
+      {
+        "player": 29,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 954.0
+      },
+      {
+        "player": 30,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 760.9
+      },
+      {
+        "player": 31,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 766.7
+      },
+      {
+        "player": 32,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 629.4
+      },
+      {
+        "player": 33,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 782.2
+      },
+      {
+        "player": 34,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 707.3
+      },
+      {
+        "player": 35,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 981.7
+      },
+      {
+        "player": 36,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1074.4
+      },
+      {
+        "player": 37,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 540.5
+      },
+      {
+        "player": 38,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 971.3
+      },
+      {
+        "player": 39,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 814.5
+      },
+      {
+        "player": 40,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 498.9
+      },
+      {
+        "player": 41,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1084.0
+      },
+      {
+        "player": 42,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1092.0
+      },
+      {
+        "player": 43,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 901.8
+      },
+      {
+        "player": 44,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1035.8
+      },
+      {
+        "player": 45,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 655.6
+      },
+      {
+        "player": 46,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 726.7
+      },
+      {
+        "player": 47,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1146.7
+      },
+      {
+        "player": 48,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1024.6
+      },
+      {
+        "player": 49,
+        "status": 409,
+        "code": "SLOT_TAKEN",
+        "ms": 1258.7
+      }
+    ]
+  },
+  "optimistic": {
+    "start_version": 1,
+    "statuses": [
+      200,
+      409
+    ],
+    "db_version": 2,
+    "pass": true
+  },
+  "rollback": {
+    "declined_status": 402,
+    "before": {
+      "bookings": 158,
+      "payments": 159,
+      "notifications": 7,
+      "audit_logs": 6,
+      "booking_day_counters": 1,
+      "idempotency_keys": 50
+    },
+    "after": {
+      "bookings": 158,
+      "payments": 159,
+      "notifications": 7,
+      "audit_logs": 6,
+      "booking_day_counters": 1,
+      "idempotency_keys": 51
+    },
+    "retry_status": 201,
+    "pass": true
+  },
+  "_retry_booking_id": "6afa218ddc5dfc8353739580",
+  "idempotency": {
+    "statuses": [
+      201,
+      201,
+      201
+    ],
+    "codes": [
+      "PH-WVRS",
+      "PH-WVRS",
+      "PH-WVRS"
+    ],
+    "db_rows": 1,
+    "pass": true
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "roles": [
+    "anonymous",
+    "player",
+    "manager A (Saar)",
+    "manager B (other club)",
+    "admin"
+  ],
+  "matrix": {
+    "GET  /clubs?day=today (search)": {
+      "anonymous": 200,
+      "player": 200,
+      "manager A (Saar)": 200,
+      "manager B (other club)": 200,
+      "admin": 200
+    },
+    "GET  /clubs/saar-padel-club": {
+      "anonymous": 200,
+      "player": 200,
+      "manager A (Saar)": 200,
+      "manager B (other club)": 200,
+      "admin": 200
+    },
+    "GET  /me": {
+      "anonymous": 401,
+      "player": 200,
+      "manager A (Saar)": 200,
+      "manager B (other club)": 200,
+      "admin": 200
+    },
+    "GET  /bookings (my bookings)": {
+      "anonymous": 401,
+      "player": 200,
+      "manager A (Saar)": 200,
+      "manager B (other club)": 200,
+      "admin": 200
+    },
+    "GET  /notifications": {
+      "anonymous": 401,
+      "player": 200,
+      "manager A (Saar)": 200,
+      "manager B (other club)": 200,
+      "admin": 200
+    },
+    "GET  /bookings/{someone else's}": {
+      "anonymous": 401,
+      "player": 404,
+      "manager A (Saar)": 200,
+      "manager B (other club)": 404,
+      "admin": 200
+    },
+    "DELETE /reviews/{someone else's}": {
+      "anonymous": 401,
+      "player": 403,
+      "manager A (Saar)": 403,
+      "manager B (other club)": 403,
+      "admin": 403
+    },
+    "POST /bookings (player-only)": {
+      "anonymous": 401,
+      "player": 201,
+      "manager A (Saar)": 403,
+      "manager B (other club)": 403,
+      "admin": 403
+    },
+    "GET  /manager/club": {
+      "anonymous": 401,
+      "player": 403,
+      "manager A (Saar)": 200,
+      "manager B (other club)": 200,
+      "admin": 403
+    },
+    "GET  /manager/today (daily schedule)": {
+      "anonymous": 401,
+      "player": 403,
+      "manager A (Saar)": 200,
+      "manager B (other club)": 200,
+      "admin": 403
+    },
+    "GET  /manager/reports.csv": {
+      "anonymous": 401,
+      "player": 403,
+      "manager A (Saar)": 200,
+      "manager B (other club)": 200,
+      "admin": 403
+    },
+    "GET  /manager/bookings/{club A booking}": {
+      "anonymous": 401,
+      "player": 403,
+      "manager A (Saar)": 200,
+      "manager B (other club)": 404,
+      "admin": 403
+    },
+    "PATCH /manager/courts/{club A court}": {
+      "anonymous": 401,
+      "player": 403,
+      "manager A (Saar)": 200,
+      "manager B (other club)": 404,
+      "admin": 403
+    },
+    "GET  /admin/users": {
+      "anonymous": 401,
+      "player": 403,
+      "manager A (Saar)": 403,
+      "manager B (other club)": 403,
+      "admin": 200
+    },
+    "GET  /admin/audit": {
+      "anonymous": 401,
+      "player": 403,
+      "manager A (Saar)": 403,
+      "manager B (other club)": 403,
+      "admin": 200
+    },
+    "PATCH /admin/users/{id} (role change)": {
+      "anonymous": 401,
+      "player": 403,
+      "manager A (Saar)": 403,
+      "manager B (other club)": 403,
+      "admin": 400
+    }
+  },
+  "other_manager": "abbas@juffairsmash.bh"
+}

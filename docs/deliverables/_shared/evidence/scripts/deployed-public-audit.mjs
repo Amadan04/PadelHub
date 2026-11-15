@@ -17,6 +17,9 @@ const { chromium } = require('@playwright/test')
 const { AxeBuilder } = require('@axe-core/playwright')
 
 const BASE = process.env.BASE_URL ?? 'https://padelhub.devziyad.top'
+// re-runs write to their own folders so earlier evidence is kept: EVIDENCE_DIR=<dir> SHOT_DIR=<dir>
+const EV = process.env.EVIDENCE_DIR ? path.resolve(process.env.EVIDENCE_DIR) : path.join(shared, 'evidence')
+const SHOTS = process.env.SHOT_DIR ? path.resolve(process.env.SHOT_DIR) : path.join(shared, 'screenshots')
 const pages = [
   { n: '90', name: 'home', path: '/' },
   { n: '91', name: 'login', path: '/login' },
@@ -30,8 +33,9 @@ const viewports = {
   desktop: { viewport: { width: 1440, height: 900 } },
   mobile: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 },
 }
-fs.mkdirSync(path.join(shared, 'evidence/axe'), { recursive: true })
-fs.mkdirSync(path.join(shared, 'evidence/w3c'), { recursive: true })
+fs.mkdirSync(path.join(EV, 'axe'), { recursive: true })
+fs.mkdirSync(path.join(EV, 'w3c'), { recursive: true })
+fs.mkdirSync(SHOTS, { recursive: true })
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] })
 const summary = []
@@ -47,13 +51,13 @@ for (const [vp, opts] of Object.entries(viewports)) {
     const finalUrl = page.url()
     if (!p.noShot) {
       const file = `${p.n}-deployed-${p.name}${vp === 'mobile' ? '-mobile' : ''}.png`
-      await page.screenshot({ path: path.join(shared, 'screenshots', file) })
+      await page.screenshot({ path: path.join(SHOTS, file) })
     }
-    if (vp === 'desktop') fs.writeFileSync(path.join(shared, 'evidence/w3c', `dom-${p.name}.html`), await page.content())
+    if (vp === 'desktop') fs.writeFileSync(path.join(EV, 'w3c', `dom-${p.name}.html`), await page.content())
     const axe = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
       .analyze()
-    fs.writeFileSync(path.join(shared, 'evidence/axe', `deployed-${p.name}-${vp}.json`), JSON.stringify(axe, null, 2))
+    fs.writeFileSync(path.join(EV, 'axe', `deployed-${p.name}-${vp}.json`), JSON.stringify(axe, null, 2))
     const byImpact = { critical: 0, serious: 0, moderate: 0, minor: 0 }
     for (const v of axe.violations) byImpact[v.impact] = (byImpact[v.impact] ?? 0) + 1
     summary.push({
@@ -73,4 +77,4 @@ for (const [vp, opts] of Object.entries(viewports)) {
   await ctx.close()
 }
 await browser.close()
-fs.writeFileSync(path.join(shared, 'evidence/axe', 'deployed-axe-summary.json'), JSON.stringify({ base: BASE, date: new Date().toISOString(), axeVersion: createRequire(require.resolve('@axe-core/playwright'))('axe-core/package.json').version, results: summary }, null, 2))
+fs.writeFileSync(path.join(EV, 'axe', 'deployed-axe-summary.json'), JSON.stringify({ base: BASE, date: new Date().toISOString(), axeVersion: createRequire(require.resolve('@axe-core/playwright'))('axe-core/package.json').version, results: summary }, null, 2))

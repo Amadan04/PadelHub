@@ -1,0 +1,9 @@
+# dw.js · 2026-11-16 00:43 +0300 · throwaway mongo:8.0 replica set, code at 94f39f2
+one day merge ms: 1038
+stats rows: 180
+plan: {"nReturned":1800,"totalKeysExamined":664200,"totalDocsExamined":664200,"executionTimeMillis":862}
+{"isCached":false,"stage":"PROJECTION_SIMPLE","transformBy":{"businessDate":1,"clubId":1,"courtId":1,"price":1,"status":1,"_id":0},"inputStage":{"stage":"FETCH","filter":{"businessDate":{"$eq":"2026-06-15"}},"inputStage":{"stage":"IXSCAN","keyPattern":{"status":1,"slotEnd":1},"indexName":"status_end","isMultiKey":false,"multiKeyPaths":{"status":[],"slotEnd":[]},"isUnique":false,"isSparse":false,"i
+full-year backfill ms: 5302, rows 66420
+week from bookings: docs 280 keys 280 returned 280
+week from stats (no index): docs 66420 returned 28
+week from stats (indexed): docs 28 keys 28 returned 28

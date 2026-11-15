@@ -1,0 +1,62 @@
+### users-roles
+> db.getSiblingDB("admin").getUsers()   (as root; no credentials shown)
+padelhub_app     roles=[{"role":"padelhubApp","db":"admin"}]  mechanisms=["SCRAM-SHA-1","SCRAM-SHA-256"]
+padelhub_backup  roles=[{"role":"backup","db":"admin"}]  mechanisms=["SCRAM-SHA-1","SCRAM-SHA-256"]
+root             roles=[{"role":"root","db":"admin"}]  mechanisms=["SCRAM-SHA-1","SCRAM-SHA-256"]
+
+> db.getSiblingDB("admin").getRole("padelhubApp", {showPrivileges: true})
+role: padelhubApp@admin   inherited roles: []
+  resource {"db":"padelhub","collection":""}
+  actions  ["collStats","dbStats","find","insert","killCursors","listCollections","listIndexes","remove","update"]
+  destructive/schema actions granted: []
+
+> connectionStatus as padelhub_app
+authenticatedUsers: [{"user":"padelhub_app","db":"admin"}]
+authenticatedUserRoles: [{"role":"padelhubApp","db":"admin"}]
+
+### app-user-denied
+> as padelhub_app: everyday API work vs destructive or schema commands
+ALLOWED  find in padelhub.clubs                               -> 7
+ALLOWED  update padelhub.clubs (touch updatedAt)              -> 1
+ALLOWED  insert + remove in padelhub.idempotency_keys         -> 1
+DENIED   db.reviews.drop()  (dropCollection)                  -> Unauthorized (13)
+DENIED   db.bookings.dropIndex("uniq_confirmed_slot")         -> Unauthorized (13)
+DENIED   db.bookings.createIndex({notes: 1})                  -> Unauthorized (13)
+DENIED   db.runCommand({collMod: "bookings", validator: {}})  -> Unauthorized (13)
+DENIED   db.dropDatabase()                                    -> Unauthorized (13)
+DENIED   read admin.system.users                              -> Unauthorized (13)
+DENIED   insert into otherdb.t                                -> Unauthorized (13)
+> after the attempts (as root)
+reviews still there: true (27 docs);  uniq_confirmed_slot still there: true;  bookings validator: present
+
+### noscripting
+> mongod command line (as root)
+argv: mongod --replSet rs0 --bind_ip_all --keyFile <keyfile> --dbpath /data/db --noscripting
+parsed security.javascriptEnabled: false
+> db.users.find({$where: "sleep(5000) || true"})   (as root, so only --noscripting can stop it)
+Location6108304 (6108304): no globalScriptEngine in $where parsing
+> db.users.aggregate([{$match: {$expr: {$function: {body: "function(){return true}", args: [], lang: "js"}}}}])
+Location31264 (31264): PlanExecutor error during aggregation :: caused by :: Cannot run server-side javascript without the javascript engine enabled
+
+### indexes
+> index count per collection in padelhub (as root)
+audit_logs               4  ttl_1y, actor_time, target, action_time
+avatars                  0  
+booking_day_counters     1  ttl_expires
+bookings                 6  uniq_confirmed_slot, booker_newest, player_newest, club_day, uniq_code, status_end
+clubs                    2  status_gov, uniq_slug
+courts                   1  club_active
+idempotency_keys         1  ttl_24h
+notifications            3  user_newest, user_unread, ttl_180d
+payments                 1  booking_ledger
+reviews                  3  uniq_booking_user, club_reviews, reported_queue
+sessions                 4  uniq_refresh, session_user, session_family, ttl_expires
+tokens                   2  uniq_token, ttl_expires
+users                    3  uniq_email, uniq_username, uniq_phone
+waitlist_entries         3  uniq_waitlist, club_slot, user_slot
+
+secondary indexes: 34   (+ 14 _id indexes = 48 in total)
+retired users.user_text        present: false
+retired clubs.geo_location     present: false
+retired clubs.club_text        present: false
+retired payments.club_ledger   present: false

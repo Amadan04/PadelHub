@@ -1,0 +1,26 @@
+
+✓ main CI · 43758339612
+Triggered via push about 7 minutes ago
+
+JOBS
+✓ Frontend (lint, types, tests, build) in 1m36s (ID 132947292353)
+✓ Secret scan in 17s (ID 132947292603)
+✓ Backend (lint, types, tests) in 1m50s (ID 132947292656)
+✓ Production image (build + smoke test) in 1m19s (ID 132947853168)
+- E2E (Playwright + axe) in 0s (ID 132947853631)
+
+ARTIFACTS
+backend-coverage
+gitleaks-results.sarif
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/Amadan04/PadelHub/actions/runs/43758339612
+
+✓ main Deploy · 43758665194
+Triggered via workflow_run about 3 minutes ago
+
+JOBS
+✓ Deploy to production in 1m3s (ID 132948274360)
+
+For more information about the job, try: gh run view --job=132948274360
+View this run on GitHub: https://github.com/Amadan04/PadelHub/actions/runs/43758665194

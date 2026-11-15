@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>padelhub_app: destructive commands refused</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1152px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">padelhub_app: destructive commands refused</span></div>
+<pre>&gt; as padelhub_app: everyday API work vs destructive or schema commands
+ALLOWED  find in padelhub.clubs                               -&gt; 7
+ALLOWED  update padelhub.clubs (touch updatedAt)              -&gt; 1
+ALLOWED  insert + remove in padelhub.idempotency_keys         -&gt; 1
+DENIED   db.reviews.drop()  (dropCollection)                  -&gt; Unauthorized (13)
+DENIED   db.bookings.dropIndex("uniq_confirmed_slot")         -&gt; Unauthorized (13)
+DENIED   db.bookings.createIndex({notes: 1})                  -&gt; Unauthorized (13)
+DENIED   db.runCommand({collMod: "bookings", validator: {}})  -&gt; Unauthorized (13)
+DENIED   db.dropDatabase()                                    -&gt; Unauthorized (13)
+DENIED   read admin.system.users                              -&gt; Unauthorized (13)
+DENIED   insert into otherdb.t                                -&gt; Unauthorized (13)
+&gt; after the attempts (as root)
+reviews still there: true (27 docs);  uniq_confirmed_slot still there: true;  bookings validator: present
+</pre></div></body></html>
