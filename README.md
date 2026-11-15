@@ -116,12 +116,25 @@ About 15 minutes the first time. A longer walkthrough with troubleshooting is in
 
 **Step 1. Install** Git, Docker Desktop, Node.js 22 and pnpm (section 3). Start Docker Desktop and wait until it is running; give it at least 4 GB of memory if you'll run the browser tests.
 
-**Step 2. Get the code.** The repository is private; ask to be added as a collaborator.
+**Step 2. Get the code**, either way:
 
-```bash
-git clone https://github.com/Amadan04/PadelHub.git
-cd PadelHub
-```
+- **Clone** (the repository is private; ask to be added as a collaborator):
+
+  ```bash
+  git clone https://github.com/Amadan04/PadelHub.git
+  cd PadelHub
+  ```
+
+- **From the submitted zip:** unzip it and open a terminal in the folder that holds this README (it contains `docker-compose.yml`, `backend/` and `frontend/`). On Windows, right-click the zip → Extract All, then use Git Bash or PowerShell in that folder:
+
+  ```bash
+  unzip PadelHub.zip -d PadelHub     # or your file manager's "Extract"
+  cd PadelHub                        # the folder with docker-compose.yml
+  ```
+
+  Every following step is the same. The zip has no `.git` folder, so `git` commands and the GitHub Actions workflows don't apply, and nothing else changes.
+
+> **Database security in this local stack:** the development MongoDB in `docker-compose.yml` runs **without authentication** and publishes port 27017 on your machine, so the scripts and tests can connect without passwords. Use it only on your own computer. The production stack in `deploy/` turns access control on (replica-set key file, a root user used only by `setup`, the least-privilege `padelhubApp` user for the API and a backup-only user; `deploy/mongo/init.js`, spec/09) and publishes no database port.
 
 **Step 3. Start the database, mail catcher and API.**
 
@@ -220,9 +233,9 @@ Backend tests need a MongoDB replica set on `localhost:27017` (the Docker stack 
 | Suite | Command | Last result (15 Nov 2026) |
 |---|---|---|
 | Backend: format, lint, types | `cd backend && uv run ruff format --check . && uv run ruff check . && uv run mypy app` | clean |
-| Backend: unit + integration (pytest) | `cd backend && uv run pytest --cov=app --cov-report=term-missing` | 218 passed, coverage 88.94 % (CI fails below 60 %) |
+| Backend: unit + integration (pytest) | `cd backend && uv run pytest --cov=app --cov-report=term-missing` | 241 passed, coverage 89 % (CI fails below 60 %) |
 | Frontend: format, types, lint | `cd frontend && pnpm format:check && pnpm typecheck && pnpm lint --max-warnings 0` | clean |
-| Frontend: unit (Vitest) | `cd frontend && pnpm coverage` (or `pnpm test` without coverage) | 124 passed in 30 files, 70.16 % statements (threshold 40 %) |
+| Frontend: unit (Vitest) | `cd frontend && pnpm coverage` (or `pnpm test` without coverage) | 125 passed in 30 files (threshold 40 % statements) |
 | Frontend: production build + bundle budget | `cd frontend && pnpm build && node scripts/check-bundle.mjs` | within budget (170 KB initial, 300 KB 3D, gzip) |
 | End-to-end (Playwright + axe) | see below | 19 tests × 4 browser projects, 76/76 on 9 Nov |
 | Booking race + load (k6) | see [`backend/load/README.md`](backend/load/README.md) | race: 1 × 201, 49 × 409; load: p95 112 ms at 50 users (8 Nov) |
@@ -243,6 +256,19 @@ cd .. && docker compose up -d api                    # rate limits back on
 **In CI** (`.github/workflows/ci.yml`), every pull request and push runs the backend job (lint, types, tests on MongoDB 7.0), the frontend job (lint, types, tests, build), a production-image smoke test and a gitleaks secret scan. The E2E job runs only when started by hand (Actions → CI → Run workflow; decision P-30).
 
 Evidence (coverage, accessibility and W3C validation, Lighthouse, E2E, security scans, restore drill, usability kit) is in [`docs/evidence/`](docs/evidence/).
+
+**Re-running the report evidence scripts** (`docs/deliverables/_shared/evidence/scripts/`). They run against the **local** Docker stack from section 4 only (they refuse any other address), after `setup-db` and `seed --reset`. Run them from the repository root; each prints the table that went into the reports.
+
+| Evidence | Command | Needs |
+|---|---|---|
+| Concurrency and transactions (50 parallel bookings of one slot, idempotent replay) | `docker compose exec -T api python -m app.cli load-fixture --users 50 > fixture.json` then `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/concurrency.py ../fixture.json` | API with `RATE_LIMIT_ENABLED=false` (see E2E above) |
+| RBAC matrix (every role × representative endpoints → HTTP status) | `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/rbac_matrix.py` | API with `RATE_LIMIT_ENABLED=false` |
+| Route policies (every API route and its declared access rule) | `cd backend && ENV=test PYTHONPATH=. uv run python ../docs/deliverables/_shared/evidence/scripts/route_policies.py` | nothing running |
+| Injection and input validation | `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/injection.py` | API with `RATE_LIMIT_ENABLED=false` |
+| Auth security (lockout, rate limits, refresh reuse) | `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/auth_security.py` | API with rate limits **on** (`docker compose up -d api`) |
+| Backup and restore drill (dump, drop `reviews`, restore one collection, verify indexes, validator and invariants) | `bash docs/deliverables/_shared/evidence/scripts/backup_restore_drill.sh` | the `mongo` container |
+
+`BASE_URL` (default `http://localhost:8000`) and `MONGO_URI` (default `mongodb://localhost:27017/?directConnection=true`) override the addresses. They change data: run `docker compose exec -T api python -m app.cli seed --reset` afterwards for a clean demo.
 
 ## 8. Deployment (production)
 
@@ -337,6 +363,7 @@ Containers restart by themselves after a crash or a reboot (`restart: unless-sto
 ```bash
 padelhub_db/restore.sh deploy/backups/<file>.archive.gz          # target defaults to padelhub_restore
 padelhub_db/restore.sh deploy/backups/<file>.archive.gz.enc      # encrypted: asks for the passphrase (or BACKUP_PASSPHRASE)
+COLLECTION=reviews padelhub_db/restore.sh deploy/backups/<file>      # one collection only; the others are left as they are
 ```
 
 **Real recovery on the server** (only when live data is lost; tell the team first). Restore over `padelhub` as root:
@@ -358,7 +385,7 @@ rm -f /tmp/restore.archive.gz; unset BACKUP_PASSPHRASE
 docker compose up -d            # setup re-applies validators and indexes, then app starts
 ```
 
-The last drill (15 Nov 2026, local, encrypted archives from the production backup loop): checksum ok, decrypted, counts match, integrity check passes, restore + verify in 4 s; a wrong passphrase and a tampered archive are refused. See [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md). Recovery point objective: at most 1 hour of data.
+The last drill (15 Nov 2026, local, encrypted archives from the production backup loop): checksum ok, decrypted, counts match, integrity check passes, restore + verify in 4 s; a wrong passphrase and a tampered archive are refused. See [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md). Recovery point objective: at most 1 hour of data. The hourly dump is per database and has no `--oplog` (it is not one instant across collections); a consistent whole-instance copy and the one-collection restore are in [`docs/hosting-guide.md`](docs/hosting-guide.md#restoring-a-backup) (decision P-40).
 
 ### Updates
 

@@ -312,6 +312,45 @@ rm -f /tmp/restore.archive.gz; unset BACKUP_PASSPHRASE
 
 A real recovery restores into `padelhub` itself: the same command without `--nsFrom` and `--nsTo`. Do that only when the live data is lost, and tell the team first. The full drill and the integrity check are in [`docs/evidence/restore-drill.md`](evidence/restore-drill.md).
 
+**One collection only** (for example `reviews` after a bad bulk edit), leaving every other collection as it is now: `--drop` only drops the collection being restored.
+
+```bash
+docker compose exec -T mongo mongorestore \
+  --uri "mongodb://root:$ROOT@localhost:27017/?directConnection=true&authSource=admin" \
+  --gzip --archive --drop --nsInclude 'padelhub.reviews' < $FILE
+```
+
+From a clone with `uv` installed, `padelhub_db/restore.sh` does the same with `COLLECTION=reviews` (it checks the checksum, decrypts, restores, counts, and runs the integrity check when the collection goes back into `padelhub`):
+
+```bash
+RESTORE_URI="mongodb://root:$ROOT@localhost:27017/?directConnection=true&authSource=admin" \
+  COLLECTION=reviews ALLOW_LIVE_RESTORE=yes padelhub_db/restore.sh deploy/backups/<file> padelhub
+```
+
+Restoring one collection to an older state can disagree with the others (a payment without its booking). Run the integrity check afterwards and prefer the scratch database to copy single documents back.
+
+**Why the hourly dump has no `--oplog`** (decision P-40). `mongodump --oplog` only works on a dump of the whole instance, and `mongorestore --oplogReplay` refuses `--nsInclude`/`--nsFrom`. A whole-instance dump would carry the `admin` users' password hashes in every archive and could only be restored over the whole instance, which rules out the scratch-database test and the one-collection restore above. So the hourly dump of `padelhub` reads the collections one after another (about 1 s): a booking committed at that moment can be in the archive without its payment, and `check_integrity.py` reports it after a restore. When you need a copy that is consistent to one instant (before a risky change), take a whole-instance dump with the oplog and check it in a throwaway MongoDB:
+
+```bash
+docker compose exec -T mongo mongodump --uri "mongodb://root:$ROOT@localhost:27017/?directConnection=true&authSource=admin" \
+  --oplog --gzip --archive > backups/full-oplog-$(date -u +%Y%m%dT%H%M%SZ).archive.gz
+docker run -d --name restore-check mongo:8.0
+docker exec -i restore-check mongorestore --gzip --archive --oplogReplay < backups/full-oplog-<time>.archive.gz
+docker exec restore-check mongosh --quiet padelhub --eval 'db.getCollectionNames().forEach(c => print(c, db[c].countDocuments({})))'
+docker rm -f restore-check
+```
+
+To recover from it, dump `padelhub` from the throwaway container (`mongodump --db padelhub --gzip --archive`) and restore that as above. The other way to get one instant is a disk snapshot of the `mongo-data` volume (LVM, ZFS or the cloud provider's disk snapshot) taken between `db.fsyncLock()` and `db.fsyncUnlock()`.
+
+### Scaling MongoDB to three members
+
+The stack runs a one-member replica set, and every connection string has `directConnection=true`: the driver talks to that one host. That is right for one member, but with more members the driver must find the primary itself and follow it after a failover (decision P-41). Nothing to change today. When adding members:
+
+1. Run two more `mongod` services (other machines, ideally) with the same `--replSet rs0`, the same key file and `--noscripting`, each reachable by a stable host name.
+2. On the primary, as root: `rs.add("mongo2:27017")` and `rs.add("mongo3:27017")`, then wait until `rs.status()` shows them `SECONDARY`.
+3. Change the URIs in `deploy/compose.yaml` to list all members and name the set, without `directConnection`: `mongodb://padelhub_app:…@mongo1:27017,mongo2:27017,mongo3:27017/padelhub?replicaSet=rs0&authSource=admin` (the same for `setup` and `backup`; the backup can add `&readPreference=secondary` to keep load off the primary).
+4. `docker compose up -d`. Writes keep `w: "majority"`, which now means two of three members.
+
 ## Troubleshooting
 
 | What you see | What to do |
