@@ -1,6 +1,6 @@
 # 04 · Data Model (MongoDB 8)
 
-Database `padelhub`. Every collection has a `$jsonSchema` validator (`validationLevel: "strict"`, `validationAction: "error"`), created by `padelhub_db/setup_db.py` together with the indexes below. Money is `Decimal128` with 3 dp; times are UTC `Date`; Bahrain-local wall times (`"HH:MM"`) appear only inside schedules and price bands.
+Database `padelhub`. Every collection has a `$jsonSchema` validator (`validationLevel: "strict"`, `validationAction: "error"`), defined in `backend/app/db/schema.py` and created by `python -m app.cli setup-db` (or the wrapper `padelhub_db/setup_db.py`) together with the indexes below. Money is `Decimal128` with 3 dp; times are UTC `Date`; Bahrain-local wall times (`"HH:MM"`) appear only inside schedules and price bands.
 
 Modeling rule (from PR1): **embed** what is bounded, always read with its parent and never queried alone; **reference** what grows without limit, is shared, or must stay immutable.
 
@@ -149,7 +149,7 @@ All use `with_transaction`, `writeConcern: majority`, `readConcern: majority` (s
 |---|---|---|
 | **T1 Create booking** | bookings insert → day counter conditional `$inc` (upsert, `count < 2`) → [gateway charge] → payments insert → notifications insert → own waitlist entry delete → audit insert | E11000 on guard → 409 `SLOT_TAKEN`; counter no match → 409 `DAILY_LIMIT`; decline → 402 `CARD_DECLINED`; all roll back |
 | **T2 Cancel** | booking status (filter `status:"confirmed"`) → refunds → counter `$inc -1` → notifications (players + waitlist) → audit | 0 matched → 409 `ALREADY_CANCELLED` |
-| **T3 Pay share / mark cash** | payments insert → booking `players.$.paidFils` `$inc` (filter on current value) → notification → audit | stale → retry once |
+| **T3 Pay share / mark cash** | payments insert → booking `players.$.paidFils` `$inc` (filter on current value and `status: "confirmed"`) → notification → audit | stale → abort, 409 "This booking just changed. Try again."; no server-side retry (P-32) |
 | **T4 Invite response** | booking `players.$.inviteStatus` (filter `pending`) → recalc shares (BR-43) → [charge] → payment → notifications → audit | |
 | **T5 Review** | review insert/update/delete → club `$inc ratingSum/ratingCount` → audit | E11000 → 409 `ALREADY_REVIEWED` |
 | **T6 Club settings** | club/court update filtered by `version` + `$inc version` → audit | 0 matched → 409 `VERSION_CONFLICT` |
@@ -179,7 +179,7 @@ Cross-document invariants checked by `padelhub_db/check_integrity.py`: Σ `share
 
 ## Seed v2 (D13)
 
-`padelhub_db/seed.py --reset` builds a deterministic dataset relative to "today" (Bahrain):
+`python -m app.cli seed --reset` (code in `backend/app/seed.py`; wrapper `padelhub_db/seed.py`) builds a deterministic dataset relative to "today" (Bahrain):
 
 | Data | Content |
 |---|---|

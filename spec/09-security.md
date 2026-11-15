@@ -6,7 +6,7 @@ Goal: 0 high-risk findings (NFR04), PDPL-aligned (NFR11), and a clear story for 
 
 | Item | Rule |
 |---|---|
-| Passwords | bcrypt cost 12; ≥ 8 chars; reject top-10k common passwords; never logged |
+| Passwords | bcrypt cost 12; ≥ 8 chars; reject common passwords (a built-in list of 68 entries in `app/core/passwords.py`, P-26; not a 10k list); never logged |
 | Access token | JWT HS256 (`JWT_SECRET` ≥ 32 bytes), 15 min, claims `sub, role, clubId, ver (tokenVersion), iat, exp, jti`; stored in memory only |
 | Refresh token | 256-bit random, sent as `ph_rt` cookie: `HttpOnly; Secure; SameSite=Lax; Path=/api/v1/auth; Max-Age=7d`. Stored hashed (SHA-256) in `sessions`. **Rotated on every use; reuse of a rotated token revokes the whole family** |
 | Logout | revoke session, clear cookie |
@@ -50,7 +50,7 @@ Managers' `clubId` comes from the token **and** is re-checked against the DB on 
 
 ## Transport and headers
 
-- HTTPS only (Caddy with automatic Let's Encrypt certificates, T17), HSTS `max-age=31536000; includeSubDomains`.
+- HTTPS only. **Live site:** TLS ends at Cloudflare's edge; `cloudflared` on the server keeps an outbound-only tunnel and forwards to the app on `http://127.0.0.1:8088` (loopback only, no inbound ports; P-31). **Alternative:** Caddy with automatic Let's Encrypt certificates on ports 80/443 (`--profile caddy`, T17). The app sends HSTS `max-age=31536000; includeSubDomains` in production. Traffic between the app and MongoDB stays on the internal Docker network without TLS.
 - SPA headers (sent by the API process that serves the built app, `app/core/headers.py`; the same values in `frontend/security-headers.json` for `vite preview`): `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'` (adjust if HDRI/fonts are remote — they are self-hosted), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`.
 - API: same headers + `Cache-Control: no-store` on authenticated responses.
 - CORS: disabled in production (same origin); dev allowlist `http://localhost:5173`.

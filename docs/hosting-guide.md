@@ -6,21 +6,34 @@ PadelHub is self-hosted with Docker (decision T17 in `spec/00-decisions.md`). On
 
 ## How it fits together
 
+The stack can be reached from the internet in two ways. **The live site (https://padelhub.devziyad.top) uses setup A.** Setup B is the alternative for a server with public ports and no Cloudflare.
+
+**A. Cloudflare Tunnel (live)**: no inbound ports on the server
+
 ```
-Internet ──HTTPS──▶ caddy ──▶ app ──▶ mongo ◀── backup
-         (80, 443)          (website  (database,   (hourly dump to
-                             + API)    internal)    deploy/backups/)
+Browser ──HTTPS──▶ Cloudflare edge ◀──tunnel (outbound only)── cloudflared ──▶ app ──▶ mongo ◀── backup
+                   (TLS ends here)                             (on the host)   127.0.0.1:8088
 ```
 
-| Container | What it does |
+**B. Caddy**: ports 80 and 443 open
+
+```
+Browser ──HTTPS──▶ caddy ──▶ app ──▶ mongo ◀── backup
+          (80, 443, Let's Encrypt)
+```
+
+| Part | What it does |
 |---|---|
-| `caddy` | The only thing reachable from the internet. Gets a free HTTPS certificate from Let's Encrypt and renews it by itself |
-| `app` | One image with the website and the API (built from the `Dockerfile` in the repo root) |
+| `cloudflared` (A) | Installed on the server itself, not a container. Connects **out** to Cloudflare and forwards the site's traffic to `http://127.0.0.1:8088`. Cloudflare holds the HTTPS certificate |
+| `caddy` (B, `--profile caddy`) | Publishes ports 80/443, gets a free HTTPS certificate from Let's Encrypt and renews it by itself |
+| `app` | One image with the website and the API (built from the `Dockerfile` in the repo root). Published on `127.0.0.1:8088` only, so it is never reachable from outside the machine directly |
 | `mongo` | MongoDB with passwords switched on. Not reachable from outside the server |
 | `setup` | Runs once at each start: creates the collections and indexes, then exits. Exiting is normal |
 | `backup` | Saves the database every hour, keeps the last 7 days |
 
-Everything is defined in `deploy/compose.yaml`. You'll only edit one file: `deploy/.env`.
+Everything except `cloudflared` is defined in `deploy/compose.yaml`. You'll only edit one file: `deploy/.env`.
+
+**Where the files are.** This guide calls the folder you cloned the repo into *the clone*, and runs commands in its `deploy` folder. On the live server the clone is **`/home/ziyad/padelhub-deploy`** (the path the automatic deployment uses, see [Automatic deployment](#automatic-deployment)), so the commands run in `/home/ziyad/padelhub-deploy/deploy`. The examples below use that path; on a different server use your own clone, e.g. `~/PadelHub`.
 
 ## What you need before you start
 
@@ -30,13 +43,15 @@ Everything is defined in `deploy/compose.yaml`. You'll only edit one file: `depl
    - Options: a cheap VPS (Hetzner, DigitalOcean, Contabo, AWS Lightsail…), or a university server
    - SSH access as a user with `sudo`
 2. **A domain or subdomain**, for example `padelhub.example.com`. A free subdomain from a service like DuckDNS also works.
-3. **Ports 80 and 443 open** to the internet (in the provider's firewall or security group, if it has one).
+3. **Either** a Cloudflare account with the domain on Cloudflare (setup A, no open ports needed; the server only needs outbound internet), **or** ports 80 and 443 open to the internet (setup B, in the provider's firewall or security group, if it has one).
 4. **The email (Brevo) details from Abdulla**: the SMTP login and the SMTP key. Ask him in a private message. Never put them in the repo, in a chat channel, or in an issue.
 5. **GitHub access** to `Amadan04/PadelHub` (you're a collaborator already).
 
 ## Step 1: Point the domain at the server
 
-In your domain's DNS settings, add an **A record**:
+**Setup A (Cloudflare Tunnel):** nothing to do here; Cloudflare creates the DNS record when you add the tunnel's public hostname in Step 5.
+
+**Setup B (Caddy):** in your domain's DNS settings, add an **A record**:
 
 | Type | Name | Value |
 |---|---|---|
@@ -67,7 +82,7 @@ docker compose version    # v2.x
 uname -r                  # the kernel version, see step 4
 ```
 
-If the server uses the `ufw` firewall, open the web ports and keep SSH:
+If the server uses the `ufw` firewall: for setup A keep only SSH open (`sudo ufw allow OpenSSH && sudo ufw enable`). For setup B open the web ports and keep SSH:
 
 ```bash
 sudo ufw allow OpenSSH
@@ -85,11 +100,13 @@ The repository is private, so the server needs your GitHub login. The simplest w
 3. On the server:
 
 ```bash
-git clone https://github.com/Amadan04/PadelHub.git
+git clone https://github.com/Amadan04/PadelHub.git /home/ziyad/padelhub-deploy
 # Username: your GitHub username
 # Password: paste the token (not your GitHub password)
-cd PadelHub/deploy
+cd /home/ziyad/padelhub-deploy/deploy
 ```
+
+Use this exact folder if you will set up [automatic deployment](#automatic-deployment): `deploy.yml` deploys into `/home/ziyad/padelhub-deploy`. On another server, pick any folder and change `DEPLOY_DIR` and `working-directory` in `.github/workflows/deploy.yml` to match.
 
 ## Step 4: Fill in the settings
 
@@ -136,13 +153,20 @@ Rules for `.env`:
 
 ## Step 5: Start it
 
-Behind a **Cloudflare Tunnel** (no public ports; cloudflared sends the traffic to `http://127.0.0.1:8088`):
+**Setup A, Cloudflare Tunnel** (no public ports; cloudflared sends the traffic to `http://127.0.0.1:8088`):
 
 ```bash
 docker compose up -d --build
 ```
 
-With **public ports 80/443 and Caddy** fetching the certificate instead:
+Then create the tunnel (once):
+
+1. Cloudflare dashboard → **Zero Trust → Networks → Tunnels → Create a tunnel** (type *Cloudflared*), name it e.g. `padelhub`.
+2. Choose the server's OS and run the install command Cloudflare shows (`sudo cloudflared service install <token>`). It installs `cloudflared` as a service that starts after a reboot. Download page: https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/
+3. Add a **public hostname**: your subdomain and domain (live: `padelhub.devziyad.top`), service type **HTTP**, URL **`127.0.0.1:8088`**.
+4. In `.env` set `CLIENT_IP_HEADER=CF-Connecting-IP` (see Step 4) and run `docker compose up -d`.
+
+**Setup B, Caddy** (public ports 80/443; Caddy fetches the certificate):
 
 ```bash
 docker compose --profile caddy up -d --build
@@ -170,7 +194,7 @@ This uses the `setup` container on purpose: the app's own database user isn't al
 
 ## Step 7: Check that it works
 
-1. Open `https://padelhub.example.com`. The padlock should show, with no certificate warning. If you get a warning in the first minute, Caddy is still fetching the certificate; wait and reload.
+1. Open `https://padelhub.example.com` (live: https://padelhub.devziyad.top). The padlock should show, with no certificate warning. With Caddy, a warning in the first minute means it is still fetching the certificate; wait and reload.
 2. Log in as `noor@padelhub.bh` / `PadelHub2026` and book a court with the test card `4242 4242 4242 4242`.
 3. Register a new account with your own email address and check that the verification email arrives. Look in spam too; the sender shows as PadelHub.
 4. From the server: `curl -s https://padelhub.example.com/api/v1/health` should print `{"status":"ok"}`.
@@ -179,11 +203,12 @@ Then send the public address to the team. It goes in `APP_BASE_URL`, the README 
 
 ## Keeping it running
 
-| Task | Command (in `PadelHub/deploy`) |
+| Task | Command (in the clone's `deploy` folder; live: `/home/ziyad/padelhub-deploy/deploy`) |
 |---|---|
 | See what's running | `docker compose ps` |
 | Follow the app's logs | `docker compose logs -f app` (Ctrl+C to stop following) |
-| Caddy / certificate problems | `docker compose logs caddy` |
+| Tunnel problems (setup A) | `sudo systemctl status cloudflared`, `sudo journalctl -u cloudflared -f`, and the tunnel's status in the Cloudflare dashboard |
+| Caddy / certificate problems (setup B) | `docker compose logs caddy` |
 | Restart everything | `docker compose restart` |
 | Stop everything (data is kept) | `docker compose down` |
 | Start again | `docker compose up -d` |
@@ -193,8 +218,8 @@ The containers restart by themselves after a crash or a server reboot.
 ### Updating to the latest code
 
 ```bash
-cd ~/PadelHub
-git pull
+cd /home/ziyad/padelhub-deploy
+git fetch origin && git checkout --detach origin/main     # the deploy clone is kept on a detached commit
 cd deploy
 docker compose up -d --build
 ```
@@ -255,23 +280,23 @@ Don't share this runner with any other repository: only this repo's deploy job s
 - The backups live on the same server. Once a day, or before anything risky, copy the newest one somewhere else. On the server, find its name:
 
   ```bash
-  ls -1t ~/PadelHub/deploy/backups/*.gz | head -1
+  ls -1t /home/ziyad/padelhub-deploy/deploy/backups/*.gz | head -1
   ```
 
   Then on your laptop, copy that file (and its `.sha256`):
 
   ```bash
-  scp user@server:~/PadelHub/deploy/backups/padelhub-<date>.archive.gz* .
+  scp ziyad@<server>:/home/ziyad/padelhub-deploy/deploy/backups/padelhub-<date>.archive.gz* .
   ```
 
-  For a copy that goes to cloud storage, encrypt it first with `age` (see the README, "Self-hosting" → Backups).
+  For a copy that goes to cloud storage, encrypt it first with `age` (see the README, "Maintenance" → Backups).
 
 ### Restoring a backup
 
 Test a backup without touching the live data, by restoring it into a scratch database:
 
 ```bash
-cd ~/PadelHub/deploy
+cd /home/ziyad/padelhub-deploy/deploy
 ROOT=$(grep ^MONGO_ROOT_PASSWORD .env | cut -d= -f2)
 FILE=backups/<the file>.archive.gz
 docker compose exec -T mongo mongorestore \
@@ -285,7 +310,7 @@ A real recovery restores into `padelhub` itself: the same command without `--nsF
 
 | What you see | What to do |
 |---|---|
-| The browser can't reach the site | Check DNS (`ping` the domain), that ports 80/443 are open in the provider's firewall, and `docker compose ps` |
+| The browser can't reach the site | `docker compose ps` and `curl -s http://127.0.0.1:8088/api/v1/health` on the server. Setup A: is the tunnel **Healthy** in the Cloudflare dashboard and `cloudflared` running? Setup B: DNS (`ping` the domain) and ports 80/443 open in the provider's firewall |
 | Certificate warning that doesn't go away | `docker compose logs caddy`. Usually DNS doesn't point at this server yet, or port 80 is blocked (Let's Encrypt needs it) |
 | `mongo` keeps restarting, log says "Linux kernel versions 6.19 and newer…" | Set `MONGO_IMAGE=mongo:7.0` in `.env`, then `docker compose up -d` |
 | `setup` exited with an error | `docker compose logs setup`. Usually `mongo` wasn't healthy yet; run `docker compose up -d` again |
@@ -297,7 +322,7 @@ A real recovery restores into `padelhub` itself: the same command without `--nsF
 ## Security checklist
 
 - [ ] `.env` is `chmod 600` and is not committed. Git ignores it already; don't force-add it.
-- [ ] Only ports 22, 80 and 443 are open on the server.
+- [ ] Only the ports you need are open: 22 for setup A (the tunnel needs none), 22, 80 and 443 for setup B.
 - [ ] SSH uses a key, not a password, if the provider allows it.
 - [ ] The Brevo key was shared privately, and a new key is generated once the site is live (the first one was pasted in a chat).
 - [ ] Before a real launch, set `DEMO_MODE=false` and `VITE_DEMO_MODE=false`, then `docker compose up -d --build`. This hides the demo logins and the test-card hint.
