@@ -1,0 +1,7 @@
+> mongod command line (as root)
+argv: mongod --replSet rs0 --bind_ip_all --keyFile <keyfile> --dbpath /data/db --noscripting
+parsed security.javascriptEnabled: false
+> db.users.find({$where: "sleep(5000) || true"})   (as root, so only --noscripting can stop it)
+Location6108304 (6108304): no globalScriptEngine in $where parsing
+> db.users.aggregate([{$match: {$expr: {$function: {body: "function(){return true}", args: [], lang: "js"}}}}])
+Location31264 (31264): PlanExecutor error during aggregation :: caused by :: Cannot run server-side javascript without the javascript engine enabled

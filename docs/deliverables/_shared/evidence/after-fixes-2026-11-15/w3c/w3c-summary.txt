@@ -1,0 +1,17 @@
+W3C Nu HTML Checker (validator.w3.org/nu, out=json) - https://padelhub.devziyad.top - re-run after fixes, 15 Nov 2026 (commit 94f39f2)
+
+Document                                  Source                       Errors  Warnings  Info   15 Nov before
+----------------------------------------  ---------------------------  ------  --------  ----   -------------
+index.html shell (served for every route) curl (server HTML)              0        0      6     0 errors
+/                 (splash)                Playwright page.content()       0        0      0     0
+/login                                    Playwright page.content()       0        0      0     0
+/register                                 Playwright page.content()       0        0      0     0
+/clubs/saar-padel-club                    Playwright page.content()       0        0      0     0
+/privacy                                  Playwright page.content()       0        0      0     0
+/terms                                    Playwright page.content()       0        0      0     0
+/play             (logged out)            Playwright page.content()       0        0      0     27 errors
+
+/play: the "Tonight at a glance" heatmap is in the validated DOM and now has
+  <colgroup><col class="w-[26%]"><col span="6"></colgroup>   (was a single <col>: 6 errors)
+  and no aria-label on role-less spans                        (was 21 errors)
+The 6 info messages on the shell are "trailing slash on void elements" (not errors).

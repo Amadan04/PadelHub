@@ -1,0 +1,16 @@
+Version 1.65.0 · one project at a time, 1 worker · local stack (commit 94f39f2), RATE_LIMIT_ENABLED=false, seed --reset before each project
+19 tests = AC1-AC12 (spec/07) + 4 axe sweeps (now wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa) + smoke · re-run after fixes, 15-16 Nov 2026
+
+project            engine/device                                    result        duration   15 Nov
+chromium-desktop   Chromium, 1280x760                               19 passed     (5.4m)     19 passed (4.6m)
+webkit-mobile      WebKit (Safari engine), iPhone 14, 390x844       19 passed     (4.4m)     19 passed (3.3m)
+firefox-desktop    Firefox, 1280x760                                19 passed     (5.1m)     19 passed (5.1m)
+chromium-mobile    Chromium, Pixel 7, 390x844                       19 passed     (2.9m)     19 passed (3.0m)
+msedge-desktop     Microsoft Edge 157.0.4341.60 (channel msedge),   19 passed     (3.5m)     (not run)
+                   chromium-desktop settings, 1280x760
+
+TOTAL: 95 / 95 passed, 0 failed, 0 flaky, 0 skipped  (15 Nov: 76 / 76 on 4 projects)
+
+Edge: the repo config has no Edge project, so a temporary config outside the repo (copy kept as
+tests/e2e/playwright.edge.config.ts.txt) spreads the repo config and adds one project = chromium-desktop's
+'use' + channel 'msedge'. msedge-browser-check.txt: user agent "... Edg/157.0.0.0".

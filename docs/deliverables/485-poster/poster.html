@@ -134,7 +134,7 @@ table.audit th { font-weight: 700; color: #b9c7dc; font-size: 24pt; }
 table.audit td:first-child, table.audit th:first-child { text-align: left; }
 /* colour comes from the value (script at the end): >= 90 good, 50-89 needs work, < 50 poor */
 .sc-good { color: #8fe3a9; font-weight: 800; } .sc-mid { color: #ffc46b; font-weight: 800; } .sc-poor { color: #ff9b8f; font-weight: 800; }
-.tbd-metric { /* refreshed after the fixes now in progress (EVIDENCE.md "Problems found") */ }
+.tbd-metric { /* still being fixed: /play layout shift (EVIDENCE.md "Re-run after fixes", P-02) */ }
 .next { margin-top: 3mm; padding: 1.6mm 3mm; border-radius: 2.5mm; background: rgba(215,242,60,.14); border: .4mm solid rgba(215,242,60,.5); line-height: 1.15; }
 .next b { color: var(--lime); }
 
@@ -262,30 +262,30 @@ table.audit td:first-child, table.audit th:first-child { text-align: left; }
   <!-- 05 OUTCOMES -->
   <section class="panel dark span3">
     <h2 class="disp"><span class="n">05</span>Outcomes</h2>
-    <p class="plain">Automated tests, plus audits of the live site (15 Nov).</p>
+    <p class="plain">Automated tests, plus audits of the live site (16 Nov).</p>
     <div class="nums">
-      <div><div class="num"><span class="tbd-metric">218</span></div><div class="lbl">backend tests pass<small>pytest · <span class="tbd-metric">88.9 %</span> coverage</small></div></div>
-      <div><div class="num"><span class="tbd-metric">124</span></div><div class="lbl">frontend tests pass<small>Vitest · <span class="tbd-metric">70.1 %</span> coverage</small></div></div>
-      <div><div class="num"><span class="tbd-metric">76/76</span></div><div class="lbl">browser runs pass<small>Playwright, 3 engines</small></div></div>
+      <div><div class="num">241</div><div class="lbl">backend tests pass<small>pytest · 89.1 % coverage</small></div></div>
+      <div><div class="num">125</div><div class="lbl">frontend tests pass<small>Vitest · 70.3 % coverage</small></div></div>
+      <div><div class="num">95/95</div><div class="lbl">browser runs pass<small>19 tests × 5 incl. Edge</small></div></div>
       <div><div class="num">50 <i class="ar"></i> 1</div><div class="lbl">tap one court at once<small>1 gets it · k6 p95 112 ms</small></div></div>
     </div>
     <div class="audit-wrap">
       <table class="audit" id="lh">
-        <thead><tr><th>Lighthouse*</th><th>Speed</th><th>Access.</th></tr></thead>
+        <thead><tr><th>Speed</th><th>Phone</th><th>Desk</th></tr></thead>
         <tbody>
-          <tr><td>Login</td><td class="score"><span class="tbd-metric">90</span></td><td class="score"><span class="tbd-metric">100</span></td></tr>
-          <tr><td>Play</td><td class="score"><span class="tbd-metric">66</span></td><td class="score"><span class="tbd-metric">100</span></td></tr>
-          <tr><td>Club</td><td class="score"><span class="tbd-metric">57</span></td><td class="score"><span class="tbd-metric">100</span></td></tr>
-          <tr><td>Home</td><td class="score"><span class="tbd-metric">53</span></td><td class="score"><span class="tbd-metric">100</span></td></tr>
+          <tr><td>Home</td><td class="score">88</td><td class="score">100</td></tr>
+          <tr><td>Login</td><td class="score">93</td><td class="score">100</td></tr>
+          <tr><td>Club</td><td class="score">90</td><td class="score">100</td></tr>
+          <tr><td>Play</td><td class="score"><span class="tbd-metric">70</span></td><td class="score"><span class="tbd-metric">81</span></td></tr>
         </tbody>
       </table>
       <ul class="dots">
-        <li><b>axe:</b> <span class="tbd-metric">0 critical, 2 serious</span></li>
-        <li><b>W3C:</b> <span class="tbd-metric">6 of 7 pages valid</span></li>
-        <li class="muted" style="color:#b9c7dc">*mobile test profile</li>
+        <li><b>Accessibility:</b> 100</li>
+        <li><b>axe:</b> 0 violations</li>
+        <li><b>W3C:</b> 0 errors, all pages</li>
       </ul>
     </div>
-    <p class="next"><b>In progress:</b> <span class="tbd-metric">3D speed, axe + W3C fixes</span> · <b>Next:</b> user tests</p>
+    <p class="next"><b>In progress:</b> <span class="tbd-metric">/play layout shift</span> · <b>Next:</b> user tests</p>
   </section>
 
   <!-- 06 CHALLENGES -->
@@ -293,11 +293,11 @@ table.audit td:first-child, table.audit th:first-child { text-align: left; }
     <h2 class="disp"><span class="n">06</span>Challenges and how we solved them<span class="aside">What went wrong, why, and how we know the fix works</span></h2>
     <div class="chal">
       <div class="c"><span class="p">Two players book one slot at once</span><span class="s"><i class="ar"></i>App checks race each other, so the database decides: a unique index inside a transaction. The loser sees other open slots.</span><span class="proof">proved: 50 requests, 1 booking</span></div>
-      <div class="c"><span class="p">No open ports: GitHub can’t push</span><span class="s"><i class="ar"></i>A runner on our server pulls each green build; failed health check rolls back.</span><span class="proof">proved: 2 deploys green, 41 s</span></div>
+      <div class="c"><span class="p">No open ports: GitHub can’t push</span><span class="s"><i class="ar"></i>A runner on our server pulls each green build; failed health check rolls back.</span><span class="proof">proved: deploys green on main</span></div>
       <div class="c"><span class="p">Self-hosting put site and API on one server</span><span class="s"><i class="ar"></i>The API serves the site: one origin, so the login cookie stays first-party.</span><span class="proof">proved: CI smoke test over HTTPS</span></div>
-      <div class="c"><span class="p">MongoDB 8 fails on GitHub’s CI</span><span class="s"><i class="ar"></i>CI uses MongoDB 7 (same transactions); the suite also passes on 8.</span><span class="proof">proved: 218/218 on 8.0.34</span></div>
+      <div class="c"><span class="p">MongoDB 8 fails on GitHub’s CI</span><span class="s"><i class="ar"></i>CI uses MongoDB 7 (same transactions); the suite also passes on 8.</span><span class="proof">proved: suite passes on 8.0.34</span></div>
       <div class="c"><span class="p">Keyboard users got stuck in the pickers</span><span class="s"><i class="ar"></i>One tab stop per picker, with arrow keys and Home/End.</span><span class="proof">proved: keyboard-only E2E</span></div>
-      <div class="c open"><span class="p">Still open: 3D pages slow on phones</span><span class="s"><i class="ar"></i>3D starts before the page shows. Plan: prerender the page, load 3D later.</span><span class="proof">tracked: speed scores above</span></div>
+      <div class="c"><span class="p">3D pages were slow on phones</span><span class="s"><i class="ar"></i>3D started before the page showed. Now it loads after the page settles.</span><span class="proof">proved: phone speed 53 to 88</span></div>
     </div>
   </section>
 

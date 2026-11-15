@@ -1,0 +1,14 @@
+> db.getSiblingDB("admin").getUsers()   (as root; no credentials shown)
+padelhub_app     roles=[{"role":"padelhubApp","db":"admin"}]  mechanisms=["SCRAM-SHA-1","SCRAM-SHA-256"]
+padelhub_backup  roles=[{"role":"backup","db":"admin"}]  mechanisms=["SCRAM-SHA-1","SCRAM-SHA-256"]
+root             roles=[{"role":"root","db":"admin"}]  mechanisms=["SCRAM-SHA-1","SCRAM-SHA-256"]
+
+> db.getSiblingDB("admin").getRole("padelhubApp", {showPrivileges: true})
+role: padelhubApp@admin   inherited roles: []
+  resource {"db":"padelhub","collection":""}
+  actions  ["collStats","dbStats","find","insert","killCursors","listCollections","listIndexes","remove","update"]
+  destructive/schema actions granted: []
+
+> connectionStatus as padelhub_app
+authenticatedUsers: [{"user":"padelhub_app","db":"admin"}]
+authenticatedUserRoles: [{"role":"padelhubApp","db":"admin"}]

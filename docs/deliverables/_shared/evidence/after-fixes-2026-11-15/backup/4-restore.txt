@@ -1,0 +1,11 @@
+> COLLECTION=reviews ALLOW_LIVE_RESTORE=yes padelhub_db/restore.sh deploy/backups/padelhub-20261115T212333Z.archive.gz.enc padelhub
+checksum ok
+decrypted
+restoring 'padelhub.reviews' -> 'padelhub.reviews' ...
+collection counts (restored):
+  reviews 27
+integrity check:
+checked 157 bookings, 123 card ledger rows, 7 clubs
+integrity OK: ledger rebuild matches every booking
+restore drill finished in 2s
+restore.sh took 2276 ms in total (checksum, decrypt, mongorestore, counts, integrity check)

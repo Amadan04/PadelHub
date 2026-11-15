@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Injection and validation - re-run after fixes</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1152px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">Injection and validation - re-run after fixes</span></div>
+<pre><span class="cmd">$ uv run python evidence/scripts/injection.py</span>
+# Injection / validation · local API http://localhost:8000 · 2026-11-16T00:18:17
+
+1. Login with an operator object as the email (classic NoSQL injection)
+   sent: {"identifier": {"$gt": ""}, "password": {"$gt": ""}}
+   -&gt; <span class="y">422</span> VALIDATION_ERROR: Some fields are invalid. {"fields": [{"field": "identifier/$gt", "message": "Keys may not start with $ or contain a dot."}]}
+
+2. Login with $ne operator
+   sent: {"identifier": {"$ne": null}, "password": "x"}
+   -&gt; <span class="y">422</span> VALIDATION_ERROR: Some fields are invalid. {"fields": [{"field": "identifier/$ne", "message": "Keys may not start with $ or contain a dot."}]}
+
+3. $where at the top level
+   sent: {"$where": "sleep(5000)", "identifier": "noor@padelhub.bh", "password": "x"}
+   -&gt; <span class="y">422</span> VALIDATION_ERROR: Some fields are invalid. {"fields": [{"field": "$where", "message": "Keys may not start with $ or contain a dot."}]}
+
+4. Dotted key (path injection)
+   sent: {"identifier": "noor@padelhub.bh", "password": "x", "a.b": 1}
+   -&gt; <span class="y">422</span> VALIDATION_ERROR: Some fields are invalid. {"fields": [{"field": "a.b", "message": "Keys may not start with $ or contain a dot."}]}
+
+5. Unknown extra field (Pydantic extra=forbid)
+   sent: {"identifier": "noor@padelhub.bh", "password": "x", "role": "admin"}
+   -&gt; <span class="y">422</span> VALIDATION_ERROR: Some fields are invalid. {"fields": [{"field": "role", "message": "Extra inputs are not permitted.", "type": "extra_forbidden"}]}
+
+6. Wrong type (number instead of string)
+   sent: {"identifier": 12345, "password": "x"}
+   -&gt; <span class="y">422</span> VALIDATION_ERROR: Some fields are invalid. {"fields": [{"field": "identifier", "message": "Input should be a valid string.", "type": "string_type"}]}
+
+7. Oversized string (identifier &gt; 254 chars)
+   sent: {"identifier": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa... (341 bytes)
+   -&gt; <span class="y">422</span> VALIDATION_ERROR: Some fields are invalid. {"fields": [{"field": "identifier", "message": "String should have at most 254 characters.", "type": "string_t
+
+8. Mass assignment on register (role: admin)
+   sent: {"role": "admin", "name": "Eve", "username": "eve_admin", "e... (138 bytes)
+   -&gt; <span class="y">422</span> VALIDATION_ERROR: Some fields are invalid. {"fields": [{"field": "role", "message": "Input should be 'player' or 'club_manager'.", "type": "literal_error
+
+9. Nested $ key inside an authenticated booking body
+   sent: {"courtId": {"$gt": ""}, ...}
+   -&gt; <span class="y">422</span> VALIDATION_ERROR: Some fields are invalid. {"fields": [{"field": "courtId/$gt", "message": "Keys may not start with $ or contain a dot."}]}
+
+10. Malformed ObjectId in a path parameter
+   sent: GET /bookings/not-an-id';drop
+   -&gt; <span class="y">404</span> NOT_FOUND: That booking doesn't exist. 
+
+11. Regex metacharacters in search (escaped with re.escape)
+   sent: GET /clubs?q=.*|(a+)+$
+   -&gt; <span class="g">200</span> <span class="g">ok</span>:  
+
+12. XSS-style review comment (stored as text, never rendered as HTML)
+   sent: {"rating": 4, "comment": "&lt;script&gt;alert(\"xss\")&lt;/script&gt;&lt;img src=x onerror=alert(1)&gt; Great courts!"}
+   -&gt; <span class="g">201</span> <span class="g">ok</span>:  
+
+   stored in MongoDB verbatim as a string: '&lt;script&gt;alert("xss")&lt;/script&gt;&lt;img src=x onerror=alert(1)&gt; Great courts!'
+   club page: /clubs/amwaj-beach-padel renders it as text via React (no dangerouslySetInnerHTML)
+
+13. Malformed JSON body
+   sent: {not json
+   -&gt; <span class="y">400</span> BAD_REQUEST: Body is not valid JSON. 
+
+users with role admin after the run: 1 (mass assignment did not create one)
+</pre></div></body></html>

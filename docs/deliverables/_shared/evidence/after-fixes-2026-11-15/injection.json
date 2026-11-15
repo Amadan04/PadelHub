@@ -1,0 +1,95 @@
+[
+  {
+    "case": "1. Login with an operator object as the email (classic NoSQL injection)",
+    "sent": "{\"identifier\": {\"$gt\": \"\"}, \"password\": {\"$gt\": \"\"}}",
+    "status": 422,
+    "code": "VALIDATION_ERROR",
+    "message": "Some fields are invalid."
+  },
+  {
+    "case": "2. Login with $ne operator",
+    "sent": "{\"identifier\": {\"$ne\": null}, \"password\": \"x\"}",
+    "status": 422,
+    "code": "VALIDATION_ERROR",
+    "message": "Some fields are invalid."
+  },
+  {
+    "case": "3. $where at the top level",
+    "sent": "{\"$where\": \"sleep(5000)\", \"identifier\": \"noor@padelhub.bh\", \"password\": \"x\"}",
+    "status": 422,
+    "code": "VALIDATION_ERROR",
+    "message": "Some fields are invalid."
+  },
+  {
+    "case": "4. Dotted key (path injection)",
+    "sent": "{\"identifier\": \"noor@padelhub.bh\", \"password\": \"x\", \"a.b\": 1}",
+    "status": 422,
+    "code": "VALIDATION_ERROR",
+    "message": "Some fields are invalid."
+  },
+  {
+    "case": "5. Unknown extra field (Pydantic extra=forbid)",
+    "sent": "{\"identifier\": \"noor@padelhub.bh\", \"password\": \"x\", \"role\": \"admin\"}",
+    "status": 422,
+    "code": "VALIDATION_ERROR",
+    "message": "Some fields are invalid."
+  },
+  {
+    "case": "6. Wrong type (number instead of string)",
+    "sent": "{\"identifier\": 12345, \"password\": \"x\"}",
+    "status": 422,
+    "code": "VALIDATION_ERROR",
+    "message": "Some fields are invalid."
+  },
+  {
+    "case": "7. Oversized string (identifier > 254 chars)",
+    "sent": "{\"identifier\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa... (341 bytes)",
+    "status": 422,
+    "code": "VALIDATION_ERROR",
+    "message": "Some fields are invalid."
+  },
+  {
+    "case": "8. Mass assignment on register (role: admin)",
+    "sent": "{\"role\": \"admin\", \"name\": \"Eve\", \"username\": \"eve_admin\", \"e... (138 bytes)",
+    "status": 422,
+    "code": "VALIDATION_ERROR",
+    "message": "Some fields are invalid."
+  },
+  {
+    "case": "9. Nested $ key inside an authenticated booking body",
+    "sent": "{\"courtId\": {\"$gt\": \"\"}, ...}",
+    "status": 422,
+    "code": "VALIDATION_ERROR",
+    "message": "Some fields are invalid."
+  },
+  {
+    "case": "10. Malformed ObjectId in a path parameter",
+    "sent": "GET /bookings/not-an-id';drop",
+    "status": 404,
+    "code": "NOT_FOUND",
+    "message": "That booking doesn't exist."
+  },
+  {
+    "case": "11. Regex metacharacters in search (escaped with re.escape)",
+    "sent": "GET /clubs?q=.*|(a+)+$",
+    "status": 200,
+    "code": "ok",
+    "message": ""
+  },
+  {
+    "case": "12. XSS-style review comment (stored as text, never rendered as HTML)",
+    "sent": "{\"rating\": 4, \"comment\": \"<script>alert(\\\"xss\\\")</script><img src=x onerror=alert(1)> Great courts!\"}",
+    "status": 201,
+    "code": "ok",
+    "message": "",
+    "stored": "<script>alert(\"xss\")</script><img src=x onerror=alert(1)> Great courts!",
+    "club": "amwaj-beach-padel"
+  },
+  {
+    "case": "13. Malformed JSON body",
+    "sent": "{not json",
+    "status": 400,
+    "code": "BAD_REQUEST",
+    "message": "Body is not valid JSON."
+  }
+]

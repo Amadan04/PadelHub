@@ -1,0 +1,15 @@
+> db.bookings.find({ clubId: {$in: [<saar>]}, businessDate: '2026-11-23', status: {$in: ['confirmed','completed','no_show']} }).explain('executionStats')
+winningPlan:        PROJECTION_SIMPLE <- FETCH <- IXSCAN (club_day)
+nReturned:          4
+totalKeysExamined:  5
+totalDocsExamined:  4
+executionTimeMillis:1
+rejectedPlans:      1
+
+> double-booking guard lookup: db.bookings.find({courtId, slotStart, status:'confirmed'}).explain()
+winningPlan:        FETCH <- IXSCAN (uniq_confirmed_slot)
+nReturned: 1  keysExamined: 1  docsExamined: 1
+
+> player's bookings list: db.bookings.find({'players.userId': <noor>}).sort({slotStart:-1}).explain()
+winningPlan:        LIMIT <- FETCH <- IXSCAN (player_newest)
+nReturned: 20  keysExamined: 20  docsExamined: 20

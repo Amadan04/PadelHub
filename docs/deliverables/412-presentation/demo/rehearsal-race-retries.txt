@@ -1,0 +1,78 @@
+# Race retries with the court fence · 2026-11-16T00:50:29 · http://localhost:8000
+
+## 1. Booking race: 50 players, same court + slot, fired together
+   courtId=67000000000000000000001d  slotStart=2026-11-17T20:30:00Z  payMode=at_club
+
+   status  code             count
+   201     created              1
+   409     SLOT_TAKEN          49
+
+   5xx responses: 0
+   latency ms: min 813  p50 2120  p95 2856  max 3116  (wall 3139 ms for all 50)
+   DB: bookings for this court+slot: confirmed=1, any status=1
+   winner: player #0 -> booking PH-3VSX
+   RESULT: PASS (expected 1 x 201, 49 x 409 SLOT_TAKEN, 0 x 5xx, 1 confirmed row)
+   a 409 sample also carries 'alternatives' (other free slots) for the losing players
+   serverStatus delta (race): transactions started 422, committed 1, aborted 421; metrics.operation.writeConflicts 372
+   -> 50 requests, 372 extra transaction attempts (retries)
+
+## B. 8 players, SAME court, 8 DIFFERENT slots (same time, next 8 days), fired together
+   201 created            7
+   409 SLOT_TAKEN         1
+   latency ms: min 100  p50 160  max 228
+   serverStatus delta (different slots): transactions started 36, committed 7, aborted 29; metrics.operation.writeConflicts 28
+   -> 8 requests, 28 extra transaction attempts (retries)
+
+# run 1 above was the first race after the API started (cold). Runs 2 and 3 below: seed --reset and a new fixture before each.
+
+######## run 2
+# Race retries with the court fence · 2026-11-16T00:50:46 · http://localhost:8000
+
+## 1. Booking race: 50 players, same court + slot, fired together
+   courtId=67000000000000000000001d  slotStart=2026-11-17T20:30:00Z  payMode=at_club
+
+   status  code             count
+   201     created              1
+   409     SLOT_TAKEN          49
+
+   5xx responses: 0
+   latency ms: min 261  p50 1142  p95 1667  max 1734  (wall 1755 ms for all 50)
+   DB: bookings for this court+slot: confirmed=1, any status=1
+   winner: player #0 -> booking PH-F6D4
+   RESULT: PASS (expected 1 x 201, 49 x 409 SLOT_TAKEN, 0 x 5xx, 1 confirmed row)
+   a 409 sample also carries 'alternatives' (other free slots) for the losing players
+   serverStatus delta (race): transactions started 389, committed 1, aborted 388; metrics.operation.writeConflicts 339
+   -> 50 requests, 339 extra transaction attempts (retries)
+
+## B. 8 players, SAME court, 8 DIFFERENT slots (same time, next 8 days), fired together
+   201 created            7
+   409 SLOT_TAKEN         1
+   latency ms: min 66  p50 106  max 154
+   serverStatus delta (different slots): transactions started 30, committed 7, aborted 23; metrics.operation.writeConflicts 22
+   -> 8 requests, 22 extra transaction attempts (retries)
+
+######## run 3
+# Race retries with the court fence · 2026-11-16T00:50:54 · http://localhost:8000
+
+## 1. Booking race: 50 players, same court + slot, fired together
+   courtId=67000000000000000000001d  slotStart=2026-11-17T20:30:00Z  payMode=at_club
+
+   status  code             count
+   201     created              1
+   409     SLOT_TAKEN          49
+
+   5xx responses: 0
+   latency ms: min 152  p50 699  p95 905  max 1004  (wall 1012 ms for all 50)
+   DB: bookings for this court+slot: confirmed=1, any status=1
+   winner: player #0 -> booking PH-QDVY
+   RESULT: PASS (expected 1 x 201, 49 x 409 SLOT_TAKEN, 0 x 5xx, 1 confirmed row)
+   a 409 sample also carries 'alternatives' (other free slots) for the losing players
+   serverStatus delta (race): transactions started 313, committed 1, aborted 312; metrics.operation.writeConflicts 263
+   -> 50 requests, 263 extra transaction attempts (retries)
+
+## B. 8 players, SAME court, 8 DIFFERENT slots (same time, next 8 days), fired together
+   201 created            7
+   409 SLOT_TAKEN         1
+   latency ms: min 79  p50 139  max 184
+   serverStatus delta (different slots): transactions started 35, committed 7, aborted 28; metrics.operation.writeConflicts 27
+   -> 8 requests, 27 extra transaction attempts (retries)

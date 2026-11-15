@@ -1,4 +1,4 @@
-# RBAC matrix · local API http://localhost:8000 · 2026-11-15T22:27:49
+# RBAC matrix · local API http://localhost:8000 · 2026-11-16T00:52:31
 # manager B = abbas@juffairsmash.bh (Juffair Smash Arena); club A = Saar Padel Club
 
 endpoint                                   anonymous      player   manager A   manager B       admin

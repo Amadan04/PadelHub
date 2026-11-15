@@ -26,9 +26,9 @@ Each pitch takes about 60 seconds at a calm pace (non-technical: 136 words; tech
 >
 > Access is deny-by-default on all 94 API routes.
 >
-> Every pull request runs lint, types, 218 backend and 124 frontend tests, an image smoke test and a secret scan. After a merge to main, a runner on our server pulls the build and deploys it, with a health check and automatic rollback. Cloudflare Tunnel only carries visitor traffic.
+> Every pull request runs lint, types, 241 backend and 125 frontend tests, an image smoke test and a secret scan. After a merge to main, a runner on our server pulls the build and deploys it, with a health check and automatic rollback. Cloudflare Tunnel only carries visitor traffic.
 
-**Honest follow-up, if asked about weaknesses:** see the "In progress" line in poster panel 05. Mobile speed on the 3D pages is below our target, and usability sessions with real users are still to come.
+**Honest follow-up, if asked about weaknesses:** the Play page still shifts while it loads (a fix is in progress), mobile load time is just above our 2.5 s target, and usability sessions with real users are still to come.
 
 ---
 
@@ -40,4 +40,4 @@ Each pitch takes about 60 seconds at a calm pace (non-technical: 136 words; tech
 
 ## Numbers to update after the fixes
 
-These pitches deliberately avoid quoting Lighthouse, axe or W3C values. If the test counts change, update "218 backend and 124 frontend tests" here, in poster panel 05, and in the DEMO-SCRIPT evidence table.
+These pitches deliberately avoid quoting Lighthouse, axe or W3C values. If the test counts change, update "241 backend and 125 frontend tests" here, in poster panel 05, and in the DEMO-SCRIPT evidence table.

@@ -86,9 +86,8 @@ How the limit plays out:
    - **Profile X:** Admin, on `/admin/audit`.
 2. Make booking **B** as Noor on **D2**: a 20:30 or later slot, **Pay the full court now**, card `4242 4242 4242 4242`, any future expiry and CVC. Note its code.
 3. Open the evidence tabs:
-   - GitHub Actions → CI run `42986037560` and Deploy run `42986489184`.
-   - `_shared/evidence/concurrency.png`, `tests/e2e-summary.png`, `tests/backend-pytest-summary.png`, `backup/4-restore.png`.
-   - `lighthouse/deployed-login-mobile.report.html`.
+   - GitHub Actions → CI run `43758339612` and Deploy run `43758665194` (both on `94f39f2`, the live commit).
+   - From `_shared/evidence/after-fixes-2026-11-15/` (re-run after fixes): `concurrency.png`, `tests/e2e-summary.png`, `tests/backend-pytest-summary.png`, `backup/4-restore.png`, `lighthouse/deployed-lighthouse-before-after.png`.
 4. Check that `https://padelhub.devziyad.top/api/v1/health` returns `{"status":"ok"}`.
 
 **T-10 min check** (stop and fix anything that fails):
@@ -150,8 +149,8 @@ Then take questions, each member answering on their own part. Use a **new date (
 5. **Bookings** → booking **B** (D2, paid in full by card) → **Cancel booking**. The sheet shows "free cancellation until 6 hours before" and the refund. Confirm. The toast reads "Cancelled. Slot released, waitlist notified." The card now shows **Refunded**.
    > "Refunds come from the append-only payment ledger. Everyone on the waitlist is alerted, and the first to book gets the slot; the unique index decides."
 
-**Deploy** (about 15 s): show the Deploy run `42986489184` tab.
-> "When CI passes on main, a runner on Ziyad's server pulls the build. It keeps the old image, builds, waits for the health check, and rolls back if that fails. This deploy took 41 s."
+**Deploy** (about 15 s): show the Deploy run `43758665194` tab.
+> "When CI passes on main, a runner on Ziyad's server pulls the build. It keeps the old image, builds, waits for the health check, and rolls back if that fails. This deploy, of the commit that's live now, took about a minute."
 
 ### 4:00–6:00 · Hussain: the invited friend, keyboard access, admin, and close
 
@@ -163,16 +162,16 @@ Then take questions, each member answering on their own part. Use a **new date (
 
 **3D court and keyboard** (Profile F, about 25 s):
 3. Open the Saar club page. Press **Tab** until focus reaches the time tiles, then use the **arrow keys** and **Home/End**. Tab once into the courts and arrow across them; the 3D court highlights the choice.
-   > "I built the 3D court and this keyboard pattern: one tab stop per picker. Our keyboard-only E2E test books a court without a mouse, and axe checks every route against WCAG 2.0 A/AA and 2.1 AA."
+   > "I built the 3D court and this keyboard pattern: one tab stop per picker. Our keyboard-only E2E test books a court without a mouse, and axe checks every route against WCAG 2.0, 2.1 and 2.2 A/AA; the live site has 0 axe violations."
 
 **Admin** (Profile X, about 30 s):
 4. **Audit log**: filter `booking.create`. Noor's booking from two minutes ago is there, and so is `booking.cancel` for B.
    > "The admin account is named Ziyad in the sample data, but I'm the one demoing it. I built the admin API and this console. The audit service it writes through was Abdulla's backup work."
 5. **Reviews**: the reported-reviews queue. **Pending clubs**: Sitra and Hamad Town with **Approve / Reject**. **Do not click.**
-6. Evidence (10 s): `e2e-summary.png` (76/76; the AC1–2, AC9, AC11 and AC12 specs are mine) and `backup/4-restore.png` (a 15 Nov re-run of my drill: drop `reviews`, restore 27, integrity OK).
+6. Evidence (10 s): `e2e-summary.png` (95/95: 19 tests × 5 browsers including Edge; the AC1–2, AC9, AC11 and AC12 specs are mine) and `backup/4-restore.png` (my `restore.sh` on an encrypted backup: drop `reviews`, restore 27, integrity OK).
 
 **Close** (about 20 s):
-> "To keep it running, Dependabot opens update PRs, CI blocks anything that fails, the database is backed up every hour and kept for 7 days, and a bad deploy rolls itself back. Still open: the 3D pages are slow on phones, and the usability sessions with real users are still to run. That's PadelHub. Scan the QR code to look around as a guest. Questions? Each of us will take the ones about our part."
+> "To keep it running, Dependabot opens update PRs, CI blocks anything that fails, the database is backed up every hour and kept for 7 days, and a bad deploy rolls itself back. Still open: the Play page shifts while it loads, which is being fixed, and the usability sessions with real users are still to run. That's PadelHub. Scan the QR code to look around as a guest. Questions? Each of us will take the ones about our part."
 
 ### 6:00–9:00 · Questions: about 1 min per member (see the lists below)
 
@@ -206,15 +205,15 @@ Then take questions, each member answering on their own part. Use a **new date (
 
 | Evidence | Where | Owner who explains it |
 |---|---|---|
-| CI on every PR | GitHub → Actions → CI → `42986037560`: Backend, Frontend, Production image + smoke test, Secret scan. E2E is run by hand (P-30). | Abdulla |
-| Auto-deploy | Actions → Deploy → `42986489184`, "Deploy to production", 41 s | Abdulla |
+| CI on every PR | GitHub → Actions → CI → `43758339612` (on `94f39f2`, 3 min 17 s): Backend, Frontend, Production image + smoke test, Secret scan. E2E is run by hand (P-30). | Abdulla |
+| Auto-deploy | Actions → Deploy → `43758665194`, "Deploy to production", 1 min 3 s | Abdulla |
 | Version control | PRs #1, #8, #9, #10 merged, tag `v1.0`, `docs/commit-ownership.md`. Be honest: early phases were merged locally, and PR #1 carried 100 commits. | Abdulla |
-| Backend tests | `backend-pytest-summary.png`: 218 passed, 88.9 % coverage | Abdulla and Ziyad for their own test files |
-| Frontend tests | `frontend-vitest-summary.png`: 124 passed, 70.1 % statements. Live and fast: `cd frontend && pnpm vitest run` (~25 s) | Hussain |
-| E2E | `e2e-summary.png`: 19 tests × 4 projects = 76/76 | Hussain (AC1–2, 9, 11, 12), Ziyad (AC10), Abdulla (AC3–8, backup work) |
-| Concurrency | `concurrency.png`, `test_booking_race.py` | Abdulla |
+| Backend tests | `_shared/evidence/after-fixes-2026-11-15/``tests/backend-pytest-summary.png`: 241 passed, 89.09 % coverage | Abdulla and Ziyad for their own test files |
+| Frontend tests | `tests/frontend-vitest-summary.png`: 125 passed, 70.25 % statements. Live and fast: `cd frontend && pnpm vitest run` (~25 s) | Hussain |
+| E2E | `tests/e2e-summary.png`: 19 tests × 5 projects (Chromium desktop and mobile, Firefox, WebKit iPhone, Microsoft Edge) = 95/95, 0 flaky | Hussain (AC1–2, 9, 11, 12), Ziyad (AC10), Abdulla (AC3–8, backup work) |
+| Concurrency | `concurrency.png` (re-run: 1 × 201, 49 × 409, p95 1,134 ms), `test_booking_race.py` | Abdulla |
 | k6 | `backend/load/README.md`: race 1 created, 49 SLOT_TAKEN; load 50 users, p95 112 ms, 0 % errors (local, 8 Nov) | Ziyad |
-| Lighthouse / axe / W3C | `evidence/lighthouse/*.report.html`, `axe/deployed-axe-summary.png`, `w3c/w3c-summary.png` | Hussain |
+| Lighthouse / axe / W3C | `lighthouse/deployed-lighthouse-before-after.png`: mobile/desktop speed home 88/100, login 93/100, club 90/100, Play 70/81 (layout-shift fix in progress); accessibility 100 everywhere. `axe/deployed-axe-summary.png`: 0 violations on 14 runs. `w3c/w3c-summary.png`: 0 errors on every page. | Hussain |
 | Backup drill | `evidence/backup/1-before.png` … `6-integrity.png` | Hussain |
 | Security headers | `curl -sI https://padelhub.devziyad.top` | Abdulla |
 
@@ -255,10 +254,10 @@ Then take questions, each member answering on their own part. Use a **new date (
 - **NoSQL injection?** My middleware (`cf2e69a`) rejects any JSON key that starts with `$` or contains `.`, with a 422, before routing. Models also forbid extra fields, and the database has strict validators.
 - **How do notifications work?** Alerts are stored in the app. Email is sent after the transaction commits, so a rolled-back booking never emails anyone, and users can switch email off. WhatsApp sharing uses the public `wa.me` link, so no business API is needed.
 - **Reviews?** Only after a completed game, and once per player per booking, enforced by a unique index → 409. Reported reviews go to the admin queue.
-- **Accessibility, exactly?** Lighthouse Accessibility is 100 on the audited pages. axe on the live site found 0 critical and 2 serious issues (a label/visible-text mismatch on Play and the club page), which are being fixed. Our E2E axe sweep checks WCAG 2.0 A/AA and 2.1 AA but not 2.1 A, which is why it missed that rule; the tag is being added.
-- **Why are the 3D pages slow on phones?** Three.js and WebGL start before the page is shown, on a throttled CPU. The plan is to prerender the page shell, load 3D later, and pre-bake textures.
-- **Backups?** I wrote `backup.sh`, `restore.sh` and the restore drill (`8d3aee9`): verify the checksum, restore into a separate database, compare counts and run the integrity check. On 8 Nov it restored everything in 7 s with matching counts, and a tampered archive was rejected. A 15 Nov re-run dropped `reviews` and restored 27 documents in 744 ms. A drill on the production server is still to do.
-- **E2E?** 19 Playwright tests × 4 browser projects = 76/76. They're manual-dispatch in CI because running them on every PR took about 25 minutes (P-30).
+- **Accessibility, exactly?** Lighthouse Accessibility is 100 on every audited page, axe finds 0 violations on 7 live pages at 2 viewports, and W3C finds 0 HTML errors on every page. On 15 Nov axe still flagged a label/visible-text mismatch; our E2E sweep had missed it because it lacked the WCAG 2.1 A tag. We fixed the labels and added `wcag21a` and `wcag22aa` to the sweep.
+- **Were the 3D pages slow on phones?** Yes: three.js started before the page showed. Now 3D loads after the page settles, with a smaller first bundle (`eeb1474`). Mobile speed went from 53 to 88 on home and from 57 to 90 on the club page. Mobile LCP is still 2.8–3.1 s, above the 2.5 s target.
+- **Backups?** I wrote `backup.sh`, `restore.sh` and the restore drill (`8d3aee9`): verify the checksum, restore into a separate database, compare counts and run the integrity check. On 8 Nov it restored everything in 7 s with matching counts, and a tampered archive was rejected. On 16 Nov, on a production-style stack with an encrypted backup, `restore.sh` restored the dropped `reviews` collection (27 documents) in 2.3 s with all 14 counts matching. A drill on the live server itself is still to do.
+- **E2E?** 19 Playwright tests × 5 browser projects, including Microsoft Edge = 95/95. They're manual-dispatch in CI because running them on every PR took about 25 minutes (P-30).
 
 ### Questions for anyone
 
@@ -269,7 +268,7 @@ Then take questions, each member answering on their own part. Use a **new date (
   - Honest lesson: we should have used smaller PRs with teammate reviews. PR #1 carried 100 commits and had no reviews.
 - **Why FastAPI rather than Express?** Both proposals named FastAPI (T7). It fills the brief's Express role and gives typed models plus OpenAPI at `/api/docs`.
 - **What didn't go to plan?**
-  - Mobile speed on 3D pages.
+  - The Play page still shifts while it loads (fix in progress), and mobile LCP is above 2.5 s.
   - Usability sessions not run yet.
   - No uptime monitor.
   - Backups on the same server.
@@ -280,8 +279,9 @@ Then take questions, each member answering on their own part. Use a **new date (
 
 ## Update checklist after the in-progress fixes
 
-When the fixes land, re-run Lighthouse, axe and W3C on the live site within 48 h of the session, then update every copy:
-- [ ] Poster panel 05: every `tbd-metric` span, including the axe and W3C wording and the "In progress" line. The Lighthouse colours follow the values automatically.
-- [ ] This script: the Hussain accessibility answer, the Lighthouse/axe/W3C row in the evidence table, and the "Still open" line in Hussain's close.
+The 16 Nov re-run (main `94f39f2`) is already in. Only the **/play layout-shift fix** is still open. When it lands, re-run Lighthouse on /play, then update:
+- [ ] Poster panel 05: the Play row and the "In progress" line (the only `tbd-metric` spans left). The Lighthouse colours follow the values automatically.
+- [ ] This script: the Lighthouse row in the evidence table, the "Still open" line in Hussain's close, and "What didn't go to plan".
+- [ ] Re-run Lighthouse, axe and W3C on the live site within 48 h of the session in any case.
 - [ ] `one-minute-pitch.md`: the test counts, if they change.
 - [ ] Rebuild the PDF and run `node docs/deliverables/485-poster/check-poster.mjs`. It must print `OK` and `PDF pages: 1`.

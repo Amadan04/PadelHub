@@ -1,0 +1,28 @@
+axe-core 4.14.0 via @axe-core/playwright - https://padelhub.devziyad.top - tags wcag2a/aa, wcag21a/aa, wcag22aa, best-practice - re-run after fixes (2026-11-15 20:38 UTC, commit 94f39f2)
+
+Page                        Viewport   Passes  Crit Serious  Mod Minor
+----------------------------------------------------------------------
+/                           desktop        33     0       0    0     0
+/login                      desktop        36     0       0    0     0
+/register                   desktop        39     0       0    0     0
+/clubs/saar-padel-club      desktop        40     0       0    0     0
+/play                       desktop        45     0       0    0     0
+/privacy                    desktop        37     0       0    0     0
+/terms                      desktop        37     0       0    0     0
+/                           mobile         33     0       0    0     0
+/login                      mobile         36     0       0    0     0
+/register                   mobile         39     0       0    0     0
+/clubs/saar-padel-club      mobile         38     0       0    0     0
+/play                       mobile         42     0       0    0     0
+/privacy                    mobile         32     0       0    0     0
+/terms                      mobile         32     0       0    0     0
+
+Violations:
+  none (0 violations on all 14 page/viewport runs)
+
+15 Nov baseline: club 1 serious (label-content-name-mismatch x14) + 1 minor (empty-table-header); play 1 serious (label-content-name-mismatch x11).
+
+Console errors: 2 per page load, both Cloudflare injections blocked by the CSP script-src 'self':
+  14 x inline script (Cloudflare challenge/JS injection) blocked
+  14 x static.cloudflareinsights.com/beacon.min.js blocked
+  other errors: 0 (the /api/v1/auth/refresh 401 seen on 15 Nov is no longer logged)
