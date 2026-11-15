@@ -1,155 +1,413 @@
 # PadelHub
 
-Multi-club padel court booking for Bahrain: players find a free court, book a fixed 90-minute slot, split the price with friends to the fils, and get alerted when a court frees up; club managers run their day and settings; operators approve clubs and moderate. One codebase for two AUBH courses: COSC 412 (Databases) and COSC 485 (Web Engineering).
+Multi-club padel court booking for Bahrain. Players find a free court, book a fixed 90-minute slot, split the price with friends to the fils, and get alerted when a court frees up. Club managers run their day and their settings. Administrators approve clubs and moderate. One codebase submitted to two AUBH courses: COSC 412 (Databases) and COSC 485 (Web Engineering).
 
-- **Run it on your computer:** [`docs/getting-started.md`](docs/getting-started.md) · **Host it online:** [`docs/hosting-guide.md`](docs/hosting-guide.md)
-- Build spec: [`spec/README.md`](spec/README.md) (decisions in [`spec/00-decisions.md`](spec/00-decisions.md) override everything)
-- Requirements and database design: [`docs/03-requirements.md`](docs/03-requirements.md), [`docs/04-database-design.md`](docs/04-database-design.md)
-- Traceability (requirement → code → test): [`spec/12-traceability.md`](spec/12-traceability.md)
-- Problems hit and how they were solved: [`docs/challenges.md`](docs/challenges.md)
-- Who owns which commit: [`docs/commit-ownership.md`](docs/commit-ownership.md)
+**Live site: https://padelhub.devziyad.top** (health check: [`/api/v1/health`](https://padelhub.devziyad.top/api/v1/health), API docs: [`/api/docs`](https://padelhub.devziyad.top/api/docs))
 
-## Stack
+Team: Abdulla Madan (S2400025) · Ziyad Alhajri (F2300078) · Hussain Humood (F2300100)
 
-| Layer | Tech |
+## Contents
+
+1. [What's in the repository](#1-whats-in-the-repository)
+2. [Architecture](#2-architecture)
+3. [Tools and versions](#3-tools-and-versions)
+4. [Install and run locally with Docker (recommended)](#4-install-and-run-locally-with-docker-recommended)
+5. [Install and run locally without Docker](#5-install-and-run-locally-without-docker)
+6. [Demo accounts and test cards](#6-demo-accounts-and-test-cards)
+7. [Running the tests](#7-running-the-tests)
+8. [Deployment (production)](#8-deployment-production)
+9. [Maintenance](#9-maintenance)
+10. [Documentation map](#10-documentation-map)
+
+## 1. What's in the repository
+
+| Folder | What it holds |
 |---|---|
-| Frontend | React 18 + Vite + TypeScript, Tailwind CSS v4, React Router 6 (data router), TanStack Query 5, React Hook Form + Zod, Radix primitives, framer-motion, three.js via React Three Fiber + drei |
-| Backend | FastAPI (Python 3.12), Pydantic v2, PyMongo async driver, slowapi rate limits, bcrypt, PyJWT |
-| Database | MongoDB 8 (replica set: multi-document transactions), JSON-schema validators, partial unique index as the double-booking guard |
-| Email | SMTP (Mailpit locally, Gmail in production) |
-| Hosting | Self-hosted with Docker: one image with the app and API, MongoDB replica set, Caddy (automatic HTTPS), hourly backups (`deploy/`). GitHub Actions: CI and image releases to GHCR |
+| `frontend/` | React 18 + Vite + TypeScript single-page app (Tailwind CSS v4, React Router 6, TanStack Query 5, React Hook Form + Zod, Radix, framer-motion, three.js via React Three Fiber). Vitest unit tests in `src/`, Playwright acceptance tests in `e2e/` |
+| `backend/` | FastAPI (Python 3.12) REST API under `/api/v1`: Pydantic v2, PyMongo async, slowapi, bcrypt, PyJWT. Pytest suites in `tests/`, k6 scripts in `load/` |
+| `backend/app/db/schema.py` | The MongoDB schema: 14 collections with strict `$jsonSchema` validators and 38 indexes, applied by `python -m app.cli setup-db` |
+| `padelhub_db/` | Database scripts: `setup_db.py` and `seed.py` (wrappers around the app's CLI), `check_integrity.py` (ledger and invariant checks), `backup.sh` and `restore.sh` (backup and restore drill) |
+| `deploy/` | The production stack: `compose.yaml` (app, MongoDB replica set, setup, hourly backup, optional Caddy), `.env.example`, MongoDB entrypoint and backup loop |
+| `Dockerfile` | The production image: builds the frontend, then serves it and the API from one FastAPI process |
+| `docker-compose.yml` | The local development stack (MongoDB replica set, Mailpit, API) |
+| `.github/workflows/` | `ci.yml` (tests, image smoke test, secret scan), `deploy.yml` (automatic deployment), `release.yml` (image to GHCR on `v*` tags) |
+| `spec/`, `docs/` | Build spec and decision log; course requirements, database design, guides, evidence |
 
-## Tool versions (as built and tested)
+## 2. Architecture
 
-| Tool | Version |
-|---|---|
-| Node.js | 22.20.0 |
-| pnpm | 10.29.3 |
-| Python | 3.12.13 (managed by uv 0.11.7) |
-| Docker / Compose | 29.7.2 / v5.3.1 |
-| Caddy | `caddy:2` image |
-| MongoDB | 8.0 (`mongo:8.0` image) |
-| Mailpit | `axllent/mailpit:latest` |
-| k6 | `grafana/k6:0.57.0` image |
-| React / React Router / TanStack Query | 18.3.1 / 6.30.6 / 5.107.1 |
-| Vite / TypeScript / Tailwind | 8.3.6 / 5.9.3 / 4.3.5 |
-| three / @react-three/fiber / drei | 0.173.0 / 8.18.0 / 9.122.0 |
-| framer-motion | 14.10.1 |
-| Vitest / Playwright / @axe-core/playwright | 5.1.0 / 1.65.0 / 4.14.0 |
-| FastAPI / Pydantic / PyMongo / Uvicorn | 0.162.2 / 2.14.3 / 4.19.0 / 0.54.0 |
-| pytest / mypy / ruff | 9.2.0 / 2.4.1 / 0.17.4 |
+```
+                         production (https://padelhub.devziyad.top)
+Browser ──HTTPS──▶ Cloudflare edge ──▶ Cloudflare Tunnel ──▶ cloudflared on the server (outbound-only)
+                   (TLS ends here)                                │ http://127.0.0.1:8088
+                                                                   ▼
+                     ┌──────────────── deploy/compose.yaml (project padelhub-prod) ───────────────┐
+                     │  app: FastAPI serves the built React app + /api/v1 (one origin)            │
+                     │   │                                                                        │
+                     │   ▼ internal Docker network only                                           │
+                     │  mongo: MongoDB 8 single-node replica set, keyFile auth, 3 users ◀── backup│
+                     │  setup: one-off schema + indexes on every start     (hourly mongodump)     │
+                     └────────────────────────────────────────────────────────────────────────────┘
+                     app ──SMTP 587 STARTTLS──▶ Brevo relay (transactional email)
+```
 
-Exact dependency trees are locked in `frontend/pnpm-lock.yaml` and `backend/uv.lock`.
+- **One origin.** The API process serves the built SPA, so the refresh-token cookie stays first-party and CORS is off in production.
+- **No inbound ports.** `cloudflared` on the server connects out to Cloudflare; the app is published on `127.0.0.1:8088` only. MongoDB has no published port at all.
+- **Transactions.** Bookings, payments, cancellations, invitations, settings and admin actions run in multi-document transactions on the replica set. The unique partial index `{courtId, slotStart}` where `status: "confirmed"` is the double-booking guard.
+- **Locally**, `docker-compose.yml` runs MongoDB (replica set), Mailpit and the API, and the Vite dev server runs on your machine.
 
-## Run it locally
+Details: [`spec/02-architecture.md`](spec/02-architecture.md), [`docs/04-database-design.md`](docs/04-database-design.md), [`docs/hosting-guide.md`](docs/hosting-guide.md).
 
-Prerequisites: Docker Desktop, Node 22 with pnpm, and (for backend tests) uv.
+## 3. Tools and versions
+
+Versions the project was built and tested with. Exact dependency trees are locked in `frontend/pnpm-lock.yaml` and `backend/uv.lock`; you don't install the libraries by hand (`pnpm install` and `uv sync` do it).
+
+**Install these yourself**
+
+| Tool | Version | Needed for | Download |
+|---|---|---|---|
+| Git | any recent | getting the code | https://git-scm.com/downloads |
+| Docker Desktop (Docker Engine + Compose) | Docker 29.7.2, Compose v5.3.1 (any Docker 27+ with Compose v2 works) | the database, mail catcher and API (section 4), production | https://docs.docker.com/get-started/get-docker/ |
+| Node.js | 22 (22.12 or newer; built with 22.20.0) | the frontend | https://nodejs.org/en/download |
+| pnpm | 10.29.3 (pinned in `frontend/package.json`) | frontend packages | https://pnpm.io/installation (or `corepack enable`) |
+| Python | 3.12 (built with 3.12.13) | the backend without Docker, backend tests | https://www.python.org/downloads/ |
+| uv | 0.11.7 (image uses 0.11) | Python packages and running the backend | https://docs.astral.sh/uv/getting-started/installation/ |
+| MongoDB Community Server | 8.0 (dev container 8.0.34; CI uses 7.0, see P-25) | only when running without Docker | https://www.mongodb.com/try/download/community |
+| MongoDB Shell and Database Tools (mongosh, mongodump, mongorestore) | bundled in the `mongo:8.0` image | without Docker; backups and restores | https://www.mongodb.com/try/download/shell · https://www.mongodb.com/try/download/database-tools |
+| Mailpit (optional) | latest (`axllent/mailpit:latest`) | catching email locally | https://mailpit.axllent.org/docs/install/ |
+| k6 (optional) | 0.57.0 (`grafana/k6:0.57.0` image) | load and race tests | https://grafana.com/docs/k6/latest/set-up/install-k6/ |
+
+**Production only**
+
+| Tool | Version | Download |
+|---|---|---|
+| cloudflared (Cloudflare Tunnel) | installed on the server, not pinned in the repo | https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/ |
+| GitHub Actions self-hosted runner | current release from the repo's "New self-hosted runner" page | https://github.com/actions/runner/releases |
+| Caddy (alternative to the tunnel) | `caddy:2` image | https://caddyserver.com/download |
+| Brevo SMTP relay | hosted service (`smtp-relay.brevo.com:587`) | https://www.brevo.com/ |
+
+**Main libraries (installed from the lockfiles)**
+
+| Library | Version | Docs |
+|---|---|---|
+| React / React DOM | 18.3.1 | https://react.dev/ |
+| React Router | 6.30.6 | https://reactrouter.com/ |
+| Vite | 8.3.6 | https://vite.dev/ |
+| TypeScript | 5.9.3 | https://www.typescriptlang.org/download |
+| Tailwind CSS | 4.3.5 | https://tailwindcss.com/docs/installation |
+| TanStack Query | 5.107.1 | https://tanstack.com/query |
+| React Hook Form / Zod | 7.91.0 / 4.6.7 | https://react-hook-form.com/ · https://zod.dev/ |
+| framer-motion | 14.10.1 | https://motion.dev/ |
+| three / @react-three/fiber / @react-three/drei | 0.173.0 / 8.18.0 / 9.122.0 | https://threejs.org/ · https://r3f.docs.pmnd.rs/ |
+| Vitest (+ coverage-v8) | 5.1.0 | https://vitest.dev/ |
+| Playwright / @axe-core/playwright | 1.65.0 / 4.14.0 | https://playwright.dev/docs/intro |
+| ESLint / Prettier | 9.39.5 / 3.9.10 | https://eslint.org/ · https://prettier.io/ |
+| FastAPI / Starlette / Uvicorn | 0.162.2 / 1.10.0 / 0.54.0 | https://fastapi.tiangolo.com/ · https://www.uvicorn.org/ |
+| Pydantic / pydantic-settings | 2.14.3 / 2.16.2 | https://docs.pydantic.dev/ |
+| PyMongo (async API) | 4.19.0 | https://pymongo.readthedocs.io/ |
+| bcrypt / PyJWT / slowapi | 5.0.0 / 2.15.1 / 0.1.10 | https://pypi.org/project/bcrypt/ · https://pyjwt.readthedocs.io/ · https://pypi.org/project/slowapi/ |
+| pytest / pytest-cov / hypothesis | 9.2.0 / 7.1.0 / 6.170.15 | https://docs.pytest.org/ |
+| ruff / mypy | 0.17.4 / 2.4.1 | https://docs.astral.sh/ruff/ · https://mypy-lang.org/ |
+
+Docker base images: `node:22-bookworm-slim` (frontend build stage), `python:3.12-slim` (runtime), `ghcr.io/astral-sh/uv:0.11`, `mongo:8.0`, `caddy:2`, `axllent/mailpit:latest`.
+
+## 4. Install and run locally with Docker (recommended)
+
+About 15 minutes the first time. A longer walkthrough with troubleshooting is in [`docs/getting-started.md`](docs/getting-started.md).
+
+**Step 1. Install** Git, Docker Desktop, Node.js 22 and pnpm (section 3). Start Docker Desktop and wait until it is running; give it at least 4 GB of memory if you'll run the browser tests.
+
+**Step 2. Get the code.** The repository is private; ask to be added as a collaborator.
 
 ```bash
-# 1. Database (replica set), mail catcher and API
-docker compose up -d --build
-docker compose exec -T api python -m app.cli setup-db        # collections, validators, indexes
-docker compose exec -T api python -m app.cli seed --reset    # demo clubs, users and bookings
+git clone https://github.com/Amadan04/PadelHub.git
+cd PadelHub
+```
 
-# 2. Frontend (Vite dev server, proxies /api to the API on 127.0.0.1:8000)
+**Step 3. Start the database, mail catcher and API.**
+
+```bash
+docker compose up -d --build
+docker compose ps            # mongo (healthy), mailpit, api should be up
+```
+
+| Container | What it is | Address |
+|---|---|---|
+| `mongo` | MongoDB 8, single-node replica set `rs0` (needed for transactions) | `localhost:27017` |
+| `mailpit` | Catches every email the app sends | http://localhost:8025 |
+| `api` | FastAPI backend | http://localhost:8000/api/docs |
+
+No `.env` is needed for local runs; copy `.env.example` to `.env` only to override defaults.
+
+**Step 4. Create the schema and load the demo data.**
+
+```bash
+docker compose exec -T api python -m app.cli setup-db       # collections, validators, indexes (idempotent)
+docker compose exec -T api python -m app.cli seed --reset   # wipes and loads the demo clubs, users, bookings
+```
+
+**Step 5. Start the frontend.**
+
+```bash
+cd frontend
+pnpm install
+pnpm dev                     # http://127.0.0.1:5173, proxies /api to 127.0.0.1:8000
+```
+
+**Step 6. Open http://127.0.0.1:5173** and log in with a demo account (section 6). Emails (verification links, invitations, reminders) appear in Mailpit at http://localhost:8025.
+
+**Stop / start again:** `docker compose stop` (and Ctrl+C in the `pnpm dev` window); later `docker compose up -d` and `pnpm dev`. Remove everything including data: `docker compose down -v`.
+
+> **The API container has no source mount.** After changing backend code run `docker compose up -d --build api`, or the browser keeps talking to the old code.
+
+> **Linux kernel 6.19 to 7.0.13:** MongoDB 8.0 refuses to start (MongoDB bug SERVER-121912). Use `MONGO_IMAGE=mongo:7.0 docker compose up -d`; every test passes on 7.0.
+
+### Run the production stack on your machine (optional)
+
+To try the same containers that run in production, see section 8 ("Trial on one machine").
+
+## 5. Install and run locally without Docker
+
+Use this when Docker isn't available. You need Python 3.12, uv, Node.js 22, pnpm and MongoDB Community Server 8.0 with mongosh (section 3).
+
+**Step 1. MongoDB as a single-node replica set** (transactions need a replica set):
+
+```bash
+mkdir -p ~/padelhub-mongo
+mongod --replSet rs0 --dbpath ~/padelhub-mongo --port 27017 --bind_ip 127.0.0.1
+# in a second terminal, once:
+mongosh --eval "rs.initiate({_id: 'rs0', members: [{_id: 0, host: 'localhost:27017'}]})"
+```
+
+On Windows use a folder such as `C:\padelhub-mongo` for `--dbpath`, or stop the MongoDB Windows service and add `replication: { replSetName: rs0 }` to `mongod.cfg`.
+
+**Step 2. Backend.**
+
+```bash
+cd backend
+cp ../.env.example .env      # the defaults point at mongodb://localhost:27017 and an SMTP catcher on :1025
+uv sync                      # creates .venv with Python 3.12 and the locked packages
+uv run python -m app.cli setup-db
+uv run python -m app.cli seed --reset
+uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+The API reads `backend/.env` (the file in the folder you start it from). Email: run Mailpit (`mailpit`, SMTP on 1025, UI on http://localhost:8025) or leave it off; without an SMTP server, emails are logged as failed and the in-app notifications still work.
+
+**Step 3. Frontend** (same as with Docker):
+
+```bash
 cd frontend
 pnpm install
 pnpm dev                     # http://127.0.0.1:5173
 ```
 
-- App: http://127.0.0.1:5173 · API docs: http://localhost:8000/api/docs · Mailpit (all outgoing email): http://localhost:8025
-- Copy `.env.example` to `.env` only to override defaults. Real secrets are placeholders there; production values live in `deploy/.env` on the server (see Self-hosting).
-- The test card is `4242 4242 4242 4242`, any future expiry, any CVC. `4000 0000 0000 0002` is declined. Payments are simulated (decision D1); no real money moves.
+## 6. Demo accounts and test cards
 
-### Demo accounts
-
-Every seeded account uses the password **`PadelHub2026`**.
+`seed --reset` creates these accounts. Every one uses the password **`PadelHub2026`** locally (production seeds refuse to run without an explicit `--password`, decision P-05). In demo mode (`DEMO_MODE` / `VITE_DEMO_MODE=true`, on for the course demo, including the live site) the login page has one-click demo buttons.
 
 | Role | Accounts |
 |---|---|
-| Player | `hussain@padelhub.bh`, `ali@padelhub.bh`, `fatima@padelhub.bh`, `yousif@padelhub.bh`, `maryam@padelhub.bh`, `noor@padelhub.bh`, `sayed@padelhub.bh`, `ahmed.k@padelhub.bh`, `sara.m@padelhub.bh`, `huda.r@padelhub.bh`, `omar.s@padelhub.bh`, `mohamed.b@padelhub.bh`, `reem.t@padelhub.bh`, `khalid.a@gmail.com` (has no-show history at Saar) |
+| Player | `hussain@padelhub.bh` (main demo player), `noor@padelhub.bh`, `ali@padelhub.bh`, `fatima@padelhub.bh`, `yousif@padelhub.bh`, `maryam@padelhub.bh`, `sayed@padelhub.bh`, `ahmed.k@padelhub.bh`, `sara.m@padelhub.bh`, `huda.r@padelhub.bh`, `omar.s@padelhub.bh`, `mohamed.b@padelhub.bh`, `reem.t@padelhub.bh`, `khalid.a@gmail.com` (no-show history at Saar) |
 | Club manager | `mariam@saarpadel.bh` (Saar Padel Club), `abbas@juffairsmash.bh`, `reem@amwajpadel.bh`, `jassim@riffarally.bh`, `dana@seefglass.bh`; pending clubs: `jaffar@sitrapadel.bh` (Sitra), `latifa@hamadcourts.bh` (Hamad Town) |
 | Administrator | `ziyad@padelhub.bh` |
 
-## Tests and checks
+Payments are simulated (decision D1); no real money moves. Test card **`4242 4242 4242 4242`**, any future expiry, any CVC, is approved. Every other card, e.g. `4000 0000 0000 0002`, is declined.
+
+## 7. Running the tests
+
+Backend tests need a MongoDB replica set on `localhost:27017` (the Docker stack from section 4, or the one from section 5). They use a separate `padelhub_test` database.
+
+| Suite | Command | Last result (15 Nov 2026) |
+|---|---|---|
+| Backend: format, lint, types | `cd backend && uv run ruff format --check . && uv run ruff check . && uv run mypy app` | clean |
+| Backend: unit + integration (pytest) | `cd backend && uv run pytest --cov=app --cov-report=term-missing` | 218 passed, coverage 88.94 % (CI fails below 60 %) |
+| Frontend: format, types, lint | `cd frontend && pnpm format:check && pnpm typecheck && pnpm lint --max-warnings 0` | clean |
+| Frontend: unit (Vitest) | `cd frontend && pnpm coverage` (or `pnpm test` without coverage) | 124 passed in 30 files, 70.16 % statements (threshold 40 %) |
+| Frontend: production build + bundle budget | `cd frontend && pnpm build && node scripts/check-bundle.mjs` | within budget (170 KB initial, 300 KB 3D, gzip) |
+| End-to-end (Playwright + axe) | see below | 19 tests × 4 browser projects, 76/76 on 9 Nov |
+| Booking race + load (k6) | see [`backend/load/README.md`](backend/load/README.md) | race: 1 × 201, 49 × 409; load: p95 112 ms at 50 users (8 Nov) |
+
+**End-to-end tests** (12 acceptance criteria from `spec/07`, in `frontend/e2e/`). The API must run without rate limits, and the suite reseeds the demo data before it starts:
 
 ```bash
-# Backend: format, lint, types, unit + integration tests (needs the compose MongoDB running)
-cd backend
-uv run ruff format --check . && uv run ruff check . && uv run mypy app
-uv run pytest --cov=app --cov-report=term-missing
-
-# Frontend: format, types, lint, unit tests with coverage, production build + bundle budgets
-cd frontend
-pnpm format:check && pnpm typecheck && pnpm lint --max-warnings 0
-pnpm coverage
-pnpm build && node scripts/check-bundle.mjs
-
-# End-to-end (Playwright: Chromium desktop + mobile, Firefox, WebKit mobile)
-# The API must run without rate limits; the suite reseeds the demo data first.
 RATE_LIMIT_ENABLED=false docker compose up -d --build api
-cd frontend && npx playwright install chromium firefox webkit
-npx playwright test --project=chromium-desktop     # one project at a time on a laptop
+cd frontend
+npx playwright install chromium firefox webkit       # once
+npx playwright test --project=chromium-desktop       # one project at a time on a laptop
 npx playwright test --project=chromium-mobile
 npx playwright test --project=firefox-desktop
 npx playwright test --project=webkit-mobile
+cd .. && docker compose up -d api                    # rate limits back on
 ```
 
-The 50-request booking race and the browse load test use k6; see [`backend/load/README.md`](backend/load/README.md). Evidence (axe and W3C validation, Lighthouse, coverage, reduced motion, security scans, the usability-test kit) is in [`docs/evidence/`](docs/evidence/).
+**In CI** (`.github/workflows/ci.yml`), every pull request and push runs the backend job (lint, types, tests on MongoDB 7.0), the frontend job (lint, types, tests, build), a production-image smoke test and a gitleaks secret scan. The E2E job runs only when started by hand (Actions → CI → Run workflow; decision P-30).
 
-## Self-hosting (production)
+Evidence (coverage, accessibility and W3C validation, Lighthouse, E2E, security scans, restore drill, usability kit) is in [`docs/evidence/`](docs/evidence/).
 
-Everything runs from one folder, [`deploy/`](deploy/), on any Linux server with Docker (2 GB RAM is enough):
+## 8. Deployment (production)
 
-| Container | What it does |
-|---|---|
-| `app` | The production image ([`Dockerfile`](Dockerfile)): the built React app and the FastAPI API in one process, on one origin |
-| `mongo` | MongoDB 8 as a single-node replica set (transactions) with access control; three users: admin, `padelhub_app` (readWrite on `padelhub`), `padelhub_backup` |
-| `setup` | One-off on every start: collections, validators and indexes (`setup-db`, idempotent) with the admin user |
-| `caddy` | HTTPS on ports 80/443 with an automatic Let's Encrypt certificate; gzip/zstd |
-| `backup` | `mongodump` every hour into `deploy/backups/`, newest 168 kept |
+The live site **https://padelhub.devziyad.top** is self-hosted on a team server (decision T17). Step-by-step server setup: [`docs/hosting-guide.md`](docs/hosting-guide.md).
 
-MongoDB sits on the internal Docker network; the app is published on `127.0.0.1:8088` only, for a Cloudflare Tunnel on the same machine or for Caddy (`--profile caddy`, ports 80/443). After CI passes on `main`, [`deploy.yml`](.github/workflows/deploy.yml) deploys automatically through a self-hosted runner on the server (no inbound ports; [hosting guide](docs/hosting-guide.md#automatic-deployment)).
+### How the live site is set up
 
-**First deploy**
+| Part | What runs | Where |
+|---|---|---|
+| Public entry and TLS | Cloudflare (DNS for `devziyad.top`, HTTPS certificate, sets `CF-Connecting-IP`) | Cloudflare |
+| Tunnel | `cloudflared`, installed on the server, connects **out** to Cloudflare and forwards to `http://127.0.0.1:8088`. No inbound ports are open | server host |
+| App stack | `deploy/compose.yaml` (project `padelhub-prod`): `app`, `mongo`, `setup`, `backup` | `/home/ziyad/padelhub-deploy/deploy` |
+| Secrets | `deploy/.env` (git-ignored, `chmod 600`), never stored in GitHub | server only |
+| Email | Brevo SMTP relay: `SMTP_HOST=smtp-relay.brevo.com`, `SMTP_PORT=587`, `SMTP_STARTTLS=true` | `deploy/.env` |
+| Client IP | `CLIENT_IP_HEADER=CF-Connecting-IP` so rate limits see each visitor (P-28) | `deploy/.env` |
+| Auto-deploy | a self-hosted GitHub Actions runner (label `padelhub-deploy`) runs [`deploy.yml`](.github/workflows/deploy.yml) | server, as user `ziyad` |
 
-1. Point a domain (or subdomain) at the server with a DNS A record, and open ports 80 and 443.
-2. On the server: `git clone` the repo, then `cd deploy && cp .env.example .env`, and fill in `.env`:
-   `DOMAIN`, `APP_BASE_URL`, the three Mongo passwords, `JWT_SECRET`, `CARD_TOKEN_SECRET` (each `openssl rand -hex 32`), and the Gmail SMTP user and app password.
-3. `docker compose --profile caddy up -d --build` (without `--profile caddy` behind a Cloudflare Tunnel). The first start creates the database users and the schema; Caddy fetches the certificate.
-4. Demo data for the course demo (uses the admin user, because it resets the schema too):
-   `docker compose run --rm setup python -m app.cli seed --reset --password PadelHub2026`
-5. Open `https://<your domain>`.
+### Automatic deployment
 
-**Linux kernel check:** MongoDB 8.0+ won't start on kernels 6.19 to 7.0.13 (`uname -r`; MongoDB bug SERVER-121912). On such a kernel set `MONGO_IMAGE=mongo:7.0` in `.env`; PadelHub's tests pass on 7.0.
+1. A change is merged to `main` through a pull request.
+2. CI runs. When it succeeds for that push, the **Deploy** workflow starts on the self-hosted runner (the runner polls GitHub, so the server needs no open port).
+3. The workflow checks that the commit is on `main`, checks it out in the deploy clone (only tracked files change; `deploy/.env` and `deploy/backups/` are never touched), tags the running image `padelhub:previous`, validates the compose file and runs `docker compose up -d --build`. The `setup` service applies validators and indexes before `app` starts.
+4. It waits up to 2 minutes for `app` to be healthy and calls `/api/v1/health`.
+5. On failure it prints the last 100 log lines of `app` and `setup`, restores the previous image and commit, and marks the run failed. The site keeps running the previous version.
 
-**Trial on one machine:** `DOMAIN=localhost`, `APP_BASE_URL=https://localhost`; the browser warns about Caddy's local certificate. If ports 80/443 are taken, set `HTTP_PORT` / `HTTPS_PORT` and add the port to `APP_BASE_URL`.
+Redeploy by hand: GitHub → Actions → Deploy → Run workflow (branch `main`).
 
-**Updates:** `git pull && docker compose up -d --build`. Or use a published image: pushing a `v*` tag runs [`release.yml`](.github/workflows/release.yml), which publishes `ghcr.io/amadan04/padelhub:<tag>`; set `PADELHUB_IMAGE` to it in `.env`, then `docker compose pull && docker compose up -d` (a private package needs `docker login ghcr.io` once).
+### First deploy on a new server (summary)
 
-**Backups:** archives land in `deploy/backups/` on the server. Copy them off the machine encrypted, e.g. `age -r <public key> < file > file.age`, then upload anywhere. Restore drill: `padelhub_db/restore.sh` (see [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md)).
+1. Linux server with Docker (2 GB RAM, 20 GB disk). Check `uname -r`: on kernels 6.19 to 7.0.13 set `MONGO_IMAGE=mongo:7.0`.
+2. `git clone https://github.com/Amadan04/PadelHub.git /home/ziyad/padelhub-deploy && cd /home/ziyad/padelhub-deploy/deploy`
+3. `cp .env.example .env`, then fill in: `DOMAIN`, `APP_BASE_URL`, `MONGO_ROOT_PASSWORD`, `MONGO_APP_PASSWORD`, `MONGO_BACKUP_PASSWORD`, `JWT_SECRET`, `CARD_TOKEN_SECRET` (each a fresh `openssl rand -hex 32`), the Brevo `SMTP_*` values and `MAIL_FROM`, `CLIENT_IP_HEADER=CF-Connecting-IP`. Then `chmod 600 .env`.
+4. `docker compose up -d --build`. Check `docker compose ps`: `mongo` and `app` healthy, `backup` running, `setup` exited (0). The app answers on `http://127.0.0.1:8088` on the server only.
+5. Cloudflare Tunnel: in the Cloudflare dashboard (Zero Trust → Networks → Tunnels) create a tunnel, install `cloudflared` on the server with the command shown there, and add a public hostname (e.g. `padelhub.devziyad.top`) pointing at `http://127.0.0.1:8088`.
+6. Demo data for the course: `docker compose run --rm setup python -m app.cli seed --reset --password PadelHub2026` (runs as the admin user because it resets the schema too; never after real users sign up).
+7. Register the self-hosted runner (hosting guide, "One-time setup on the server") so later merges deploy themselves.
+8. Check: `curl -s https://<domain>/api/v1/health` prints `{"status":"ok"}`.
 
-**Logs and status:** `docker compose ps`, `docker compose logs -f app`.
+### Alternative: Caddy with public ports 80/443
 
-**End-to-end tests against the self-hosted stack** (local trial, started with `RATE_LIMIT_ENABLED=false`):
+Without Cloudflare, point a DNS A record at the server, open ports 80 and 443, leave `CLIENT_IP_HEADER` empty and start the stack with the Caddy profile. Caddy fetches and renews a Let's Encrypt certificate:
+
+```bash
+docker compose --profile caddy up -d --build
+```
+
+**Trial on one machine:** in `deploy/.env` set `DOMAIN=localhost`, `APP_BASE_URL=https://localhost`, then start with `--profile caddy`; the browser warns about Caddy's local certificate. If 80/443 are taken, set `HTTP_PORT` / `HTTPS_PORT` and add the port to `APP_BASE_URL`. E2E against this stack (started with `RATE_LIMIT_ENABLED=false`):
 
 ```bash
 cd frontend
 E2E_BASE_URL=https://localhost E2E_IGNORE_HTTPS_ERRORS=1 E2E_RESEED_CMD="docker compose -f deploy/compose.yaml run --rm -T setup python -m app.cli seed --reset --password PadelHub2026" pnpm e2e --project=chromium-desktop
 ```
 
-## Maintenance notes
+**Published images:** pushing a `v*` tag runs [`release.yml`](.github/workflows/release.yml), which publishes `ghcr.io/amadan04/padelhub:<tag>`. Set `PADELHUB_IMAGE` to it in `deploy/.env`, then `docker compose pull && docker compose up -d` (a private package needs `docker login ghcr.io` once).
 
-- **The API container has no source mount.** After any backend change run `docker compose up -d --build api` (add `RATE_LIMIT_ENABLED=false` for E2E or k6), or the browser keeps talking to the old code.
-- **Demo data:** `docker compose exec -T api python -m app.cli seed --reset` restores the seed (E2E does this before each run). Never point it at production; the command refuses when `ENV=production`.
-- **Schema changes:** validators and indexes live in `backend/app/db/schema.py`; rerun `setup-db` (idempotent) after changing them. New fields need adding to the validator, or inserts fail with "Document failed validation".
-- **Background jobs** (auto-complete, payment reminders, invite expiry, waitlist close, review prompts) run in the API process every `JOBS_INTERVAL_SECONDS`, and also lazily on `GET /bookings` and the unread-count poll. They are idempotent (conditional updates), so several API instances are safe.
-- **Retention:** TTL indexes remove audit entries after 1 year, notifications after 180 days and sessions/tokens/idempotency keys when they expire.
-- **Backups:** the `backup` container in `deploy/compose.yaml` dumps hourly and keeps 7 days; the restore drill is in [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md).
-- **Dependencies:** `pnpm audit` and `uv run pip-audit` before each release; Dependabot is configured for npm, pip, Actions and the Docker base images. Keep the 3D bundle under its budget (`scripts/check-bundle.mjs`: 170 KB initial, 300 KB 3D, gzip).
-- **Secrets:** rotate `JWT_SECRET` to sign everyone out; rotate `CARD_TOKEN_SECRET` only when no checkout is in flight (card tokens live 10 minutes).
+## 9. Maintenance
+
+Production commands run in `/home/ziyad/padelhub-deploy/deploy` on the server (in a local trial, in `deploy/`).
+
+### Status and logs
+
+| Task | Command |
+|---|---|
+| What's running and healthy | `docker compose ps` |
+| Follow the app's logs (JSON lines) | `docker compose logs -f app` |
+| Schema / startup problems | `docker compose logs setup` |
+| Backup loop | `docker compose logs backup` |
+| Database | `docker compose logs mongo` |
+| Tunnel | `sudo journalctl -u cloudflared -f` when cloudflared runs as a systemd service (`cloudflared service install`); tunnel status is also in the Cloudflare dashboard |
+| Deploy history | GitHub → Actions → Deploy (each run prints the deployed commit; failed runs print app/setup logs, never secrets) |
+| Health from outside | `curl -s https://padelhub.devziyad.top/api/v1/health` |
+
+Containers restart by themselves after a crash or a reboot (`restart: unless-stopped`; `app` and `mongo` have health checks).
+
+### Backups
+
+- The `backup` container runs `mongodump` of the `padelhub` database **every hour** as the `padelhub_backup` user (backup role only), writing `deploy/backups/padelhub-<UTC time>.archive.gz` plus a `.sha256` checksum. The newest **168** (7 days) are kept (`BACKUP_KEEP`). A failed dump is logged and its partial file removed.
+- The archives live on the same server. Copy the newest one off the machine regularly (daily, and before anything risky), encrypted if it goes to cloud storage:
+
+  ```bash
+  ls -1t /home/ziyad/padelhub-deploy/deploy/backups/*.gz | head -1          # on the server
+  scp ziyad@<server>:/home/ziyad/padelhub-deploy/deploy/backups/<file>* .   # on your laptop
+  age -r <age public key> < <file> > <file>.age                             # before uploading anywhere
+  ```
+
+- Local or ad-hoc backups: `padelhub_db/backup.sh [out_dir]` (uses local MongoDB tools, or the compose `mongo` container; set `BACKUP_ENCRYPTION_KEY` to an age public key to encrypt).
+
+### Restore
+
+**Test restore (no risk to live data)** into the scratch database `padelhub_restore`, with checksum check, count comparison and the integrity check (ledger rebuild, Σ shares = price, at most one confirmed booking per court and slot, ratings = visible reviews):
+
+```bash
+padelhub_db/restore.sh deploy/backups/<file>.archive.gz          # target defaults to padelhub_restore
+```
+
+**Real recovery on the server** (only when live data is lost; tell the team first). Restore over `padelhub` as root:
+
+```bash
+cd /home/ziyad/padelhub-deploy/deploy
+ROOT=$(grep ^MONGO_ROOT_PASSWORD .env | cut -d= -f2)
+docker compose stop app
+docker compose exec -T mongo mongorestore \
+  --uri "mongodb://root:$ROOT@localhost:27017/?directConnection=true&authSource=admin" \
+  --gzip --archive --drop --nsInclude 'padelhub.*' < backups/<file>.archive.gz
+docker compose up -d            # setup re-applies validators and indexes, then app starts
+```
+
+The last drill (8 Nov 2026, local): checksum ok, counts match, integrity check passes, restore + verify in 7 s, a tampered archive is refused. See [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md). Recovery point objective: at most 1 hour of data.
+
+### Updates
+
+- **Normal path:** merge to `main`; CI passes; the Deploy workflow updates the server (section 8).
+- **By hand on the server:** `git fetch && git checkout --detach origin/main && docker compose up -d --build` in the deploy clone. Data volumes are kept; only the app image is rebuilt.
+- **Schema changes:** validators and indexes live in `backend/app/db/schema.py`. `setup-db` is idempotent and runs on every start through the `setup` service. A new field must be added to its validator, or inserts fail with "Document failed validation".
+- **Dependencies:** Dependabot opens PRs for npm, pip, GitHub Actions and Docker base images. CI runs `pip-audit --strict` and `pnpm audit --prod --audit-level high`. Keep the bundle budgets (`frontend/scripts/check-bundle.mjs`).
+- **Disk space:** `df -h`; remove old images with `docker image prune -f` (the deploy workflow does this after each success).
+
+### Rollback
+
+- **Automatic:** a deploy whose app doesn't become healthy is rolled back to `padelhub:previous` and the previous commit by the workflow itself.
+- **A deploy that is healthy but wrong:** revert the commit on `main` (`git revert <hash>` in a PR); CI and the Deploy workflow ship the revert.
+- **Immediately, on the server:** go back to the image kept by the last deploy, and the commit it was built from:
+
+  ```bash
+  cd /home/ziyad/padelhub-deploy/deploy
+  git checkout --detach <previous commit>       # shown in the previous Deploy run's log
+  docker tag padelhub:previous padelhub:local
+  docker compose up -d --no-build
+  ```
+
+- **Data:** restore the last good backup (see Restore).
+
+### Rotating secrets
+
+All secrets are in `deploy/.env` on the server. Generate new values with `openssl rand -hex 32`, edit `.env`, then apply with `docker compose up -d` (it recreates the containers whose settings changed). The `mongosh` commands below expect `ROOT=$(grep ^MONGO_ROOT_PASSWORD .env | cut -d= -f2)` in the shell, as in Restore.
+
+| Secret | How to rotate | Effect |
+|---|---|---|
+| `JWT_SECRET` | Edit `.env`, `docker compose up -d` | Every access token (15 min) becomes invalid. Refresh sessions survive, so users are silently re-issued tokens. To sign **everyone** out, also clear the sessions: `docker compose exec -T mongo mongosh -u root -p "$ROOT" --authenticationDatabase admin padelhub --eval 'db.sessions.deleteMany({})'` |
+| `CARD_TOKEN_SECRET` | Edit `.env`, `docker compose up -d` | Card tokens (valid 10 min) in flight are refused; rotate when no checkout is in progress |
+| `SMTP_PASSWORD` (Brevo SMTP key) | Create a new key in Brevo (SMTP & API → SMTP keys), put it in `.env`, `docker compose up -d`, then delete the old key in Brevo | Send a test (register an account) and check Brevo's Transactional → Logs |
+| `MONGO_APP_PASSWORD`, `MONGO_BACKUP_PASSWORD`, `MONGO_ROOT_PASSWORD` | Change it in MongoDB first, then in `.env`, then `docker compose up -d`. Example for the app user: `docker compose exec -T mongo mongosh -u root -p "$ROOT" --authenticationDatabase admin admin --eval 'db.changeUserPassword("padelhub_app", "<new>")'` | Changing only `.env` locks the app out of the database. Use letters and digits only |
+| Cloudflare Tunnel token | Cloudflare dashboard → Tunnels → refresh token, then reinstall the service with the new token | Brief tunnel reconnect |
+| GitHub runner | Remove and re-register the runner (Settings → Actions → Runners) | Deploys wait until it is back |
+
+Keep a copy of `deploy/.env` in a password manager: without it nobody can log in to the database.
+
+### Other notes
+
+- **Background jobs** (auto-complete, review prompts, payment reminders, invite expiry, waitlist close) run inside the API every `JOBS_INTERVAL_SECONDS` (300) and lazily on reads. They are idempotent, so several API instances are safe.
+- **Retention:** TTL indexes remove audit entries after 1 year, notifications after 180 days, and sessions, tokens and idempotency keys when they expire.
+- **Demo data:** `seed --reset` wipes the database. Locally: `docker compose exec -T api python -m app.cli seed --reset`. It refuses to run in production without `--password`.
+- **Before a real launch:** set `DEMO_MODE=false` and `VITE_DEMO_MODE=false` and rebuild (`docker compose up -d --build`) to hide the demo logins and the test-card hint.
 - **Times and money:** store UTC, show Asia/Bahrain; money is integer fils in code and Decimal128 in MongoDB. Never use floats for BHD.
 
-## Team
+## 10. Documentation map
 
-Abdulla Madan, Ziyad Alhajri, Hussain Humood (AUBH). Ownership per commit is recorded in [`docs/commit-ownership.md`](docs/commit-ownership.md).
+| Document | What it covers |
+|---|---|
+| [`docs/getting-started.md`](docs/getting-started.md) | Local setup walkthrough and troubleshooting |
+| [`docs/hosting-guide.md`](docs/hosting-guide.md) | Server setup: tunnel, runner, `.env`, backups, restore |
+| [`spec/README.md`](spec/README.md) | Build spec; [`spec/00-decisions.md`](spec/00-decisions.md) overrides everything |
+| [`docs/03-requirements.md`](docs/03-requirements.md) | Use cases, FR01–FR24, NFR01–NFR11 traced to code and tests |
+| [`spec/12-traceability.md`](spec/12-traceability.md) | Requirement → business rule → API → screen → test |
+| [`docs/04-database-design.md`](docs/04-database-design.md) | MongoDB design as submitted for COSC 412 |
+| [`docs/challenges.md`](docs/challenges.md) | Problems hit and how they were solved |
+| [`docs/commit-ownership.md`](docs/commit-ownership.md) | Every commit and whose assigned work it is |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release notes |
