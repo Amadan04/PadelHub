@@ -1,4 +1,4 @@
-// Renders public/court-poster.{avif,webp} from the live hero scene (view 0) — spec/08 fallbacks.
+// Renders src/assets/court-poster.{avif,webp} from the live hero scene (view 0) — spec/08 fallbacks.
 // Needs the dev server on :5173 (pnpm dev), Google Chrome, and ffmpeg with libwebp + libaom.
 //   node scripts/render-poster.mjs
 import { chromium } from '@playwright/test'
@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const base = process.env.POSTER_URL ?? 'http://127.0.0.1:5173'
-const out = join(import.meta.dirname, '..', 'public')
+const out = join(import.meta.dirname, '..', 'src', 'assets')
 const png = join(mkdtempSync(join(tmpdir(), 'poster-')), 'poster.png')
 const browser = await chromium.launch({ channel: 'chrome' })
 const page = await browser.newPage({ viewport: { width: 1600, height: 900 } })
@@ -42,4 +42,4 @@ execFileSync('ffmpeg', [
   '38',
   join(out, 'court-poster.avif'),
 ])
-console.log('poster written to public/court-poster.{avif,webp}')
+console.log('poster written to src/assets/court-poster.{avif,webp}')

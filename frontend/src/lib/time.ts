@@ -66,6 +66,17 @@ export function dayTile(ymd: string, now: Date = new Date()): [string, string] {
   return [ymd === bahrainYmd(now) ? 'Today' : weekday, day]
 }
 
+/**
+ * Accessible name of a date tile: starts with the tile's visible text (WCAG 2.5.3), then the month and
+ * "tomorrow" when it applies: "Today 12 Nov", "Fri 13 Nov, tomorrow", "Sat 14 Nov"
+ */
+export function dayTileLabel(ymd: string, now: Date = new Date()): string {
+  const [day, num] = dayTile(ymd, now)
+  const { month } = parts(ymd)
+  const tomorrow = ymd === addDays(bahrainYmd(now), 1) ? ', tomorrow' : ''
+  return `${day} ${num} ${month}${tomorrow}`
+}
+
 /** "12 min", "2 h", "3 d", "now" */
 export function relative(value: string | Date, now: Date = new Date()): string {
   const s = Math.max(0, Math.round((now.getTime() - toDate(value).getTime()) / 1000))

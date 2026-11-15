@@ -105,11 +105,11 @@ export function BookingCard({ b, onAction }: { b: Booking; onAction: (a: CardAct
               <>
                 <Avatar initials={p.initials} size={30} />
                 <span className="min-w-0 flex-1 text-left">
-                  <span className="block truncate text-[13px] font-semibold">{p.isMe ? 'You' : p.name}</span>
+                  <span className="block truncate text-[13px] font-semibold">{p.isMe ? 'You' : p.name}</span>{' '}
                   <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span className="money text-xs font-semibold whitespace-nowrap text-muted">
                       {formatBhd(p.shareFils)}
-                    </span>
+                    </span>{' '}
                     <PlayerState p={p} b={b} />
                   </span>
                 </span>
@@ -121,14 +121,15 @@ export function BookingCard({ b, onAction }: { b: Booking; onAction: (a: CardAct
                   <button
                     type="button"
                     onClick={() => onAction({ kind: 'cash', booking: b, player: p })}
-                    aria-label={
-                      p.paidMethod === 'cash'
-                        ? `${p.name}, paid at the club. Undo`
-                        : `${p.name} owes ${formatBhd(p.owesFils)}. Mark paid at the club`
-                    }
                     className="flex w-full items-center gap-2.5 rounded-control bg-bg px-2.5 py-2 hover:bg-fill"
                   >
                     {body}
+                    {/* the name is the visible text plus this (WCAG 2.5.3: it must contain what is shown) */}
+                    <span className="sr-only">
+                      {p.paidMethod === 'cash'
+                        ? `, ${p.name} paid at the club. Undo`
+                        : `, ${p.name} owes ${formatBhd(p.owesFils)}. Mark paid at the club`}
+                    </span>
                   </button>
                 ) : (
                   <div className={cn('flex items-center gap-2.5 rounded-control bg-bg px-2.5 py-2')}>

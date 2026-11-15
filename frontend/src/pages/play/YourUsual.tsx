@@ -1,4 +1,4 @@
-import { motion, useReducedMotionConfig } from 'framer-motion'
+import { m as motion, useReducedMotionConfig } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/auth/context'
 import type { Invitee } from '@/features/booking/api'

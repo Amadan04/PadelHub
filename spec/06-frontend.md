@@ -165,6 +165,6 @@ Errors: a global handler turns `401` into one silent refresh then logout; `ACCOU
 ## Performance (NFR01)
 
 - Route-level code splitting; 3D chunk (`three`, R3F, drei) only on splash/onboarding, club, confirmation, manager Today.
-- LCP element on splash = poster image (`court-poster.avif`, preloaded, ~60 KB) + H1 text. Canvas mounts after `requestIdleCallback` and cross-fades in.
+- LCP element on splash = poster image (`src/assets/court-poster.avif`, hashed and preloaded, 26 KB) + H1 text. The canvas mounts once the page has settled (first interaction, or 2.5 s after the load event when idle) and cross-fades in (P-36).
 - Images: AVIF/WebP, `width`/`height` set, lazy below the fold.
 - Budgets: initial JS ≤ 170 KB gz (without 3D); 3D chunk ≤ 300 KB gz; CLS < 0.1.

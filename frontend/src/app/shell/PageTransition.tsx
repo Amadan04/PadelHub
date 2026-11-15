@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotionConfig } from 'framer-motion'
+import { AnimatePresence, m as motion, useReducedMotionConfig } from 'framer-motion'
 import { useRef, useState } from 'react'
 import { useLocation, useMatches, useNavigationType, useOutlet } from 'react-router-dom'
 import { cn } from '@/lib/cn'

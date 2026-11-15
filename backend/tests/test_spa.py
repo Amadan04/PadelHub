@@ -65,6 +65,44 @@ async def test_missing_assets_and_api_paths_are_404_not_html(dist: Path) -> None
     assert health.headers["content-security-policy"].startswith("default-src 'none'")
 
 
+async def test_precompressed_copies_are_sent_when_accepted(dist: Path) -> None:
+    import gzip
+
+    js = dist / "assets" / "app-abc123.js"
+    (dist / "assets" / "app-abc123.js.br").write_bytes(b"brotli-bytes")
+    (dist / "assets" / "app-abc123.js.gz").write_bytes(gzip.compress(js.read_bytes()))
+    async with await _client() as c:
+        br = await c.get("/assets/app-abc123.js", headers={"Accept-Encoding": "gzip, br"})
+        gz = await c.get("/assets/app-abc123.js", headers={"Accept-Encoding": "gzip"})
+        plain = await c.get("/assets/app-abc123.js", headers={"Accept-Encoding": "identity"})
+        no_br = await c.get("/assets/app-abc123.js", headers={"Accept-Encoding": "br;q=0, gzip"})
+    assert br.headers["content-encoding"] == "br"
+    assert "Accept-Encoding" in br.headers["vary"]
+    assert br.headers["content-type"].startswith("text/javascript")
+    assert br.headers["cache-control"] == "public, max-age=31536000, immutable"
+    assert gz.headers["content-encoding"] == "gzip"
+    assert gz.text == "console.log(1)"  # httpx decodes gzip
+    assert "content-encoding" not in plain.headers
+    assert "Accept-Encoding" in plain.headers["vary"]
+    assert plain.text == "console.log(1)"
+    assert no_br.headers["content-encoding"] == "gzip"
+
+
+async def test_robots_txt_is_served_as_text(dist: Path) -> None:
+    (dist / "robots.txt").write_text("User-agent: *\nAllow: /\n")
+    async with await _client() as c:
+        r = await c.get("/robots.txt")
+    assert r.status_code == 200
+    assert r.headers["content-type"].startswith("text/plain")
+    assert r.text.startswith("User-agent: *")
+
+
+def test_the_frontend_ships_a_robots_txt() -> None:
+    robots = (FRONTEND / "public" / "robots.txt").read_text(encoding="utf-8")
+    assert "User-agent: *" in robots
+    assert "Disallow: /api/" in robots
+
+
 async def test_paths_cannot_escape_the_static_folder(dist: Path) -> None:
     async with await _client() as c:
         r = await c.get("/..%2Fsecret.txt")

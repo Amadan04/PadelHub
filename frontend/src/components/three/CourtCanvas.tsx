@@ -1,17 +1,66 @@
 import { useReducedMotionConfig } from 'framer-motion'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import posterAvif from '@/assets/court-poster.avif'
+import posterWebp from '@/assets/court-poster.webp'
 import { cn } from '@/lib/cn'
 import type { CourtSceneProps } from './CourtScene'
 import { canUseWebGL } from './webgl'
 
 const CourtStage = lazy(() => import('./CourtStage'))
 
-const POSTER = { avif: '/court-poster.avif', webp: '/court-poster.webp' }
+// imported, so the build gives them hashed names under /assets/ and they are cached for a year (immutable)
+const POSTER = { avif: posterAvif, webp: posterWebp }
 const MAX_RETRIES = 3
+/** quiet time after the page's load event before the 3D chunk is fetched, unless the user interacts first */
+const SETTLE_MS = 2500
+const WAKE_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel', 'scroll'] as const
 
 /**
- * Lazy 3D court (spec/08): shows the static poster first (hero/celebrate), mounts the WebGL canvas when the
- * browser is idle and it is on screen, then cross-fades it in. No WebGL, a low-memory device or repeated
+ * Calls `start` once the page has finished loading and settled: on the first interaction, or SETTLE_MS after the
+ * load event when the browser is idle. The three.js chunk (~220 KB gz) and its shader compilation then never
+ * compete with the first paint, the LCP image or the first interaction (NFR01). Returns a cleanup.
+ */
+function whenSettled(start: () => void): () => void {
+  let done = false
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let idle: number | undefined
+  const opts = { capture: true, passive: true } as const
+  const cleanup = () => {
+    window.removeEventListener('load', onLoad)
+    for (const e of WAKE_EVENTS) window.removeEventListener(e, go, opts)
+    if (timer !== undefined) clearTimeout(timer)
+    if (idle !== undefined) window.cancelIdleCallback?.(idle)
+  }
+  function go() {
+    if (done) return
+    done = true
+    cleanup()
+    start()
+  }
+  function onLoad() {
+    // counted from the load event: after an in-app navigation the page loaded long ago, so it starts at once
+    const nav = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined
+    const loadedAt = nav?.loadEventEnd || performance.now()
+    timer = setTimeout(
+      () => {
+        if ('requestIdleCallback' in window) idle = window.requestIdleCallback(go, { timeout: 1000 })
+        else go()
+      },
+      Math.max(0, loadedAt + SETTLE_MS - performance.now()),
+    )
+  }
+  for (const e of WAKE_EVENTS) window.addEventListener(e, go, opts)
+  if (document.readyState === 'complete') onLoad()
+  else window.addEventListener('load', onLoad, { once: true })
+  return () => {
+    done = true
+    cleanup()
+  }
+}
+
+/**
+ * Lazy 3D court (spec/08): shows the static poster first (hero/celebrate), mounts the WebGL canvas once the
+ * page has loaded and settled (first interaction, or 2.5 s after load when idle), then cross-fades it in. No WebGL, a low-memory device or repeated
  * frame drops keep the poster. A lost WebGL context remounts the canvas (up to 3 times), then shows the
  * poster. Rendering pauses off-screen and in hidden tabs. The canvas is aria-hidden; a visually-hidden live
  * summary states what it shows.
@@ -51,13 +100,7 @@ export function CourtCanvas({
       setFailed(true)
       return
     }
-    const start = () => setMount(true)
-    if ('requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(start, { timeout: 1200 })
-      return () => window.cancelIdleCallback(id)
-    }
-    const id = globalThis.setTimeout(start, 200)
-    return () => globalThis.clearTimeout(id)
+    return whenSettled(() => setMount(true))
   }, [])
 
   useEffect(() => {

@@ -1,6 +1,6 @@
 import { filsToStr, formatBhd, parseBhd } from './money'
 import { equalSplit, leftover } from './split'
-import { addDays, bahrainYmd, dayLabel, dayTile, hhmm, range, relative } from './time'
+import { addDays, bahrainYmd, dayLabel, dayTile, dayTileLabel, hhmm, range, relative } from './time'
 
 describe('money', () => {
   it('parses API strings to integer fils', () => {
@@ -43,6 +43,9 @@ describe('time (Bahrain, UTC+3)', () => {
     expect(dayLabel('2026-11-14', now)).toBe('Sat 14 Nov')
     expect(dayTile('2026-11-12', now)).toEqual(['Today', '12'])
     expect(dayTile('2026-11-15', now)).toEqual(['Sun', '15'])
+    expect(dayTileLabel('2026-11-12', now)).toBe('Today 12 Nov')
+    expect(dayTileLabel('2026-11-13', now)).toBe('Fri 13 Nov, tomorrow')
+    expect(dayTileLabel('2026-11-14', now)).toBe('Sat 14 Nov')
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01')
   })
   it('gives short relative times', () => {

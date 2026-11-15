@@ -1,5 +1,5 @@
 import * as Dialog from '@radix-ui/react-dialog'
-import { AnimatePresence, motion, useReducedMotionConfig } from 'framer-motion'
+import { AnimatePresence, m as motion, useReducedMotionConfig } from 'framer-motion'
 import { useRef, type ReactNode } from 'react'
 import { sheetMotion } from '@/lib/motion'
 import { cn } from '@/lib/cn'
