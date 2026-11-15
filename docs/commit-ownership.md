@@ -167,6 +167,7 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-11 | `05c2d9c` | deploy: publish the app on loopback for a tunnel, Caddy behind a profile, harden the app container | Abdulla | owned | Deploy stack for the Cloudflare Tunnel (P-31) |
 | 2026-11-11 | `fb18783` | ci: deploy automatically through a self-hosted runner after CI passes on main | Abdulla | owned | Automatic deployment (P-31) |
 | 2026-11-11 | `e17f816` | Merge PR #10: automatic deployment through a self-hosted runner | Abdulla | shared | Merge PR #10 into main |
+| 2026-11-15 | `37c359e` | docs: README install guide with versions, download links, deployment and maintenance | Abdulla | owned | README: install guide, versions, deployment, maintenance |
 
 ## Totals by owner
 
