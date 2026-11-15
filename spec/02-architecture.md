@@ -167,8 +167,8 @@ Cancel transaction: set `cancelled` (frees the partial unique index) → compute
 
 | What | How | When |
 |---|---|---|
-| Logical backup | `backup` container (`deploy/compose.yaml`): `mongodump` with the backup-role user, `--gzip --archive` + SHA-256 into `deploy/backups/`, newest 168 kept (7 days) | Hourly |
-| Off-site copy | Archives copied off the server by hand, encrypted with `age` before they go to cloud storage (README "Maintenance" → Backups) | Daily, by the operator |
+| Logical backup | `backup` container (`deploy/compose.yaml`): `mongodump` with the backup-role user, `--gzip --archive` + SHA-256 into `deploy/backups/`, newest 168 kept (7 days); encrypted at rest (OpenSSL AES-256-CBC, PBKDF2) when `BACKUP_PASSPHRASE` is set (P-34) | Hourly |
+| Off-site copy | Nightly host cron with rclone copying the encrypted archives to cloud storage (30 days kept there), or the `BACKUP_OFFSITE_CMD` hook the backup container runs after each dump (P-34; `docs/hosting-guide.md` "Backups") | Daily (cron) or hourly (hook) |
 | Restore drill | `padelhub_db/restore.sh` → `mongorestore --drop --nsInclude` into a scratch DB → document counts compared → `padelhub_db/check_integrity.py` → `docs/evidence/restore-drill.md` | Before 412 PR2 and final |
 | Ledger rebuild | `payments` is append-only; a script recomputes each booking's paid totals from it and compares | In the drill |
 
