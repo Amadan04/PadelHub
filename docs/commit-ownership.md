@@ -183,16 +183,17 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-15 | `b4ab6e3` | ci: allow the double-tap idempotency key in the booking test | Abdulla | owned | CI secret-scan allowlist (gitleaks) |
 | 2026-11-15 | `94f39f2` | Merge PR #11: rubric fixes, docs and course deliverables | Abdulla | shared | Merge PR #11 into main |
 | 2026-11-15 | `2bfe099` | fix(frontend): keep unsaved club settings edits when the data refetches | Abdulla | backup | Backup for Ziyad: manager settings keep unsaved edits |
+| 2026-11-16 | `f539cfc` | fix(play): no layout shift with no free courts or while the player modules load | Abdulla | owned | Play tab (P-29): CLS in the empty and signed-in states |
 
 ## Totals by owner
 
-Counted from the 175 rows above (up to `2bfe099`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
+Counted from the 176 rows above (up to `f539cfc`, 16 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
 
 | Owner | Owned | Backup | Shared | Total |
 |---|---|---|---|---|
-| Abdulla | 56 | 24 | 36 | 116 |
+| Abdulla | 57 | 24 | 36 | 117 |
 | Ziyad | 21 | — | — | 21 |
 | Hussain | 38 | — | — | 38 |
-| **All** | **115** | **24** | **36** | **175** |
+| **All** | **116** | **24** | **36** | **176** |
 
 "Backup" rows are Abdulla's work inside a teammate's area (spec/14 rule 5); "shared" rows are groundwork (spec, docs, CI, merges).
