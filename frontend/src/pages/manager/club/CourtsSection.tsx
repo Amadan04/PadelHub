@@ -6,7 +6,7 @@ import { settingsApi, type Band, type ConflictBooking, type CourtSettings } from
 import { bandsError, normalizeBands } from '@/features/manager/bands'
 import { BandsEditor } from './BandsEditor'
 import { ConflictBookingsSheet, SectionCard } from './parts'
-import { errorText, useSettings } from './context'
+import { errorText, useHoldWhileDirty, useSettings } from './context'
 
 type Kind = 'indoor' | 'outdoor'
 
@@ -46,6 +46,7 @@ function CourtSheet({
   const [error, setError] = useState<string | null>(null)
   const [conflicts, setConflicts] = useState<ConflictBooking[] | null>(null)
   const set = (patch: Partial<Draft>) => setD((x) => ({ ...x, ...patch }))
+  useHoldWhileDirty(JSON.stringify(d) !== JSON.stringify(draftOf(court, club.priceBands)))
   const nameErr = !d.name.trim() ? 'Enter a court name.' : undefined
   const bandErr = d.ownPrices ? bandsError(d.bands) : null
 

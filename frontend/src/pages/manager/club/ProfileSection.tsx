@@ -5,7 +5,7 @@ import { rejectionText } from '@/features/manager/api'
 import { AMENITIES, GOVERNORATES, settingsApi, type ClubSettings } from '@/features/manager/settings'
 import { cn } from '@/lib/cn'
 import { SectionCard } from './parts'
-import { errorText, useSettings } from './context'
+import { errorText, useHoldWhileDirty, useSettings } from './context'
 
 type Photo = { url: string; alt: string }
 
@@ -34,6 +34,7 @@ export function ProfileSection() {
   const [touched, setTouched] = useState(false)
   const base = initial(club)
   const dirty = JSON.stringify(f) !== JSON.stringify(base)
+  useHoldWhileDirty(dirty)
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((x) => ({ ...x, [k]: v }))
   const crLocked = club.status === 'approved' || club.status === 'suspended'
 
@@ -272,6 +273,7 @@ export function PoliciesSection() {
   const hErr = !/^\d+$/.test(horizon) || +horizon < 1 || +horizon > 60 ? 'Between 1 and 60 days.' : undefined
   const dirty =
     deadline !== String(club.cancellationDeadlineHours) || horizon !== String(club.bookingHorizonDays)
+  useHoldWhileDirty(dirty)
   return (
     <SectionCard
       title="Policies"
