@@ -1,4 +1,4 @@
-import { motion, useReducedMotionConfig } from 'framer-motion'
+import { m as motion, useReducedMotionConfig } from 'framer-motion'
 import { barMotion } from '@/lib/motion'
 import { cn } from '@/lib/cn'
 

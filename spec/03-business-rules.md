@@ -23,7 +23,7 @@ Each rule has an ID (`BR-xx`). Code comments and tests reference these IDs. All 
 ## Availability and search
 
 - **BR-20 Availability matrix** for (club, business date): courts × slots, each cell `free | booked | blocked | past`, with price and `hot`. Computed live from schedule, special schedules, blocks and confirmed bookings (FR05). Only the API builds it.
-- **BR-21 Search** (FR04) returns approved clubs matching governorate, indoor/outdoor (any court of that type), keyword (name, area; Mongo text index), with availability for the chosen date and time. A club "matches the time" if it has a slot starting within ±45 min of the chosen time (D4a); the closest such slot is the result's slot, its free-court count is shown.
+- **BR-21 Search** (FR04) returns approved clubs matching governorate, indoor/outdoor (any court of that type), keyword (name, area; case-insensitive substring match, P-33), with availability for the chosen date and time. A club "matches the time" if it has a slot starting within ±45 min of the chosen time (D4a); the closest such slot is the result's slot, its free-court count is shown.
 - **BR-22 Nearest times.** When a club has no free court at the matched slot: suggest the nearest free slot **at the same club** that date (closest start, ties → later), and **the same matched time at another club** (by rating). Shown on the card ("Full at 22:00 · Nearest: 23:30 here · or 22:00 at Riffa Rally House") and in the race sheet.
 - **BR-23 Hot** (D6): free courts = 1 and the club has ≥ 2 courts, or ≥ 2 waitlist entries at that club, date and slot time.
 
@@ -34,7 +34,7 @@ Each rule has an ID (`BR-xx`). Code comments and tests reference these IDs. All 
 - **BR-32 Daily limit** (D10): max 2 confirmed bookings as booker per business date. Enforced atomically with a per-user-per-day counter in the booking transaction.
 - **BR-33 Double-booking guard:** unique partial index on `{courtId, slotStart}` where `status: "confirmed"`. A duplicate → 409 `SLOT_TAKEN` + BR-22 alternatives. Nothing is charged.
 - **BR-34 Booking code:** `PH-` + 4 chars from `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (no 0/O/1/I/L), unique; retry on collision.
-- **BR-35 Idempotency:** `POST /bookings` requires an `Idempotency-Key` header (UUID). Same key + same user within 24 h → same response; prevents double charges on retries.
+- **BR-35 Idempotency:** `POST /bookings` requires an `Idempotency-Key` header (UUID). Same key + same user within 24 h → same response; prevents double charges on retries. The key is reserved before the work starts, so a duplicate sent while the first is still running waits for it and gets the same response (or 409 `IDEMPOTENCY_IN_PROGRESS` after 10 s); a server error releases the key so a retry runs again.
 - **BR-36 Booking statuses:** `confirmed → cancelled | completed | no_show`. `checkedInAt` is a timestamp on a confirmed booking, not a status. Only confirmed bookings hold the slot.
 - **BR-37 Auto-complete** (D11): confirmed and `now ≥ slotEnd + 30 min` → `completed`. Managers can still change completed ↔ no_show until 7 days after the slot (audit logged).
 

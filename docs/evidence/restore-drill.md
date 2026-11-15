@@ -69,3 +69,45 @@ Tamper test: appending one byte to the archive made the restore stop with
 | Recovery time (restore + verify) | 7 s for the demo dataset |
 | Data loss window (RPO) | up to 1 hour (hourly `backup` container, `deploy/compose.yaml`) |
 | Integrity after restore | 0 problems |
+
+## Run log: 15 Nov 2026 (local, encrypted archives from the production `backup` loop)
+
+The production loop (`deploy/mongo/backup-loop.sh`) ran in a `mongo:8.0` container against a scratch MongoDB 8.0
+replica set holding seed v2, with `BACKUP_PASSPHRASE` set, `BACKUP_KEEP=2`, a 3-second interval and a test
+`BACKUP_OFFSITE_CMD` that copied each archive to a second folder and checked it could not see `BACKUP_URI` or
+`BACKUP_PASSPHRASE`.
+
+```
+backups are encrypted (openssl aes-256-cbc, pbkdf2)
+backup written: /backups/padelhub-20261115T185653Z.archive.gz.enc (23968 bytes)
+hook-clean-env
+off-site copy done: padelhub-20261115T185653Z.archive.gz.enc
+...
+$ BACKUP_PASSPHRASE=... padelhub_db/restore.sh backups/padelhub-20261115T185657Z.archive.gz.enc
+checksum ok
+decrypted
+restoring 'padelhub' -> 'padelhub_restore' ...
+collection counts (restored):
+  audit_logs 4
+  avatars 0
+  bookings 157
+  clubs 7
+  courts 19
+  notifications 6
+  payments 177
+  reviews 27
+  users 22
+  waitlist_entries 4
+  (other collections 0)
+counts match 'padelhub'
+integrity check:
+checked 157 bookings, 123 card ledger rows, 7 clubs
+integrity OK: ledger rebuild matches every booking
+restore drill finished in 4s
+```
+
+Also checked: the archive starts with OpenSSL's `Salted__` header (no readable BSON); a wrong passphrase stops with
+`decryption failed` before anything is restored; only the newest `BACKUP_KEEP` archives stay; a failed dump is
+logged and leaves no file; a failing off-site command is logged and keeps the local archive; with
+`BACKUP_PASSPHRASE` empty the loop writes plain `.archive.gz` files exactly as before, and they restore with the
+same counts and integrity result.

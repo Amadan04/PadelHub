@@ -20,7 +20,7 @@ It's built for Bahrain: English UI, BHD with 3 decimals, Bahrain time (UTC+3), g
 | Player | Book, invite players, cancel, join waitlists, review clubs, edit own profile |
 | Club Manager (one club) | Manage own club's courts, hours, pricing, cancellation deadline; run daily schedule; cancel club bookings; view own club's reports |
 | Administrator | Approve or suspend clubs, manage users and roles, moderate reviews, read audit log |
-| Email service (secondary actor) | Gmail SMTP: verification, password reset, notifications |
+| Email service (secondary actor) | SMTP: verification, password reset, notifications (Brevo relay in production; the SRS planned Gmail) |
 
 ## Technology stack (as submitted to both courses)
 
@@ -29,9 +29,9 @@ It's built for Bahrain: English UI, BHD with 3 decimals, Bahrain time (UTC+3), g
 | Frontend | React 18 + Vite, Tailwind CSS, React Router, TanStack Query, React Hook Form + Zod |
 | Backend | Python 3.12 + FastAPI (REST, `/api/v1`), Pydantic, PyJWT + bcrypt, slowapi rate limiting |
 | Database | MongoDB 8.0 replica set (Atlas during development; self-hosted in production), PyMongo async driver, least-privilege user `padelhub_app` |
-| Email | smtplib + Gmail SMTP (app password) |
+| Email | smtplib over SMTP with STARTTLS: Brevo relay in production, Mailpit locally |
 | WhatsApp | `wa.me` share links (no business API) |
-| Hosting | Self-hosted Docker (`deploy/compose.yaml`): one image serving the app and API, MongoDB, Caddy (HTTPS), hourly backups. Planned as Vercel · Render · Atlas; changed 9 Nov (spec T17) |
+| Hosting | Self-hosted Docker (`deploy/compose.yaml`): one image serving the app and API, MongoDB, hourly backups; reached through a Cloudflare Tunnel at https://padelhub.devziyad.top (Caddy is the alternative), auto-deployed by a self-hosted GitHub runner. Planned as Vercel · Render · Atlas; changed 9 Nov (spec T17, P-31) |
 | CI/CD | GitHub Actions: ESLint, Prettier, Ruff, tests with coverage, build, E2E on 3 browsers, production image smoke test; image published to GHCR on version tags |
 | Testing | Pytest + HTTPX, Vitest + RTL, Playwright, k6, Lighthouse, axe/WAVE, W3C validators, OWASP ZAP |
 
@@ -39,7 +39,7 @@ It's built for Bahrain: English UI, BHD with 3 decimals, Bahrain time (UTC+3), g
 
 ## Architecture
 
-Three tiers: the React SPA (served by the API container behind Caddy) calls the FastAPI REST API over HTTPS/JSON, and the API talks to MongoDB on the internal Docker network. The browser never touches the database. The API checks the JWT and role, validates input with Pydantic, and then reads or writes MongoDB. Multi-document changes run in transactions. A Vercel rewrite proxy puts the frontend and API on one origin so cookies work.
+Three tiers: the React SPA (served by the API container, behind a Cloudflare Tunnel on the live site) calls the FastAPI REST API over HTTPS/JSON, and the API talks to MongoDB on the internal Docker network. The browser never touches the database. The API checks the JWT and role, validates input with Pydantic, and then reads or writes MongoDB. Multi-document changes run in transactions. The API container serves the built frontend too, so the frontend and API share one origin and cookies work without a proxy.
 
 Environments:
 

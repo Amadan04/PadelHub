@@ -134,7 +134,9 @@ async function sweep(page: Page, routes: string[], init?: () => void) {
     })
     await tab.waitForLoadState('networkidle').catch(() => undefined)
     const res = await test.step(`axe ${r}`, () =>
-      new AxeBuilder({ page: tab }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze())
+      new AxeBuilder({ page: tab })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze())
     for (const v of res.violations.filter((x) => x.impact === 'critical' || x.impact === 'serious')) {
       problems.push(
         `${r} ${v.id} (${v.impact}): ${v.nodes

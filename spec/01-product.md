@@ -16,7 +16,7 @@ Built for Bahrain: English UI, BHD with 3 decimals, Bahrain time (UTC+3), govern
 | **Player** | Book, pay (card / share / at club), invite, accept/decline invites, cancel, waitlist, alerts, share, calendar, review, profile | `/play` |
 | **Club manager** (one club) | Club settings (courts, hours, slot grid, pricing, special schedules, maintenance, cancellation deadline), Today floor + schedule, check-in/complete/no-show, walk-ins, cancel club bookings, reports + CSV | `/manager` |
 | **Administrator** | Approve / reject / suspend clubs, search users, change role, deactivate/reactivate, moderate reported reviews, audit log, cancel any booking | `/admin` |
-| Email service (secondary) | Gmail SMTP: verification, reset, notifications | — |
+| Email service (secondary) | SMTP (Brevo relay in production, Mailpit locally; the SRS planned Gmail): verification, reset, notifications | — |
 | Card gateway (secondary, simulated) | Approves only the test card; issues refunds | — |
 
 ## Scope

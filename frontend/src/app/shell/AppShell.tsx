@@ -61,7 +61,7 @@ function TopNav() {
             className="relative flex items-center gap-2 rounded-control bg-fill px-4 py-[9px] text-sm font-semibold whitespace-nowrap text-ink"
             aria-label={unread > 0 ? `Alerts, ${unread} unread` : 'Alerts'}
           >
-            Alerts
+            Alerts{' '}
             {unread > 0 && (
               <span
                 aria-hidden="true"
@@ -71,15 +71,12 @@ function TopNav() {
               </span>
             )}
           </Link>
-          <Link
-            to="/me"
-            state={{ t: 'tab' }}
-            className="flex items-center gap-2.5"
-            aria-label={`${user.name}, account`}
-          >
+          <Link to="/me" state={{ t: 'tab' }} className="flex items-center gap-2.5">
+            {/* no aria-label: the name is the visible text ("Hussain Humood Player") plus ", account" (WCAG 2.5.3) */}
             <span className="text-right leading-[1.2] whitespace-nowrap">
-              <span className="block text-[13px] font-semibold">{user.name}</span>
+              <span className="block text-[13px] font-semibold">{user.name}</span>{' '}
               <span className="block text-[11px] font-medium text-muted">{ROLE_LABEL[user.role]}</span>
+              <span className="sr-only">, account</span>
             </span>
             <Avatar initials={user.initials} src={avatar} size={38} tone="court" />
           </Link>
@@ -124,7 +121,6 @@ function TabBar() {
             to={t.to}
             state={{ t: 'tab' }}
             aria-current={active ? 'page' : undefined}
-            aria-label={badge ? `${t.label}, ${badge} unread` : undefined}
             className="relative flex min-h-11 flex-1 flex-col items-center gap-[5px] py-1.5"
           >
             <span
@@ -146,6 +142,8 @@ function TabBar() {
             <span className={cn('text-[11px] text-ink', active ? 'font-bold' : 'font-semibold')}>
               {t.label}
             </span>
+            {/* the count is read here, after the visible label (WCAG 2.5.3: the name contains what is shown) */}
+            {badge > 0 && <span className="sr-only">, {badge} unread</span>}
           </NavLink>
         )
       })}

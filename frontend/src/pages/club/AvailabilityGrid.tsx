@@ -62,7 +62,9 @@ export function AvailabilityGrid({
         style={{ gridTemplateColumns: `84px repeat(${cols}, minmax(64px, 1fr))` }}
       >
         <div role="row" className="contents">
-          <div role="columnheader" className="sticky left-0 z-[1] bg-surface" aria-label="Court" />
+          <div role="columnheader" className="sticky left-0 z-[1] bg-surface">
+            <span className="sr-only">Court</span>
+          </div>
           {slotIdx.map((j) => (
             <div key={j} role="columnheader" className="py-1 text-center text-xs font-semibold text-muted">
               {hhmm(data.slots[j]!.start)}
@@ -85,9 +87,9 @@ export function AvailabilityGrid({
               const t = hhmm(data.slots[j]!.start)
               const label =
                 status === 'free'
-                  ? `Court ${court.number}, ${t}, ${isSel ? 'selected' : 'free'}, ${price}`
+                  ? `Court ${court.number}, ${t}, ${isSel ? 'Yours, selected' : 'free'}, ${price}`
                   : status === 'mine'
-                    ? `Court ${court.number}, ${t}, your booking`
+                    ? `Court ${court.number}, ${t}, Booked, your booking`
                     : `Court ${court.number}, ${t}, ${status === 'closed' ? 'not open yet' : 'taken'}`
               return (
                 <div key={j} role="gridcell" aria-selected={isSel}>

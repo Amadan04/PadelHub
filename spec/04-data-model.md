@@ -1,6 +1,6 @@
 # 04 · Data Model (MongoDB 8)
 
-Database `padelhub`. Every collection has a `$jsonSchema` validator (`validationLevel: "strict"`, `validationAction: "error"`), created by `padelhub_db/setup_db.py` together with the indexes below. Money is `Decimal128` with 3 dp; times are UTC `Date`; Bahrain-local wall times (`"HH:MM"`) appear only inside schedules and price bands.
+Database `padelhub`. Every collection has a `$jsonSchema` validator (`validationLevel: "strict"`, `validationAction: "error"`), defined in `backend/app/db/schema.py` and created by `python -m app.cli setup-db` (or the wrapper `padelhub_db/setup_db.py`) together with the indexes below. Money is `Decimal128` with 3 dp; times are UTC `Date`; Bahrain-local wall times (`"HH:MM"`) appear only inside schedules and price bands.
 
 Modeling rule (from PR1): **embed** what is bounded, always read with its parent and never queried alone; **reference** what grows without limit, is shared, or must stay immutable.
 
@@ -60,7 +60,7 @@ Differences from the PR1 model are marked **Δ** (they go into 412 PR2).
 | `createdAt`, `updatedAt`, `approvedAt` | Date | |
 
 ### `courts`
-`_id, clubId, name, number (1..n display order), type (indoor | outdoor), surface, priceBands[] | null (override), blocks[] {_id, from, to, reason, createdBy} (max 50; past ones pruned), isActive, version, createdAt`. **Δ** `waitlist[]` and `pricing[]` removed.
+`_id, clubId, name, number (1..n display order), type (indoor | outdoor), surface, priceBands[] | null (override), blocks[] {_id, from, to, reason, createdBy} (max 50; past ones pruned), isActive, version, fence (int counter that bookings and settings changes bump inside their transactions so they conflict, P-38), createdAt`. **Δ** `waitlist[]` and `pricing[]` removed.
 
 ### `bookings`
 | Field | Type | Notes |
@@ -109,6 +109,8 @@ Shares are kept as integer fils inside the booking for fast display; the ledger 
 
 ## Indexes
 
+34 indexes besides `_id`, defined in `backend/app/db/schema.py` and pinned by `backend/tests/integration/test_indexes.py`. Each one serves a query or enforces a rule. The index audit (P-33) dropped four that no query used: the text indexes on `users` and `clubs` (search matches substrings as you type, which `$text` can't), the `clubs.location` 2dsphere index (no geo query, D3) and `payments {clubId, createdAt}` (reports aggregate bookings). `setup-db` drops them from existing databases.
+
 | Collection | Index | Options | Serves |
 |---|---|---|---|
 | bookings | `{courtId:1, slotStart:1}` | **unique, partial `status:"confirmed"`** (`uniq_confirmed_slot`) | BR-33 guard + availability |
@@ -118,14 +120,10 @@ Shares are kept as integer fils inside the booking for fast display; the ledger 
 | bookings | `{code:1}` | unique | `/b/:code` |
 | bookings | `{status:1, slotEnd:1}` **Δ** | | Auto-complete job |
 | users | `{email:1}`, `{username:1}` **Δ**, `{phone:1}` **Δ** | unique | Login, search, UC1 |
-| users | `{name:"text", email:"text", username:"text"}` **Δ** | | Admin user search |
-| clubs | `{location:"2dsphere"}` | | kept (D3) |
-| clubs | `{name:"text", area:"text", address:"text"}` | | Keyword search |
 | clubs | `{status:1, governorate:1}` **Δ** | | Search filter |
 | clubs | `{slug:1}` | unique | URLs |
 | courts | `{clubId:1, isActive:1}` | | |
 | payments | `{bookingId:1, createdAt:1}` **Δ** | | Booking ledger |
-| payments | `{clubId:1, createdAt:-1}` **Δ** | | Club reports |
 | waitlist_entries | `{clubId:1, courtId:1, slotStart:1, userId:1}` | unique | BR-60 (`courtId` null = any court) |
 | waitlist_entries | `{clubId:1, slotStart:1}` | | Notify on free, hot |
 | waitlist_entries | `{userId:1, slotStart:1}` | | My waitlists |
@@ -135,7 +133,7 @@ Shares are kept as integer fils inside the booking for fast display; the ledger 
 | reviews | `{clubId:1, status:1, createdAt:-1}` | | Club page |
 | reviews | `{reportCount:-1, createdAt:-1}` partial `{status:"visible", reportCount:{$gt:0}}` | | Admin queue |
 | audit_logs | `{timestamp:1}` | TTL 1 year | |
-| audit_logs | `{actorId:1, timestamp:-1}`, `{collection:1, documentId:1}` | | Filters |
+| audit_logs | `{actorId:1, timestamp:-1}`, `{collection:1, documentId:1}`, `{action:1, timestamp:-1}` | | Filters |
 | sessions / tokens / booking_day_counters / idempotency_keys | `{expiresAt:1}` / `{createdAt:1}` | TTL | Cleanup |
 | sessions | `{refreshTokenHash:1}` unique; tokens `{tokenHash:1}` unique | | Lookup |
 
@@ -147,12 +145,12 @@ All use `with_transaction`, `writeConcern: majority`, `readConcern: majority` (s
 
 | Name | Writes | Conflict handling |
 |---|---|---|
-| **T1 Create booking** | bookings insert → day counter conditional `$inc` (upsert, `count < 2`) → [gateway charge] → payments insert → notifications insert → own waitlist entry delete → audit insert | E11000 on guard → 409 `SLOT_TAKEN`; counter no match → 409 `DAILY_LIMIT`; decline → 402 `CARD_DECLINED`; all roll back |
+| **T1 Create booking** | court `$inc fence` + re-read club and court, BR-06 re-checked (P-38) → bookings insert → day counter conditional `$inc` (upsert, `count < 2`) → [gateway charge, once per request: `ChargeOnce`, refunded if the transaction finally fails, P-37] → payments insert → notifications insert → own waitlist entry delete → audit insert | E11000 on guard → 409 `SLOT_TAKEN`; counter no match → 409 `DAILY_LIMIT`; decline → 402 `CARD_DECLINED`; all roll back |
 | **T2 Cancel** | booking status (filter `status:"confirmed"`) → refunds → counter `$inc -1` → notifications (players + waitlist) → audit | 0 matched → 409 `ALREADY_CANCELLED` |
-| **T3 Pay share / mark cash** | payments insert → booking `players.$.paidFils` `$inc` (filter on current value) → notification → audit | stale → retry once |
+| **T3 Pay share / mark cash** | [charge once per request, P-37] → payments insert → booking `players.$.paidFils` `$inc` (filter on current value and `status: "confirmed"`) → notification → audit | stale → abort, 409 "This booking just changed. Try again."; no server-side retry (P-32) |
 | **T4 Invite response** | booking `players.$.inviteStatus` (filter `pending`) → recalc shares (BR-43) → [charge] → payment → notifications → audit | |
 | **T5 Review** | review insert/update/delete → club `$inc ratingSum/ratingCount` → audit | E11000 → 409 `ALREADY_REVIEWED` |
-| **T6 Club settings** | club/court update filtered by `version` + `$inc version` → audit | 0 matched → 409 `VERSION_CONFLICT` |
+| **T6 Club settings** | club/court update filtered by `version` + `$inc version` → club changes also `$inc fence` on every court of the club (P-38) → audit | 0 matched → 409 `VERSION_CONFLICT` |
 | **T7 Maintenance block with cancellations** | court blocks push → T2 for each affected booking (club role) → audit | |
 | **T8 Role / status change** | user update → sessions revoke → club `managerIds` update → audit | |
 
@@ -179,7 +177,7 @@ Cross-document invariants checked by `padelhub_db/check_integrity.py`: Σ `share
 
 ## Seed v2 (D13)
 
-`padelhub_db/seed.py --reset` builds a deterministic dataset relative to "today" (Bahrain):
+`python -m app.cli seed --reset` (code in `backend/app/seed.py`; wrapper `padelhub_db/seed.py`) builds a deterministic dataset relative to "today" (Bahrain):
 
 | Data | Content |
 |---|---|

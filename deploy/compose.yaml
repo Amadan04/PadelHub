@@ -110,6 +110,8 @@ services:
     environment:
       BACKUP_URI: mongodb://padelhub_backup:${MONGO_BACKUP_PASSWORD}@mongo:27017/?directConnection=true&authSource=admin
       BACKUP_KEEP: ${BACKUP_KEEP:-168}
+      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:-}  # optional: encrypt each archive at rest (empty = plain archives)
+      BACKUP_OFFSITE_CMD: ${BACKUP_OFFSITE_CMD:-}  # optional: run after each backup with the archive path as $1
     volumes:
       - ./mongo:/padelhub:ro
       - ./backups:/backups

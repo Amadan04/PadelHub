@@ -80,7 +80,7 @@ describe('App shell', () => {
     setViewport(1280)
     mockApi(player, 2)
     renderAt('/bookings')
-    expect(await screen.findByRole('link', { name: 'Hussain Humood, account' })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /^Hussain Humood.*, account$/ })).toBeInTheDocument()
     const nav = screen.getByRole('navigation', { name: 'Main' })
     expect(within(nav).getByRole('link', { name: 'Bookings' })).toHaveAttribute('aria-current', 'page')
     expect(within(nav).queryByRole('link', { name: 'Me' })).not.toBeInTheDocument()

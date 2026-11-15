@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { motion, useReducedMotionConfig } from 'framer-motion'
+import { m as motion, useReducedMotionConfig } from 'framer-motion'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { ApiError } from '@/api/client'
