@@ -182,13 +182,13 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 
 ## Totals by owner
 
-Counted from the 171 rows above (up to `90a5ce7`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
+Counted from the 172 rows above (up to `52ebeac`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
 
 | Owner | Owned | Backup | Shared | Total |
 |---|---|---|---|---|
-| Abdulla | 55 | 23 | 34 | 112 |
+| Abdulla | 55 | 23 | 35 | 113 |
 | Ziyad | 21 | — | — | 21 |
 | Hussain | 38 | — | — | 38 |
-| **All** | **114** | **23** | **34** | **171** |
+| **All** | **114** | **23** | **35** | **172** |
 
 "Backup" rows are Abdulla's work inside a teammate's area (spec/14 rule 5); "shared" rows are groundwork (spec, docs, CI, merges).
