@@ -144,6 +144,78 @@ The brief asked for `deploy/mongo/restore.sh`, but the restore script is `padelh
 - **N-04 Dependabot PRs #2, #4 and #5 are open** (setup-uv 10, node 26 image, checkout 7). CI passed on #2 and #5. #4 is the node 26 base image noted in P-17.
 - **N-05 E2E took longer on two projects** (chromium-desktop 4.6 → 5.4 min, webkit-mobile 3.3 → 4.4 min). Every test still passed with no retries. This is likely machine noise rather than a regression, so it isn't flagged as a defect.
 
+## Re-run after 1.1 (16 Nov)
+
+The deployed public pages were measured again after the 1.1 release, with live merge commit **2846050** at https://padelhub.devziyad.top. The run was on 16 Nov 2026, 01:23–01:33 (UTC+3), logged out only, with the same scripts and tools (Lighthouse 12.6.0, axe-core 4.14.0, W3C Nu). Outputs are in `evidence/after-1.1-2026-11-16/` (B below), and screenshots are in `screenshots/after-1.1-2026-11-16/`.
+
+- **/play in both states.** Plain `/play` at 01:26 defaults to 06:00 today, when no court is free, so it shows the "No court free" card (the empty state). `/play?date=2026-11-16&time=18:00` shows **5 club cards** (Saar 4, Riffa 3, Amwaj 2, Juffair 2, Seef 1; 12 courts free). Lighthouse ran 3 times on each state and viewport, and the table shows the median of each metric. Both states are compared with the 15–16 Nov /play run, which was the empty state.
+- **Script changes:** `deployed-public-audit.mjs` takes an optional `PLAY_FREE_QUERY` that adds a `play-free` page to the axe, W3C DOM and screenshot pass. The new `lighthouse-medians.py` builds the before/after table with medians.
+
+**Lighthouse, deployed: 15–16 Nov re-run → after 1.1** (`B/lighthouse/deployed-lighthouse-before-after.png`, `B/lighthouse/deployed-lighthouse-summary.png`, run times in `B/lighthouse/run-log.txt`)
+
+| Page | Perf | A11y | Best pr. | SEO | LCP | TBT | CLS |
+|---|---|---|---|---|---|---|---|
+| home, mobile | 88 → **93** | 100 → 100 | 93 → 93 | 91 → 91 | 2.8 → 2.8 s | 263 → **21 ms** | 0.040 → 0.025 |
+| home, desktop | 100 → 100 | 100 → 100 | 93 → 93 | 91 → 91 | 0.6 → 0.6 s | 0 → 0 ms | 0.022 → 0.029 |
+| login, mobile | 93 → 91 | 100 → 100 | 93 → 93 | 91 → 91 | 3.0 → 3.2 s | 0 → 24 ms | 0 → 0 |
+| login, desktop | 100 → 100 | 100 → 100 | 93 → 93 | 91 → 91 | 0.6 → 0.6 s | 0 → 0 ms | 0.005 → 0.005 |
+| club, mobile | 90 → 91 | 100 → 100 | 93 → 93 | 91 → 91 | 3.1 → 3.1 s | 61 → 59 ms | 0.016 → 0.015 |
+| club, desktop | 100 → 99 | 100 → 100 | 93 → 93 | 91 → 91 | 0.7 → 0.6 s | 0 → 0 ms | 0.010 → **0.054** |
+| play empty, mobile (median of 3: 92/93/87) | 70 → **92** | 100 → 100 | 93 → 93 | 91 → 91 | 3.1 → 3.0 s | 29 → 53 ms | 0.466 → **0.002** |
+| play with cards, mobile (median of 3: 90/91/91) | 70 → **91** | 100 → 100 | 93 → 93 | 91 → 91 | 3.1 → 3.1 s | 29 → 43 ms | 0.466 → **0.002** |
+| play empty, desktop (median of 3: 100 ×3) | 81 → **100** | 100 → 100 | 93 → 93 | 91 → 91 | 0.7 → 0.6 s | 0 → 0 ms | 0.402 → **0.001** |
+| play with cards, desktop (median of 3: 100 ×3) | 81 → **100** | 100 → 100 | 93 → 93 | 91 → 91 | 0.7 → 0.6 s | 0 → 0 ms | 0.402 → **0.001** |
+
+Only 1 of 19 Lighthouse attempts hit `NO_NAVSTART` (home mobile, first try), and the retry with `--headless=new` passed. The `--headless` fallback from N-01 wasn't needed.
+
+**Other deployed audits**
+
+| Metric | 15–16 Nov re-run | After 1.1 | Evidence |
+|---|---|---|---|
+| axe 4.14 (wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa + best-practice) | 0 violations on 14 runs (7 pages × 2) | **0 violations on 16 runs** (7 pages + /play with cards, × 2 viewports) | `B/axe/deployed-axe-summary.png` |
+| Console errors per page | 2 (Cloudflare inline script + beacon blocked by CSP) | 2, the same two | `B/axe/deployed-axe-summary.txt` |
+| W3C Nu, server shell | 0 errors, 6 info | 0 errors, 6 info | `B/w3c/w3c-summary.png` |
+| W3C Nu, rendered /, /login, /register, club, /privacy, /terms, /play (empty) | 0 | 0 | same |
+| W3C Nu, rendered /play with club cards | not measured | **0** | `B/w3c/nu-dom-play-free.json` |
+| Deployed screenshots | `screenshots/after-fixes-2026-11-15/90–94-*` | `screenshots/after-1.1-2026-11-16/90–94-*`, plus `94-deployed-play-free*.png` (cards) | |
+
+**Tests on main 2846050 (local)**
+
+The test suites ran on 16 Nov 2026, 01:37–01:41 (UTC+3), in a scratch `git worktree` at `origin/main` 2846050. The main checkout was left on its branch. MongoDB 8.0.34 (single-node replica set `rs0`, `--noscripting`) came from the root `docker-compose.yml` (`mongo` service only, separate compose project, bound to `127.0.0.1:27017`) and was removed afterwards. Tests used the db `padelhub_test`. The commands are the same as in the 15–16 Nov re-run. The security subset uses the same 10 files as before.
+
+| Suite | 15–16 Nov re-run (94f39f2) | After 1.1 (2846050) | Evidence |
+|---|---|---|---|
+| Backend pytest + coverage | 241 passed in 79.2 s; coverage 89.09 % (5,172 stmts, 409 missed) | **247 passed, 0 failed, 0 skipped in 103.4 s; coverage 89.02 %** (5,203 stmts, 415 missed, 1,348 branches; gate 60 %) | `B/tests/backend-pytest-summary.png`, `backend-pytest.txt`, `backend-junit.xml`, `backend-coverage.json` |
+| Backend security subset (`-vv`) | 36 passed in 23.0 s | **42 passed in 18.6 s**. The 6 new tests are 3 in `test_charge_once.py` (an error or unknown outcome after a committed charge keeps the charge) and 3 in `test_write_skew.py` (walk-in vs block / closed special day). | `B/tests/backend-security-tests-verbose.png`, `.txt` |
+| Frontend Vitest + coverage | 125 passed (30 files) in 28.2 s; 70.25 / 65.51 / 62.25 / 72.28 % | **129 passed (30 files) in 28.8 s; stmts 70.49 / branches 65.84 / funcs 62.52 / lines 72.49 %** (threshold 40 %) | `B/tests/frontend-vitest-summary.png`, `frontend-vitest.txt` |
+
+The 6 new backend tests in the full run are the same 6 as in the security subset. The full backend run was slower (103.4 s against 79.2 s). Other, unrelated containers were running on the machine, so treat this as a single timing, not a regression measurement.
+
+**Playwright E2E on main 2846050 (local)**
+
+The E2E suite ran on 16 Nov 2026, 01:51–02:14 (UTC+3), in another scratch `git worktree` at `origin/main` 2846050. The main checkout was left on its branch. The stack came from that worktree's `docker-compose.yml` (mongo, mailpit and api, separate compose project `padelhub-e2e11`, ports on `127.0.0.1`), with the API started as `RATE_LIMIT_ENABLED=false docker compose up -d --build`, as `docs/getting-started.md` says. Everything was removed afterwards. Playwright 1.65.0 ran one project at a time with 1 worker and no retries. The config's `webServer` served a `vite preview` build on :4173, and global setup ran `seed --reset` before each project. Commands: `E2E_OUT=<B/tests/e2e> bash run_e2e.sh chromium-desktop webkit-mobile firefox-desktop chromium-mobile`, then `E2E_CONFIG=<scratch>/playwright.edge.config.ts run_e2e.sh msedge-desktop`. Edge used the same temporary config approach as before (repo config plus one project: chromium-desktop's `use` with `channel: 'msedge'`). A copy is in `B/tests/e2e/playwright.edge.config.ts.txt`.
+
+| Project | 15–16 Nov re-run (94f39f2) | After 1.1 (2846050) | Evidence |
+|---|---|---|---|
+| chromium-desktop | 19/19 (5.4 min) | **19/19 (3.4 min)** | `B/tests/e2e/chromium-desktop.png`, `.txt`, `-clean.txt`, `.json` |
+| webkit-mobile (iPhone 14) | 19/19 (4.4 min) | **19/19 (3.5 min)** | `B/tests/e2e/webkit-mobile.*` |
+| firefox-desktop | 19/19 (5.1 min) | **18/19 (4.6 min), 1 failed.** In "axe: player routes", the `axe /play` step failed with `frame.evaluate: Page crashed`, so the Firefox tab itself crashed during the axe scan. The project was run again alone straight after (02:09): **19/19 (5.0 min)**. | `B/tests/e2e/firefox-desktop.*` (failed run), `B/tests/e2e/firefox-desktop-rerun.*` |
+| chromium-mobile (Pixel 7) | 19/19 (2.9 min) | **19/19 (3.3 min)** | `B/tests/e2e/chromium-mobile.*` |
+| **Microsoft Edge** 157.0.4341.60 (`msedge` channel, chromium-desktop settings) | 19/19 (3.5 min) | **19/19 (2.7 min)** | `B/tests/e2e/msedge-desktop.*`; UA proof `msedge-browser-check.txt` ("Edg/157") |
+| E2E total | 95/95 on 5 projects, 0 flaky | **First pass 94/95, 1 failed (Firefox page crash), 0 flaky, 0 skipped. With the Firefox re-run, all 5 projects are green.** | `B/tests/e2e/e2e-summary.png`, `.txt` |
+
+- **N-07 Firefox page crash in the /play axe sweep (once).** It isn't a failed assertion: the browser tab crashed while axe was running on /play, which has the 3D court. The same test passed on the other 4 browsers and on the Firefox re-run, so this looks like an intermittent Firefox crash on this machine and not an accessibility regression. It hasn't been reproduced. The failure screenshot and trace were in `frontend/test-results/`, which the next project's run cleared, so only the log is kept. Watch for it in the next Firefox run.
+- Durations: 4 of 5 projects were faster than the 15–16 Nov re-run, and chromium-mobile was 0.4 min slower. Other, unrelated containers were running on the machine, so treat these as single timings.
+
+**What changed**
+
+- **P-02 / N-02 (/play CLS): resolved on the deployed site.** CLS went from 0.466 to 0.002 on mobile and from 0.402 to 0.001 on desktop, in both the empty and the cards state. /play Perf is now 92 / 91 on mobile and 100 on desktop.
+- **P-01: almost resolved.** Mobile Perf is now ≥ 90 on every page (91–93). **Still open:** mobile LCP is 2.8–3.2 s against the ≤ 2.5 s target.
+- **P-04 / P-08 now seen live with club cards.** With 5 cards on screen, axe reports 0 violations (so no `label-content-name-mismatch`), W3C reports 0 errors, and the cards carry no "club photo" text.
+- **Unchanged:** SEO is 91 because of the Cloudflare `Content-Signal:` line in robots.txt (P-06). Best practices is 93 because the CSP blocks the Cloudflare inline script and beacon (P-07).
+- **New, minor: N-06 club desktop CLS 0.010 → 0.054** (Perf 100 → 99), one shift of `div.page` (0.053). This is still under the 0.1 target. It is a single run, so it may be noise.
+- **Note:** at night, plain /play says "Free at 06:00 · right now", even though 06:00 is hours away. This is a wording point, not an audit failure.
+
 ---
 
 ## Where each artifact came from

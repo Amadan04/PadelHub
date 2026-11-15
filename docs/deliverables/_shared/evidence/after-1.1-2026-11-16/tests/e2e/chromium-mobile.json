@@ -1,0 +1,1051 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=chromium-mobile",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-mobile",
+        "name": "chromium-mobile",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox-desktop",
+        "name": "firefox-desktop",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-mobile",
+        "name": "webkit-mobile",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium-mobile",
+        "testDir": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\e2e",
+        "snapshotDir": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "ignoreHTTPSErrors": false,
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.8127.18 Mobile Safari/537.36",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium-mobile"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm build && pnpm preview",
+      "url": "http://localhost:4173",
+      "reuseExistingServer": true,
+      "timeout": 180000
+    }
+  },
+  "suites": [
+    {
+      "title": "ac01-02-discovery.spec.ts",
+      "file": "ac01-02-discovery.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "AC1 splash",
+          "file": "ac01-02-discovery.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a guest sees the poster fast, then the 3D court, and reaches /play in one tap",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 924,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-15T23:03:19.903Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d6c016c2108bfeaf743-78c12a940b6686c79e97",
+              "file": "ac01-02-discovery.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "a first visit goes through onboarding, Skip lands on /play",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1692,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-15T23:03:20.942Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d6c016c2108bfeaf743-35be10dfb3ef31772840",
+              "file": "ac01-02-discovery.spec.ts",
+              "line": 43,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "AC2 filters",
+          "file": "ac01-02-discovery.spec.ts",
+          "line": 52,
+          "column": 6,
+          "specs": [
+            {
+              "title": "filters change the URL, survive a reload and update results quickly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-mobile",
+                  "projectName": "chromium-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1081,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-15T23:03:22.642Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d6c016c2108bfeaf743-be17a8a0e01fc4023dc7",
+              "file": "ac01-02-discovery.spec.ts",
+              "line": 53,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ac03-06-booking.spec.ts",
+      "file": "ac03-06-booking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC3 picking a time updates tiles, chips, grid and 3D picker; Continue waits for a free court",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3436,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:03:23.793Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-8058b6c4c1ee9c77b83d",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "AC4 two players race for one court: one confirms, the other gets \"Slot just taken\" with a working alternative",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17403,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:03:27.238Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-01eb72d34596f867ca7e",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "AC5 BHD 14.000 split three ways is 4.668 / 4.666 / 4.666 with the leftover note",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1511,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:03:44.656Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-647570650c3f951cb9cd",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "AC6 card: invalid Luhn is caught before submit, 4000…0002 is declined, 4242 books",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3016,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:03:46.174Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-f734c672535b906e53b1",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 111,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac07-08-cancel-waitlist.spec.ts",
+      "file": "ac07-08-cancel-waitlist.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC7a cancelling 6 h or more before refunds the card in full",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2324,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:03:49.212Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d8b5deeecf528d9457c3-995d74cc1bef9320c24e",
+          "file": "ac07-08-cancel-waitlist.spec.ts",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "AC7b inside the deadline: late warning, no refund; a manager cancel always refunds",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3081,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:03:51.543Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d8b5deeecf528d9457c3-b68b390bec2bef62b687",
+          "file": "ac07-08-cancel-waitlist.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "AC8 a cancellation alerts every waitlisted player; the first to book wins, the other sees \"Slot just taken\"",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 35193,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:03:54.632Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d8b5deeecf528d9457c3-7a2b7f71eb5854f12313",
+          "file": "ac07-08-cancel-waitlist.spec.ts",
+          "line": 93,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac09-reviews.spec.ts",
+      "file": "ac09-reviews.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC9 a completed game is reviewed once and the club rating updates immediately",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1493,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:04:29.839Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb6184d80af5fa6bfd37-79008a608bd15751ae46",
+          "file": "ac09-reviews.spec.ts",
+          "line": 13,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac10-manager-hours.spec.ts",
+      "file": "ac10-manager-hours.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC10 a manager extends the hours, sees the preview, and players see the new slot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1515,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:04:31.352Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d91669aff4d0f932cde5-1426f06c7b88bfa50509",
+          "file": "ac10-manager-hours.spec.ts",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac11-admin-approval.spec.ts",
+      "file": "ac11-admin-approval.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC11 reject with reason, resubmit, approve: the club becomes searchable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7037,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:04:32.885Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a44ca7887513d35f8eba-74f83a560ef28a39cdad",
+          "file": "ac11-admin-approval.spec.ts",
+          "line": 42,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac12-keyboard-a11y.spec.ts",
+      "file": "ac12-keyboard-a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC12 keyboard only: search, book, pay by card and cancel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3935,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:04:39.951Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-934780530d51b1be08d0",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "axe: public and auth routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 19863,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /",
+                      "duration": 369
+                    },
+                    {
+                      "title": "axe /welcome?step=1",
+                      "duration": 372
+                    },
+                    {
+                      "title": "axe /login",
+                      "duration": 372
+                    },
+                    {
+                      "title": "axe /register",
+                      "duration": 416
+                    },
+                    {
+                      "title": "axe /forgot-password",
+                      "duration": 345
+                    },
+                    {
+                      "title": "axe /reset-password?token=not-a-real-token",
+                      "duration": 358
+                    },
+                    {
+                      "title": "axe /verify-email?token=not-a-real-token",
+                      "duration": 367
+                    },
+                    {
+                      "title": "axe /terms",
+                      "duration": 376
+                    },
+                    {
+                      "title": "axe /privacy",
+                      "duration": 376
+                    },
+                    {
+                      "title": "axe /play",
+                      "duration": 695
+                    },
+                    {
+                      "title": "axe /clubs/saar-padel-club",
+                      "duration": 1008
+                    },
+                    {
+                      "title": "axe /invite/not-a-real-token",
+                      "duration": 361
+                    },
+                    {
+                      "title": "axe /b/PH-ZZZZ",
+                      "duration": 530
+                    },
+                    {
+                      "title": "axe /no-such-page",
+                      "duration": 816
+                    }
+                  ],
+                  "startTime": "2026-11-15T23:04:43.893Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-87afa39d40ed8b06bbdf",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 153,
+          "column": 1
+        },
+        {
+          "title": "axe: player routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15182,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /play",
+                      "duration": 767
+                    },
+                    {
+                      "title": "axe /clubs/saar-padel-club?date=2026-11-19",
+                      "duration": 961
+                    },
+                    {
+                      "title": "axe /clubs/saar-padel-club/book?date=2026-11-19&slot=2026-11-19T04%3A00%3A00Z&court=3",
+                      "duration": 390
+                    },
+                    {
+                      "title": "axe /bookings",
+                      "duration": 382
+                    },
+                    {
+                      "title": "axe /bookings?tab=past",
+                      "duration": 384
+                    },
+                    {
+                      "title": "axe /bookings/670000000000000000000198/confirmed",
+                      "duration": 395
+                    },
+                    {
+                      "title": "axe /bookings/670000000000000000000198/review",
+                      "duration": 393
+                    },
+                    {
+                      "title": "axe /alerts",
+                      "duration": 381
+                    },
+                    {
+                      "title": "axe /me",
+                      "duration": 385
+                    }
+                  ],
+                  "startTime": "2026-11-15T23:05:03.767Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-b578cd7d0e2f5b2c7bc3",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "axe: manager routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17132,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /manager",
+                      "duration": 4091
+                    },
+                    {
+                      "title": "axe /manager/reports",
+                      "duration": 379
+                    },
+                    {
+                      "title": "axe /manager/club/profile",
+                      "duration": 382
+                    },
+                    {
+                      "title": "axe /manager/club/courts",
+                      "duration": 382
+                    },
+                    {
+                      "title": "axe /manager/club/hours",
+                      "duration": 377
+                    },
+                    {
+                      "title": "axe /manager/club/pricing",
+                      "duration": 382
+                    },
+                    {
+                      "title": "axe /manager/club/special",
+                      "duration": 375
+                    },
+                    {
+                      "title": "axe /manager/club/maintenance",
+                      "duration": 389
+                    },
+                    {
+                      "title": "axe /manager/club/policies",
+                      "duration": 379
+                    }
+                  ],
+                  "startTime": "2026-11-15T23:05:18.961Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-d7e1202c584a9c62d3c7",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 200,
+          "column": 1
+        },
+        {
+          "title": "axe: admin routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /admin/clubs",
+                      "duration": 572
+                    },
+                    {
+                      "title": "axe /admin/clubs?status=approved",
+                      "duration": 388
+                    },
+                    {
+                      "title": "axe /admin/users",
+                      "duration": 381
+                    },
+                    {
+                      "title": "axe /admin/reviews",
+                      "duration": 387
+                    },
+                    {
+                      "title": "axe /admin/audit",
+                      "duration": 394
+                    }
+                  ],
+                  "startTime": "2026-11-15T23:05:36.104Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-8e001a3f5a03cbde9636",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 212,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke.spec.ts",
+      "file": "smoke.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "home page renders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-mobile",
+              "projectName": "chromium-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 404,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:05:43.932Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-104ec211033da663c5fe",
+          "file": "smoke.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-15T23:03:06.897Z",
+    "duration": 195024.507,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

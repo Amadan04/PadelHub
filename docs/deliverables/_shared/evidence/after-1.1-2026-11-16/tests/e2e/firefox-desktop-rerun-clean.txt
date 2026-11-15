@@ -1,0 +1,23 @@
+seeded users 22, clubs 7, courts 19, bookings 157, payments 159, notifications 6, reviews 27, waitlist_entries 4, audit_logs 4
+Running 19 tests using 1 worker
+  ok  1 [firefox-desktop] › e2e\ac01-02-discovery.spec.ts:7:3 › AC1 splash › a guest sees the poster fast, then the 3D court, and reaches /play in one tap (3.2s)
+  ok  2 [firefox-desktop] › e2e\ac01-02-discovery.spec.ts:43:3 › AC1 splash › a first visit goes through onboarding, Skip lands on /play (4.4s)
+  ok  3 [firefox-desktop] › e2e\ac01-02-discovery.spec.ts:53:3 › AC2 filters › filters change the URL, survive a reload and update results quickly (3.0s)
+  ok  4 [firefox-desktop] › e2e\ac03-06-booking.spec.ts:17:1 › AC3 picking a time updates tiles, chips, grid and 3D picker; Continue waits for a free court (6.3s)
+  ok  5 [firefox-desktop] › e2e\ac03-06-booking.spec.ts:55:1 › AC4 two players race for one court: one confirms, the other gets "Slot just taken" with a working alternative (21.8s)
+  ok  6 [firefox-desktop] › e2e\ac03-06-booking.spec.ts:92:1 › AC5 BHD 14.000 split three ways is 4.668 / 4.666 / 4.666 with the leftover note (3.8s)
+  ok  7 [firefox-desktop] › e2e\ac03-06-booking.spec.ts:111:1 › AC6 card: invalid Luhn is caught before submit, 4000…0002 is declined, 4242 books (4.0s)
+  ok  8 [firefox-desktop] › e2e\ac07-08-cancel-waitlist.spec.ts:21:1 › AC7a cancelling 6 h or more before refunds the card in full (4.5s)
+  ok  9 [firefox-desktop] › e2e\ac07-08-cancel-waitlist.spec.ts:39:1 › AC7b inside the deadline: late warning, no refund; a manager cancel always refunds (5.2s)
+  ok 10 [firefox-desktop] › e2e\ac07-08-cancel-waitlist.spec.ts:93:1 › AC8 a cancellation alerts every waitlisted player; the first to book wins, the other sees "Slot just taken" (42.9s)
+  ok 11 [firefox-desktop] › e2e\ac09-reviews.spec.ts:13:1 › AC9 a completed game is reviewed once and the club rating updates immediately (4.1s)
+  ok 12 [firefox-desktop] › e2e\ac10-manager-hours.spec.ts:20:1 › AC10 a manager extends the hours, sees the preview, and players see the new slot (4.3s)
+  ok 13 [firefox-desktop] › e2e\ac11-admin-approval.spec.ts:42:1 › AC11 reject with reason, resubmit, approve: the club becomes searchable (18.4s)
+  ok 14 [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:24:1 › AC12 keyboard only: search, book, pay by card and cancel (8.6s)
+  ok 15 [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:153:1 › axe: public and auth routes (53.2s)
+  ok 16 [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:177:1 › axe: player routes (38.0s)
+  ok 17 [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:200:1 › axe: manager routes (36.3s)
+  ok 18 [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:212:1 › axe: admin routes (21.6s)
+  ok 19 [firefox-desktop] › e2e\smoke.spec.ts:3:1 › home page renders (3.2s)
+  19 passed (5.0m)
+exit=0 wall=303s

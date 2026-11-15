@@ -1,0 +1,1051 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=firefox-desktop",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-mobile",
+        "name": "chromium-mobile",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox-desktop",
+        "name": "firefox-desktop",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-mobile",
+        "name": "webkit-mobile",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "firefox-desktop",
+        "testDir": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\e2e",
+        "snapshotDir": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "ignoreHTTPSErrors": false,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
+          "viewport": {
+            "width": 1280,
+            "height": 760
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "firefox"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "firefox-desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm build && pnpm preview",
+      "url": "http://localhost:4173",
+      "reuseExistingServer": true,
+      "timeout": 180000
+    }
+  },
+  "suites": [
+    {
+      "title": "ac01-02-discovery.spec.ts",
+      "file": "ac01-02-discovery.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "AC1 splash",
+          "file": "ac01-02-discovery.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a guest sees the poster fast, then the 3D court, and reaches /play in one tap",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox-desktop",
+                  "projectName": "firefox-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3185,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-15T23:09:26.671Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d6c016c2108bfeaf743-370d88ddeb64b3c804c5",
+              "file": "ac01-02-discovery.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "a first visit goes through onboarding, Skip lands on /play",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox-desktop",
+                  "projectName": "firefox-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4371,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-15T23:09:30.332Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d6c016c2108bfeaf743-9b96492af4ec116528fa",
+              "file": "ac01-02-discovery.spec.ts",
+              "line": 43,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "AC2 filters",
+          "file": "ac01-02-discovery.spec.ts",
+          "line": 52,
+          "column": 6,
+          "specs": [
+            {
+              "title": "filters change the URL, survive a reload and update results quickly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "firefox-desktop",
+                  "projectName": "firefox-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2977,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-15T23:09:34.717Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d6c016c2108bfeaf743-734dd143f441fe2d9354",
+              "file": "ac01-02-discovery.spec.ts",
+              "line": 53,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ac03-06-booking.spec.ts",
+      "file": "ac03-06-booking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC3 picking a time updates tiles, chips, grid and 3D picker; Continue waits for a free court",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6285,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:09:37.771Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-0f449afcc0a13d28a035",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "AC4 two players race for one court: one confirms, the other gets \"Slot just taken\" with a working alternative",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21766,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:09:44.063Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-e01cdefd0d6a5374e997",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "AC5 BHD 14.000 split three ways is 4.668 / 4.666 / 4.666 with the leftover note",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3757,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:10:05.838Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-78d8b5f61549802baa31",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "AC6 card: invalid Luhn is caught before submit, 4000…0002 is declined, 4242 books",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4020,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:10:09.604Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-0b6d47742593aadbb8e0",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 111,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac07-08-cancel-waitlist.spec.ts",
+      "file": "ac07-08-cancel-waitlist.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC7a cancelling 6 h or more before refunds the card in full",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4463,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:10:13.648Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d8b5deeecf528d9457c3-a5b6248614b9427ca18f",
+          "file": "ac07-08-cancel-waitlist.spec.ts",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "AC7b inside the deadline: late warning, no refund; a manager cancel always refunds",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5207,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:10:18.121Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d8b5deeecf528d9457c3-7ddf387b858736bdd371",
+          "file": "ac07-08-cancel-waitlist.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "AC8 a cancellation alerts every waitlisted player; the first to book wins, the other sees \"Slot just taken\"",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 42887,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:10:23.338Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d8b5deeecf528d9457c3-80b7f0b3af44079dacd5",
+          "file": "ac07-08-cancel-waitlist.spec.ts",
+          "line": 93,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac09-reviews.spec.ts",
+      "file": "ac09-reviews.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC9 a completed game is reviewed once and the club rating updates immediately",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4130,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:11:06.265Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb6184d80af5fa6bfd37-69e9f3aaebe79fa0fdff",
+          "file": "ac09-reviews.spec.ts",
+          "line": 13,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac10-manager-hours.spec.ts",
+      "file": "ac10-manager-hours.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC10 a manager extends the hours, sees the preview, and players see the new slot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4317,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:11:10.425Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d91669aff4d0f932cde5-32de8c163cc0cd1b5c39",
+          "file": "ac10-manager-hours.spec.ts",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac11-admin-approval.spec.ts",
+      "file": "ac11-admin-approval.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC11 reject with reason, resubmit, approve: the club becomes searchable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 18431,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:11:14.770Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a44ca7887513d35f8eba-6ae7c5c54be69c7bfaec",
+          "file": "ac11-admin-approval.spec.ts",
+          "line": 42,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac12-keyboard-a11y.spec.ts",
+      "file": "ac12-keyboard-a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC12 keyboard only: search, book, pay by card and cancel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8559,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:11:33.232Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-7a7e9878a89b1507a0e9",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "axe: public and auth routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 53202,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /",
+                      "duration": 439
+                    },
+                    {
+                      "title": "axe /welcome?step=1",
+                      "duration": 434
+                    },
+                    {
+                      "title": "axe /login",
+                      "duration": 493
+                    },
+                    {
+                      "title": "axe /register",
+                      "duration": 618
+                    },
+                    {
+                      "title": "axe /forgot-password",
+                      "duration": 409
+                    },
+                    {
+                      "title": "axe /reset-password?token=not-a-real-token",
+                      "duration": 568
+                    },
+                    {
+                      "title": "axe /verify-email?token=not-a-real-token",
+                      "duration": 488
+                    },
+                    {
+                      "title": "axe /terms",
+                      "duration": 490
+                    },
+                    {
+                      "title": "axe /privacy",
+                      "duration": 496
+                    },
+                    {
+                      "title": "axe /play",
+                      "duration": 1175
+                    },
+                    {
+                      "title": "axe /clubs/saar-padel-club",
+                      "duration": 2615
+                    },
+                    {
+                      "title": "axe /invite/not-a-real-token",
+                      "duration": 430
+                    },
+                    {
+                      "title": "axe /b/PH-ZZZZ",
+                      "duration": 436
+                    },
+                    {
+                      "title": "axe /no-such-page",
+                      "duration": 422
+                    }
+                  ],
+                  "startTime": "2026-11-15T23:11:41.801Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-f15e5e1df6f3281fa35d",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 153,
+          "column": 1
+        },
+        {
+          "title": "axe: player routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 38016,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /play",
+                      "duration": 1170
+                    },
+                    {
+                      "title": "axe /clubs/saar-padel-club?date=2026-11-20",
+                      "duration": 1487
+                    },
+                    {
+                      "title": "axe /clubs/saar-padel-club/book?date=2026-11-20&slot=2026-11-20T04%3A00%3A00Z&court=3",
+                      "duration": 513
+                    },
+                    {
+                      "title": "axe /bookings",
+                      "duration": 450
+                    },
+                    {
+                      "title": "axe /bookings?tab=past",
+                      "duration": 494
+                    },
+                    {
+                      "title": "axe /bookings/670000000000000000000198/confirmed",
+                      "duration": 543
+                    },
+                    {
+                      "title": "axe /bookings/670000000000000000000198/review",
+                      "duration": 487
+                    },
+                    {
+                      "title": "axe /alerts",
+                      "duration": 476
+                    },
+                    {
+                      "title": "axe /me",
+                      "duration": 486
+                    }
+                  ],
+                  "startTime": "2026-11-15T23:12:35.018Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-7071549e50cdc846367b",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "axe: manager routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36335,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /manager",
+                      "duration": 954
+                    },
+                    {
+                      "title": "axe /manager/reports",
+                      "duration": 453
+                    },
+                    {
+                      "title": "axe /manager/club/profile",
+                      "duration": 466
+                    },
+                    {
+                      "title": "axe /manager/club/courts",
+                      "duration": 485
+                    },
+                    {
+                      "title": "axe /manager/club/hours",
+                      "duration": 509
+                    },
+                    {
+                      "title": "axe /manager/club/pricing",
+                      "duration": 490
+                    },
+                    {
+                      "title": "axe /manager/club/special",
+                      "duration": 471
+                    },
+                    {
+                      "title": "axe /manager/club/maintenance",
+                      "duration": 479
+                    },
+                    {
+                      "title": "axe /manager/club/policies",
+                      "duration": 502
+                    }
+                  ],
+                  "startTime": "2026-11-15T23:13:13.048Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-1480d0e6d0ee3e3f907a",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 200,
+          "column": 1
+        },
+        {
+          "title": "axe: admin routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21572,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /admin/clubs",
+                      "duration": 622
+                    },
+                    {
+                      "title": "axe /admin/clubs?status=approved",
+                      "duration": 518
+                    },
+                    {
+                      "title": "axe /admin/users",
+                      "duration": 481
+                    },
+                    {
+                      "title": "axe /admin/reviews",
+                      "duration": 570
+                    },
+                    {
+                      "title": "axe /admin/audit",
+                      "duration": 547
+                    }
+                  ],
+                  "startTime": "2026-11-15T23:13:49.399Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-47c68bf023012ec793bf",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 212,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke.spec.ts",
+      "file": "smoke.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "home page renders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "firefox-desktop",
+              "projectName": "firefox-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3225,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T23:14:11.003Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-4693b727946c4f4933d5",
+          "file": "smoke.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-15T23:09:14.696Z",
+    "duration": 301114.73099999997,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

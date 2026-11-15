@@ -1,0 +1,20 @@
+2026-11-16 01:25:25 AST  home-mobile  flags=--headless=new  FAILED: "code": "NO_NAVSTART" Runtime error encountered: Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)
+2026-11-16 01:25:47 AST  home-mobile  https://padelhub.devziyad.top/  flags=--headless=new  ok
+2026-11-16 01:26:04 AST  login-mobile  https://padelhub.devziyad.top/login  flags=--headless=new  ok
+2026-11-16 01:26:20 AST  club-mobile  https://padelhub.devziyad.top/clubs/saar-padel-club  flags=--headless=new  ok
+2026-11-16 01:26:40 AST  play-empty-r1-mobile  https://padelhub.devziyad.top/play  flags=--headless=new  ok
+2026-11-16 01:27:00 AST  play-empty-r2-mobile  https://padelhub.devziyad.top/play  flags=--headless=new  ok
+2026-11-16 01:27:21 AST  play-empty-r3-mobile  https://padelhub.devziyad.top/play  flags=--headless=new  ok
+2026-11-16 01:27:44 AST  play-free-r1-mobile  https://padelhub.devziyad.top/play?date=2026-11-16&time=18:00  flags=--headless=new  ok
+2026-11-16 01:28:04 AST  play-free-r2-mobile  https://padelhub.devziyad.top/play?date=2026-11-16&time=18:00  flags=--headless=new  ok
+2026-11-16 01:28:22 AST  play-free-r3-mobile  https://padelhub.devziyad.top/play?date=2026-11-16&time=18:00  flags=--headless=new  ok
+2026-11-16 01:28:41 AST  home-desktop  https://padelhub.devziyad.top/  flags=--headless=new  ok
+2026-11-16 01:29:04 AST  login-desktop  https://padelhub.devziyad.top/login  flags=--headless=new  ok
+2026-11-16 01:29:35 AST  club-desktop  https://padelhub.devziyad.top/clubs/saar-padel-club  flags=--headless=new  ok
+2026-11-16 01:30:55 AST  play-empty-r1-desktop  https://padelhub.devziyad.top/play  flags=--headless=new  ok
+2026-11-16 01:31:27 AST  play-empty-r2-desktop  https://padelhub.devziyad.top/play  flags=--headless=new  ok
+2026-11-16 01:31:44 AST  play-empty-r3-desktop  https://padelhub.devziyad.top/play  flags=--headless=new  ok
+2026-11-16 01:32:02 AST  play-free-r1-desktop  https://padelhub.devziyad.top/play?date=2026-11-16&time=18:00  flags=--headless=new  ok
+2026-11-16 01:32:20 AST  play-free-r2-desktop  https://padelhub.devziyad.top/play?date=2026-11-16&time=18:00  flags=--headless=new  ok
+2026-11-16 01:32:37 AST  play-free-r3-desktop  https://padelhub.devziyad.top/play?date=2026-11-16&time=18:00  flags=--headless=new  ok
+DONE

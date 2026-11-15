@@ -1,0 +1,57 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>pytest security subset - re-run after 1.1</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1252px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">pytest security subset - re-run after 1.1</span></div>
+<pre><span class="cmd">$ uv run pytest -vv &lt;race, auth, input guard, rbac policy, default rate limit, charge once, write skew, app role, indexes, head&gt;</span>
+tests/integration/test_booking_race.py::test_fifty_simultaneous_requests_exactly_one_succeeds <span class="g">PASSED</span> [  2%]
+tests/integration/test_auth_hardening.py::test_lockout_after_five_failures_then_unlock <span class="g">PASSED</span> [  4%]
+tests/integration/test_auth_hardening.py::test_success_resets_failure_counter <span class="g">PASSED</span> [  7%]
+tests/integration/test_auth_hardening.py::test_refresh_token_reuse_revokes_family <span class="g">PASSED</span> [  9%]
+tests/integration/test_auth_hardening.py::test_token_version_bump_invalidates_access_tokens <span class="g">PASSED</span> [ 11%]
+tests/integration/test_auth_hardening.py::test_login_rate_limited <span class="g">PASSED</span> [ 14%]
+tests/test_input_guard.py::test_find_bad_key[doc0-None] <span class="g">PASSED</span>           [ 16%]
+tests/test_input_guard.py::test_find_bad_key[doc1-email/$ne] <span class="g">PASSED</span>      [ 19%]
+tests/test_input_guard.py::test_find_bad_key[doc2-$where] <span class="g">PASSED</span>         [ 21%]
+tests/test_input_guard.py::test_find_bad_key[doc3-a.b] <span class="g">PASSED</span>            [ 23%]
+tests/test_input_guard.py::test_find_bad_key[doc4-list[1]/$gt] <span class="g">PASSED</span>    [ 26%]
+tests/test_input_guard.py::test_find_bad_key[doc5-[2]/x/y.z] <span class="g">PASSED</span>      [ 28%]
+tests/test_input_guard.py::test_operator_injection_rejected <span class="g">PASSED</span>       [ 30%]
+tests/test_input_guard.py::test_clean_body_passes_through <span class="g">PASSED</span>         [ 33%]
+tests/test_input_guard.py::test_invalid_json_is_bad_request <span class="g">PASSED</span>       [ 35%]
+tests/test_input_guard.py::test_oversized_body_rejected <span class="g">PASSED</span>           [ 38%]
+tests/test_input_guard.py::test_extra_fields_forbidden <span class="g">PASSED</span>            [ 40%]
+tests/unit/test_rbac_policy.py::test_every_route_declares_a_policy <span class="g">PASSED</span> [ 42%]
+tests/unit/test_rbac_policy.py::test_policy_names_are_known <span class="g">PASSED</span>       [ 45%]
+tests/integration/test_default_rate_limit.py::test_an_undecorated_route_gets_the_default_limit <span class="g">PASSED</span> [ 47%]
+tests/integration/test_default_rate_limit.py::test_health_is_never_throttled <span class="g">PASSED</span> [ 50%]
+tests/integration/test_default_rate_limit.py::test_limits_are_off_when_disabled <span class="g">PASSED</span> [ 52%]
+tests/integration/test_charge_once.py::test_a_transient_retry_of_the_booking_transaction_charges_once <span class="g">PASSED</span> [ 54%]
+tests/integration/test_charge_once.py::test_a_charge_from_a_rolled_back_booking_is_refunded <span class="g">PASSED</span> [ 57%]
+tests/integration/test_charge_once.py::test_an_error_after_a_successful_commit_keeps_the_charge_and_the_booking <span class="g">PASSED</span> [ 59%]
+tests/integration/test_charge_once.py::test_an_error_after_a_committed_share_payment_does_not_refund_it <span class="g">PASSED</span> [ 61%]
+tests/integration/test_charge_once.py::test_an_unknown_commit_outcome_keeps_the_charge_for_reconciliation <span class="g">PASSED</span> [ 64%]
+tests/integration/test_charge_once.py::test_charge_once_reuses_the_charge_and_voids_it <span class="g">PASSED</span> [ 66%]
+tests/integration/test_write_skew.py::test_a_block_committed_while_a_booking_is_being_made_refuses_the_booking <span class="g">PASSED</span> [ 69%]
+tests/integration/test_write_skew.py::test_a_closed_special_day_committed_while_a_booking_is_being_made_refuses_the_booking <span class="g">PASSED</span> [ 71%]
+tests/integration/test_write_skew.py::test_a_booking_committed_while_a_block_is_being_added_is_seen_by_the_block <span class="g">PASSED</span> [ 73%]
+tests/integration/test_write_skew.py::test_a_block_committed_while_a_walk_in_is_being_added_refuses_the_walk_in <span class="g">PASSED</span> [ 76%]
+tests/integration/test_write_skew.py::test_a_closed_special_day_committed_while_a_walk_in_is_being_added_refuses_the_walk_in <span class="g">PASSED</span> [ 78%]
+tests/integration/test_write_skew.py::test_a_walk_in_committed_while_a_block_is_being_added_is_seen_by_the_block <span class="g">PASSED</span> [ 80%]
+tests/integration/test_app_role.py::test_role_has_no_destructive_actions <span class="g">PASSED</span> [ 83%]
+tests/integration/test_app_role.py::test_skips_without_an_app_user <span class="g">PASSED</span> [ 85%]
+tests/integration/test_app_role.py::test_migrates_a_readwrite_user_and_is_idempotent <span class="g">PASSED</span> [ 88%]
+tests/integration/test_indexes.py::test_index_definitions_are_pinned <span class="g">PASSED</span> [ 90%]
+tests/integration/test_indexes.py::test_database_has_exactly_the_pinned_indexes <span class="g">PASSED</span> [ 92%]
+tests/integration/test_indexes.py::test_setup_drops_retired_indexes_idempotently <span class="g">PASSED</span> [ 95%]
+tests/test_head.py::test_head_health_is_200_without_body <span class="g">PASSED</span>          [ 97%]
+tests/test_head.py::test_head_keeps_auth_and_unknown_routes <span class="g">PASSED</span>       [100%]
+
+============================= 42 <span class="g">passed</span> in 18.58s =============================
+</pre></div></body></html>

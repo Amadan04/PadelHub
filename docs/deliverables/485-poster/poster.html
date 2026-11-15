@@ -40,7 +40,7 @@ p { margin: 0; }
 
 /* ---------- header ---------- */
 header {
-  height: 124mm; padding: 10mm 16mm 0; color: #fff; position: relative; overflow: hidden;
+  height: 118mm; padding: 10mm 16mm 0; color: #fff; position: relative; overflow: hidden;
   background: radial-gradient(260mm 170mm at 80% 0%, rgba(31,95,184,.85), transparent 70%),
               linear-gradient(115deg, #0d1b2e 0%, #10264a 55%, #17407e 100%);
   display: grid; grid-template-columns: 1fr 100mm; column-gap: 10mm;
@@ -63,12 +63,12 @@ header > div { position: relative; z-index: 1; }
 .team-line b { color: #fff; }
 .qr { align-self: start; background: #fff; color: var(--ink); border-radius: 6mm; padding: 5mm 5mm 3.5mm; text-align: center; margin-top: 1mm;
   box-shadow: 0 3mm 9mm rgba(0,0,0,.3); position: relative; z-index: 1; }
-.qr img { width: 78mm; height: 78mm; display: block; margin: 0 auto; }
+.qr img { width: 72mm; height: 72mm; display: block; margin: 0 auto; }
 .qr .scan { font-size: 30pt; font-weight: 800; line-height: 1.1; margin-top: 1mm; }
 .qr .url { font-size: 24pt; color: var(--court); line-height: 1.1; font-weight: 700; white-space: nowrap; }
 
 /* ---------- grid ---------- */
-main { padding: 6mm 16mm 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6.5mm; }
+main { padding: 6mm 16mm 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 5.5mm; }
 .panel { background: rgba(255,255,255,.96); border-radius: 5mm; padding: 4.5mm 6mm 5mm; box-shadow: 0 .8mm 2.4mm rgba(13,27,46,.08); border: .4mm solid var(--rule); }
 .panel h2 { margin: 0 0 2.5mm; font-size: 42pt; line-height: .95; display: flex; align-items: center; gap: 3.5mm; }
 .panel h2 .n { font-family: "Plex Mono", monospace; font-weight: 600; font-size: 24pt; color: #fff; background: var(--court); border-radius: 2mm; padding: .6mm 2.2mm; line-height: 1.1; }
@@ -134,7 +134,6 @@ table.audit th { font-weight: 700; color: #b9c7dc; font-size: 24pt; }
 table.audit td:first-child, table.audit th:first-child { text-align: left; }
 /* colour comes from the value (script at the end): >= 90 good, 50-89 needs work, < 50 poor */
 .sc-good { color: #8fe3a9; font-weight: 800; } .sc-mid { color: #ffc46b; font-weight: 800; } .sc-poor { color: #ff9b8f; font-weight: 800; }
-.tbd-metric { /* still being fixed: /play layout shift (EVIDENCE.md "Re-run after fixes", P-02) */ }
 .next { margin-top: 3mm; padding: 1.6mm 3mm; border-radius: 2.5mm; background: rgba(215,242,60,.14); border: .4mm solid rgba(215,242,60,.5); line-height: 1.15; }
 .next b { color: var(--lime); }
 
@@ -157,6 +156,25 @@ table.audit td:first-child, table.audit th:first-child { text-align: left; }
 .member .demo { margin-top: 1.6mm; background: var(--lime); color: var(--ink); font-weight: 800; border-radius: 2mm; padding: .6mm 3mm; display: inline-block; }
 .collab { margin-top: 3mm; line-height: 1.15; color: #e3ebf7; }
 .collab b { color: var(--lime); }
+
+/* solution tiles: cropped to the key element so they read from a distance */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5mm; }
+.tile { margin: 0; }
+.tile figcaption { font-weight: 760; line-height: 1.1; margin-bottom: 1.5mm; display: flex; gap: 2mm; align-items: baseline; }
+.tile figcaption .k { font-family: "Archivo"; font-weight: 800; font-stretch: 78%; font-size: 32pt; color: var(--court); }
+.tile .crop { position: relative; width: 100%; aspect-ratio: 2.6; border-radius: 3mm; overflow: hidden; border: .8mm solid var(--ink); box-shadow: 0 1.2mm 3mm rgba(13,27,46,.2); background: #fff; }
+.tile .crop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.callout { position: absolute; background: var(--lime); color: var(--ink); font-weight: 800; border-radius: 2mm; padding: .6mm 2.6mm; box-shadow: 0 .6mm 1.6mm rgba(0,0,0,.25); }
+.stack { font-size: 24pt; line-height: 1.15; color: var(--muted); margin: -1mm 0 2.5mm; } .stack b { color: var(--court); }
+ul.dots.tight li { margin-bottom: 1.6mm; }
+.c .l { display: block; color: var(--muted); font-style: italic; margin-top: .8mm; }
+.c .proof.amber { color: #8a4300; background: #fff1df; }
+table.audit th.cap { text-align: left; color: var(--lime); font-family: "Manrope"; font-weight: 800; padding-bottom: 1.2mm; }
+footer { position: absolute; left: 16mm; right: 16mm; bottom: 5mm; height: 11mm; display: flex; justify-content: space-between; align-items: center;
+  padding: 0 5mm; border-radius: 3mm; background: var(--ink); color: #dfe7f3; font-size: 24pt; line-height: 1; }
+footer b { color: var(--lime); }
+.panel .value { grid-template-columns: repeat(3, 1fr); gap: 6mm; margin-top: 3.5mm; }
+.callout.tr { top: 2.5mm; right: 2.5mm; } .callout.bl { bottom: 1.5mm; left: 2.5mm; } .callout.tl { top: 2.5mm; left: 2.5mm; }
 </style>
 </head>
 <body>
@@ -187,7 +205,7 @@ table.audit td:first-child, table.audit th:first-child { text-align: left; }
       <li>One pays for all four</li>
       <li>Cancelled slots sit empty</li>
     </ul>
-    <p class="diff"><b>Unlike one-club or install-first apps:</b> many clubs on one website, WhatsApp sharing, cost split to the fils.</p>
+    <p class="diff"><b>Versus Playtomic</b> (global, app-first): built for Bahrain, WhatsApp invites, split to the fils.</p>
   </section>
 
   <!-- 02 USERS -->
@@ -203,101 +221,88 @@ table.audit td:first-child, table.audit th:first-child { text-align: left; }
   <!-- 03 SOLUTION -->
   <section class="panel span6">
     <h2 class="disp"><span class="n">03</span>The solution: book a court in four steps<span class="aside">Screens 1–2 live site · 3–4 sample data</span></h2>
-    <div class="solution">
-      <div class="flow">
-        <figure class="shot phone">
-          <div class="frame"><img src="../_shared/screenshots/90-deployed-home-mobile.png" alt="PadelHub home page on a phone"></div>
-          <figcaption><span class="k">1</span><span>Open the site</span></figcaption>
-        </figure>
-        <figure class="shot desk">
-          <div class="frame"><img src="../_shared/screenshots/93-deployed-club.png" alt="Club page with the 3D court picker on a desktop"></div>
-          <figcaption><span class="k">2</span><span>Pick a time, then a court in 3D</span></figcaption>
-        </figure>
-        <figure class="shot phone">
-          <div class="frame"><img src="../_shared/screenshots/08-checkout-invites-cost-split-mobile.png" alt="Who's playing: invited friends and the cost split" style="object-position: center 30%"></div>
-          <figcaption><span class="k">3</span><span>Invite and split</span></figcaption>
-        </figure>
-        <figure class="shot phone">
-          <div class="frame"><img src="../_shared/screenshots/10-booking-confirmed-mobile.png" alt="Booking confirmed with its code, WhatsApp share and calendar buttons" style="object-position: center 62%"></div>
-          <figcaption><span class="k">4</span><span>Locked in</span></figcaption>
-        </figure>
-      </div>
-      <div class="value">
-        <div class="v"><b>For players</b>All clubs on one site. No app to install: a WhatsApp link opens the booking.</div>
-        <div class="v"><b>For clubs</b>A live schedule, reports, and cancelled slots refilled from the waitlist.</div>
-        <div class="v"><b>Under the hood</b>A database transaction plus a unique index: a slot can only be sold once.</div>
-      </div>
+    <div class="tiles">
+      <figure class="tile"><figcaption><span class="k">1</span>Find a free court</figcaption><div class="crop"><img src="assets/crops/1-find.png" alt="Play page cards: Saar Padel Club, 4 courts free"><span class="callout tr">4 courts free</span></div></figure>
+      <figure class="tile"><figcaption><span class="k">2</span>Pick a time and court</figcaption><div class="crop"><img src="assets/crops/2-pick.png" alt="Club page: 3D court picker and time tiles"><span class="callout tl">tap a court in 3D</span></div></figure>
+      <figure class="tile"><figcaption><span class="k">3</span>Invite and split</figcaption><div class="crop"><img src="assets/crops/3-split.png" alt="Cost split: BHD 4.000 each for three players"><span class="callout bl">BHD 12 split 3 ways</span></div></figure>
+      <figure class="tile"><figcaption><span class="k">4</span>Locked in: share it</figcaption><div class="crop"><img src="assets/crops/4-locked.png" alt="Booking confirmed: code PH-8PN7, your share BHD 4.000"></div></figure>
+    </div>
+    <div class="value">
+      <div class="v"><b>For players</b>All clubs on one site, in the browser. A WhatsApp link opens the booking.</div>
+      <div class="v"><b>For clubs</b>A live schedule and reports. When a slot frees up, the waitlist is alerted.</div>
+      <div class="v"><b>Under the hood</b>A database transaction plus a unique index: a slot is only sold once.</div>
     </div>
   </section>
 
   <!-- 04 HOW WE BUILT IT -->
   <section class="panel span3">
-    <h2 class="disp"><span class="n">04</span>How we built it, and why<span class="aside">choice + reason</span></h2>
+    <h2 class="disp"><span class="n">04</span>How we built it, and why</h2>
+    <p class="stack"><b>Stack:</b> React 18, TypeScript, Vite, Tailwind, three.js · FastAPI (Python 3.12) · MongoDB 8 · Docker · GitHub Actions</p>
     <div class="build">
       <div>
         <h3 class="disp">Architecture</h3>
-        <div class="box ink"><b>React web app</b>works on any phone, no install</div>
+        <div class="box ink"><b>Works in any browser</b>React web app, no install</div>
         <div class="arrow"><i class="ar down"></i></div>
-        <div class="box cf"><b>Cloudflare Tunnel</b>serves visitors; no open ports</div>
+        <div class="box cf"><b>No open web ports</b>via Cloudflare Tunnel</div>
         <div class="arrow"><i class="ar down"></i></div>
-        <div class="box blue"><b>FastAPI + site, one image</b>one origin, safe login cookie</div>
+        <div class="box blue"><b>Login stays private</b>site and API at one address</div>
         <div class="arrow"><i class="ar down"></i></div>
-        <div class="box green"><b>MongoDB 8</b>transactions: all-or-nothing</div>
+        <div class="box green"><b>No half-made bookings</b>MongoDB 8 transactions</div>
       </div>
       <div>
-        <h3 class="disp">Delivery</h3>
-        <div class="box"><b>Branch per build phase</b>then a pull request</div>
-        <div class="arrow"><i class="ar down"></i></div>
-        <div class="box blue"><b>CI must pass</b>lint, types, tests, scans</div>
-        <div class="arrow"><i class="ar down"></i></div>
-        <div class="box ink"><b>Runner on our server</b>pulls green builds, deploys</div>
-        <div class="arrow"><i class="ar down"></i></div>
-        <div class="box green"><b>Health check</b>else automatic roll back</div>
+        <h3 class="disp">How we worked</h3>
+        <ul class="dots tight">
+          <li>Spec, then 8 build phases</li>
+          <li>Decision log: change + why</li>
+          <li>Phases merged locally,</li>
+          <li>then 6 PRs, CI on each</li>
+          <li>4 of 4 deploys green</li>
+          <li>Tags v1.0 and v1.1</li>
+          <li>Dependabot, hourly backups</li>
+        </ul>
       </div>
     </div>
-    <p class="howline"><b>Process:</b> spec <i class="ar"></i> 8 build phases <i class="ar"></i> decision log <i class="ar"></i> CI gate</p>
-    <p class="howline"><b>Upkeep:</b> Dependabot, hourly backups, rollback</p>
+    <p class="howline"><b>Findings:</b> only the database can stop double bookings; loading 3D late gave phones +40 speed points.</p>
   </section>
 
   <!-- 05 OUTCOMES -->
   <section class="panel dark span3">
     <h2 class="disp"><span class="n">05</span>Outcomes</h2>
-    <p class="plain">Automated tests, plus audits of the live site (16 Nov).</p>
     <div class="nums">
-      <div><div class="num">241</div><div class="lbl">backend tests pass<small>pytest · 89.1 % coverage</small></div></div>
-      <div><div class="num">125</div><div class="lbl">frontend tests pass<small>Vitest · 70.3 % coverage</small></div></div>
-      <div><div class="num">95/95</div><div class="lbl">browser runs pass<small>19 tests × 5 incl. Edge</small></div></div>
-      <div><div class="num">50 <i class="ar"></i> 1</div><div class="lbl">tap one court at once<small>1 gets it · k6 p95 112 ms</small></div></div>
+      <div><div class="num">247</div><div class="lbl">backend tests pass<small>pytest, on a real database</small></div></div>
+      <div><div class="num">129</div><div class="lbl">frontend tests pass<small>Vitest</small></div></div>
+      <div><div class="num">95/95</div><div class="lbl">Playwright E2E on 1.1<small>19 tests × 5 browsers incl. Edge</small></div></div>
+      <div><div class="num">50 <i class="ar"></i> 1</div><div class="lbl">50 tap one court: 1 booking<small>95 % within 1.1 s; misses 0.5 s goal</small></div></div>
     </div>
     <div class="audit-wrap">
       <table class="audit" id="lh">
-        <thead><tr><th>Speed</th><th>Phone</th><th>Desk</th></tr></thead>
+        <thead><tr><th colspan="3" class="cap">Lighthouse speed /100, live</th></tr><tr><th>Page</th><th>Phone</th><th>Desktop</th></tr></thead>
         <tbody>
-          <tr><td>Home</td><td class="score">88</td><td class="score">100</td></tr>
-          <tr><td>Login</td><td class="score">93</td><td class="score">100</td></tr>
-          <tr><td>Club</td><td class="score">90</td><td class="score">100</td></tr>
-          <tr><td>Play</td><td class="score"><span class="tbd-metric">70</span></td><td class="score"><span class="tbd-metric">81</span></td></tr>
+          <tr><td>Home</td><td class="score">93</td><td class="score">100</td></tr>
+          <tr><td>Login</td><td class="score">91</td><td class="score">100</td></tr>
+          <tr><td>Club</td><td class="score">91</td><td class="score">99</td></tr>
+          <tr><td>Play</td><td class="score">92</td><td class="score">100</td></tr>
         </tbody>
       </table>
       <ul class="dots">
-        <li><b>Accessibility:</b> 100</li>
+        <li><b>Lighthouse accessibility:</b> 100/100</li>
         <li><b>axe:</b> 0 violations</li>
-        <li><b>W3C:</b> 0 errors, all pages</li>
+        <li><b>W3C HTML:</b> 0 errors, 8 public pages</li>
       </ul>
     </div>
-    <p class="next"><b>In progress:</b> <span class="tbd-metric">/play layout shift</span> · <b>Next:</b> user tests</p>
+    <p class="next"><b>Still open:</b> phone load (LCP) 2.8–3.2 s, goal 2.5 s; real-user tests.</p>
   </section>
 
   <!-- 06 CHALLENGES -->
   <section class="panel span6">
-    <h2 class="disp"><span class="n">06</span>Challenges and how we solved them<span class="aside">What went wrong, why, and how we know the fix works</span></h2>
+    <h2 class="disp"><span class="n">06</span>Challenges and how we solved them<span class="aside">cause, fix, lesson, proof</span></h2>
     <div class="chal">
-      <div class="c"><span class="p">Two players book one slot at once</span><span class="s"><i class="ar"></i>App checks race each other, so the database decides: a unique index inside a transaction. The loser sees other open slots.</span><span class="proof">proved: 50 requests, 1 booking</span></div>
-      <div class="c"><span class="p">No open ports: GitHub can’t push</span><span class="s"><i class="ar"></i>A runner on our server pulls each green build; failed health check rolls back.</span><span class="proof">proved: deploys green on main</span></div>
-      <div class="c"><span class="p">Self-hosting put site and API on one server</span><span class="s"><i class="ar"></i>The API serves the site: one origin, so the login cookie stays first-party.</span><span class="proof">proved: CI smoke test over HTTPS</span></div>
-      <div class="c"><span class="p">MongoDB 8 fails on GitHub’s CI</span><span class="s"><i class="ar"></i>CI uses MongoDB 7 (same transactions); the suite also passes on 8.</span><span class="proof">proved: suite passes on 8.0.34</span></div>
-      <div class="c"><span class="p">Keyboard users got stuck in the pickers</span><span class="s"><i class="ar"></i>One tab stop per picker, with arrow keys and Home/End.</span><span class="proof">proved: keyboard-only E2E</span></div>
-      <div class="c"><span class="p">3D pages were slow on phones</span><span class="s"><i class="ar"></i>3D started before the page showed. Now it loads after the page settles.</span><span class="proof">proved: phone speed 53 to 88</span></div>
+      <div class="c"><span class="p">Two players book one slot at once</span><span class="s"><i class="ar"></i>A unique index inside a transaction decides, not app checks.</span><span class="l">Trade-off: at peak, answers take ~1 s.</span><span class="proof">proved: 50 requests, 1 booking</span></div>
+      <div class="c"><span class="p">GitHub can’t reach our server</span><span class="s"><i class="ar"></i>A runner on our server pulls each green build and health-checks it.</span><span class="l">Rollback is scripted but never triggered.</span><span class="proof amber">4/4 deploys green; rollback untested</span></div>
+      <div class="c"><span class="p">Site and API on one self-hosted server</span><span class="s"><i class="ar"></i>The API serves the site at one address: the login cookie stays private.</span><span class="l">Trade-off: no preview site per PR.</span><span class="proof">proved: HTTPS smoke test in CI</span></div>
+      <div class="c"><span class="p">MongoDB 8 hung on GitHub’s CI</span><span class="s"><i class="ar"></i>Cause: a kernel bug (SERVER-121912). CI uses MongoDB 7, same transactions.</span><span class="l">Trade-off: CI and live versions differ.</span><span class="proof">proved: suite passes on 8.0.34</span></div>
+      <div class="c"><span class="p">Keyboard users got stuck in the pickers</span><span class="s"><i class="ar"></i>One tab stop per picker; arrow keys move.</span><span class="l">Lesson: test with a keyboard from day one.</span><span class="proof">proved: keyboard-only E2E</span></div>
+      <div class="c"><span class="p">3D pages were slow on phones</span><span class="s"><i class="ar"></i>3D now loads after the page settles.</span><span class="l">Trade-off: the court appears a moment later.</span><span class="proof">proved: phone speed 53 to 93</span></div>
     </div>
   </section>
 
@@ -307,7 +312,7 @@ table.audit td:first-child, table.audit th:first-child { text-align: left; }
     <div class="team">
       <div class="member">
         <h3 class="disp">Ziyad Alhajri<small>F2300078</small></h3>
-        <ul class="dots"><li>Search, availability, pricing, club page</li><li>Manager tools, k6; hosts the server</li></ul>
+        <ul class="dots"><li>Search, availability, pricing, club page</li><li>Manager tools, k6; runs the server</li></ul>
         <span class="demo">Demo: find a court, run a club</span>
       </div>
       <div class="member">
@@ -318,15 +323,21 @@ table.audit td:first-child, table.audit th:first-child { text-align: left; }
       <div class="member">
         <h3 class="disp">Hussain Humood<small>F2300100</small></h3>
         <ul class="dots"><li>Login API, alerts, reviews, admin</li><li>3D court, keyboard access, E2E</li></ul>
-        <span class="demo">Demo: invites, access, admin</span>
+        <span class="demo">Demo: invites, keyboard, admin</span>
       </div>
     </div>
-    <p class="collab"><b>How we worked:</b> one owner per area, one Git identity, each commit’s owner logged. <b>Log, 15 Nov, 163 commits:</b> Abdulla 51 owned + 20 backup in others’ areas + 33 shared · Hussain 38 · Ziyad 21.</p>
+    <p class="collab"><b>Ownership log, 16 Nov, 181 commits:</b> Abdulla 59 owned + 25 backup in teammates’ areas + 38 shared · Hussain 38 · Ziyad 21 (one Git identity, owner logged per commit). <b>What we’d change:</b> spread the work more evenly, and review each other’s PRs; all 6 were merged with 0 reviews.</p>
   </section>
 </main>
 
+<footer>
+  <span><b>Code:</b> github.com/Amadan04/PadelHub (private, access on request)</span>
+  <span><b>Live:</b> padelhub.devziyad.top</span>
+  <span>COSC 485 · Fall 2026</span>
+</footer>
+
 <script>
-  // Colour each Lighthouse score from its value, so the colours stay right when the tbd-metric values change.
+  // Colour each Lighthouse score from its value, so the colours stay right when the values are re-measured.
   document.querySelectorAll('#lh td.score').forEach((td) => {
     const v = parseFloat(td.textContent)
     td.classList.add(v >= 90 ? 'sc-good' : v >= 50 ? 'sc-mid' : 'sc-poor')

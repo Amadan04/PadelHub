@@ -1,0 +1,1051 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--project=webkit-mobile",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\playwright.config.ts",
+    "rootDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\e2e\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-mobile",
+        "name": "chromium-mobile",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox-desktop",
+        "name": "firefox-desktop",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-mobile",
+        "name": "webkit-mobile",
+        "testDir": "C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "webkit-mobile",
+        "testDir": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\e2e",
+        "snapshotDir": "C:\\Users\\abdul\\AppData\\Local\\Temp\\claude\\7b60883d82b0fa68\\bc1d270d-f8ec-4bae-afee-5e03dfee686d\\scratchpad\\e2e-wt\\frontend\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "ignoreHTTPSErrors": false,
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "screen": {
+            "width": 390,
+            "height": 844
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "webkit-mobile"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.0",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm build && pnpm preview",
+      "url": "http://localhost:4173",
+      "reuseExistingServer": true,
+      "timeout": 180000
+    }
+  },
+  "suites": [
+    {
+      "title": "ac01-02-discovery.spec.ts",
+      "file": "ac01-02-discovery.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "AC1 splash",
+          "file": "ac01-02-discovery.spec.ts",
+          "line": 6,
+          "column": 6,
+          "specs": [
+            {
+              "title": "a guest sees the poster fast, then the 3D court, and reaches /play in one tap",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-mobile",
+                  "projectName": "webkit-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1472,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-15T22:55:10.442Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d6c016c2108bfeaf743-2d9ebbdf2f11b6d7a01e",
+              "file": "ac01-02-discovery.spec.ts",
+              "line": 7,
+              "column": 3
+            },
+            {
+              "title": "a first visit goes through onboarding, Skip lands on /play",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-mobile",
+                  "projectName": "webkit-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1855,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-15T22:55:12.788Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d6c016c2108bfeaf743-bd5ddf8c3616aa712343",
+              "file": "ac01-02-discovery.spec.ts",
+              "line": 43,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "AC2 filters",
+          "file": "ac01-02-discovery.spec.ts",
+          "line": 52,
+          "column": 6,
+          "specs": [
+            {
+              "title": "filters change the URL, survive a reload and update results quickly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-mobile",
+                  "projectName": "webkit-mobile",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1630,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-15T22:55:14.653Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d6c016c2108bfeaf743-b2073eaa064828c38bbc",
+              "file": "ac01-02-discovery.spec.ts",
+              "line": 53,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ac03-06-booking.spec.ts",
+      "file": "ac03-06-booking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC3 picking a time updates tiles, chips, grid and 3D picker; Continue waits for a free court",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4378,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:55:16.370Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-94869b23cef20c217e6e",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "AC4 two players race for one court: one confirms, the other gets \"Slot just taken\" with a working alternative",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20142,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:55:20.761Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-b42050e61c62f8c7733e",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 55,
+          "column": 1
+        },
+        {
+          "title": "AC5 BHD 14.000 split three ways is 4.668 / 4.666 / 4.666 with the leftover note",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2718,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:55:40.915Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-69f708dd0c2296f30ea1",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 92,
+          "column": 1
+        },
+        {
+          "title": "AC6 card: invalid Luhn is caught before submit, 4000…0002 is declined, 4242 books",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4156,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:55:43.643Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3b7831aa2c892239bd61-11c60b8567a7864a71fa",
+          "file": "ac03-06-booking.spec.ts",
+          "line": 111,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac07-08-cancel-waitlist.spec.ts",
+      "file": "ac07-08-cancel-waitlist.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC7a cancelling 6 h or more before refunds the card in full",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2927,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:55:47.822Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d8b5deeecf528d9457c3-e3f69bb3bcd676405eeb",
+          "file": "ac07-08-cancel-waitlist.spec.ts",
+          "line": 21,
+          "column": 1
+        },
+        {
+          "title": "AC7b inside the deadline: late warning, no refund; a manager cancel always refunds",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3509,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:55:50.757Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d8b5deeecf528d9457c3-3b7ae84d781401413271",
+          "file": "ac07-08-cancel-waitlist.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "AC8 a cancellation alerts every waitlisted player; the first to book wins, the other sees \"Slot just taken\"",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34889,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:55:54.276Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d8b5deeecf528d9457c3-e9d36d55b22f961a6382",
+          "file": "ac07-08-cancel-waitlist.spec.ts",
+          "line": 93,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac09-reviews.spec.ts",
+      "file": "ac09-reviews.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC9 a completed game is reviewed once and the club rating updates immediately",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3230,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:56:29.186Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fb6184d80af5fa6bfd37-67083ede441999cc43fd",
+          "file": "ac09-reviews.spec.ts",
+          "line": 13,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac10-manager-hours.spec.ts",
+      "file": "ac10-manager-hours.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC10 a manager extends the hours, sees the preview, and players see the new slot",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2664,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:56:32.432Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d91669aff4d0f932cde5-a13bfdb25a58bd65ae6c",
+          "file": "ac10-manager-hours.spec.ts",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac11-admin-approval.spec.ts",
+      "file": "ac11-admin-approval.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC11 reject with reason, resubmit, approve: the club becomes searchable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8796,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:56:35.117Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a44ca7887513d35f8eba-5cff0de1b3f31e4ee2b2",
+          "file": "ac11-admin-approval.spec.ts",
+          "line": 42,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "ac12-keyboard-a11y.spec.ts",
+      "file": "ac12-keyboard-a11y.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "AC12 keyboard only: search, book, pay by card and cancel",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7855,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:56:43.946Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-c0d1a039884157c27c02",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "axe: public and auth routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 29185,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /",
+                      "duration": 721
+                    },
+                    {
+                      "title": "axe /welcome?step=1",
+                      "duration": 678
+                    },
+                    {
+                      "title": "axe /login",
+                      "duration": 762
+                    },
+                    {
+                      "title": "axe /register",
+                      "duration": 873
+                    },
+                    {
+                      "title": "axe /forgot-password",
+                      "duration": 669
+                    },
+                    {
+                      "title": "axe /reset-password?token=not-a-real-token",
+                      "duration": 662
+                    },
+                    {
+                      "title": "axe /verify-email?token=not-a-real-token",
+                      "duration": 842
+                    },
+                    {
+                      "title": "axe /terms",
+                      "duration": 644
+                    },
+                    {
+                      "title": "axe /privacy",
+                      "duration": 655
+                    },
+                    {
+                      "title": "axe /play",
+                      "duration": 1402
+                    },
+                    {
+                      "title": "axe /clubs/saar-padel-club",
+                      "duration": 1303
+                    },
+                    {
+                      "title": "axe /invite/not-a-real-token",
+                      "duration": 737
+                    },
+                    {
+                      "title": "axe /b/PH-ZZZZ",
+                      "duration": 702
+                    },
+                    {
+                      "title": "axe /no-such-page",
+                      "duration": 903
+                    }
+                  ],
+                  "startTime": "2026-11-15T22:56:51.808Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-e0a995f7d5fd22b97e55",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 153,
+          "column": 1
+        },
+        {
+          "title": "axe: player routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25983,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /play",
+                      "duration": 1266
+                    },
+                    {
+                      "title": "axe /clubs/saar-padel-club?date=2026-11-21",
+                      "duration": 1961
+                    },
+                    {
+                      "title": "axe /clubs/saar-padel-club/book?date=2026-11-21&slot=2026-11-21T04%3A00%3A00Z&court=3",
+                      "duration": 850
+                    },
+                    {
+                      "title": "axe /bookings",
+                      "duration": 1111
+                    },
+                    {
+                      "title": "axe /bookings?tab=past",
+                      "duration": 889
+                    },
+                    {
+                      "title": "axe /bookings/670000000000000000000198/confirmed",
+                      "duration": 1395
+                    },
+                    {
+                      "title": "axe /bookings/670000000000000000000198/review",
+                      "duration": 1112
+                    },
+                    {
+                      "title": "axe /alerts",
+                      "duration": 1386
+                    },
+                    {
+                      "title": "axe /me",
+                      "duration": 817
+                    }
+                  ],
+                  "startTime": "2026-11-15T22:57:21.012Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-4b3771c0cd02de6dbf16",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 177,
+          "column": 1
+        },
+        {
+          "title": "axe: manager routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23567,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /manager",
+                      "duration": 2676
+                    },
+                    {
+                      "title": "axe /manager/reports",
+                      "duration": 984
+                    },
+                    {
+                      "title": "axe /manager/club/profile",
+                      "duration": 735
+                    },
+                    {
+                      "title": "axe /manager/club/courts",
+                      "duration": 666
+                    },
+                    {
+                      "title": "axe /manager/club/hours",
+                      "duration": 1043
+                    },
+                    {
+                      "title": "axe /manager/club/pricing",
+                      "duration": 710
+                    },
+                    {
+                      "title": "axe /manager/club/special",
+                      "duration": 1127
+                    },
+                    {
+                      "title": "axe /manager/club/maintenance",
+                      "duration": 673
+                    },
+                    {
+                      "title": "axe /manager/club/policies",
+                      "duration": 758
+                    }
+                  ],
+                  "startTime": "2026-11-15T22:57:47.010Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-a5dad902ab21b8886456",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 200,
+          "column": 1
+        },
+        {
+          "title": "axe: admin routes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 360000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11746,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "axe /admin/clubs",
+                      "duration": 891
+                    },
+                    {
+                      "title": "axe /admin/clubs?status=approved",
+                      "duration": 815
+                    },
+                    {
+                      "title": "axe /admin/users",
+                      "duration": 754
+                    },
+                    {
+                      "title": "axe /admin/reviews",
+                      "duration": 632
+                    },
+                    {
+                      "title": "axe /admin/audit",
+                      "duration": 755
+                    }
+                  ],
+                  "startTime": "2026-11-15T22:58:10.589Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0d8fdcfb26075c22eec9-f23f46cde78f9c85b0e4",
+          "file": "ac12-keyboard-a11y.spec.ts",
+          "line": 212,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "smoke.spec.ts",
+      "file": "smoke.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "home page renders",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-mobile",
+              "projectName": "webkit-mobile",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 669,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-15T22:58:22.367Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4219922fea2e2bd3c691-5558d2cbf39c9512fffc",
+          "file": "smoke.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-15T22:54:55.086Z",
+    "duration": 209072.35900000003,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

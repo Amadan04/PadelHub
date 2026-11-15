@@ -1,6 +1,26 @@
 # PadelHub: live demo script (COSC 485 poster session)
 
-The brief requires that "each member demonstrates his/her own feature and answers questions on it". So every click path below uses only features that `docs/commit-ownership.md` (163 rows, 15 Nov) assigns to the person presenting. Where a feature is shared, the presenter says so openly.
+The brief says "each member demonstrates his/her own feature and answers questions on it". So every click path below shows mainly commits that `docs/commit-ownership.md` (181 rows, 16 Nov) gives to the presenter as **owned**. Where a step touches Abdulla's **backup** commits in a teammate's area, the presenter says so out loud, without being asked, using the line given in the script.
+
+> ## ⚠ Decide before the session: the public demo buttons
+>
+> [[TODO-TEAM 1: decide whether to hide Admin/Manager demo buttons on the live site during the session]]
+>
+> **What the risk is, concretely.** Production is built with `VITE_DEMO_MODE=true`, so `/login` on https://padelhub.devziyad.top shows "jump in as a demo" with **one-click Player, Club manager and Admin logins**. The public JS chunk for the login page also contains the shared seed password `PadelHub2026`.
+>
+> Anyone who scans the poster's QR code can therefore, during the session:
+> - **as Admin:** approve or reject the pending clubs, deactivate Noor, Fatima or Abbas, remove reviews, or cancel any booking;
+> - **as Club manager (Mariam, Saar Padel Club):** block Court 1, close Saar for a day, or change its prices. Every demo booking is at Saar.
+> - **as any seeded account:** log in with the password from the JS bundle. Every seeded account shares it, presenters' included.
+>
+> A grader who tries the site will also see one-click admin on a production site.
+>
+> **Options** (a product decision, so no app code was changed here):
+> - (a) Rebuild production with `VITE_DEMO_MODE=false` for the session.
+> - (b) Keep only the Player button.
+> - Either way, change the passwords of the presenter accounts (noor, ali, fatima, abbas, ziyad) on production to a non-public value.
+>
+> If the buttons stay, the T-10 check and the "changed by a visitor" fallback below are the only safeguards.
 
 There are two versions:
 
@@ -9,93 +29,97 @@ There are two versions:
 | **A. Walk-up** | A grader or visitor arrives mid-session | **3 min** demo (1 min each), then questions |
 | **B. Full** | A scheduled slot, or a grader who wants everything | **6 min** demo (2 min each) + **3 min** questions (1 min per member) = **9 min** |
 
-Ziyad opens and Hussain closes, so talk time is about equal: 2 min each in B, 1 min each in A. **Time both versions with a stopwatch in rehearsal** and cut lines rather than speeding up.
+Ziyad opens and Hussain closes, so each member talks for about the same time.
 
-The story is one booking, end to end: Ziyad finds the court, Abdulla books and pays, and Hussain (as the invited friend) accepts, then shows the admin trail.
+**Time both versions with a stopwatch in rehearsal**, including the switches between browser profiles, and cut lines rather than speeding up. The story is one booking, end to end: Ziyad finds the court, Abdulla books and pays, and Hussain, as the invited friend, accepts the invite and then shows the admin trail.
 
 ---
 
 ## Who demos what
 
-All IDs are from `docs/commit-ownership.md`.
+Generated from `docs/commit-ownership.md` (181 rows, 16 Nov). All 25 of Abdulla's backup commits are listed: 6 in Ziyad's area and 19 in Hussain's.
 
-| Presenter | Demos (owned commits) | Does **not** claim (built by Abdulla as backup) |
+| Presenter | Owned commits shown in the demo | Abdulla's **backup** commits in this area: say "that part was Abdulla's backup" when a step touches one |
 |---|---|---|
-| **Ziyad** | Find a court `97fb092`; club page with time tiles, court chips and availability grid `d69aa9e`; slot grid and time-band pricing `4e0729d`; search and availability API `8ea230d`; manager settings API with versioning `943603d`; settings UI with the version-conflict sheet `3bdd96e`; Today API and screen with walk-ins `71d4885`, `868e03d`; Reports screen `fc070a8`; k6 race and load `1d14310`; the production server (not in commits) | Hours and pricing editors `ec52c1f`; reports API `3229eb0` |
-| **Abdulla** | Booking transaction `dc838d8`; card gateway `51920a1`; invites and split payments `7130b89`; Who's playing and checkout `ed7f01a`; confirmation `b1349f2`; My bookings `a5f31ae`; cancellation and refunds `cea873a`; waitlist `f894d99`; CI, self-hosting, auto-deploy `1802dfa`, `bc085e1`, `fb18783`; security headers `c151cd5` | n/a |
-| **Hussain** | Auth API: register, login, refresh sessions, verify, reset `9b303da`; API client with silent refresh `3b43f30`, `49a0d75`; `$`/dot injection guard `cf2e69a`; notifications API `be6c2d8` and Alerts screen `83e06a7`; WhatsApp sheet `13c3ea2`; reviews `72e4611`, `2229753`; admin API and console `e9a3c48`, `1852f4d`; 3D court `3860719`, `a74badd`; keyboard pickers `13a0cac`; E2E AC1–2, AC9, AC11, AC12 + axe; backup and restore drill `8d3aee9` | Lockout and refresh-reuse detection `f248ff5`; RBAC route-policy test `7c416ed`; audit service `c41ede7`; password policy and checklist `ab056ef` |
+| **Ziyad** (21 owned) | Find a court `97fb092`, `9777631`; club page `d69aa9e`, `2e2d634`; slot grid and time-band pricing `4e0729d`; search and availability API `8ea230d`; manager settings API with versioning `943603d`; settings UI with the version-conflict sheet `3bdd96e`; Today API and screen with walk-ins `71d4885`, `868e03d`; Reports screen `fc070a8`; E2E AC10 `cc5801c`; k6 race and load `1d14310`, `162f49d`; privacy test `de78bf6`; the production server and runner (not in commits) | `c0a4240` batched availability matrix · `f1f91cd` 50-request booking-race pytest · `3229eb0` reports API · `ec52c1f` hours and pricing editors · `2bfe099` settings keep unsaved edits on refetch · `0d1d72a` walk-in fence (1.1) |
+| **Abdulla** (59 owned) | Booking transaction `dc838d8`; card gateway `51920a1`; split `035fc01`; invites and split payments `7130b89`; checkout `ed7f01a`; confirmation `b1349f2`; My bookings `a5f31ae`; cancellation and refunds `cea873a`; waitlist `f894d99`; CI, self-hosting, auto-deploy `1802dfa`, `bc085e1`, `9e260c7`, `fb18783`; security headers `c151cd5`; password policy, login limits, avatars `ab056ef` (owned, team-testing fixes) | n/a: his backup work is listed in the other two rows |
+| **Hussain** (38 owned) | Auth API `9b303da`; API client and silent refresh `3b43f30`, `49a0d75`; `$`/dot injection guard `cf2e69a`; notifications API `be6c2d8`; Alerts `83e06a7`; WhatsApp sheet `13c3ea2`; email templates `3c9cc01`; reviews `72e4611`, `d6a3d1d`, `2229753`; Me `0e2f8da`, `a7c5984`; admin API and console `e9a3c48`, `1852f4d`; 3D court and CourtScene `3860719`, `a74badd`, `5b02723`; keyboard pickers and a11y `13a0cac`, `005694c`; Lighthouse light tier `5763b57`; W3C fixes `511f3f4`, `2a5ebf5`; E2E AC1–2, AC9, AC11, AC12 + axe `dcf3f5a`, `a7cf09d`, `bec5679`, `e686af4`, `eb8a9b3`; backup and restore scripts with the 8 Nov drill `8d3aee9` | `c41ede7` audit service and email service · `f248ff5` lockout, refresh-reuse detection, auth rate limits · `7c416ed`, `e462c84` RBAC route-policy test · `24206fc` ledger rebuild and integrity check, encrypted backup workflow · `81b5c22` motion presets · `9a7600d` Sheet, Toast, CardInput · `1ccf741`, `de8ab1a` page transitions · `4095970` 3D picker and celebrate modes · `942976e`, `40c111e` CourtCanvas lazy WebGL and fallback · `e19ef7c` E2E harness + AC3–6 · `2906a0e` E2E AC7–8 · `913a944`, `122b8bc` delete account · `781c8cf` encrypted backups · `eeb1474` 3D loads late, layout shift, WCAG 2.5.3 labels, W3C, robots.txt · `90a5ce7` one-collection restore |
 
-**Commit snapshot** (the same on poster panel 07), from the ownership log, 15 Nov, 163 commits:
-- Abdulla: 51 owned + 20 backup (inside teammates' areas) + 33 shared = 104
-- Hussain: 38
-- Ziyad: 21
-- Everyone commits under one Git identity (team rule T16), and each commit's owner is logged. Ziyad's server hosting and runner setup are real work that doesn't show in commits.
+**Commit snapshot** (the same as poster panel 07): ownership log, 16 Nov, 181 commits.
+- **Abdulla:** 59 owned + 25 backup in teammates' areas + 38 shared = 122.
+- **Hussain:** 38.
+- **Ziyad:** 21.
+- Everyone commits under one Git identity (team rule T16), and each commit's owner is logged.
+- **Not in commits:** Ziyad's server hosting and runner setup.
+- **Honest reflection** (also on the poster): the work was uneven, and all 6 merged PRs had 0 reviews. Next time we'd spread the work earlier and review each other's PRs.
 
-Have `docs/commit-ownership.md` open on screen when asked.
+Have `docs/commit-ownership.md` open on screen.
 
 ---
 
 ## Accounts and safety
 
-Problem: the live `/login` page shows public demo buttons (Player = `hussain@`, Club manager = `mariam@`, Admin = `ziyad@`). Anyone who scans the QR code can use those accounts, and logins are limited to 5 per minute and 20 per hour per IP (`core/ratelimit.py`).
-
-How the demo avoids depending on them:
-
 | Rule | Detail |
 |---|---|
-| **Presenters run on the phone hotspot from the start**, never on venue Wi-Fi | This gives a separate IP, so visitors can't exhaust our login limit, and it's independent of venue network problems |
-| **Presenters log in ahead** (at T-60, on the hotspot) and never log in live | Refresh sessions last 7 days, so the live demo needs zero logins |
-| **Presenter accounts are not behind demo buttons** | Abdulla: `noor@padelhub.bh`, plus `ali@padelhub.bh` for the "slot taken" view. Hussain's invited player: `fatima@padelhub.bh`. Ziyad's manager: `abbas@juffairsmash.bh` (Juffair Smash Arena). The password for all is `PadelHub2026`. |
-| **Admin** | The seed has a single admin, `ziyad@padelhub.bh`, which *is* behind the Admin demo button. Hussain only *views* admin screens. The T-10 check confirms nothing was changed. |
-| **Visitors who scan the QR** | Point them to the **logged-out tour**: Play (find a court) and a club page work without logging in. Say "browse as a guest; booking needs an account." |
+| **Presenters run on a phone hotspot from the start**, never on venue Wi-Fi | A separate IP: visitors can't use up our login limit (`AUTH_LIMIT = "5/minute;20/hour"` per IP). |
+| **Presenters log in ahead**, staggered | At T-60, log in one profile every 15 s, with the admin last; 5 logins fit the 5-per-minute limit only with no typos. Refresh sessions last 7 days, so the live demo needs **no logins**. |
+| **Presenter accounts** | Abdulla: `noor@padelhub.bh`, plus `ali@padelhub.bh` for the "slot taken" view (spare booker: `yousif@padelhub.bh`). Hussain's invited player: `fatima@padelhub.bh`. Ziyad's manager: `abbas@juffairsmash.bh` (Juffair Smash Arena). Admin: `ziyad@padelhub.bh`, the seed's only admin. Hussain only *views* admin screens. |
+| **Visitors who scan the QR** | Point them to the **logged-out tour**: Play and a club page work without logging in. Say "browse as a guest; booking needs an account." |
 
-[[TODO-TEAM: decide whether to hide Admin/Manager demo buttons on the live site during the session]]
-This is a product decision, so no app code was changed. If the buttons stay, the T-10 check below is the safeguard.
+[[TODO-TEAM 2: before the session, confirm what production holds and choose the seed plan below. The seed places all data relative to the day it ran (`app/seed.py`, `local_today()`), so by 7–20 Dec the seeded bookings, invites and "this week" reports are weeks old.]]
 
-[[TODO-TEAM: confirm on the server that production holds the seed (accounts noor, ali, fatima, abbas, ziyad; Sitra and Hamad Town still pending; test card 4242 approved), e.g. by logging in once on the hotspot at T-60. Do not re-seed if real users have signed up.]]
+**Seed plan, pick one at T-90:**
+- **(a) Re-seed on the morning of the session.** Only do this if the team confirms production has no real sign-ups, because `seed --reset` wipes everything. Run `docker compose run --rm setup python -m app.cli seed --reset --password <new non-public password>`, following the hosting guide step 6 with a changed password. Saar's Today grid, the reports for this week, the pending clubs and the reported review are then all fresh. Make booking B afterwards.
+- **(b) Keep the data and adapt.** In Reports, press **Previous week** until the seeded weeks with data appear. Abbas's Today at Juffair will be mostly empty; that's fine, because the walk-in step uses an empty slot. Check that the pending clubs are still pending.
 
 ---
 
 ## Dates and slots
 
-These rules keep within the daily limit, which is **at most 2 bookings per booker per business day** (`DAILY_LIMIT = 2`, `services/bookings.py:27`, keyed on the slot's `businessDate`). They also keep within the free-cancellation window, which is **6 h** before the slot at the seeded clubs (`cancellationDeadlineHours: 6`, `seed.py:294`).
+These rules keep within:
+- **the daily limit:** at most 2 bookings per booker per business day (`DAILY_LIMIT = 2`, `services/bookings.py:27`, keyed on the slot's date);
+- **the free-cancellation window:** 6 h before the slot at the seeded clubs (`seed.py:294`);
+- **the booking horizon:** **14 days** ahead at the seeded clubs (`bookingHorizonDays: 14`, `seed.py:295`).
+
+Day 0 is the session day.
 
 | Name | Date | Use |
 |---|---|---|
-| **D1** | Tomorrow | Full version's live booking **A**: Noor at Saar Padel Club, a free court, paid with **Pay my share now**, inviting Fatima |
-| **D2** | Day after tomorrow | Pre-made booking **B** (made at T-60): Noor, Saar, **Pay the full court now** by card 4242. Cancelled live, so the card refund shows. |
-| **W1, W2, …** | D+3, D+4, … one new date per walk-up | Walk-up live bookings, so Noor never has more than 1 booking on any date |
-| **R** | D+10 or later | **Rehearsals only.** Cancel every rehearsal booking afterwards; cancelling gives the day count back. |
+| **B-run 1: D1 / D2** | Day +1 / Day +2 | Version B run 1. **D1:** live booking A (Noor, Saar, **Pay my share now**, inviting Fatima). **D2:** pre-made booking B (Noor, Saar, **Pay the full court now** by card 4242), cancelled live so the card refund shows. |
+| **B-run 2: D3 / D4** | Day +3 / Day +4 | Only if a second grader asks for Version B. Make a second pre-made booking B on D4 at T-60. |
+| **W1 … W10** | Day +5 … Day +14 | One new date per walk-up, so Noor never has more than 1 booking per date. This gives at most 10 walk-ups. After that, switch the booker to `yousif@`, who has his own daily limit. |
 
-How the limit plays out:
-- On D1, Noor makes 1 booking (A).
-- On D2, she makes 1 (B), and cancelling it releases it.
-- Ali's "slot taken" attempt is rolled back, so it never counts.
-- The on-time cancellation of a card booking refunds through the ledger (`refund_all`, `services/cancellation.py:142`). A pay-at-club booking has nothing to refund, which is why B is paid by card.
+- **Rehearsals:** only in the week before the session, and cancel every rehearsal booking straight afterwards; cancelling gives the day count back. Never rehearse on session dates.
+- **Ali's "slot taken" attempt** is rolled back, so it never counts towards his limit.
+- **Card refunds:** an on-time cancellation of a card booking refunds through the ledger (`refund_all`, `services/cancellation.py:142`). A pay-at-club booking has nothing to refund, which is why B is paid by card.
 
 ---
 
 ## Before the session
 
 **T-60 min** (on the hotspot):
-1. Log in to one browser profile per role:
-   - **Profile N:** Noor, on `/clubs/saar-padel-club`.
-   - **Profile A:** Ali, a private window, on the same club page.
-   - **Profile F:** Fatima, on `/alerts`.
-   - **Profile M:** Abbas the manager, on `/manager`.
-   - **Profile X:** Admin, on `/admin/audit`.
+1. Log in to one browser profile per role, **one every 15 s, admin last**:
+   - **N:** Noor, on `/clubs/saar-padel-club`
+   - **A:** Ali (private window), same page
+   - **F:** Fatima, on `/alerts`
+   - **M:** Abbas, on `/manager`
+   - **X:** Admin, on `/admin/audit`
 2. Make booking **B** as Noor on **D2**: a 20:30 or later slot, **Pay the full court now**, card `4242 4242 4242 4242`, any future expiry and CVC. Note its code.
 3. Open the evidence tabs:
-   - GitHub Actions → CI run `43758339612` and Deploy run `43758665194` (both on `94f39f2`, the live commit).
-   - From `_shared/evidence/after-fixes-2026-11-15/` (re-run after fixes): `concurrency.png`, `tests/e2e-summary.png`, `tests/backend-pytest-summary.png`, `backup/4-restore.png`, `lighthouse/deployed-lighthouse-before-after.png`.
+   - GitHub Actions → CI run **`43768490197`** and Deploy run **`43768825517`**, both on **`2846050`**, the live commit (Merge PR #12). The deploy job took 35 s.
+   - From `_shared/evidence/after-1.1-2026-11-16/`: `lighthouse/deployed-lighthouse-before-after.png`, `axe/deployed-axe-summary.png`, `w3c/w3c-summary.png`.
+   - From `_shared/evidence/after-fixes-2026-11-15/`: `concurrency.png`.
+   - From `_shared/evidence/after-1.1-2026-11-16/tests/e2e/`: the E2E results on 1.1.
 4. Check that `https://padelhub.devziyad.top/api/v1/health` returns `{"status":"ok"}`.
 
 **T-10 min check** (stop and fix anything that fails):
-- [ ] Health is OK, and every profile is still logged in. A reload keeps the session.
-- [ ] Admin → **Pending clubs** still lists Sitra and Hamad Town. **Users**: Noor, Ali, Fatima and Abbas are active.
+- [ ] Health is OK. Every profile is still logged in; reloading keeps the session.
+- [ ] **Saar settings unchanged.** On the public Saar page (any profile): 4 courts listed, none blocked on D1/D2 or today's walk-up date, no special-day closure, and prices as usual (peak BHD 14.000, off-peak BHD 12.000).
+- [ ] Admin → **Pending clubs** still lists Sitra and Hamad Town. In **Users**, Noor, Ali, Fatima and Abbas are active.
 - [ ] Booking **B** is still confirmed (Noor → **Bookings**).
 - [ ] Noor has no booking on D1 or on the next walk-up date.
-- [ ] Fatima → **Alerts** loads. Spare: if an invite gets used up early, a second pre-made invite can be created by adding Fatima to booking B (**Bookings → B → invite**).
+- [ ] Fatima's **Alerts** loads. Spare invite: add Fatima to booking B (**Bookings → B → invite**) if an invite is used up early.
+- [ ] Reports: Abbas's **Reports** shows data. If it doesn't, press **Previous week** to reach the seeded weeks (seed plan b).
 
 ---
 
@@ -103,11 +127,11 @@ How the limit plays out:
 
 | Time | Who | Click path | Say |
 |---|---|---|---|
-| 0:00–1:00 | **Ziyad** | Profile N: on `/play`, type `Saar`, open **Saar Padel Club**. Pick the walk-up date in the date strip, then a time tile, then **Court 1** (or tap it on the 3D court). Stop at the bar "Court 1 · time · BHD price". | "Booking by WhatsApp means waiting and double-bookings. I built search, availability and the club page. Every slot is 90 minutes, and the price comes from time bands the club sets." |
-| 1:00–2:00 | **Abdulla** | **Continue** → **Who's playing?** → invite `fatima@padelhub.bh` → **Pay my share now** → **Confirm & pay** → card 4242 → **Locked in**. Point at `concurrency.png`. | "I built the booking. One database transaction writes the booking, payment, invites and audit row, and a unique index means a slot can only be sold once. Here, 50 requests at the same moment produced exactly 1 booking." |
-| 2:00–3:00 | **Hussain** | Profile F: **Alerts** → Noor's invitation → **Accept** → **I'll pay at the club**. Then Profile X: **Audit log** shows the `booking.create` row. | "I built login, the alerts and the admin console. Fatima got the invite in her alerts and has accepted it. The admin sees the booking in the audit log. It's a prototype with sample clubs and simulated card payments. Scan the QR code to look around as a guest." |
+| 0:00–1:00 | **Ziyad** | Profile N: on `/play`, type `Saar`, open **Saar Padel Club**. In the date strip pick the next W date, then a time tile, then **Court 1**. Stop at the bar "Court 1 · time · BHD price". | "Booking by WhatsApp means waiting and double-bookings. I built search and this club page. Every slot is 90 minutes, and the price comes from time bands the club sets." |
+| 1:00–2:00 | **Abdulla** | **Continue** → **Who's playing?** → invite `fatima@padelhub.bh` → **Pay my share now** → **Confirm & pay** → card 4242 → **Locked in**. Then point at poster panel 05, "50 → 1". | "I built the booking. One database transaction writes the booking, the payment and the invite, and a unique index means a slot can only be sold once. Fifty requests at once gave exactly one booking." |
+| 2:00–3:00 | **Hussain** | Profile F: **Alerts** → Noor's invitation → **Accept** → **I'll pay at the club**. Then Profile X: **Audit log** shows the `booking.create` row. | "I built the alerts and the admin console. The invite flow itself is Abdulla's booking code. Fatima got the invite here, and the admin sees the booking in the audit log, though the audit service underneath was Abdulla's backup. It's a prototype with sample clubs and simulated payments; scan the QR to look around as a guest." |
 
-Then take questions, each member answering on their own part. Use a **new date (W1, W2, …) for each walk-up**, and keep a tally of the booking codes for clean-up.
+Then take questions, each member answering on their own part. Use a new W date for each walk-up, and keep a tally of booking codes for clean-up.
 
 ---
 
@@ -115,63 +139,62 @@ Then take questions, each member answering on their own part. Use a **new date (
 
 ### 0:00–2:00 · Ziyad: find a court, then run a club
 
-**Opening (15 s):**
-> "Many padel clubs in Bahrain still take bookings by WhatsApp, phone or a paper sheet. Courts get given away twice and one friend pays for everyone. PadelHub is a working prototype that puts many clubs on one website. Each of us will show what we built."
+**Opening** (15 s):
+> "Many padel clubs in Bahrain still take bookings by WhatsApp, phone or a paper sheet. PadelHub is a working prototype that puts many clubs on one website. Each of us will show what we built."
 
-**Player side** (Profile N, about 45 s):
-1. On `/play`: type `Saar` in search, and show the governorate and indoor/outdoor filters.
-   > "Search uses governorate, indoor/outdoor and a keyword. The keyword is escaped and length-capped. We dropped 'near me' (decision D3)."
-2. Open **Saar Padel Club** and pick **D1** in the date strip. Under "1 · Pick a time", tap a tile; under "2 · Tap a court", tap **Court 1**. Show the **All courts** grid and the "Peak from … · BHD …" line.
-   > "Slots are a fixed 90 minutes from the manager's first slot of the day. The price comes from time bands, with court overrides and special days. The availability query uses the `club_day` index, which takes 1 ms with no collection scan."
+**Player side** (Profile N, about 40 s):
+1. On `/play`, type `Saar` in search and show the governorate and indoor/outdoor filters.
+   > "Search is by governorate, indoor or outdoor, and a keyword. The keyword is escaped and length-capped. We dropped 'near me' (decision D3)."
+2. Open **Saar Padel Club** and pick **D1** in the date strip. Under "1 · Pick a time", tap a tile. Under "2 · Tap a court", tap **Court 1**. Show the **All courts** grid and the "Peak from … · BHD …" line.
+   > "Slots are a fixed 90 minutes from the manager's first slot of the day, priced by time bands. I built this page and the search and availability API. The batched availability query behind the grid was Abdulla's backup work."
 3. Leave the selection in place for Abdulla.
 
 **Manager side** (Profile M, Abbas at Juffair Smash Arena, about 60 s):
-4. **Today**: the schedule per court. Tap **Walk-in**, enter a name, pick a free slot later today and save.
-   > "Walk-ins hit the same unique index as app bookings, so the front desk can't double-book either."
-5. **Club → Profile**: open the same page in a second tab. In tab 1, add a word to **Address** and save. In tab 2, change **Address** differently and save. Tab 2 shows the version-conflict sheet with the latest data. Then remove the added word.
-   > "Every club document has a version number. A save only applies if the version still matches; otherwise the API returns 409 VERSION_CONFLICT with the latest data. I wrote that API and this sheet. The hours and pricing editors were Abdulla's backup work."
-6. **Reports**: show occupancy, no-show rate, revenue and peak hours, then tap **Export CSV**.
-   > "I built this screen; the reports API was Abdulla's backup. And this whole site runs on my server: Docker Compose behind a Cloudflare Tunnel, with no open ports."
+4. **Today:** tap an **empty slot** on any court. The sheet "Add a walk-in or phone booking" opens. Enter a **Name**, keep **Source: Walk-in**, then **Add to schedule**.
+   > "I built Today and walk-ins. Walk-ins hit the same unique index as app bookings, so the desk can't double-book. The extra fence that stops a walk-in racing a court block was Abdulla's backup in 1.1."
+5. **Club → Profile:** open it in a second tab too.
+   - In tab 1, add a word to **Address** and save.
+   - In tab 2, change **Address** differently and save. Tab 2 shows the version-conflict sheet with the latest data.
+   - Remove the added word.
+   > "I wrote the versioning API and this conflict sheet. A save only applies if the version still matches; otherwise it's a 409 with the latest data. Abdulla's backup fix keeps your unsaved edits when the page refetches."
+6. **Reports:** press **Previous week** if needed, then show occupancy and peak hours and tap **Export CSV**.
+   > "I built this screen; the reports API was Abdulla's backup. And the whole site runs on my server: Docker Compose behind a Cloudflare Tunnel, so no web ports are open."
 
 ### 2:00–4:00 · Abdulla: book, pay, cancel
 
-**Book** (Profile N, about 60 s):
-1. Before you start, in **Profile A** (Ali), open the **same D1 slot and court**, tap **Continue**, choose **Pay at the club** and wait.
-2. Profile N: tap **Continue** → **Who's playing?** → in "+ Invite by username or email", add `fatima@padelhub.bh`. Point at **Cost split**: it's equal shares in fils.
-3. Choose **Pay my share now** → **Confirm & pay BHD …** → card sheet: `4242 4242 4242 4242`, any future date, any CVC → **Locked in**: code `PH-…`, Share to WhatsApp, Add to calendar.
-   > "One transaction writes the booking, the payment row, the invite, the notifications and the audit entry. If the card is declined, all of it rolls back."
+**Book** (Profile N, about 55 s):
+1. Beforehand, in **Profile A** (Ali), open the **same D1 slot and court**, tap **Continue**, choose **Pay at the club** and wait.
+2. Profile N: **Continue** → **Who's playing?** → in "+ Invite by username or email", add `fatima@padelhub.bh`. Point at **Cost split**.
+3. **Pay my share now** → **Confirm & pay BHD …** → card `4242 4242 4242 4242`, any future date, any CVC → **Locked in**.
+   > "One transaction writes the booking, the payment, the invite, the notifications and the audit entry. A declined card rolls all of it back."
 
 **The slot is gone** (Profile A, about 20 s):
 4. Press **Confirm booking · BHD …** in Ali's window. The slot-taken sheet appears with other open slots.
-   > "This is what the second person sees. The requests here were seconds apart, so this isn't a true race. The true simultaneous test is this one: 50 requests released at the same instant gave 1 × 201 and 49 × 409, with no server errors." Show `concurrency.png`.
+   > "This is what the second person sees. These requests were seconds apart, so it isn't a true race. The real test released 50 at once: 1 booking, 49 refused, no errors. It's honest about speed too: 95 % were answered within 1.1 s, which misses our 0.5 s goal." Show `concurrency.png`.
 
 **Cancel with refund** (Profile N, about 25 s):
-5. **Bookings** → booking **B** (D2, paid in full by card) → **Cancel booking**. The sheet shows "free cancellation until 6 hours before" and the refund. Confirm. The toast reads "Cancelled. Slot released, waitlist notified." The card now shows **Refunded**.
-   > "Refunds come from the append-only payment ledger. Everyone on the waitlist is alerted, and the first to book gets the slot; the unique index decides."
+5. **Bookings** → booking **B** → **Cancel booking**. The sheet shows "free cancellation until 6 hours before" and the refund. Confirm, then show the toast "Cancelled. Slot released, waitlist notified." and the **Refunded** badge.
 
-**Deploy** (about 15 s): show the Deploy run `43758665194` tab.
-> "When CI passes on main, a runner on Ziyad's server pulls the build. It keeps the old image, builds, waits for the health check, and rolls back if that fails. This deploy, of the commit that's live now, took about a minute."
+**Deploy** (about 15 s): show Deploy run `43768825517`.
+> "When CI passes on main, a runner on Ziyad's server pulls the build, builds it and waits for the health check. All 4 deploys so far were healthy, so the rollback step is scripted but has never actually fired."
 
 ### 4:00–6:00 · Hussain: the invited friend, keyboard access, admin, and close
 
-**The invite** (Profile F, about 35 s):
+**The invite** (Profile F, about 30 s):
 1. **Alerts**: "Noor invited you to play" → **Accept** → **I'll pay at the club** → toast "Added to My bookings. Your share is BHD …".
-   > "I built the notifications API and this Alerts screen. Each alert is stored in-app, and the email goes out only after the booking's transaction commits."
-2. Reload the page. Fatima is still logged in.
-   > "I built the login and refresh API and the client's silent refresh. The access token lives 15 minutes in memory, and a refresh cookie that scripts can't read renews it. Abdulla later added lockout and refresh-reuse detection on top."
+   > "I built the notifications API and this Alerts screen. The email goes out only after the transaction commits. Accepting the invite runs Abdulla's invitation code."
 
-**3D court and keyboard** (Profile F, about 25 s):
-3. Open the Saar club page. Press **Tab** until focus reaches the time tiles, then use the **arrow keys** and **Home/End**. Tab once into the courts and arrow across them; the 3D court highlights the choice.
-   > "I built the 3D court and this keyboard pattern: one tab stop per picker. Our keyboard-only E2E test books a court without a mouse, and axe checks every route against WCAG 2.0, 2.1 and 2.2 A/AA; the live site has 0 axe violations."
+**Keyboard access and 3D** (switch tab to the Saar club page in Profile F, about 30 s):
+2. Press **Tab** until focus reaches the time tiles, then use the **arrow keys** and **Home/End**. Tab into the courts and arrow across them.
+   > "I built this keyboard pattern, one tab stop per picker, and the 3D court model. The picker mode that highlights the court, and loading the 3D late for speed, were Abdulla's backup work. Our keyboard-only E2E test, which I wrote, books a court without a mouse."
 
-**Admin** (Profile X, about 30 s):
-4. **Audit log**: filter `booking.create`. Noor's booking from two minutes ago is there, and so is `booking.cancel` for B.
-   > "The admin account is named Ziyad in the sample data, but I'm the one demoing it. I built the admin API and this console. The audit service it writes through was Abdulla's backup work."
-5. **Reviews**: the reported-reviews queue. **Pending clubs**: Sitra and Hamad Town with **Approve / Reject**. **Do not click.**
-6. Evidence (10 s): `e2e-summary.png` (95/95: 19 tests × 5 browsers including Edge; the AC1–2, AC9, AC11 and AC12 specs are mine) and `backup/4-restore.png` (my `restore.sh` on an encrypted backup: drop `reviews`, restore 27, integrity OK).
+**Admin** (Profile X, about 35 s):
+3. **Audit log**: filter `booking.create`. Noor's booking from two minutes ago is there, and so is `booking.cancel` for B.
+   > "The admin account is named Ziyad in the sample data, but I'm demoing it. I built the admin API and this console. The audit service it writes through was Abdulla's backup."
+4. **Pending clubs**: Sitra and Hamad Town with **Approve / Reject**. **Do not click.**
 
-**Close** (about 20 s):
-> "To keep it running, Dependabot opens update PRs, CI blocks anything that fails, the database is backed up every hour and kept for 7 days, and a bad deploy rolls itself back. Still open: the Play page shifts while it loads, which is being fixed, and the usability sessions with real users are still to run. That's PadelHub. Scan the QR code to look around as a guest. Questions? Each of us will take the ones about our part."
+**Close** (about 25 s): show the E2E results in `after-1.1-2026-11-16/tests/e2e/` (my AC1–2, AC9, AC11 and AC12 specs; 95/95 on 1.1 across 5 browsers).
+> "To keep it running: Dependabot, a CI gate, hourly backups kept 7 days, and health-checked deploys. Still open: phone load time is 2.8 to 3.2 seconds against a 2.5-second goal, and tests with real users. Scan the QR to look around as a guest. Questions? Each of us takes the ones about our part."
 
 ### 6:00–9:00 · Questions: about 1 min per member (see the lists below)
 
@@ -179,11 +202,10 @@ Then take questions, each member answering on their own part. Use a **new date (
 
 ## After the session: clean-up on production
 
-- [ ] Cancel booking **A** (D1) and every walk-up booking (W1, W2, …), using the tally of codes.
-- [ ] Cancel the **walk-in** from Ziyad's demo: Today → the walk-in → status sheet → club cancel.
-- [ ] Check the **Address** of Juffair Smash Arena is back to its original text.
-- [ ] Confirm Sitra and Hamad Town are still **pending**, and no review was removed.
-- [ ] Cancel any rehearsal bookings on the R dates.
+- [ ] Cancel booking A (each D1 or D3 used) and every walk-up booking, using the tally.
+- [ ] Cancel the walk-ins from Ziyad's demos: Today → the walk-in → status sheet → club cancel.
+- [ ] Check Juffair Smash Arena's **Address** is back to its original text.
+- [ ] Check that Sitra and Hamad Town are still pending, and that no review was removed.
 
 ---
 
@@ -191,30 +213,30 @@ Then take questions, each member answering on their own part. Use a **new date (
 
 | Failure | What to do |
 |---|---|
-| **Hotspot slow** | Move closer to a window, or switch to the second presenter's phone hotspot. Don't move to venue Wi-Fi; the shared IP shares our login limit. |
-| **429 "Too many attempts"** | You shouldn't be logging in live. Use the pre-logged-in profile. If a profile lost its session, wait 60 s on the hotspot. Never enter a wrong password more than twice: 5 in a row locks the account for 15 minutes. |
-| **Something was changed by a visitor** (invite gone, club approved, user deactivated) | Use the spare invite from the T-10 step, or skip the step and show its screenshot from `_shared/screenshots/`. Say what happened; graders respect it. |
-| **Live site down** | Ziyad: SSH in, then run `docker compose ps` and `docker compose logs --tail 50 app` in `/home/ziyad/padelhub-deploy/deploy`. If a bad deploy got through, re-run the last green Deploy run. Meanwhile use the local stack. |
-| **No internet** | Use the **local stack** on the laptop, started before the session as in `docs/getting-started.md`: `docker compose up -d`, `python -m app.cli setup-db`, `seed --reset`, `pnpm dev` → `http://127.0.0.1:5173`. It has the same accounts and test cards; follow the same click paths. |
-| **Laptop fails** | Walk the poster, then show the screenshots and evidence PNGs on a phone (`_shared/screenshots/` 01–32, `_shared/evidence/`). [[TODO-TEAM: record a screen video of version B on the live site after a full rehearsal, and copy it to two phones and a USB stick]] |
-| **Daily limit message** | Pick the next unused date. Each booker can make at most 2 bookings per day (D10). |
+| **Hotspot slow** | Switch to the second presenter's hotspot. Don't move to venue Wi-Fi: its shared IP shares the login limit. |
+| **429 "Too many attempts"** | You shouldn't be logging in live; use the pre-logged-in profile. If a session was lost, wait 60 s. Never enter a wrong password more than twice: 5 in a row locks the account for 15 minutes. |
+| **Something was changed by a visitor** (invite gone, club approved, Saar court blocked, user deactivated) | Use the spare invite, or a W date at another club, or skip the step and show its screenshot from `_shared/screenshots/`. Say what happened. |
+| **Live site down** | Re-run the last green Deploy from GitHub Actions; it needs no inbound access. Ziyad can also SSH in: the server keeps **SSH** open for administration (hosting guide, setup A), and only the web ports are closed. Run `docker compose ps` and `docker compose logs --tail 50 app` in `/home/ziyad/padelhub-deploy/deploy`. Meanwhile, use the local stack. |
+| **No internet** | Use the **local stack**, started before the session as in `docs/getting-started.md`: `docker compose up -d`, `python -m app.cli setup-db`, `seed --reset`, `pnpm dev` → `http://127.0.0.1:5173`. It has the same accounts and test card, with fresh seed dates. |
+| **Laptop fails** | Walk the poster and show the screenshots and evidence PNGs on a phone. [[TODO-TEAM 3: record a screen video of version B on the live site after a full rehearsal; copy it to two phones and a USB stick]] |
+| **Daily limit message** | Use the next unused date, or switch to the spare booker `yousif@`. |
 
 ---
 
 ## Evidence to show when asked
 
-| Evidence | Where | Owner who explains it |
+| Evidence | Where | Who explains it |
 |---|---|---|
-| CI on every PR | GitHub → Actions → CI → `43758339612` (on `94f39f2`, 3 min 17 s): Backend, Frontend, Production image + smoke test, Secret scan. E2E is run by hand (P-30). | Abdulla |
-| Auto-deploy | Actions → Deploy → `43758665194`, "Deploy to production", 1 min 3 s | Abdulla |
-| Version control | PRs #1, #8, #9, #10 merged, tag `v1.0`, `docs/commit-ownership.md`. Be honest: early phases were merged locally, and PR #1 carried 100 commits. | Abdulla |
-| Backend tests | `_shared/evidence/after-fixes-2026-11-15/``tests/backend-pytest-summary.png`: 241 passed, 89.09 % coverage | Abdulla and Ziyad for their own test files |
-| Frontend tests | `tests/frontend-vitest-summary.png`: 125 passed, 70.25 % statements. Live and fast: `cd frontend && pnpm vitest run` (~25 s) | Hussain |
-| E2E | `tests/e2e-summary.png`: 19 tests × 5 projects (Chromium desktop and mobile, Firefox, WebKit iPhone, Microsoft Edge) = 95/95, 0 flaky | Hussain (AC1–2, 9, 11, 12), Ziyad (AC10), Abdulla (AC3–8, backup work) |
-| Concurrency | `concurrency.png` (re-run: 1 × 201, 49 × 409, p95 1,134 ms), `test_booking_race.py` | Abdulla |
-| k6 | `backend/load/README.md`: race 1 created, 49 SLOT_TAKEN; load 50 users, p95 112 ms, 0 % errors (local, 8 Nov) | Ziyad |
-| Lighthouse / axe / W3C | `lighthouse/deployed-lighthouse-before-after.png`: mobile/desktop speed home 88/100, login 93/100, club 90/100, Play 70/81 (layout-shift fix in progress); accessibility 100 everywhere. `axe/deployed-axe-summary.png`: 0 violations on 14 runs. `w3c/w3c-summary.png`: 0 errors on every page. | Hussain |
-| Backup drill | `evidence/backup/1-before.png` … `6-integrity.png` | Hussain |
+| CI on every PR | GitHub → Actions → CI **`43768490197`** on `2846050`: Backend, Frontend, Production image + smoke test, Secret scan. E2E is run by hand (P-30). | Abdulla |
+| Auto-deploy | Actions → Deploy: **4 runs, all green**. `42986489184` and `42988784116` (`e17f816`, 11 Nov), `43758665194` (`94f39f2`, 15 Nov), **`43768825517`** (`2846050`, 16 Nov, 35 s, live now). The rollback step has never been triggered. | Abdulla |
+| Version control | PRs **#1, #8, #9, #10, #11, #12** merged, all with 0 reviews. Build phases P0–P8 were merged locally and reached GitHub in PR #1 (about 100 commits). Tag `v1.0`. [[TODO-TEAM 4: create and push tag `v1.1` on `2846050`, since the poster lists "tags v1.0 and v1.1"]] Ownership: `docs/commit-ownership.md`. | Abdulla |
+| Backend tests | 247 passed on 1.1 (16 Nov) | Each presenter for their own test files |
+| Frontend tests | 129 passed on 1.1 (16 Nov); live: `cd frontend && pnpm vitest run` (~25 s) | Hussain |
+| E2E | `_shared/evidence/after-1.1-2026-11-16/tests/e2e/`: on 1.1 (`2846050`, 16 Nov), 19 tests × 5 projects (Chromium desktop and mobile, Firefox, WebKit iPhone, Microsoft Edge) = 95/95. Be open about it: on the first pass Firefox lost one test to a browser tab crash during the axe scan of /play; the re-run passed 19/19 (EVIDENCE.md N-07). | Hussain (AC1–2, 9, 11, 12), Ziyad (AC10), Abdulla (AC3–8, backup) |
+| Concurrency | `concurrency.png`: 1 × 201, 49 × 409; 95 % within 1,134 ms, which misses the 0.5 s goal. The race pytest `f1f91cd` is Abdulla's backup. | Abdulla |
+| k6 | `backend/load/README.md`: browsing load with 50 users, 95 % within 112 ms, 0 % errors; race 1 created and 49 refused (local, 8 Nov) | Ziyad |
+| Lighthouse / axe / W3C | `after-1.1-2026-11-16/`. Lighthouse speed /100, phone/desktop: home 93/100, login 91/100, club 91/99, Play 92/100. Lighthouse accessibility 100. axe 0 violations on 16 runs (8 page states × 2 viewports). W3C HTML 0 errors on the 8 public pages; logged-in pages weren't W3C-checked. | Hussain |
+| Backup drill | Hussain's 8 Nov drill: `docs/evidence/restore-drill.md`. The 16 Nov encrypted, one-collection drill (`after-fixes-2026-11-15/backup/`) used Abdulla's backup commits `781c8cf` and `90a5ce7`. | Hussain (scripts), Abdulla (encryption) |
 | Security headers | `curl -sI https://padelhub.devziyad.top` | Abdulla |
 
 ---
@@ -223,65 +245,71 @@ Then take questions, each member answering on their own part. Use a **new date (
 
 ### Ziyad (search, availability, pricing, manager tools, k6, hosting)
 
-- **How are slots made?** Fixed 90-minute slots from the manager's first slot of each day. A business day can cross midnight (`businessDate`). Times are stored in UTC and shown in Bahrain time.
-- **How is the price worked out?** Time bands per slot: club bands, then court overrides, then special days (D5). I wrote the pricing service; the pricing *editor* screen was Abdulla's backup work.
-- **Is availability fast?** It uses the `club_day` index `{clubId, businessDate, status}`. `explain()` shows an IXSCAN, 1 ms, 4 documents examined, no collection scan.
-- **Why no "near me"?** D3: governorate plus keyword fits Bahrain. The 2dsphere index stays in the schema but is unused, and we say so.
-- **Is the keyword search safe?** It's escaped with `re.escape` and capped at 60 characters, so there's no regex injection or ReDoS.
-- **Two managers edit at once?** The update filters on `{_id, version}` and increments the version. A stale save gets 409 `VERSION_CONFLICT` with the latest settings. We tested two simultaneous saves: one 200 and one 409.
-- **Can a manager see another club's data?** No. The manager's club is re-read from the database on every request, and another club's booking returns 404, which doesn't even reveal that it exists. My privacy test also proves phone numbers reach only the club that was booked, and admins.
-- **k6 results?** Race: 1 created and 49 `SLOT_TAKEN`. Load: 50 virtual users, p95 112 ms, 0 % errors. Both ran locally on 8 Nov. The rate limit was off for k6, because 50 requests from one IP would get 429 before ever reaching the database.
-- **Where does it run?** On my Linux server: Docker Compose with app, MongoDB, backup and a one-off setup container. A Cloudflare Tunnel carries visitor traffic and the GitHub runner pulls deploys. MongoDB has no published port.
-- **Why fewer commits than Abdulla?** The log counts commits, not effort, and the hosting and runner setup on my server doesn't appear in commits. Abdulla's 20 backup commits include two parts of my area, the pricing editor and the reports API.
+- **How are slots made?** Fixed 90-minute slots from the manager's first slot of each day; a business day can cross midnight. Times are stored in UTC and shown in Bahrain time.
+- **How is the price worked out?** Time bands per slot: club bands, then court overrides, then special days (D5). I wrote the pricing service; the pricing *editor* screen was Abdulla's backup.
+- **Is availability fast?** The day query uses the `club_day` index, and `explain()` shows an index scan in 1 ms with no collection scan. The batched matrix aggregation (`c0a4240`) was Abdulla's backup in my area.
+- **Why no "near me"?** D3: governorate plus keyword fits Bahrain.
+- **Two managers edit at once?** The update filters on `{_id, version}`. A stale save gets 409 `VERSION_CONFLICT` with the latest settings. I wrote this API and the conflict sheet.
+- **Can a manager see another club's data?** No. The manager's club is re-read from the database on every request; another club's booking returns 404. My privacy test proves phone numbers only reach the club that was booked, and admins.
+- **k6 results?** Race: 1 created, 49 refused. Browsing load: 50 virtual users, 95 % within 112 ms, 0 % errors. Both ran locally on 8 Nov, with the rate limit off so it measured the database, not the limiter.
+- **Where does it run?** On my Linux server: Docker Compose, with Cloudflare Tunnel for visitors and the GitHub runner for deploys. MongoDB has no published port. Only SSH is open, for administration.
+- **Why fewer commits than Abdulla?** The log counts commits, not effort, and the server work isn't in commits. To be accurate: Abdulla made **six** backup commits in my area: the availability matrix, the booking-race pytest, the reports API, the hours and pricing editors, keeping unsaved settings edits, and the walk-in fence.
 
 ### Abdulla (booking transaction, payments, waitlist, DevOps)
 
-- **How do you stop double booking?** A unique *partial* index on `{courtId, slotStart}` for `status: "confirmed"`. The insert runs inside a majority-concern transaction; E11000 maps to 409 `SLOT_TAKEN` with alternatives. Proved with 50 concurrent requests → 1 × 201, 49 × 409, in pytest (runs in CI) and k6.
-- **Why partial?** So a cancelled booking doesn't block re-booking the slot. Completed or no-show bookings leave the index too, so the API separately refuses any slot that has started.
-- **Card declined halfway?** The whole transaction aborts: no booking, payment, notification, audit or day-counter change is left. We checked the counts before and after, then re-booked the same slot.
-- **Double-tap on Pay?** `POST /bookings` requires an `Idempotency-Key`, and a replay returns the same booking. A known edge case: two identical requests *in flight together* give one 201 and one 409. The data stays correct, and the fix (reserve the key first) is logged.
-- **Money?** BHD with 3 decimals, stored as Decimal128. Shares are integer fils. Payments are an append-only ledger (charge, refund, cash, cash reversal).
-- **Why a simulated card?** D1: it shows a real payment flow and rollback without real money. The card number is checked and discarded; only a signed token with brand and last 4 is kept.
-- **Why self-host instead of Vercel, Render and Atlas?** T17: one platform the team controls, with no third-party accounts. The cost is that we run backups ourselves (hourly, 7 days, off-site copy by hand).
-- **Has rollback ever fired?** Not in production: both deploy runs were healthy, so the step was skipped. The logic is in `deploy.yml` (retag the previous image, then `up --no-build`).
-- **Why so many of the commits?** The log shows it: 51 owned, 20 backup inside Hussain's and Ziyad's areas (lockout, RBAC test, audit service, pricing editors, reports API, among others), and 33 shared (spec, CI, merges, docs). Everyone commits under one identity by team rule T16, with the owner logged per commit.
-- **Password policy and lockout?** Both are mine: the policy and checklist in `ab056ef`, and lockout with reuse detection as backup in `f248ff5`, built on Hussain's login API.
+- **How do you stop double booking?** A unique *partial* index on `{courtId, slotStart}` for confirmed bookings, with the insert inside a majority-concern transaction. A duplicate becomes 409 `SLOT_TAKEN` with alternatives.
+- **Why partial?** So a cancelled booking doesn't block the slot. The API also refuses any slot that has already started.
+- **Is it fast under the race?** Correct but not fast: 95 % of the 50 racing requests were answered within 1.1 s, against our 0.5 s goal. The losers compute alternatives after the clash, and that's the cost. Browsing load is 112 ms (Ziyad's k6).
+- **Card declined halfway?** The whole transaction aborts, so nothing is left behind.
+- **Money?** BHD with 3 decimals, stored as Decimal128; shares are integer fils; payments are an append-only ledger.
+- **Why a simulated card?** D1: it shows a real payment flow and the rollback without real money.
+- **Why self-host instead of Vercel, Render and Atlas?** T17: one platform we control, with no third-party accounts. The cost is that we run backups ourselves and get no preview site per PR.
+- **Has rollback ever fired?** No. All 4 deploy runs were healthy. The steps are in `deploy.yml` (retag the previous image, then `up --no-build`), but they've never been triggered; a deliberate failure test is a next step.
+- **Version control?** 6 merged PRs, all with 0 reviews; phases P0–P8 were merged locally first. That's our main process lesson.
+- **Why so many of the commits?** 59 owned, 25 backup (19 in Hussain's area, 6 in Ziyad's) and 38 shared (spec, CI, merges, docs). Every backup row is labelled in the log.
 
-### Hussain (auth API, alerts, reviews, admin console, 3D and accessibility, E2E, backup drill)
+### Hussain (auth API, alerts, reviews, admin, 3D court, keyboard access, E2E, backup scripts)
 
-- **What did you build in login?** Register, login, refresh sessions, email verification and password reset (`9b303da`), plus the client's silent refresh and the single-flight fix for reloads (`3b43f30`, `49a0d75`). Abdulla added lockout and refresh-reuse detection on top as backup work.
-- **Why not keep the token in localStorage?** Any script on the page can read localStorage. The access token is short-lived and kept in memory, and the refresh token is an HttpOnly, SameSite=Lax cookie (Secure in production) scoped to `/api/v1/auth`.
-- **NoSQL injection?** My middleware (`cf2e69a`) rejects any JSON key that starts with `$` or contains `.`, with a 422, before routing. Models also forbid extra fields, and the database has strict validators.
-- **How do notifications work?** Alerts are stored in the app. Email is sent after the transaction commits, so a rolled-back booking never emails anyone, and users can switch email off. WhatsApp sharing uses the public `wa.me` link, so no business API is needed.
-- **Reviews?** Only after a completed game, and once per player per booking, enforced by a unique index → 409. Reported reviews go to the admin queue.
-- **Accessibility, exactly?** Lighthouse Accessibility is 100 on every audited page, axe finds 0 violations on 7 live pages at 2 viewports, and W3C finds 0 HTML errors on every page. On 15 Nov axe still flagged a label/visible-text mismatch; our E2E sweep had missed it because it lacked the WCAG 2.1 A tag. We fixed the labels and added `wcag21a` and `wcag22aa` to the sweep.
-- **Were the 3D pages slow on phones?** Yes: three.js started before the page showed. Now 3D loads after the page settles, with a smaller first bundle (`eeb1474`). Mobile speed went from 53 to 88 on home and from 57 to 90 on the club page. Mobile LCP is still 2.8–3.1 s, above the 2.5 s target.
-- **Backups?** I wrote `backup.sh`, `restore.sh` and the restore drill (`8d3aee9`): verify the checksum, restore into a separate database, compare counts and run the integrity check. On 8 Nov it restored everything in 7 s with matching counts, and a tampered archive was rejected. On 16 Nov, on a production-style stack with an encrypted backup, `restore.sh` restored the dropped `reviews` collection (27 documents) in 2.3 s with all 14 counts matching. A drill on the live server itself is still to do.
-- **E2E?** 19 Playwright tests × 5 browser projects, including Microsoft Edge = 95/95. They're manual-dispatch in CI because running them on every PR took about 25 minutes (P-30).
+- **What did you build in login?** Register, login, refresh sessions, email verification and password reset (`9b303da`), plus the client's silent refresh (`3b43f30`, `49a0d75`).
+  - Abdulla added lockout, refresh-reuse detection and the auth rate limits as backup (`f248ff5`).
+  - The password policy and checklist are Abdulla's own commit (`ab056ef`).
+- **Why not keep the token in localStorage?** Any script on the page can read localStorage. The access token is short-lived and kept in memory; the refresh token is an HttpOnly cookie.
+- **NoSQL injection?** My middleware (`cf2e69a`) rejects JSON keys that start with `$` or contain `.`, with a 422, before routing.
+- **Notifications?** Stored in-app; the email goes out after the transaction commits; users can switch email off; WhatsApp sharing uses `wa.me` links.
+- **Reviews?** Only after a completed game, once per player per booking (unique index → 409); reported reviews go to the admin queue.
+- **Accessibility, exactly?**
+  - **Mine:** the a11y fixes, including the keyboard pickers (`13a0cac`); the keyboard-only test and axe sweep (`e686af4`); the W3C fixes (`511f3f4`).
+  - **Abdulla's backup (`eeb1474`, 1.1):** the WCAG 2.5.3 label fix, and adding `wcag21a` and `wcag22aa` to the sweep.
+  - **Results now:** Lighthouse accessibility 100; axe 0 violations on 16 live runs; W3C 0 errors on the 8 public pages.
+- **Were the 3D pages slow on phones?** Yes.
+  - **Mine:** the light tier for phones (`5763b57`).
+  - **Abdulla's backup (`eeb1474`):** loading 3D after the page settles. Phone speed then went from 53 to 93 on home.
+  - **Still open:** phone LCP is 2.8–3.2 s.
+- **Backups?** I wrote `backup.sh`, `restore.sh` and the 8 Nov drill (`8d3aee9`): checksum, restore into a separate database, count comparison, and a tampered archive rejected. Abdulla added encryption (`781c8cf`), one-collection restore (`90a5ce7`) and the ledger integrity check (`24206fc`) as backup. A drill on the live server is still to do.
+- **E2E?** 19 Playwright tests × 5 browser projects incl. Edge = 95/95. My specs are AC1–2, AC9, AC11 and AC12. They run by hand in CI because a run took about 25 minutes (P-30).
+- **Does a reload keep me logged in?** Yes. On reload, the client calls refresh once (single-flight) and gets a new access token from the cookie. I can show it live if asked.
 
 ### Questions for anyone
 
+- **How is this different from Playtomic?**
+  - Playtomic is a strong global platform, with many clubs and split payments; our SRS (§1.2) compared it.
+  - Its gap for small Bahraini clubs is that it's international and built around its own app, so clubs and players have to move their WhatsApp habits onto it.
+  - PadelHub is a browser site aimed at those clubs: WhatsApp share links, shares in BHD to the fils, governorate search, and special schedules for Ramadan and holidays.
+  - We don't claim to beat Playtomic. As a course prototype, we show a database-level guarantee against double booking and a WhatsApp-first flow.
 - **How did the team work?**
-  - The spec and decision log came first; the build ran in 8 phases.
-  - Each area had one owner, with Abdulla doing backup where needed.
-  - Every commit's owner is logged, and CI gates every PR.
-  - Honest lesson: we should have used smaller PRs with teammate reviews. PR #1 carried 100 commits and had no reviews.
-- **Why FastAPI rather than Express?** Both proposals named FastAPI (T7). It fills the brief's Express role and gives typed models plus OpenAPI at `/api/docs`.
+  - Spec and decision log first, then 8 build phases, one owner per area, CI on every PR.
+  - Honest lessons: the work was uneven (122 / 38 / 21 commits), and our 6 PRs had no reviews.
 - **What didn't go to plan?**
-  - The Play page still shifts while it loads (fix in progress), and mobile LCP is above 2.5 s.
-  - Usability sessions not run yet.
-  - No uptime monitor.
-  - Backups on the same server.
-
-  Each is in the decision log or report with its reason.
+  - Phone LCP is 2.8–3.2 s against a 2.5 s goal.
+  - Race latency is 1.1 s against a 0.5 s goal.
+  - Usability sessions haven't run yet.
+  - Rollback has never been triggered.
+  - Backups are kept on the same server.
+  - There's no uptime monitor.
 
 ---
 
-## Update checklist after the in-progress fixes
+## Update checklist
 
-The 16 Nov re-run (main `94f39f2`) is already in. Only the **/play layout-shift fix** is still open. When it lands, re-run Lighthouse on /play, then update:
-- [ ] Poster panel 05: the Play row and the "In progress" line (the only `tbd-metric` spans left). The Lighthouse colours follow the values automatically.
-- [ ] This script: the Lighthouse row in the evidence table, the "Still open" line in Hussain's close, and "What didn't go to plan".
-- [ ] Re-run Lighthouse, axe and W3C on the live site within 48 h of the session in any case.
-- [ ] `one-minute-pitch.md`: the test counts, if they change.
+- [ ] Re-run Lighthouse, axe and W3C on the live site within 48 h of the session, and update poster panel 05 if anything moved.
 - [ ] Rebuild the PDF and run `node docs/deliverables/485-poster/check-poster.mjs`. It must print `OK` and `PDF pages: 1`.

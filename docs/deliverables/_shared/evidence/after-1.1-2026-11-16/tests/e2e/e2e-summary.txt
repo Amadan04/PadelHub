@@ -1,0 +1,19 @@
+Version 1.65.0 · one project at a time, 1 worker · local stack (origin/main 2846050, scratch worktree), RATE_LIMIT_ENABLED=false, seed --reset before each project
+19 tests = AC1-AC12 (spec/07) + 4 axe sweeps (wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa) + smoke · re-run after 1.1, 16 Nov 2026, 01:51-02:14 (UTC+3)
+
+project            engine/device                                    result                 duration   15-16 Nov re-run
+chromium-desktop   Chromium, 1280x760                               19 passed              (3.4m)     19 passed (5.4m)
+webkit-mobile      WebKit (Safari engine), iPhone 14, 390x844       19 passed              (3.5m)     19 passed (4.4m)
+firefox-desktop    Firefox, 1280x760                                18 passed, 1 failed    (4.6m)     19 passed (5.1m)
+                   1st run: "axe: player routes" > axe /play -> "frame.evaluate: Page crashed" (browser tab crash)
+  (re-run)         same project, run again alone at 02:09           19 passed              (5.0m)
+chromium-mobile    Chromium, Pixel 7, 390x844                       19 passed              (3.3m)     19 passed (2.9m)
+msedge-desktop     Microsoft Edge 157.0.4341.60 (channel msedge),   19 passed              (2.7m)     19 passed (3.5m)
+                   chromium-desktop settings, 1280x760
+
+TOTAL first pass: 94 / 95 passed, 1 failed (Firefox page crash), 0 flaky, 0 skipped, no retries
+With the Firefox re-run: 5 / 5 projects green (95 / 95)
+
+Edge: the repo config has no Edge project, so a temporary config outside the repo (copy kept as
+playwright.edge.config.ts.txt) spreads the repo config and adds one project = chromium-desktop's
+'use' + channel 'msedge'. msedge-browser-check.txt: user agent "... Edg/157.0.0.0".

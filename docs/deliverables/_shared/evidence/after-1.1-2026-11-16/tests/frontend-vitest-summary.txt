@@ -1,0 +1,14 @@
+pnpm coverage (vitest 5.1.0 + Testing Library + MSW) · commit 2846050 · re-run after 1.1
+
+ Test Files  30 passed (30)
+      Tests  129 passed (129)
+   Start at  01:40:47
+   Duration  28.80s (environment 42%, import 20%, setup 17%, tests 16%, transform 3%, worker 1%)
+
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   70.49 |    65.84 |   62.52 |   72.49 |                   
+-------------------|---------|----------|---------|---------|-------------------
+
+After-fixes run (94f39f2): 30 files, 125 tests in 28.2 s; statements 70.25 %, branches 65.51 %, functions 62.25 %, lines 72.28 % (threshold 40 %)

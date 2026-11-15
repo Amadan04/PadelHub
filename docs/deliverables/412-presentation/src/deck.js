@@ -390,13 +390,13 @@ async function icon(Comp, color, size = 256) {
       [["RESULT: ", TERMTXT], ["PASS", TGREEN, true]],
     ], 18);
     box(s, 6.9, 5.4, W - M - 6.9, 1.1, TINT, { r: 0.08 });
-    text(s, [{ text: "Charged once: ", options: { bold: true, color: BLUE } }, { text: "a retry reuses the charge; a failed transaction voids it." }],
+    text(s, [{ text: "Charged once: ", options: { bold: true, color: BLUE } }, { text: "a retry reuses the charge; a refund only after a confirmed rollback." }],
       { x: 7.05, y: 5.43, w: W - M - 7.2, h: 1.04, valign: "middle" });
     live(s, "Abdulla: race · findOne · code 121");
     notes(s, `
       PRESENTER: Abdulla. Time: 0:55 + live 1:15 (15-min) / 1:30 + live 2:00 (full). (I wrote the transaction helper run_txn and the booking transaction; Ziyad wrote the k6 race test that reproduces the result.)
       A booking is one transaction (backend/app/services/bookings.py, run_txn in backend/app/db/transactions.py: with_transaction, read concern majority, write concern majority, primary). Inside it: first $inc the court's fence field and re-read the club and court, then re-check the booking rules (blocks, opening hours, horizon, status); insert the booking as confirmed; upsert the player's day counter; charge the card; insert the payment, the notification and the audit row; commit. Any exception aborts all of it.
-      Why a fence if the unique index already prevents double booking? The index stops two bookings for the same slot. The fence stops a different anomaly: write skew between an online booking and a block, closed day or schedule change, where no unique key is shared. Under snapshot isolation both could commit, because neither writes what the other read. Every block, court edit and club settings change also writes the fence of the club's courts, so the two transactions always touch the same document; one gets a write conflict, is retried and sees the other (decision P-38; tests in test_write_skew.py, 3 cases). Scope, honestly: this covers online bookings. Manager walk-ins do not take the fence yet; that fix is in progress.
+      Why a fence if the unique index already prevents double booking? The index stops two bookings for the same slot. The fence stops a different anomaly: write skew between a booking and a block, closed day or schedule change, where no unique key is shared. Under snapshot isolation both could commit, because neither writes what the other read. Every block, court edit and club settings change also writes the fence of the club's courts, so the two transactions always touch the same document; one gets a write conflict, is retried and sees the other (decision P-38; tests in test_write_skew.py, 3 cases). Scope, honestly: this covers online bookings. Manager walk-ins take the same fence since commit 0d1d72a, so this covers every booking path (test_write_skew.py, 6 cases: 3 for online bookings, 3 for walk-ins).
       The guard is the unique partial index uniq_confirmed_slot on {courtId, slotStart}, only for status "confirmed", so cancelled bookings do not block the slot. Because slots are a fixed 90-minute grid, "overlap" means exactly "same court and same start".
       Result in the evidence re-run after the fixes (15 Nov, main 94f39f2): 50 different verified players, same slot, one asyncio gate: exactly 1 created, 49 SLOT_TAKEN, 0 server errors, one confirmed row; p50 866 ms, p95 1,134 ms, 1.3 s wall time. The same assertion runs in CI on every pull request.
       Precise mechanics with the fence (what happens to the 49 losers):
@@ -407,7 +407,7 @@ async function icon(Comp, color, size = 256) {
       Measured on main 94f39f2 (16 Nov, local stack, 3 runs, demo/rehearsal-race-retries.txt): serverStatus().transactions rose by 313 to 422 started, 1 committed, 312 to 421 aborted, and metrics.operation.writeConflicts by 263 to 372. So 50 requests needed 263 to 372 extra attempts, 5 to 7 per loser; every loser's last attempt aborts on E11000. Correctness is unchanged: 1 created, 49 SLOT_TAKEN, 0 server errors in every run. Race latency on this laptop ranged from p95 0.9 s to 3.5 s across runs; the evidence run is p95 1,134 ms. All are above our 500 ms target, which stays open (P-12). The time is retries through one court document plus 49 alternative searches in one API process.
       The cost of the fence: it is per court, so bookings for different slots on the same court now serialise too. Measured: 8 players booking 8 different slots on one court at the same instant needed 22 to 28 retries; p50 was 106 to 160 ms. Acceptable because a court has about 10 bookable 90-minute slots a day and the transactions are short. The next step is a finer fence: one document per (court, business date), so different days never conflict.
       Majority on one node: with a single member, w: majority is acknowledged by that one node (journaled). It is correct but it is not replication; a 3-node replica set is the next step.
-      Charged once (decision P-37): the charge sits inside the callback, which the driver re-runs (as the race shows, often), so the charge is wrapped in ChargeOnce, which lives outside the callback. The first run charges; a re-run for the same amount reuses that charge; if the transaction finally fails, the charge is voided (refunded). Tests: test_charge_once.py (a transient retry charges once; a charge from a rolled-back booking is refunded). Known edge case: if the commit succeeded but the driver still reports an error (commit result unknown after its retries, or a network error after the commit), the void refunds a booking that exists: safe for the player, a loss for the club. check_integrity.py would flag the ledger mismatch. With a real gateway: authorise inside the transaction, capture after commit through an outbox.
+      Charged once (decision P-37): the charge sits inside the callback, which the driver re-runs (as the race shows, often), so the charge is wrapped in ChargeOnce, which lives outside the callback. The first run charges; a re-run for the same amount reuses that charge; if the transaction finally fails, the charge is voided (refunded). Tests: test_charge_once.py (a transient retry charges once; a charge from a rolled-back booking is refunded). Ambiguous commits (commit 6c95328): if the transaction raises although the commit may have gone through (commit result unknown after the driver's retries, or a network error after the commit), the charge is refunded only after confirming the rollback: the charge's payments row, written in the same transaction, is read back. Found: the charge stays and the request answers as a success. Not found: refunded. Unreadable: kept and logged for reconciliation, never refunded blindly. With a real gateway we would still authorise inside the transaction and capture after commit through an outbox.
       LIVE (after this slide): run the race, show the winner's document in mongosh, then a direct insert rejected with code 121. Commands: DEMO-SCRIPT.md section 3.2.
       Hand over: "Ziyad shows the other way a write can lose safely."`);
   }
@@ -537,7 +537,7 @@ async function icon(Comp, color, size = 256) {
       ["Backups AES-256 encrypted + sha256 (new)", true],
       ["Default 120/min: 429 + Retry-After (new)", true],
       ["Same Idempotency-Key → replayed 201 (new)", true],
-      ["Online bookings fenced vs blocks, hours (new)", true],
+      ["Bookings fenced vs blocks, hours (new)", true],
       ["No published Mongo port · HSTS, CSP live", false],
     ];
     text(s, "Done", { x: M, y: 1.72, w: 7, h: 0.4, bold: true, color: OK, fontSize: 20 });
@@ -554,7 +554,6 @@ async function icon(Comp, color, size = 256) {
       "No encryption at rest (disk)",
       "Off-site copy not shown",
       "Race p95 1.1 s > 0.5 s",
-      "Walk-ins not fenced yet",
     ];
     gaps.forEach((g, i) => {
       const y = 2.3 + i * 0.66;
@@ -568,8 +567,8 @@ async function icon(Comp, color, size = 256) {
       Passwords: bcrypt cost 12; five wrong passwords lock the account for 15 minutes. Access tokens live 15 minutes; refresh tokens are stored only as hashes, rotated on every use, and reusing an old one revokes the family. Inputs are validated three times. Every booking, manager and admin change writes its audit row in the same transaction, with secrets removed. Security headers verified on the live site.
       The items in blue were fixed after the 15 Nov evidence run and re-tested the same day on main 94f39f2:
       DB privileges (P-35): padelhub_app now has only the custom role padelhubApp: find, insert, update, remove, listCollections, listIndexes, collStats, dbStats, killCursors on padelhub. As padelhub_app, reviews.drop(), dropIndex("uniq_confirmed_slot"), createIndex, collMod and dropDatabase all return Unauthorized (13), and the collection, the guard index and the validator are still there afterwards. Normal reads and writes still work.
-      --noscripting (P-39): no server-side JavaScript; $where fails with code 6108304 and $function with 31264, even as root. Backups (P-34): AES-256-CBC with PBKDF2, the checksum covers the encrypted file. Rate limits (P-42): the default 120 per minute per IP now applies to every API route; request 121 got 429 with Retry-After: 59, and the auth limit (5 per minute) answers 429 with Retry-After: 58. Idempotency: a duplicate Idempotency-Key sent in parallel now gets the replayed 201 (not to be confused with a duplicate-key E11000). Card charged once (P-37) and the write-skew fence (P-38) are explained on slide 8; both have integration tests among the 241 backend tests. The fence covers online bookings against blocks, closed days and schedule changes; manager walk-ins do not take it yet (fix in progress), so that is listed as open.
-      Still open: no TLS between the app and MongoDB (they share an internal Docker network, nothing leaves the host); no encryption at rest (the encrypted storage engine is Enterprise/Atlas only, so on Community this means disk encryption such as LUKS); the off-site copy is a documented host cron job (rclone, encrypted files only, 30 days) that our evidence does not show running; race p95 1,134 ms is still above the 500 ms target (P-12); walk-in bookings are not fenced yet.
+      --noscripting (P-39): no server-side JavaScript; $where fails with code 6108304 and $function with 31264, even as root. Backups (P-34): AES-256-CBC with PBKDF2, the checksum covers the encrypted file. Rate limits (P-42): the default 120 per minute per IP now applies to every API route; request 121 got 429 with Retry-After: 59, and the auth limit (5 per minute) answers 429 with Retry-After: 58. Idempotency: a duplicate Idempotency-Key sent in parallel now gets the replayed 201 (not to be confused with a duplicate-key E11000). Card charged once (P-37) and the write-skew fence (P-38) are explained on slide 8; both have integration tests among the 247 backend tests. The fence covers every booking path, online bookings and manager walk-ins, against blocks, closed days and schedule changes (walk-ins since commit 0d1d72a).
+      Still open: no TLS between the app and MongoDB (they share an internal Docker network, nothing leaves the host); no encryption at rest (the encrypted storage engine is Enterprise/Atlas only, so on Community this means disk encryption such as LUKS); the off-site copy is a documented host cron job (rclone, encrypted files only, 30 days) that our evidence does not show running; race p95 1,134 ms is still above the 500 ms target (P-12).
       By decision, not a gap we forgot: --oplog stays off (P-40) so that one collection can be restored on its own; see slide 11.
       Hand over to slide 13: "Each of us shares one challenge."`);
   }
@@ -668,9 +667,9 @@ async function icon(Comp, color, size = 256) {
 
   // ======================= 16. CONTRIBUTIONS =======================
   {
-    const s = content("Who built what", "Counted from the ownership log, 172 commits up to 15 Nov 2026", "ALL", "ALL THREE");
+    const s = content("Who built what", "Counted from the ownership log, 181 commits up to 16 Nov 2026", "ALL", "ALL THREE");
     const ppl = [
-      ["A", "Abdulla Madan", "55 owned · 23 backup · 35 shared", ["Schema, validators, indexes", "Booking transaction, payments", "Cancellation, waitlist", "Docker, CI/CD, headers"]],
+      ["A", "Abdulla Madan", "59 owned · 25 backup · 38 shared", ["Schema, validators, indexes", "Booking transaction, payments", "Cancellation, waitlist", "Docker, CI/CD, headers"]],
       ["Z", "Ziyad Alhajri", "21 owned · hosts production", ["FastAPI scaffold, slot grid", "Search + availability API", "Club settings, versioning", "Today, reports, k6 tests"]],
       ["H", "Hussain Humood", "38 owned", ["Auth API, input guard", "Backup/restore scripts, drill", "Reviews, notifications, admin", "E2E + accessibility tests"]],
     ];
@@ -687,7 +686,7 @@ async function icon(Comp, color, size = 256) {
       { x: M + 0.2, y: 5.75, w: W - 2 * M - 0.4, h: 1.0, valign: "middle" });
     notes(s, `
       PRESENTERS: all three; each reads only their own card. Time: 0:45, 0:15 each (15-min) / 2:00, 0:40 each (full).
-      Numbers: from the "Totals by owner" table in docs/commit-ownership.md, 172 commits up to commit 52ebeac on 15 Nov 2026: Abdulla 55 owned, 23 backup (his work inside a teammate's area), 35 shared groundwork (spec, docs, CI, merges), 113 in total; Ziyad 21 owned; Hussain 38 owned.
+      Numbers: from the "Totals by owner" table in docs/commit-ownership.md, 181 rows up to commit 9acece3 on 16 Nov 2026: Abdulla 59 owned, 25 backup (his work inside a teammate's area), 38 shared groundwork (spec, docs, CI, merges), 122 in total; Ziyad 21 owned; Hussain 38 owned.
       ABDULLA: My database work is the schema validators and indexes, the transaction helper and the booking transaction, the payment ledger with splits and refunds, cancellation and the waitlist; plus Docker self-hosting, CI/CD and the security headers.
       ZIYAD: I wrote the FastAPI scaffold, the 90-minute slot grid and time-band pricing, the search and availability API and its pages, the club settings API with optimistic versioning, the Today screen and reports, and the k6 race and load tests. I also host the production server and the deploy runner, which does not show in commits.
       HUSSAIN: I wrote the authentication API with lockout, the input guard against operator injection, the backup and restore scripts and the first drill, the reviews, notifications and admin APIs, and the end-to-end and accessibility tests.
@@ -701,7 +700,7 @@ async function icon(Comp, color, size = 256) {
     s.addShape(pres.shapes.OVAL, { x: M, y: 0.6, w: 0.42, h: 0.42, fill: { color: LIME }, line: { type: "none" } });
     text(s, "Questions", { x: M, y: 1.4, w: 8, h: 1.2, fontFace: HEAD, fontSize: 54, bold: true, color: WHITE });
     text(s, "Each of us answers on our own part.", { x: M, y: 2.6, w: 8, h: 0.6, fontSize: 22, color: LIME });
-    const facts = [["1 / 49 / 0", "201 / 409 / 5xx in the race"], ["0 / 94", "routes without a policy"], ["14 / 14", "collections match after restore"], ["241", "backend tests; E2E 19/19 on 5 browsers"]];
+    const facts = [["1 / 49 / 0", "201 / 409 / 5xx in the race"], ["0 / 94", "routes without a policy"], ["14 / 14", "collections match after restore"], ["247", "backend tests; E2E 19/19 on 5 browsers"]];
     facts.forEach(([n, l], i) => {
       const x = M + i * 3.05;
       box(s, x, 3.9, 2.85, 1.85, "15263D", { r: 0.08 });
@@ -714,7 +713,7 @@ async function icon(Comp, color, size = 256) {
       PRESENTERS: all three. The owner of the area answers; the others add only if needed.
       Routing: data model, transactions, double booking, hosting, proposal changes → Abdulla. Queries, indexes, CRUD, optimistic versioning, load tests, sharding and scaling → Ziyad. RBAC, authentication, injection, backup and recovery → Hussain.
       Keep mongosh open (DEMO-SCRIPT.md section 2) for "show me the data". Hidden appendix slides after this one hold the full ER diagram, the architecture diagram and the evidence screenshots.
-      Fact boxes: from the re-run after the fixes on 15 Nov (main 94f39f2): the race, 94 routes with a policy, the restore counts, 241 backend tests passing at 89.09 % coverage, and the 19 end-to-end tests passing on 5 browsers including Microsoft Edge (95 of 95).
+      Fact boxes: from the re-run after the fixes on 15 Nov (main 94f39f2): the race, 94 routes with a policy, the restore counts, the backend tests (247 passed at 89.02 % coverage on 1.1, main 2846050, including a 42-test security subset; frontend 129 passed at 70.49 % statements), and the 19 end-to-end tests passing on 5 browsers including Microsoft Edge (95 of 95).
       Prepared answers: DEMO-SCRIPT.md section 5.`);
   }
 

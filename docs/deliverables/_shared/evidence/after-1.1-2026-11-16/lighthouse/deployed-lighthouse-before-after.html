@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lighthouse before/after 1.1 - deployed</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1152px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">Lighthouse before/after 1.1 - deployed</span></div>
+<pre><span class="cmd">$ npx -y lighthouse@12.6.0 &lt;url&gt; [--preset=desktop] ... ; python lighthouse-medians.py</span>
+Lighthouse 12.6.0 on https://padelhub.devziyad.top (logged out): 15-16 Nov re-run (94f39f2) -&gt; re-run after 1.1 (2846050), 16 Nov 2026 01:25-01:33 UTC+3
+mobile = default preset (Moto G Power, slow 4G, 4x CPU); desktop = --preset=desktop
+
+Page                             Perf      A11y   BestPr      SEO       LCP s        TBT ms            CLS
+----------------------------------------------------------------------------------------------------------
+home mobile                    88-&gt;93  100-&gt;100   93-&gt;93   91-&gt;91    2.8-&gt;2.8       263-&gt;21   0.040-&gt;0.025
+login mobile                   93-&gt;91  100-&gt;100   93-&gt;93   91-&gt;91    3.0-&gt;3.2         0-&gt;24   0.000-&gt;0.000
+club mobile                    90-&gt;91  100-&gt;100   93-&gt;93   91-&gt;91    3.1-&gt;3.1        61-&gt;59   0.016-&gt;0.015
+play-empty mobile (med 3)      70-&gt;92  100-&gt;100   93-&gt;93   91-&gt;91    3.1-&gt;3.0        29-&gt;53   0.466-&gt;0.002
+play-free mobile (med 3)       70-&gt;91  100-&gt;100   93-&gt;93   91-&gt;91    3.1-&gt;3.1        29-&gt;43   0.466-&gt;0.002
+home desktop                 100-&gt;100  100-&gt;100   93-&gt;93   91-&gt;91    0.6-&gt;0.6          0-&gt;0   0.022-&gt;0.029
+login desktop                100-&gt;100  100-&gt;100   93-&gt;93   91-&gt;91    0.6-&gt;0.6          0-&gt;0   0.005-&gt;0.005
+club desktop                  100-&gt;99  100-&gt;100   93-&gt;93   91-&gt;91    0.7-&gt;0.6          0-&gt;0   0.010-&gt;0.054
+play-empty desktop (med 3)    81-&gt;100  100-&gt;100   93-&gt;93   91-&gt;91    0.7-&gt;0.6          0-&gt;0   0.402-&gt;0.001
+play-free desktop (med 3)     81-&gt;100  100-&gt;100   93-&gt;93   91-&gt;91    0.7-&gt;0.6          0-&gt;0   0.402-&gt;0.001
+
+Individual /play runs (median taken per metric):
+  play-empty mobile r1  22:26:47 UTC  perf  92  LCP 3.0 s  TBT 42 ms  CLS 0.002
+  play-empty mobile r2  22:27:08 UTC  perf  93  LCP 3.0 s  TBT 53 ms  CLS 0.002
+  play-empty mobile r3  22:27:30 UTC  perf  87  LCP 3.0 s  TBT 62 ms  CLS 0.000
+  play-free mobile r1  22:27:52 UTC  perf  90  LCP 3.2 s  TBT 67 ms  CLS 0.002
+  play-free mobile r2  22:28:11 UTC  perf  91  LCP 3.1 s  TBT 20 ms  CLS 0.002
+  play-free mobile r3  22:28:30 UTC  perf  91  LCP 3.1 s  TBT 43 ms  CLS 0.002
+  play-empty desktop r1  22:31:16 UTC  perf 100  LCP 0.7 s  TBT 0 ms  CLS 0.001
+  play-empty desktop r2  22:31:33 UTC  perf 100  LCP 0.6 s  TBT 0 ms  CLS 0.001
+  play-empty desktop r3  22:31:50 UTC  perf 100  LCP 0.6 s  TBT 0 ms  CLS 0.001
+  play-free desktop r1  22:32:09 UTC  perf 100  LCP 0.6 s  TBT 0 ms  CLS 0.001
+  play-free desktop r2  22:32:26 UTC  perf 100  LCP 0.6 s  TBT 0 ms  CLS 0.001
+  play-free desktop r3  22:32:43 UTC  perf 100  LCP 0.6 s  TBT 0 ms  CLS 0.001
+
+play-empty = /play with no query: default time 06:00 today, "No court free" card (0 clubs at 06:00).
+play-free  = /play?date=2026-11-16&amp;time=18:00: 5 club cards (12 courts free). Both are compared with the
+15-16 Nov /play run, which was the empty state at 23:40.
+Only 1 of 19 attempts hit NO_NAVSTART (home-mobile, first try); the retry with --headless=new <span class="g">passed</span>.
+</pre></div></body></html>

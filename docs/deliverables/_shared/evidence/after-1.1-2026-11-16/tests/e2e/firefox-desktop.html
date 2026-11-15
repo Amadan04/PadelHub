@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>npx playwright test --project=firefox-desktop</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1352px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">npx playwright test --project=firefox-desktop</span></div>
+<pre><span class="cmd">$ npx playwright test --project=firefox-desktop --reporter=list,json</span>
+seeded users 22, clubs 7, courts 19, bookings 157, payments 159, notifications 6, reviews 27, waitlist_entries 4, audit_logs 4
+Running 19 tests using 1 worker
+  <span class="g">ok</span>  1 [firefox-desktop] › e2e\ac01-02-discovery.spec.ts:7:3 › AC1 splash › a guest sees the poster fast, then the 3D court, and reaches /play in one tap (3.6s)
+  <span class="g">ok</span>  2 [firefox-desktop] › e2e\ac01-02-discovery.spec.ts:43:3 › AC1 splash › a first visit goes through onboarding, Skip lands on /play (4.6s)
+  <span class="g">ok</span>  3 [firefox-desktop] › e2e\ac01-02-discovery.spec.ts:53:3 › AC2 filters › filters change the URL, survive a reload and update results quickly (4.2s)
+  <span class="g">ok</span>  4 [firefox-desktop] › e2e\ac03-06-booking.spec.ts:17:1 › AC3 picking a time updates tiles, chips, grid and 3D picker; Continue waits for a free court (7.2s)
+  <span class="g">ok</span>  5 [firefox-desktop] › e2e\ac03-06-booking.spec.ts:55:1 › AC4 two players race for one court: one confirms, the other gets "Slot just taken" with a working alternative (22.0s)
+  <span class="g">ok</span>  6 [firefox-desktop] › e2e\ac03-06-booking.spec.ts:92:1 › AC5 BHD 14.000 split three ways is 4.668 / 4.666 / 4.666 with the leftover note (3.9s)
+  <span class="g">ok</span>  7 [firefox-desktop] › e2e\ac03-06-booking.spec.ts:111:1 › AC6 card: invalid Luhn is caught before submit, 4000…0002 is declined, 4242 books (8.0s)
+  <span class="g">ok</span>  8 [firefox-desktop] › e2e\ac07-08-cancel-waitlist.spec.ts:21:1 › AC7a cancelling 6 h or more before refunds the card in full (4.4s)
+  <span class="g">ok</span>  9 [firefox-desktop] › e2e\ac07-08-cancel-waitlist.spec.ts:39:1 › AC7b inside the deadline: late <span class="y">warning</span>, no refund; a manager cancel always refunds (5.7s)
+  <span class="g">ok</span> 10 [firefox-desktop] › e2e\ac07-08-cancel-waitlist.spec.ts:93:1 › AC8 a cancellation alerts every waitlisted player; the first to book wins, the other sees "Slot just taken" (41.8s)
+  <span class="g">ok</span> 11 [firefox-desktop] › e2e\ac09-reviews.spec.ts:13:1 › AC9 a completed game is reviewed once and the club rating updates immediately (4.0s)
+  <span class="g">ok</span> 12 [firefox-desktop] › e2e\ac10-manager-hours.spec.ts:20:1 › AC10 a manager extends the hours, sees the preview, and players see the new slot (4.1s)
+  <span class="g">ok</span> 13 [firefox-desktop] › e2e\ac11-admin-approval.spec.ts:42:1 › AC11 reject with reason, resubmit, approve: the club becomes searchable (15.3s)
+  <span class="g">ok</span> 14 [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:24:1 › AC12 keyboard only: search, book, pay by card and cancel (8.5s)
+  <span class="g">ok</span> 15 [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:153:1 › axe: public and auth routes (53.3s)
+  x  16 [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:177:1 › axe: player routes (6.4s)
+  <span class="g">ok</span> 17 [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:<span class="g">200</span>:1 › axe: manager routes (37.8s)
+  <span class="g">ok</span> 18 [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:212:1 › axe: admin routes (21.4s)
+  <span class="g">ok</span> 19 [firefox-desktop] › e2e\smoke.spec.ts:3:1 › home page renders (2.5s)
+  1) [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:177:1 › axe: player routes › axe /play ─────
+    <span class="r">Error</span>: frame.evaluate: Page crashed
+      134 |     })
+      135 |     await tab.waitForLoadState('networkidle').catch(() =&gt; undefined)
+    &gt; 136 |     const res = await test.step(`axe ${r}`, () =&gt;
+          |                 ^
+      137 |       new AxeBuilder({ page: tab })
+      138 |         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      139 |         .analyze())
+        at AxeBuilder.runPartialRecursive (&lt;worktree&gt;\frontend\node_modules\.pnpm\@axe-core+playwright@4.14.0_playwright-core@1.65.0\node_modules\@axe-core\playwright\dist\index.mjs:285:34)
+        at AxeBuilder.analyze (&lt;worktree&gt;\frontend\node_modules\.pnpm\@axe-core+playwright@4.14.0_playwright-core@1.65.0\node_modules\@axe-core\playwright\dist\index.mjs:211:28)
+        at sweep (&lt;worktree&gt;\frontend\e2e\ac12-keyboard-a11y.spec.ts:136:17)
+        at &lt;worktree&gt;\frontend\e2e\ac12-keyboard-a11y.spec.ts:187:3
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\ac12-keyboard-a11y-axe-player-routes-firefox-desktop\test-<span class="r">failed</span>-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+    <span class="r">Error</span> Context: test-results\ac12-keyboard-a11y-axe-player-routes-firefox-desktop\<span class="r">error</span>-context.md
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ac12-keyboard-a11y-axe-player-routes-firefox-desktop\trace.zip
+    Usage:
+        npx playwright show-trace test-results\ac12-keyboard-a11y-axe-player-routes-firefox-desktop\trace.zip
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+  1 <span class="r">failed</span>
+    [firefox-desktop] › e2e\ac12-keyboard-a11y.spec.ts:177:1 › axe: player routes ──────────────────
+  18 <span class="g">passed</span> (4.6m)
+exit=1 wall=280s
+</pre></div></body></html>

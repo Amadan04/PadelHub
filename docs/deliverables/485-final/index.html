@@ -12,7 +12,6 @@
   .xs td, .xs th { padding: 1.4pt 3pt; font-size: 7.8pt; }
   .tcap { font-size: 8.6pt; color: var(--muted); margin: 6pt 0 1pt; font-weight: 600; break-after: avoid; }
   .tcap + table { margin-top: 0; }
-  .tbd-metric { }
   .todo { background: #ffe0e0; color: #8a1c1c; font-weight: 600; padding: 0 2pt; }
   .part { border: 1.5pt solid var(--court); background: var(--soft); padding: 8pt 12pt; margin: 4pt 0 10pt; break-inside: avoid; }
   .part .label { font: 600 9pt Consolas, monospace; color: var(--court); letter-spacing: .08em; text-transform: uppercase; }
@@ -169,8 +168,8 @@
 <p class="lede"><b>In plain terms.</b> Booking a padel court in Bahrain usually means sending a WhatsApp message to a club and waiting for a reply. PadelHub is a website where players see the free courts of many clubs at once, book a 90-minute slot in a few taps, invite up to three friends, see exactly what each person owes, and share the booking to WhatsApp. When a full slot is cancelled, everyone on its waitlist is told at once. Club managers get a daily schedule, settings for courts, hours and prices, and weekly reports; an administrator approves clubs, manages users and reads an audit log. It works in any browser and is live at <a href="https://padelhub.devziyad.top"><b>https://padelhub.devziyad.top</b></a>.</p>
 <p><b>What was built (for technical readers).</b> A React 18 single-page app talking to a FastAPI (Python 3.12) API with 94 operations, and a MongoDB 8 database with 14 strictly validated collections. All 11 use cases and all 24 functional requirements of our SRS <a class="cite" href="#ref-24">[24]</a> are implemented. Two were deliberately changed: card payments are simulated (no real money moves) and every player on a booking may review the club once. Everything runs in Docker on a team server, and every change that passes the automated checks is deployed automatically, with a health check and automatic rollback.</p>
 <div class="kpis">
-  <div class="kpi"><b>241 / 241</b><span>server tests pass (89.1 % of the server code exercised; target ≥ 60 %)</span></div>
-  <div class="kpi"><b>125 / 125</b><span>interface tests pass (72.3 % of lines; target ≥ 40 %)</span></div>
+  <div class="kpi"><b>247 / 247</b><span>server tests pass in release 1.1 (89.0 % of the server code exercised; target ≥ 60 %)</span></div>
+  <div class="kpi"><b>129 / 129</b><span>interface tests pass in release 1.1 (72.5 % of lines; target ≥ 40 %)</span></div>
   <div class="kpi"><b>95 / 95</b><span>browser walk-throughs pass: 19 scenarios in 5 browsers incl. Edge</span></div>
   <div class="kpi"><b>1 of 50</b><span>people booking the same court at the same instant succeeds; 49 are told it was just taken</span></div>
 </div>
@@ -178,9 +177,9 @@
 <ul>
   <li><b>A court can never be sold twice,</b> and a failed payment leaves nothing behind (<a class="xref" href="#s6-4">§6.4</a>, <a class="xref" href="#s8-3">§8.3</a>).</li>
   <li><b>Each user can only do what their role allows, checked by the server every time</b> (<a class="xref" href="#h-7">§7</a>, <a class="xref" href="#s8-4">§8.4</a>).</li>
-  <li><b>Accessibility and HTML validity meet their automated targets.</b> After the audit-driven fixes every audited page scores 100 for accessibility, with no axe violations and no HTML errors. Phone speed reached the target on two of four pages and rose sharply on the 3D home page; the Find-a-court page is still being fixed (<a class="xref" href="#h-9">§9</a>).</li>
+  <li><b>Accessibility and HTML validity meet their automated targets.</b> After the audit-driven fixes every audited page scores 100 for accessibility, with no axe violations and no HTML errors. Phone speed now meets the Lighthouse target of 90 on every audited page (91–93); only the time to show the largest element, 2.8–3.2 s against 2.5 s, is still too slow (<a class="xref" href="#h-9">§9</a>).</li>
   <li><b>Plans changed for good reasons,</b> each recorded in a decision log: own server instead of cloud hosts, simulated payments, backups in a container (<a class="xref" href="#s2-2">§2.2</a>).</li>
-  <li><b>Still open:</b> a usability study with outside participants, a WAVE run, checks on real phones and an uptime monitor (<a class="xref" href="#h-14">§13</a>).</li>
+  <li><b>Still open:</b> a usability study with outside participants, a WAVE run, checks on real phones, the largest-element load time on phones and an uptime monitor (<a class="xref" href="#h-14">§13</a>).</li>
 </ul>
 <p class="tcap" id="tab-1">Table 1. Outcome against the seven SRS objectives (§1.4; objective 6 quoted in full, the others abridged)</p>
 <table class="tight">
@@ -190,8 +189,8 @@
   <tr><td>3. Invitations with automatic cost shares; a waitlist that notifies</td><td class="ok">Met</td><td>UC4, UC6 tests; E2E AC5, AC8</td></tr>
   <tr><td>4. App and email notifications; one-tap WhatsApp share</td><td class="ok">Met</td><td>UC7 tests</td></tr>
   <tr><td>5. JWT authentication, role-based authorisation for every role, server-side validation</td><td class="ok">Met</td><td>§7, §8.4</td></tr>
-  <tr><td>6. "Meet quality targets on the main pages: Lighthouse scores of 90 or more, zero critical accessibility issues (axe, WAVE), valid HTML (W3C), and support for current Chrome, Safari, Firefox and Edge."</td><td class="part-ok">Partly met</td><td>Accessibility 100 and 0 axe violations; WAVE not yet run; 0 W3C errors; E2E passes in Chromium, Firefox, WebKit (Safari engine) and Edge, real Safari not yet checked; mobile performance ≥ 90 on 2 of 4 pages (§9)</td></tr>
-  <tr><td>7. Public CI/CD deployment, automated tests (≥ 60 % backend coverage), README</td><td class="ok">Met</td><td>Live URL, auto-deploy with rollback, 89.1 %, README (§11)</td></tr>
+  <tr><td>6. "Meet quality targets on the main pages: Lighthouse scores of 90 or more, zero critical accessibility issues (axe, WAVE), valid HTML (W3C), and support for current Chrome, Safari, Firefox and Edge."</td><td class="part-ok">Partly met</td><td>Accessibility 100 and 0 axe violations; WAVE not yet run; 0 W3C errors; E2E passes in Chromium, Firefox, WebKit (Safari engine) and Edge, real Safari not yet checked; Lighthouse performance 91–93 on phones and 99–100 on desktop on every audited page (§9)</td></tr>
+  <tr><td>7. Public CI/CD deployment, automated tests (≥ 60 % backend coverage), README</td><td class="ok">Met</td><td>Live URL, auto-deploy with rollback, 89.0 %, README (§11)</td></tr>
 </table>
 </section>
 
@@ -211,13 +210,13 @@
   <tr><td>Code as a zip named with the group number</td><td><code>&lt;group number&gt;_PadelHub.zip</code>: the <b>full repository at release tag <code>v1.1</code> on <code>main</code></b> (<code>frontend/</code>, <code>backend/</code> with tests and k6 scripts, <code>padelhub_db/</code>, <code>deploy/</code>, <code>spec/</code>, CI workflows and <code>docs/</code>, including <code>docs/deliverables/</code> with every evidence file cited here, Appendix B)</td></tr>
   <tr><td>Git repository link</td><td><a href="https://github.com/Amadan04/PadelHub">https://github.com/Amadan04/PadelHub</a>, tag <code>v1.1</code>. The repository is private: graders receive the complete code and history in the zip, and read access is granted on request. <span class="todo">[[TODO-TEAM: add the instructor as a collaborator]]</span></td></tr>
   <tr><td>Deployed application</td><td><a href="https://padelhub.devziyad.top"><b>https://padelhub.devziyad.top</b></a>; health <code>/api/v1/health</code>; API docs <code>/api/docs</code></td></tr>
-  <tr><td>Automated tests</td><td><code>backend/tests/</code> (241 pytest), <code>frontend/src/**/*.test.tsx</code> (125 Vitest), <code>frontend/e2e/</code> (19 Playwright), <code>backend/load/</code> (k6); results in §8</td></tr>
+  <tr><td>Automated tests</td><td><code>backend/tests/</code> (247 pytest), <code>frontend/src/**/*.test.tsx</code> (129 Vitest), <code>frontend/e2e/</code> (19 Playwright), <code>backend/load/</code> (k6); results in §8</td></tr>
   <tr><td>Security measures</td><td>§7, tested in §8.4</td></tr>
   <tr><td>README (setup and maintenance)</td><td><code>README.md</code>: tools and versions (§3), install with Docker (§4) or without (§5), demo accounts (§6), tests (§7), deployment (§8), maintenance (§9). Also <code>docs/getting-started.md</code>, <code>docs/hosting-guide.md</code>, <code>CHANGELOG.md</code></td></tr>
 </table>
 <p><b>Demo accounts</b> (README §6): player <code>hussain@padelhub.bh</code>, manager <code>mariam@saarpadel.bh</code>, administrator <code>ziyad@padelhub.bh</code>, password <code>PadelHub2026</code> (also used to seed the live demo, README §8 step 6). Test card <code>4242 4242 4242 4242</code> is approved; any other card is declined.</p>
 <h2>1.3 Method and timeline</h2>
-<p>The team worked from a build specification (<code>spec/</code>) with a decision log (<code>spec/00-decisions.md</code>) and a phased plan: P0 scaffold, P1 backend core, P2 design tokens and UI kit, P3 3D court, P4 booking flow, P5 bookings, alerts, invitations, waitlist and reviews, P6 manager, P7 admin, P8 polish and audits. Release <code>v1.0</code> was tagged on 9 November; PRs #8–#10 (11 Nov) added team-testing fixes, the Play tab redesign and automatic deployment; PR #11, with the audit fixes, was merged and deployed on 15 November (<code>main</code> at <code>94f39f2</code>). The submission is tagged <code>v1.1</code> (<code>CHANGELOG.md</code>, 1.1.0).</p>
+<p>The team worked from a build specification (<code>spec/</code>) with a decision log (<code>spec/00-decisions.md</code>) and a phased plan: P0 scaffold, P1 backend core, P2 design tokens and UI kit, P3 3D court, P4 booking flow, P5 bookings, alerts, invitations, waitlist and reviews, P6 manager, P7 admin, P8 polish and audits. Release <code>v1.0</code> was tagged on 9 November; PRs #8–#10 (11 Nov) added team-testing fixes, the Play tab redesign and automatic deployment; PR #11, with the audit fixes, was merged and deployed on 15 November (<code>94f39f2</code>), and PR #12, with the follow-up fixes, on 16 November (<code>2846050</code>). The submission is tagged <code>v1.1</code> (<code>CHANGELOG.md</code>, 1.1.0).</p>
 </section>
 
 <!-- ================= PART A ================= -->
@@ -259,7 +258,7 @@
 <!-- ================= PART C ================= -->
 <section>
 <div class="part"><div class="label">Part C · Final implementation</div><h1 id="h-4">4. The delivered application: main user journeys</h1>
-<p><b>Basis.</b> The deployed code is <code>main</code> at <code>94f39f2</code> (PR #11, 15 Nov 2026), which includes the audit fixes. Results are from the 15 Nov audit and the re-run after the fixes (15–16 Nov). Evidence paths starting <code>evidence/</code> or <code>screenshots/</code> are under <code>docs/deliverables/_shared/</code> (Appendix B).</p></div>
+<p><b>Basis.</b> The deployed code is release 1.1, <code>main</code> at <code>2846050</code> (PR #12, 16 Nov 2026). Test, security and database results are from the re-run on <code>94f39f2</code> (PR #11, 15–16 Nov); the deployed audits were re-run after 1.1 on 16 Nov. Evidence paths starting <code>evidence/</code> or <code>screenshots/</code> are under <code>docs/deliverables/_shared/</code> (Appendix B).</p></div>
 <div id="fig-3" style="margin:6pt 0 10pt">
 <div class="shots3">
   <div><img src="../_shared/screenshots/07-slot-selected-mobile.png" alt="Club page"><div class="shot-label">a. Club page: 3D court picker; Court 1 · 07:00–08:30 · BHD 12.000 selected</div></div>
@@ -315,16 +314,16 @@
 <p class="tcap" id="tab-6">Table 6. Non-functional requirements: status and evidence</p>
 <table class="tight">
   <tr><th style="width:27%">NFR and target</th><th style="width:11%">Status</th><th>Evidence</th></tr>
-  <tr><td>NFR01 Lighthouse Perf ≥ 90 mobile, LCP ≤ 2.5 s</td><td class="part-ok">Partial</td><td>Mobile Perf ≥ 90 on login and club, 88 on home; Find a court below target (Table 14); mobile LCP 2.8–3.1 s</td></tr>
+  <tr><td>NFR01 Lighthouse Perf ≥ 90 mobile, LCP ≤ 2.5 s</td><td class="part-ok">Partial</td><td>Performance target met on every audited page (mobile 91–93, desktop 99–100, Table 14); <b>LCP only</b> is still above target: mobile LCP 2.8–3.2 s</td></tr>
   <tr><td>NFR02 API p95 ≤ 500 ms at 50 users (availability + booking)</td><td class="part-ok">Partial</td><td>Availability reads (k6 <a class="cite" href="#ref-21">[21]</a> <code>load.js</code>, 50 virtual users, local): p95 112 ms, 0 % errors. Booking: 50 simultaneous requests for one slot (R1) have p95 1,134 ms, so the booking half is not met</td></tr>
   <tr><td>NFR03 50 requests → exactly 1</td><td class="ok">Met</td><td>pytest in CI, k6, run R1</td></tr>
   <tr><td>NFR04 0 high-risk security findings</td><td class="ok">Met (local, 8 Nov)</td><td>OWASP ZAP <a class="cite" href="#ref-6">[6]</a> baseline and API scans 0 warnings (8 Nov, v1.0-era code, not re-run since); <code>pip-audit</code> clean; <code>pnpm audit</code> no high</td></tr>
-  <tr><td>NFR05 WCAG 2.1 AA; A11y ≥ 95; 0 critical/serious axe</td><td class="ok">Met</td><td>A11y 100 on every page; axe 0 violations (7 pages × 2 viewports, incl. level-A rules); keyboard-only E2E passes</td></tr>
+  <tr><td>NFR05 WCAG 2.1 AA; A11y ≥ 95; 0 critical/serious axe</td><td class="ok">Met</td><td>A11y 100 on every page; axe 0 violations on 16 deployed runs (incl. level-A rules and <code>/play</code> with club cards); keyboard-only E2E passes</td></tr>
   <tr><td>NFR06 SUS ≥ 70, book in ≤ 2 min</td><td class="no">Not done</td><td>Protocol ready; sessions not held (§3.2)</td></tr>
   <tr><td>NFR07 Current browsers, 360–1920 px</td><td class="part-ok">Partial</td><td>95/95 on Chromium, Firefox, WebKit and Edge at phone and desktop sizes; real devices not yet checked</td></tr>
   <tr><td>NFR08 Site reachable in Weeks 12–14</td><td class="part-ok">Partial</td><td>Live; health checks, restarts, auto-rollback; no external uptime monitor yet</td></tr>
-  <tr><td>NFR09 Coverage ≥ 60 / 40 %, lint, OpenAPI</td><td class="ok">Met</td><td>89.1 % / 72.3 % lines; Ruff, mypy, ESLint, <code>tsc</code> in CI; OpenAPI at <code>/api/docs</code></td></tr>
-  <tr><td>NFR10 0 W3C errors</td><td class="ok">Met</td><td>W3C Nu 0 errors on every audited page (16 Nov); CSS (15 Nov) only validator-profile gaps</td></tr>
+  <tr><td>NFR09 Coverage ≥ 60 / 40 %, lint, OpenAPI</td><td class="ok">Met</td><td>247 / 129 tests on 1.1, all passing; coverage 89.0 % / 72.5 % lines; Ruff, mypy, ESLint, <code>tsc</code> in CI; OpenAPI at <code>/api/docs</code></td></tr>
+  <tr><td>NFR10 0 W3C errors</td><td class="ok">Met</td><td>W3C Nu 0 errors on every audited page, incl. <code>/play</code> with club cards (16 Nov); CSS (15 Nov) only validator-profile gaps</td></tr>
   <tr><td>NFR11 Privacy (PDPL)</td><td class="ok">Met</td><td>Phone-scoping and account-deletion tests</td></tr>
 </table>
 <p><b>What we learned.</b> Measurable targets let us say "met" or "partial" without opinion, and they also exposed our own overstatement: NFR02 names availability <i>and</i> booking, and only the read half meets 500 ms. Some requirements were ambiguous until built: slots "from opening time" did not cover clubs open past midnight (business day, D4b); the prototype's "Hot" badge implied presence tracking we did not have (D6); "one review per booking" would let only one of four players rate a club (D7). Usability is the one requirement code cannot prove: E2E shows no built-in delay in the booking flow, but NFR06 needs real participants.</p>
@@ -344,7 +343,7 @@
     <div class="arr">tunnel →</div>
     <div class="box" style="flex:1"><b>cloudflared</b>outbound-only connection from the server; no inbound ports open</div>
   </div>
-  <div class="zone"><span class="zl">Team server · Docker Compose (<code>deploy/compose.yaml</code>) · deployed commit <code>94f39f2</code></span>
+  <div class="zone"><span class="zl">Team server · Docker Compose (<code>deploy/compose.yaml</code>) · deployed release 1.1, <code>2846050</code></span>
     <div class="grid3">
       <div class="box blue"><b>app</b>uvicorn + FastAPI: the built SPA and <code>/api/v1</code> (94 operations) from one origin<ul><li>listens on <code>127.0.0.1:8088</code> only</li><li>read-only filesystem, non-root, all capabilities dropped</li><li>emails via Brevo SMTP after commit</li></ul></div>
       <div class="box dark"><b>mongo</b>MongoDB 8 single-node replica set (transactions)<ul><li>keyFile auth, no published port, <code style="white-space:nowrap">--noscripting</code></li><li><code>padelhub_app</code>: custom role <code>padelhubApp</code> (read and write only; drop, index and schema changes refused)</li><li>separate root and backup users</li></ul></div>
@@ -353,7 +352,7 @@
     <div class="down">mongo (healthy) → setup (exit 0) → app (healthy) · backup alongside · all <code>restart: unless-stopped</code></div>
     <div class="box lime"><b>GitHub Actions self-hosted runner</b>connects out to GitHub; after a green CI on <code>main</code> it deploys the tested commit, waits for health and rolls back automatically on failure (Figure 8)</div>
   </div>
-  <p class="small">Figure 5. Production architecture (<code>deploy/compose.yaml</code>, <code>Dockerfile</code>, <code>.github/workflows/</code>), as deployed at <code>94f39f2</code>.</p>
+  <p class="small">Figure 5. Production architecture (<code>deploy/compose.yaml</code>, <code>Dockerfile</code>, <code>.github/workflows/</code>), as deployed at <code>2846050</code>.</p>
 </div>
 <h2>6.2 Technology stack and key decisions</h2>
 <p class="tcap" id="tab-7">Table 7. Technology stack and why we chose it</p>
@@ -393,7 +392,7 @@
   <p class="small">Figure 6. Data model, condensed from <code>diagrams/er-diagram.png</code> (generated from <code>backend/app/db/schema.py</code>); "→" is a reference by ObjectId.</p>
 </div>
 <h2 id="s6-4">6.4 The booking transaction and the double-booking guard</h2>
-<p>This is the one place the guard is explained in full. Because every slot is a fixed 90-minute block, two overlapping bookings for a court always share the same <code>{courtId, slotStart}</code>, so an interval-overlap problem becomes a uniqueness problem the database enforces atomically. The unique <b>partial</b> index <code>uniq_confirmed_slot</code> <a class="cite" href="#ref-8">[8]</a> applies only where <code>status = "confirmed"</code>, so a cancelled booking frees its slot. <code>POST /bookings</code> first validates the request, replays the stored response if the same <code>Idempotency-Key</code> is reused, and checks that the slot is bookable. Inside one transaction (Figure 7) it inserts the booking (which the index may refuse), increments the per-day counter, charges the simulated card if chosen, and writes payment, notifications and audit before committing. Any exception aborts every write; a duplicate on the slot index becomes <b>409 <code>SLOT_TAKEN</code></b> with the nearest free alternatives. Email is sent only after the commit. Managers' walk-ins hit the same guard.</p>
+<p>Because every slot is a fixed 90-minute block, two overlapping bookings for a court always share the same <code>{courtId, slotStart}</code>, so an interval-overlap problem becomes a uniqueness problem the database enforces atomically. The unique <b>partial</b> index <code>uniq_confirmed_slot</code> <a class="cite" href="#ref-8">[8]</a> applies only where <code>status = "confirmed"</code>, so a cancelled booking frees its slot. <code>POST /bookings</code> first validates the request, replays the stored response if the same <code>Idempotency-Key</code> is reused, and checks that the slot is bookable. Inside one transaction (Figure 7) it inserts the booking (which the index may refuse), increments the per-day counter, charges the simulated card if chosen, and writes payment, notifications and audit before committing. Any exception aborts every write; a duplicate on the slot index becomes <b>409 <code>SLOT_TAKEN</code></b> with the nearest free alternatives. Email is sent only after the commit. Walk-ins take the same guard and booking fence (P-38); a card is refunded only once the rollback is confirmed (P-37).</p>
 <div class="fig" id="fig-7">
 <svg class="seq" viewBox="0 0 680 540" width="100%" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0D1B2E"/></marker></defs>
@@ -467,13 +466,13 @@
 <h1 id="h-8">8. Testing strategy and results</h1>
 <p><b>In plain terms.</b> We test at several levels: checks of single functions, tests of the real API against a real database, full browser walk-throughs in five browsers, and special tests for concurrency, security, accessibility and speed. Most run automatically on every pull request.</p>
 <h2>8.1 Strategy, tools and results by level</h2>
-<div class="nobreak"><p class="tcap" id="tab-10">Table 10. Test levels, tools and results (re-run on <code>94f39f2</code>, 15–16 Nov 2026)</p>
+<div class="nobreak"><p class="tcap" id="tab-10">Table 10. Test levels, tools and results (unit, integration and E2E on release 1.1, <code>2846050</code>, 16 Nov; other runs on <code>94f39f2</code>, 15–16 Nov 2026)</p>
 <table class="tight">
   <tr><th style="width:17%">Level</th><th style="width:28%">Tools</th><th>Scope</th><th style="width:25%">Result</th></tr>
-  <tr><td>Backend unit + integration</td><td>pytest 9.2, hypothesis, httpx, real MongoDB replica set</td><td>Money, splits, slots, pricing, gateway, RBAC policy; every endpoint group with transactions</td><td class="ok">241 passed, 0 failed; coverage 89.1 % (gate 60 %)</td></tr>
-  <tr><td>Security subset</td><td>pytest <code>-vv</code></td><td>Race, lockout, refresh reuse, token version, input guard, route policy, rate limits, app role, indexes</td><td class="ok">36 passed</td></tr>
-  <tr><td>Frontend unit</td><td>Vitest 5, Testing Library, MSW</td><td>Pages, forms, sheets, guards, split maths (30 files)</td><td class="ok">125 passed; lines 72.3 % (gate 40 %)</td></tr>
-  <tr><td>End-to-end</td><td>Playwright 1.65 <a class="cite" href="#ref-13">[13]</a> + axe-core 4.14 <a class="cite" href="#ref-14">[14]</a></td><td>AC1–AC12 + smoke (19 tests): discovery, booking, split, declined card, cancel, waitlist, review, manager hours, admin approval, keyboard-only booking, axe sweeps of every role's routes</td><td class="ok">95 / 95 in 5 browser projects (Table 16), 0 flaky</td></tr>
+  <tr><td>Backend unit + integration</td><td>pytest 9.2, hypothesis, httpx, real MongoDB replica set</td><td>Money, splits, slots, pricing, gateway, RBAC policy; every endpoint group with transactions</td><td class="ok">247 passed, 0 failed; coverage 89.02 % (gate 60 %)</td></tr>
+  <tr><td>Security subset</td><td>pytest <code>-vv</code></td><td>Race, lockout, refresh reuse, token version, input guard, route policy, rate limits, app role, indexes</td><td class="ok">42 passed</td></tr>
+  <tr><td>Frontend unit</td><td>Vitest 5, Testing Library, MSW</td><td>Pages, forms, sheets, guards, split maths (30 files)</td><td class="ok">129 passed; lines 72.49 %, statements 70.49 % (gate 40 %)</td></tr>
+  <tr><td>End-to-end</td><td>Playwright 1.65 <a class="cite" href="#ref-13">[13]</a> + axe-core 4.14 <a class="cite" href="#ref-14">[14]</a></td><td>AC1–AC12 + smoke (19 tests): discovery, booking, split, declined card, cancel, waitlist, review, manager hours, admin approval, keyboard-only booking, axe sweeps of every role's routes</td><td class="ok">95 / 95 in 5 browser projects on 1.1 (Table 16); Firefox needed one re-run</td></tr>
   <tr><td>Concurrency, load</td><td>pytest race, scripted runs, k6 0.57</td><td>R1–R4 (Table 11); 50-user read load</td><td class="ok">All pass; read load p95 112 ms</td></tr>
   <tr><td>Security</td><td>RBAC and injection scripts, ZAP (8 Nov), dependency audits</td><td>Tables 12–13</td><td class="ok">No unauthorised access; injections refused</td></tr>
   <tr><td>Standards, performance</td><td>W3C validators <a class="cite" href="#ref-16">[16]</a>, Lighthouse 12.6 <a class="cite" href="#ref-15">[15]</a></td><td>Deployed public pages</td><td>§9</td></tr>
@@ -526,48 +525,50 @@
 <!-- ================= 9 QUALITY AUDIT ================= -->
 <section>
 <h1 id="h-9">9. Quality audit and standards compliance</h1>
-<p>The <b>deployed</b> public pages were audited logged out on 15 November with Lighthouse 12.6, axe-core 4.14, the W3C Nu HTML and CSS validators and the security headers; the fixes were deployed and everything except the CSS validator was re-run on 15–16 November. Logged-in pages are covered by the E2E axe sweeps. Lighthouse mobile emulates a mid-range phone on slow 4G with a 4× CPU slowdown. <b>Caveat:</b> the deployed audit of <code>/play</code> ran at about 23:40, when no club had free courts, so the page showed no club cards; the club cards whose accessible names were fixed are covered by the E2E axe sweeps, not by the deployed audit, and <code>/play</code> will be re-measured in the afternoon.</p>
+<p>The <b>deployed</b> public pages were audited logged out on 15 November with Lighthouse 12.6, axe-core 4.14, the W3C Nu HTML and CSS validators and the security headers; the fixes were deployed and everything except the CSS validator was re-run on 15–16 November, and again after release 1.1 on 16 November (<code>2846050</code>). That last run measured <code>/play</code> in both states, empty and showing 5 club cards, with Lighthouse medians of 3 runs. Logged-in pages are covered by the E2E axe sweeps. Lighthouse mobile emulates a mid-range phone on slow 4G with a 4× CPU slowdown.</p>
 <h2>9.1 Results</h2>
-<div class="nobreak"><p class="tcap" id="tab-14">Table 14. Lighthouse on the deployed site, after the fixes (performance before the fixes in brackets)</p>
+<div class="nobreak"><p class="tcap" id="tab-14">Table 14. Lighthouse on the deployed site after release 1.1, 16 Nov (performance on 15 Nov, before the fixes, in brackets)</p>
 <table class="tight">
   <tr><th style="width:19%">Page</th><th style="width:20%">Performance mobile / desktop</th><th>A11y</th><th>Best pr.</th><th>SEO</th><th>LCP mobile</th><th>TBT mobile</th><th style="width:15%">CLS mobile / desktop</th></tr>
-  <tr><td>Home (3D hero)</td><td>88 / 100 (53 / 68)</td><td>100</td><td>93</td><td>91</td><td>2.8 s</td><td>263 ms</td><td>0.040 / —</td></tr>
-  <tr><td>Log in</td><td>93 / 100 (90 / 100)</td><td>100</td><td>93</td><td>91</td><td>3.0 s</td><td>0 ms</td><td>0 / 0</td></tr>
-  <tr><td>Club page (3D picker)</td><td>90 / 100 (57 / 70)</td><td>100</td><td>93</td><td>91</td><td>3.1 s</td><td>61 ms</td><td>0.016 / —</td></tr>
-  <tr><td>Find a court <code>/play</code></td><td><span class="tbd-metric">70 / 81</span> (66 / 86)</td><td>100</td><td>93</td><td>91</td><td>3.1 s</td><td>29 ms</td><td><span class="tbd-metric">0.466 / 0.402</span></td></tr>
+  <tr><td>Home (3D hero)</td><td>93 / 100 (53 / 68)</td><td>100</td><td>93</td><td>91</td><td>2.8 s</td><td>21 ms</td><td>0.025 / 0.029</td></tr>
+  <tr><td>Log in</td><td>91 / 100 (90 / 100)</td><td>100</td><td>93</td><td>91</td><td>3.2 s</td><td>24 ms</td><td>0 / 0.005</td></tr>
+  <tr><td>Club page (3D picker)</td><td>91 / 99 (57 / 70)</td><td>100</td><td>93</td><td>91</td><td>3.1 s</td><td>59 ms</td><td>0.015 / 0.054</td></tr>
+  <tr><td><code>/play</code>, empty state</td><td>92 / 100 (66 / 86)</td><td>100</td><td>93</td><td>91</td><td>3.0 s</td><td>53 ms</td><td>0.002 / 0.001</td></tr>
+  <tr><td><code>/play</code>, 5 club cards</td><td>91 / 100</td><td>100</td><td>93</td><td>91</td><td>3.1 s</td><td>43 ms</td><td>0.002 / 0.001</td></tr>
 </table></div>
-<p class="small"><code>/play</code> desktop <b>regressed</b> after the fixes: performance 86 → 81 and CLS 0.276 → 0.402, while mobile CLS improved (0.634 → 0.466). The cause is the layout shift while its panels load; a fix is in progress (Table 17).</p>
+<p class="small">Between the two re-runs, <code>/play</code> desktop had <b>regressed</b> (performance 86 → 81, CLS 0.276 → 0.402) because its panels shifted while loading; release 1.1 reserves their space, and CLS fell to 0.002 on phones and 0.001 on desktop. Club-page desktop CLS rose from 0.010 to 0.054 in a single run, still under the 0.1 threshold. Mobile LCP (2.8–3.2 s) is the one Lighthouse target still missed.</p>
 <div class="nobreak"><p class="tcap" id="tab-15">Table 15. Accessibility, standards and header checks</p>
 <table class="tight">
-  <tr><th style="width:23%">Check</th><th>Before the fixes (15 Nov)</th><th>After the fixes (15–16 Nov)</th></tr>
-  <tr><td>axe-core (wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa <a class="cite" href="#ref-4">[4]</a>, best practice), 7 pages × 2 viewports</td><td>0 critical; serious <code>label-content-name-mismatch</code> on /play (11 nodes) and club (14 nodes); minor <code>empty-table-header</code></td><td class="ok">0 violations on all 14 runs</td></tr>
-  <tr><td>W3C Nu HTML, rendered pages</td><td>0 errors except /play: 27</td><td class="ok">0 errors on every page</td></tr>
+  <tr><th style="width:23%">Check</th><th>Before the fixes (15 Nov)</th><th>After the fixes and 1.1 (15–16 Nov)</th></tr>
+  <tr><td>axe-core (wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa <a class="cite" href="#ref-4">[4]</a>, best practice), 7 pages × 2 viewports</td><td>0 critical; serious <code>label-content-name-mismatch</code> on /play (11 nodes) and club (14 nodes); minor <code>empty-table-header</code></td><td class="ok">0 violations on all 16 runs (7 pages and <code>/play</code> with club cards, × 2 viewports)</td></tr>
+  <tr><td>W3C Nu HTML, rendered pages</td><td>0 errors except /play: 27</td><td class="ok">0 errors on every page, incl. <code>/play</code> with club cards</td></tr>
   <tr><td>W3C CSS validator</td><td>60 errors / 68 warnings, all modern CSS the validator profile does not know (<code>@property</code>, <code>cqw</code>, <code>container-type</code>); 0 authoring errors</td><td>Not re-run</td></tr>
   <tr><td>WAVE <a class="cite" href="#ref-17">[17]</a></td><td colspan="2">Not run yet: the WAVE browser extension cannot be automated in our set-up. WAVE uses WebAIM's own rule engine and reports errors, alerts, structure and contrast differently from axe-core, so the axe results above do not replace it. <span class="todo">[[TODO-TEAM: add the WAVE results (4 pages, with a screenshot)]]</span></td></tr>
   <tr><td>SEO</td><td>robots.txt invalid (25 errors)</td><td>Real <code>robots.txt</code>; 1 error left from the line Cloudflare's managed robots.txt adds, a known issue in the hosting layer</td></tr>
   <tr><td>Security headers</td><td colspan="2">HSTS, CSP, nosniff, X-Frame-Options DENY, referrer and permissions policies, COOP; http → 301 → https</td></tr>
 </table></div>
-<div class="nobreak"><p class="tcap" id="tab-16">Table 16. Cross-browser results (19 E2E tests per project, after the fixes)</p>
+<div class="nobreak"><p class="tcap" id="tab-16">Table 16. Cross-browser results: 19 E2E tests per project on release 1.1, 16 Nov (<code>evidence/after-1.1-2026-11-16/tests/e2e/</code>)</p>
 <table class="tight">
   <tr><th style="width:45%">Browser / project</th><th style="width:20%">Viewport</th><th>Result</th></tr>
-  <tr><td>Chromium desktop (Chrome engine)</td><td>1280 px</td><td class="ok">19 / 19 (5.4 min)</td></tr>
-  <tr><td>Chromium mobile (Pixel 7 emulation)</td><td>390 px</td><td class="ok">19 / 19 (2.9 min)</td></tr>
-  <tr><td>Firefox desktop</td><td>1280 px</td><td class="ok">19 / 19 (5.1 min)</td></tr>
-  <tr><td>WebKit mobile (Safari engine, iPhone 14 emulation)</td><td>390 px</td><td class="ok">19 / 19 (4.4 min)</td></tr>
-  <tr><td>Microsoft Edge 157 (<code>msedge</code> channel)</td><td>1280 px</td><td class="ok">19 / 19 (3.5 min)</td></tr>
+  <tr><td>Chromium desktop (Chrome engine)</td><td>1280 px</td><td class="ok">19 / 19 (3.4 min)</td></tr>
+  <tr><td>Chromium mobile (Pixel 7 emulation)</td><td>390 px</td><td class="ok">19 / 19 (3.3 min)</td></tr>
+  <tr><td>Firefox desktop</td><td>1280 px</td><td class="ok">19 / 19 (5.0 min, re-run)*</td></tr>
+  <tr><td>WebKit mobile (Safari engine, iPhone 14 emulation)</td><td>390 px</td><td class="ok">19 / 19 (3.5 min)</td></tr>
+  <tr><td>Microsoft Edge 157 (<code>msedge</code> channel)</td><td>1280 px</td><td class="ok">19 / 19 (2.7 min)</td></tr>
   <tr><td>Real devices (iPhone Safari, Android Chrome)</td><td>—</td><td><span class="todo">[[TODO-TEAM: record checks on a real iPhone (Safari) and Android phone]]</span></td></tr>
 </table></div>
+<p class="small">* On the first pass Firefox failed 1 of 19 tests because the browser tab crashed while axe was scanning <code>/play</code>; run again on its own, it passed 19 / 19 (logged as N-07, the same headless-Firefox weakness as Challenge 8).</p>
 <h2 id="s9-2">9.2 Analysis and improvements made</h2>
 <p>The audit found four causes. (1) The 3D pages blocked the main thread for 1.9–3.1 s on a throttled phone, and the largest element (the heading) waited for JavaScript. (2) Accessible names did not start with the visible text (WCAG 2.5.3 <a class="cite" href="#ref-3">[3]</a>), which our E2E sweeps missed because their tags omitted <code>wcag21a</code>. (3) The new heatmap on <code>/play</code> had invalid ARIA and table markup. (4) Hosting details: no <code>robots.txt</code>, a 401 logged by the silent session refresh, and Cloudflare-injected scripts blocked by our CSP.</p>
 <div class="nobreak"><p class="tcap" id="tab-17">Table 17. Improvements made after the audit, and their status</p>
 <table class="tight">
   <tr><th style="width:30%">Issue</th><th>Improvement</th><th style="width:15%">Status</th></tr>
-  <tr><td>Blocking time and LCP on 3D pages</td><td>Static shell prerendered; textures pre-baked; poster served as a hashed asset with a 1-year cache. TBT 1.9 s → 263 ms (home), 3.1 s → 61 ms (club)</td><td class="ok">Done (LCP 2.8–3.1 s, still above 2.5 s)</td></tr>
+  <tr><td>Blocking time and LCP on 3D pages</td><td>Static shell prerendered; textures pre-baked; poster served as a hashed asset with a 1-year cache. TBT 1.9 s → 21 ms (home), 3.1 s → 59 ms (club)</td><td class="ok">Done (LCP 2.8–3.2 s, still above 2.5 s)</td></tr>
   <tr><td>label-content-name-mismatch; empty grid header</td><td>Accessible names start with the visible text; hidden "Court" label in the grid corner</td><td class="ok">Done</td></tr>
   <tr><td>E2E sweeps missed level-A rules</td><td>Sweeps now use wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa and pass in all 5 browsers</td><td class="ok">Done</td></tr>
   <tr><td>Heatmap HTML errors on <code>/play</code></td><td><code>&lt;col span&gt;</code> for every column; no <code>aria-label</code> on role-less spans</td><td class="ok">Done</td></tr>
   <tr><td>robots.txt; refresh 401; small text; "club photo" placeholder</td><td>Real <code>robots.txt</code>; guest refresh answers 204; legible minimum font size; placeholder removed</td><td class="ok">Done</td></tr>
-  <tr><td><code>/play</code> layout shift (CLS 0.47 mobile, 0.40 desktop)</td><td>Reserve the panels' height while they load</td><td><span class="tbd-metric">In progress</span></td></tr>
+  <tr><td><code>/play</code> layout shift (CLS 0.47 mobile, 0.40 desktop)</td><td>Reserve the panels' height while they load (1.1): CLS 0.002 mobile, 0.001 desktop</td><td class="ok">Done</td></tr>
   <tr><td>Cloudflare robots line and injected scripts</td><td>Turn off Cloudflare's managed robots.txt and script injection for the host</td><td>Known issue, hosting layer</td></tr>
 </table></div>
 <p>Improvements made earlier, during the build: roving keyboard focus in the court and time pickers (<code>13a0cac</code>); headings in every state and focusable scroll regions; W3C fixes to autocomplete, <code>datetime</code> values and review headings; a bundle budget measured on what <code>index.html</code> loads (141.1 KB of 170 KB).</p>
@@ -636,7 +637,7 @@
   <dt>Problem</dt><dd>The SRS planned a 3-user test in Week 8 and one approving review per pull request; neither happened as planned.</dd>
   <dt>Analysis</dt><dd>The build ran as one intense push and prioritised Must features and automated evidence; user sessions and reviews need other people's time, which the plan did not secure early.</dd>
   <dt>Solution</dt><dd>A ready-to-run protocol and SUS form; acceptance tests as a proxy for the 2-minute target; CI gates on every merge and team testing sessions in place of recorded reviews (§12.2). Recorded as a lesson (§13).</dd>
-  <dt>Evidence</dt><dd><code>docs/evidence/usability/</code>; PRs #1, #8–#11; P-26–P-29.</dd></dl></div>
+  <dt>Evidence</dt><dd><code>docs/evidence/usability/</code>; PRs #1, #8–#12; P-26–P-29.</dd></dl></div>
 </section>
 
 <!-- ================= 11 DEPLOYMENT & MAINTENANCE ================= -->
@@ -651,12 +652,12 @@
     <div class="arr">→</div>
     <div class="box blue" style="flex:1"><b>CI (<code>ci.yml</code>)</b>
       <div class="grid2" style="margin-top:2pt">
-        <div><b style="font-size:8pt">Backend</b>Ruff, mypy strict, pytest --cov: <b style="display:inline">241 tests</b>, gate 60 % (89.1 %); pip-audit; MongoDB 7.0 replica set</div>
-        <div><b style="font-size:8pt">Frontend</b>ESLint, Prettier, <code>tsc</code>, Vitest: <b style="display:inline">125 tests</b>, gate 40 % (72.3 %); pnpm audit; build; bundle ≤ 170 KB</div>
+        <div><b style="font-size:8pt">Backend</b>Ruff, mypy strict, pytest --cov: <b style="display:inline">247 tests</b>, gate 60 % (89.0 %); pip-audit; MongoDB 7.0 replica set</div>
+        <div><b style="font-size:8pt">Frontend</b>ESLint, Prettier, <code>tsc</code>, Vitest: <b style="display:inline">129 tests</b>, gate 40 % (72.5 %); pnpm audit; build; bundle ≤ 170 KB</div>
         <div><b style="font-size:8pt">Production image</b>docker build; start the production stack with throwaway secrets; smoke test</div>
         <div><b style="font-size:8pt">Secret scan</b>gitleaks over the history</div>
       </div>
-      <div style="margin-top:3pt;border-top:0.6pt dashed var(--rule);padding-top:2pt"><b style="font-size:8pt;display:inline">E2E (started by hand):</b> Playwright + axe, 19 tests × 5 browser projects (95/95 on 15–16 Nov)</div>
+      <div style="margin-top:3pt;border-top:0.6pt dashed var(--rule);padding-top:2pt"><b style="font-size:8pt;display:inline">E2E (started by hand):</b> Playwright + axe, 19 tests × 5 browser projects (95/95 on 1.1, 16 Nov)</div>
     </div>
     <div class="arr">green on<br>main →</div>
     <div class="box lime" style="flex:0 0 130pt"><b>Deploy (<code>deploy.yml</code>)</b>on the self-hosted runner:<ul><li>check out the tested commit</li><li>keep the running image as <code>padelhub:previous</code></li><li>validate compose, build, start</li><li>wait for healthy + <code>/api/v1/health</code></li><li>on failure: restore the previous image and commit</li></ul></div>
@@ -682,11 +683,11 @@
 <section>
 <h1 id="h-13">12. Team process and contributions</h1>
 <h2>12.1 Roles and contributions</h2>
-<div class="nobreak"><p class="tcap" id="tab-19">Table 19. Roles, areas and commits per owner (<code>docs/commit-ownership.md</code>, 171 rows on <code>main</code>)</p>
+<div class="nobreak"><p class="tcap" id="tab-19">Table 19. Roles, areas and commits per owner (<code>docs/commit-ownership.md</code>, final snapshot of 181 rows, 16 Nov)</p>
 <table class="tight">
   <tr><th style="width:14%">Member</th><th style="width:17%">Role (SRS)</th><th>Areas owned and main contributions (commit examples)</th><th style="width:15%">Commits owned / backup / shared</th></tr>
   <tr><td>Ziyad Alhajri</td><td>Team lead; backend and DB</td><td>UC2 search and availability (<code>8ea230d</code>), slot grid and pricing (<code>4e0729d</code>), UC9 settings with optimistic versioning (<code>943603d</code>), UC10 Today and Reports, Find a court and Club pages, k6 race and load (<code>1d14310</code>), E2E AC10, privacy test; hosts the production server and runner</td><td>21 / — / —</td></tr>
-  <tr><td>Abdulla Madan</td><td>Security and DevOps</td><td>UC3 booking transaction (<code>dc838d8</code>), gateway, UC4 invitations and splits, UC5 cancellation and refunds, UC6 waitlist; data model and validators, CI, Docker, self-hosting, auto-deploy (<code>fb18783</code>), security headers and ZAP, the audit fixes (PR #11); compiles reports</td><td>55 / 23 / 34</td></tr>
+  <tr><td>Abdulla Madan</td><td>Security and DevOps</td><td>UC3 booking transaction (<code>dc838d8</code>), gateway, UC4 invitations and splits, UC5 cancellation and refunds, UC6 waitlist; data model and validators, CI, Docker, self-hosting, auto-deploy (<code>fb18783</code>), security headers and ZAP, the audit and follow-up fixes (PRs #11–#12); compiles reports</td><td>59 / 25 / 38</td></tr>
   <tr><td>Hussain Humood</td><td>Frontend and QA</td><td>UC1 auth (<code>9b303da</code>), input guard (<code>cf2e69a</code>), UC7 notifications and WhatsApp, UC8 reviews, UC11 admin (<code>e9a3c48</code>, <code>1852f4d</code>); design system, app shell and 3D court; backup/restore scripts (<code>8d3aee9</code>); E2E with axe, Lighthouse and W3C passes; usability protocol</td><td>38 / — / —</td></tr>
 </table></div>
 <p>"Backup" commits are Abdulla's work inside teammates' areas (audit logging, auth hardening, the RBAC policy test, the availability matrix, the booking-race test, E2E for AC3–AC8, account deletion, the reports API, the hours and pricing screens, encrypted backups and the Lighthouse fixes); "shared" commits are groundwork such as spec, CI and merges. Commit counts measure units of work, not effort. <span class="todo">[[TODO-TEAM: each member to confirm their contribution summary]]</span></p>
@@ -694,7 +695,7 @@
 <ul>
   <li><b>Specification first:</b> a build spec and decision log (D1–D15, T1–T17, P-01–P-42) turned the SRS and design into rules; a phased plan with an owner per item, Must items first.</li>
   <li><b>Commit ownership:</b> by team rule every commit is made under one identity (Abdulla's) and <code>docs/commit-ownership.md</code> records whose work each commit is, so GitHub shows a single contributor.</li>
-  <li><b>Pull requests and CI gates:</b> work merged through PRs (#1 v1.0, #8 team-testing fixes and Play redesign, #9 E2E by hand, #10 auto-deploy, #11 audit fixes). Branch protection is not available for this private repository on GitHub's free plan (the API answers 403 <a class="cite" href="#ref-20">[20]</a>), so the CI gates were enforced by convention: each PR was merged only after its checks passed. No PR has a recorded GitHub review; changes were reviewed in team testing sessions instead, which is a process gap we acknowledge (Challenge 10).</li>
+  <li><b>Pull requests and CI gates:</b> work merged through PRs (#1 v1.0, #8 team-testing fixes and Play redesign, #9 E2E by hand, #10 auto-deploy, #11 audit fixes, #12 follow-up fixes for 1.1). Branch protection is not available for this private repository on GitHub's free plan (the API answers 403 <a class="cite" href="#ref-20">[20]</a>), so the CI gates were enforced by convention: each PR was merged only after its checks passed. None of the 6 merged PRs has a recorded GitHub review; changes were reviewed in team testing sessions instead, which is a process gap we acknowledge (Challenge 10).</li>
   <li><b>Team testing</b> produced the password policy and strength bar, profile pictures, the login-limit fix behind Cloudflare and the Play redesign (P-26–P-29).</li>
   <li><b>Communication</b> used the channels planned in SRS §4.3: a WhatsApp group, Microsoft Teams meetings, GitHub, and a shared OneDrive folder.</li>
 </ul>
@@ -705,13 +706,13 @@
 <h1 id="h-14">13. Key findings, lessons learned and future work</h1>
 <ul>
   <li><b>Put invariants in the database.</b> The partial unique index made the hardest requirement the simplest code and stayed correct through walk-ins and waitlists.</li>
-  <li><b>Check the checks.</b> Our axe sweeps passed while the deployed audit found a level-A rule, because the tag list was incomplete. Auditing the deployed site and fixing what it found raised mobile performance on the club page from 57 to 90 and removed every axe and W3C error; it also showed that a fix can make another measure worse (<code>/play</code> desktop CLS).</li>
+  <li><b>Check the checks.</b> Our axe sweeps passed while the deployed audit found a level-A rule, because the tag list was incomplete. Auditing the deployed site and fixing what it found raised mobile performance on every page to 91–93 and removed every axe and W3C error; re-measuring after each release also caught a fix that made another measure worse (<code>/play</code> desktop CLS), which 1.1 then fixed.</li>
   <li><b>Read the requirement, not our summary of it.</b> NFR02 covers booking as well as availability; our read-only load test had let us call it met.</li>
   <li><b>Self-hosting is a trade:</b> no cold starts or cross-origin cookies, but we own TLS, database users, backups and uptime; writing the runbook as we went made that manageable.</li>
   <li><b>Schedule people early:</b> user sessions and reviews need other people's time; next time we would book participants before the code is final and require one approval per PR.</li>
 </ul>
-<p><b>Future work:</b> the usability study (NFR06), WAVE and real-device checks; the <code>/play</code> layout shift and mobile LCP ≤ 2.5 s (NFR01); a cheaper conflict path so a 50-request booking burst meets the 500 ms p95 target (NFR02); an uptime monitor; a fresh ZAP scan of the deployed site; a restore drill on the production server and automated off-site backups; TLS to MongoDB and encryption at rest; and, beyond the course, real payments (BenefitPay), the WhatsApp Business API and "near me" search.</p>
-<p><b>Conclusion.</b> PadelHub meets its central goals: a public, responsive, multi-club booking platform in which a slot can never be sold twice, with invitations, exact cost shares, waitlist alerts, manager and admin tools, and a security model enforced and tested on the server. It is backed by the automated tests of §8, audit results that meet the accessibility and HTML targets, and an automated deployment pipeline with rollback and a maintenance plan. Where it falls short (mobile speed on one page, booking latency under a burst, the usability study, WAVE and uptime monitoring), the gap is measured and the next step named.</p>
+<p><b>Future work:</b> the usability study (NFR06), WAVE and real-device checks; mobile LCP ≤ 2.5 s (NFR01); a cheaper conflict path so a 50-request booking burst meets the 500 ms p95 target (NFR02); an uptime monitor; a fresh ZAP scan of the deployed site; a restore drill on the production server and automated off-site backups; TLS to MongoDB and encryption at rest; and, beyond the course, real payments (BenefitPay), the WhatsApp Business API and "near me" search.</p>
+<p><b>Conclusion.</b> PadelHub meets its central goals: a public, responsive, multi-club booking platform in which a slot can never be sold twice, with invitations, exact cost shares, waitlist alerts, manager and admin tools, and a security model enforced and tested on the server. It is backed by the automated tests of §8, audit results that meet the accessibility and HTML targets, and an automated deployment pipeline with rollback and a maintenance plan. Where it falls short (phone LCP, booking latency under a burst, the usability study, WAVE and uptime monitoring), the gap is measured and the next step named.</p>
 </section>
 
 <!-- ================= REFERENCES ================= -->
@@ -783,7 +784,7 @@
 <!-- ================= APPENDIX B ================= -->
 <section class="page-break">
 <h1 id="h-appC">Appendix B. Evidence files</h1>
-<p class="small">All in the repository at tag <code>v1.1</code> (and the zip), under <code>docs/deliverables/_shared/</code> unless the path starts with <code>docs/</code> or <code>backend/</code>. "A/" = <code>evidence/after-fixes-2026-11-15/</code> (re-run on <code>94f39f2</code>); the 15 Nov originals are kept alongside as history.</p>
+<p class="small">All in the repository at tag <code>v1.1</code> (and the zip), under <code>docs/deliverables/_shared/</code> unless the path starts with <code>docs/</code> or <code>backend/</code>. "A/" = <code>evidence/after-fixes-2026-11-15/</code> (re-run on <code>94f39f2</code>); "B/" = <code>evidence/after-1.1-2026-11-16/</code> (deployed audits after 1.1); the 15 Nov originals are kept alongside as history.</p>
 <p class="tcap" id="tab-21">Table 21. Evidence files</p>
 <table class="xs">
   <tr><th style="width:44%">File(s)</th><th>Content</th><th style="width:9%">Section</th></tr>
@@ -791,7 +792,7 @@
   <tr><td><code>A/tests/</code></td><td>pytest, Vitest and E2E summaries, JUnit, coverage JSON, per-browser E2E logs incl. Edge</td><td>8, 9</td></tr>
   <tr><td><code>A/concurrency.*</code>, <code>A/rbac-*</code>, <code>A/injection.*</code>, <code>A/rate-limit-default.*</code></td><td>Runs R1–R4, RBAC matrix and route policies, injection, rate limits</td><td>8</td></tr>
   <tr><td><code>A/db/</code>, <code>A/backup/</code></td><td>Indexes, roles, denied operations, explain plans; encrypted backup and restore drill</td><td>6, 8</td></tr>
-  <tr><td><code>A/lighthouse/</code>, <code>A/axe/</code>, <code>A/w3c/</code>, <code>A/headers/</code></td><td>Deployed audits before/after; headers</td><td>9</td></tr>
+  <tr><td><code>A/lighthouse/</code>, <code>A/axe/</code>, <code>A/w3c/</code>, <code>A/headers/</code>; <code>B/lighthouse/</code>, <code>B/axe/</code>, <code>B/w3c/</code></td><td>Deployed audits before/after the fixes and after 1.1 (incl. <code>/play</code> with club cards); headers</td><td>9</td></tr>
   <tr><td><code>A/ci/</code>, <code>evidence/ci/</code></td><td>CI and deploy runs</td><td>11</td></tr>
   <tr><td><code>diagrams/</code></td><td>ER diagram, booking sequence (also architecture, CI/CD, RBAC and backup, generated 15 Nov)</td><td>6</td></tr>
   <tr><td><code>docs/evidence/security.md</code>, <code>zap/</code>; <code>backend/load/</code></td><td>ZAP scans (8 Nov), dependency audits; k6 scripts and results</td><td>8</td></tr>

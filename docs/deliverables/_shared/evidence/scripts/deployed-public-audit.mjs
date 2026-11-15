@@ -29,6 +29,8 @@ const pages = [
   { n: '95', name: 'privacy', path: '/privacy', noShot: true },
   { n: '96', name: 'terms', path: '/terms', noShot: true },
 ]
+// optional second /play state, e.g. PLAY_FREE_QUERY='date=2026-11-16&time=18:00' (a time with free courts -> club cards)
+if (process.env.PLAY_FREE_QUERY) pages.push({ n: '94', name: 'play-free', path: '/play?' + process.env.PLAY_FREE_QUERY })
 const viewports = {
   desktop: { viewport: { width: 1440, height: 900 } },
   mobile: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 },
