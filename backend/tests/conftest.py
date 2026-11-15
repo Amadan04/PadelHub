@@ -5,7 +5,7 @@ import os
 
 os.environ.setdefault("ENV", "test")
 os.environ["MONGODB_DB"] = os.environ.get("TEST_MONGODB_DB", "padelhub_test")
-os.environ.setdefault("MONGODB_URI", "mongodb://localhost:27017/?directConnection=true")
+os.environ.setdefault("MONGODB_URI", "mongodb://127.0.0.1:27017/?directConnection=true")
 os.environ.setdefault("EMAIL_BACKEND", "memory")
 os.environ.setdefault("JOBS_ENABLED", "false")
 os.environ.setdefault("RATE_LIMIT_ENABLED", "false")
