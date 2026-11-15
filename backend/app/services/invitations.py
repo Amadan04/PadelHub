@@ -13,7 +13,7 @@ from app.db import collections as C
 from app.db.transactions import Session, run_txn
 from app.models.bookings import InviteeIn
 from app.payments import gateway
-from app.services import audit, notifications
+from app.services import audit, charges, notifications
 from app.services.booking_money import apply_recalc, ensure_open, is_active
 from app.services.bookings import player_doc, resolve_invitees, send_email_invite, viewer_role, when_text
 from app.services.splits import owes
@@ -56,11 +56,13 @@ async def respond(
 ) -> dict[str, Any]:
     ids: list[ObjectId] = []
     result: dict[str, Any] = {}
+    seen: dict[str, ObjectId] = {}
 
     async def work(s: Session) -> None:
         nonlocal result
         ids.clear()
         b, idx = await _find_invitation(invitation_id, s)
+        seen["bookingId"] = b["_id"]
         p = b["players"][idx]
         if p.get("userId") != user.id:
             raise AppError("NOT_FOUND", "That invitation doesn't exist.", 404)
@@ -147,9 +149,10 @@ async def respond(
     try:
         await run_txn(work)
     except BaseException:
-        if card:
-            card.void()
-        raise
+        # the commit may have gone through although the driver reported an error: refund only if it didn't
+        if not await charges.void_unless_committed(card, seen.get("bookingId")):
+            raise
+        result = {"bookingId": seen["bookingId"]}
     await notifications.deliver(ids)
     return result
 

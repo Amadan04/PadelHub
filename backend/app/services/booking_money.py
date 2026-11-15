@@ -11,7 +11,7 @@ from app.core.time import utcnow
 from app.db import collections as C
 from app.db.transactions import Session, run_txn
 from app.payments import gateway
-from app.services import audit, notifications
+from app.services import audit, charges, notifications
 from app.services.bookings import viewer_role
 from app.services.splits import SplitPlayer, owes, recalc
 from app.services.users import first_name
@@ -144,8 +144,9 @@ async def pay(
     try:
         await run_txn(work)
     except BaseException:
-        card.void()
-        raise
+        # the commit may have gone through although the driver reported an error: refund only if it didn't
+        if not await charges.void_unless_committed(card, booking_id):
+            raise
     await notifications.deliver(ids)
 
 
