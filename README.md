@@ -128,7 +128,7 @@ About 15 minutes the first time. A longer walkthrough with troubleshooting is in
 - **From the submitted zip:** unzip it and open a terminal in the folder that holds this README (it contains `docker-compose.yml`, `backend/` and `frontend/`). On Windows, right-click the zip → Extract All, then use Git Bash or PowerShell in that folder:
 
   ```bash
-  unzip PadelHub.zip -d PadelHub     # or your file manager's "Extract"
+  unzip <submitted-zip-name>.zip -d PadelHub     # or your file manager's "Extract"
   cd PadelHub                        # the folder with docker-compose.yml
   ```
 
@@ -230,14 +230,14 @@ Payments are simulated (decision D1); no real money moves. Test card **`4242 424
 
 Backend tests need a MongoDB replica set on `localhost:27017` (the Docker stack from section 4, or the one from section 5). They use a separate `padelhub_test` database.
 
-| Suite | Command | Last result (15 Nov 2026) |
+| Suite | Command | Last result (15–16 Nov 2026, commit 94f39f2) |
 |---|---|---|
 | Backend: format, lint, types | `cd backend && uv run ruff format --check . && uv run ruff check . && uv run mypy app` | clean |
 | Backend: unit + integration (pytest) | `cd backend && uv run pytest --cov=app --cov-report=term-missing` | 241 passed, coverage 89 % (CI fails below 60 %) |
 | Frontend: format, types, lint | `cd frontend && pnpm format:check && pnpm typecheck && pnpm lint --max-warnings 0` | clean |
 | Frontend: unit (Vitest) | `cd frontend && pnpm coverage` (or `pnpm test` without coverage) | 125 passed in 30 files (threshold 40 % statements) |
 | Frontend: production build + bundle budget | `cd frontend && pnpm build && node scripts/check-bundle.mjs` | within budget (170 KB initial, 300 KB 3D, gzip) |
-| End-to-end (Playwright + axe) | see below | 19 tests × 4 browser projects, 76/76 on 9 Nov |
+| End-to-end (Playwright + axe) | see below | 19 tests × 5 browsers (4 projects + Microsoft Edge), 95/95 |
 | Booking race + load (k6) | see [`backend/load/README.md`](backend/load/README.md) | race: 1 × 201, 49 × 409; load: p95 112 ms at 50 users (8 Nov) |
 
 **End-to-end tests** (12 acceptance criteria from `spec/07`, in `frontend/e2e/`). The API must run without rate limits, and the suite reseeds the demo data before it starts:
@@ -267,6 +267,11 @@ Evidence (coverage, accessibility and W3C validation, Lighthouse, E2E, security 
 | Injection and input validation | `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/injection.py` | API with `RATE_LIMIT_ENABLED=false` |
 | Auth security (lockout, rate limits, refresh reuse) | `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/auth_security.py` | API with rate limits **on** (`docker compose up -d api`) |
 | Backup and restore drill (dump, drop `reviews`, restore one collection, verify indexes, validator and invariants) | `bash docs/deliverables/_shared/evidence/scripts/backup_restore_drill.sh` | the `mongo` container |
+| Default rate limit (an undecorated route: 120 × 200, then 429 with `Retry-After`) | `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/rate_limit_default.py` | API with rate limits **on** |
+| Database facts (collections, validators, indexes, `explain()`, counts, sample booking) | `docker cp docs/deliverables/_shared/evidence/scripts/db_evidence.js padelhub-mongo-1:/tmp/ && docker compose exec -T mongo mongosh --quiet padelhub --file /tmp/db_evidence.js` | the `mongo` container |
+| Production-style database checks (users and roles, `padelhubApp` refused drop/dropIndex/collMod, `--noscripting`) | `docker exec -i <project>-mongo-1 bash -s < docs/deliverables/_shared/evidence/scripts/db_prod_evidence.sh` | a throwaway stack from `deploy/compose.yaml` with random secrets (see the script header) |
+| Encrypted backup and one-collection restore on that stack | `bash docs/deliverables/_shared/evidence/scripts/backup_restore_prod.sh` with `DC`, `ENV_FILE` and `BACKUP_DIR` set (see the script header) | the same throwaway stack |
+| Scale and warehouse measurements (COSC 412 report §10) | `mongosh` scripts in `docs/deliverables/412-final/evidence/` (`stats.js`, `scale.js`, `dw.js`, `dw2.js`); run on a throwaway database only, they replace its bookings | a throwaway MongoDB |
 
 `BASE_URL` (default `http://localhost:8000`) and `MONGO_URI` (default `mongodb://localhost:27017/?directConnection=true`) override the addresses. They change data: run `docker compose exec -T api python -m app.cli seed --reset` afterwards for a clean demo.
 
@@ -385,7 +390,7 @@ rm -f /tmp/restore.archive.gz; unset BACKUP_PASSPHRASE
 docker compose up -d            # setup re-applies validators and indexes, then app starts
 ```
 
-The last drill (15 Nov 2026, local, encrypted archives from the production backup loop): checksum ok, decrypted, counts match, integrity check passes, restore + verify in 4 s; a wrong passphrase and a tampered archive are refused. See [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md). Recovery point objective: at most 1 hour of data. The hourly dump is per database and has no `--oplog` (it is not one instant across collections); a consistent whole-instance copy and the one-collection restore are in [`docs/hosting-guide.md`](docs/hosting-guide.md#restoring-a-backup) (decision P-40).
+The last drill (16 Nov 2026, a throwaway production-style stack with access control on): encrypted backup by the real backup service, `reviews` dropped by root, then `COLLECTION=reviews` restore (27 → 0 → 27) in 2.3 s; all 14 collection counts match and the integrity check passes. A wrong passphrase is refused. Earlier drill (15 Nov, whole database): 4 s. See [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md). Recovery point objective: at most 1 hour of data. The hourly dump is per database and has no `--oplog` (it is not one instant across collections); a consistent whole-instance copy and the one-collection restore are in [`docs/hosting-guide.md`](docs/hosting-guide.md#restoring-a-backup) (decision P-40).
 
 ### Updates
 
