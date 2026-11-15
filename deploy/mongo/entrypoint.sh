@@ -4,7 +4,7 @@
 # First start: makes the replica-set key file, initiates the set and creates three users through MongoDB's
 # localhost exception (no user exists yet, so a local shell may create the first one):
 #   root             MONGO_ROOT_PASSWORD     admin, used only by the one-off `setup` service (setup-db)
-#   padelhub_app     MONGO_APP_PASSWORD      readWrite on padelhub (the API)
+#   padelhub_app     MONGO_APP_PASSWORD      padelhubApp role: documents in padelhub, no drops (the API; P-35)
 #   padelhub_backup  MONGO_BACKUP_PASSWORD   backup role (the backup service)
 # Later starts skip all of that (marker file in the data volume). mongod runs as PID 1, as the mongodb user.
 set -euo pipefail
@@ -30,4 +30,5 @@ init() {
 }
 init &
 
-exec gosu mongodb mongod --replSet rs0 --bind_ip_all --keyFile "$key" --dbpath "$data"
+# --noscripting: no server-side JavaScript ($where, $function, $accumulator, mapReduce); PadelHub uses none (P-39)
+exec gosu mongodb mongod --replSet rs0 --bind_ip_all --keyFile "$key" --dbpath "$data" --noscripting
