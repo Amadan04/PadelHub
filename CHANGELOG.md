@@ -6,7 +6,7 @@ All notable changes, by build phase (`spec/11-build-plan.md`). Dates are Bahrain
 
 ## [1.1.0] — 2026-11-16
 
-Everything merged after 1.0.0: team-testing fixes and the Play tab (PR #8), browser tests started by hand (PR #9), automatic deployment (PR #10), the audit fixes (PR #11, deployed 15 Nov at `94f39f2`) and the follow-up fixes below.
+Everything merged after 1.0.0: team-testing fixes and the Play tab (PR #8), browser tests started by hand (PR #9), automatic deployment (PR #10), the audit fixes (PR #11, deployed 15 Nov at `94f39f2`) and the follow-up fixes (PR #12, deployed 16 Nov at `2846050`).
 
 ### Audit fixes (PR #11)
 - **Performance:** 3D loads after the page settles, a smaller first bundle, a prerendered static shell and pre-baked textures; the hero poster is a hashed asset with a 1-year cache. Mobile Lighthouse Performance on the deployed site: home 53 → 88, club page 57 → 90, login 90 → 93 (P-36).
@@ -17,12 +17,12 @@ Everything merged after 1.0.0: team-testing fixes and the Play tab (PR #8), brow
 - **CI:** GitHub Actions moved to Node 24 versions; a gitleaks allowlist for the test idempotency key.
 - **Docs:** README install guide, traceability of every UC, FR and NFR, course deliverables with shared evidence.
 
-### Follow-up fixes
+### Follow-up fixes (PR #12)
 - **Club settings keep unsaved edits** when the club data refetches in the background.
-- **`/play` layout shift:** the page reserves space for its panels while they load.
-- **Walk-in fence:** manager walk-in bookings get the same write-skew fence as player bookings (next PR).
-- **Safe void after an ambiguous commit:** a card charge is voided safely when the outcome of a booking commit is unknown (next PR).
-- **Development ports on localhost:** the development Compose file publishes its ports on `127.0.0.1` only (next PR).
+- **`/play` layout shift:** the page reserves space for its panels while they load. Deployed CLS 0.002 on phones and 0.001 on desktop; Lighthouse Performance 91–92 on phones and 100 on desktop.
+- **Walk-in fence:** manager walk-in bookings take the same booking fence as player bookings (P-38).
+- **Safe void after an ambiguous commit:** a card is refunded only after the API confirms that the booking transaction really rolled back (P-37).
+- **Development ports on localhost:** the development Compose file publishes its ports on `127.0.0.1` only.
 
 ## [1.0.0] — 2026-11-08
 
