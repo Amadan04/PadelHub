@@ -29,7 +29,7 @@ Browser ──HTTPS──▶ caddy ──▶ app ──▶ mongo ◀── backu
 | `app` | One image with the website and the API (built from the `Dockerfile` in the repo root). Published on `127.0.0.1:8088` only, so it is never reachable from outside the machine directly |
 | `mongo` | MongoDB with passwords switched on. Not reachable from outside the server |
 | `setup` | Runs once at each start: creates the collections and indexes, then exits. Exiting is normal |
-| `backup` | Saves the database every hour, keeps the last 7 days |
+| `backup` | Saves the database every hour (encrypted when `BACKUP_PASSPHRASE` is set), keeps the last 7 days |
 
 Everything except `cloudflared` is defined in `deploy/compose.yaml`. You'll only edit one file: `deploy/.env`.
 
@@ -138,6 +138,8 @@ Fill in the file like this:
 | `DEMO_MODE`, `VITE_DEMO_MODE` | `true` for the course demo (demo login buttons and test-card hint) |
 | `MONGO_IMAGE` | `mongo:8.0`, **unless** `uname -r` showed a kernel from **6.19 up to 7.0.13**: then `mongo:7.0` (MongoDB 8 refuses to start on those kernels, bug SERVER-121912) |
 | `PADELHUB_IMAGE` | leave `padelhub:local` (the image is built on the server) |
+| `BACKUP_PASSPHRASE` | another `openssl rand -hex 32` value to encrypt the backups (keep a copy in the team's password manager too); empty = plain backups |
+| `BACKUP_OFFSITE_CMD` | leave empty (see Backups for the off-site copy) |
 | `CLIENT_IP_HEADER` | empty, **unless** the site runs behind Cloudflare (orange cloud or Cloudflare Tunnel): then `CF-Connecting-IP`, so the login limits count each visitor separately. Only when the server accepts web traffic from Cloudflare alone (a Tunnel, or a firewall that allows only [Cloudflare's IP ranges](https://www.cloudflare.com/ips/) on 80/443); otherwise anyone could fake it |
 
 Save (Ctrl+O, Enter, Ctrl+X), then lock the file down:
@@ -276,32 +278,36 @@ Don't share this runner with any other repository: only this repo's deploy job s
 
 ### Backups
 
-- Every hour the `backup` container writes `deploy/backups/padelhub-<date>.archive.gz` and a `.sha256` checksum. The last 168 (7 days) are kept.
-- The backups live on the same server. Once a day, or before anything risky, copy the newest one somewhere else. On the server, find its name:
+- Every hour the `backup` container writes `deploy/backups/padelhub-<date>.archive.gz` and a `.sha256` checksum. The last 168 (7 days) are kept (`BACKUP_KEEP`). A failed dump is logged and leaves no file.
+- **Encryption at rest (recommended).** Set `BACKUP_PASSPHRASE` in `deploy/.env` (`openssl rand -hex 32`) and run `docker compose up -d backup`. From the next hour the archives are encrypted with OpenSSL (AES-256-CBC, key from the passphrase with PBKDF2-SHA256, 600 000 iterations, random salt) and named `padelhub-<date>.archive.gz.enc`. `docker compose logs backup` says "backups are encrypted" at start. **Store the passphrase outside the server too** (the team's password manager): without it the `.enc` files can't be restored. Older plain archives stay until the retention removes them. Leaving the variable empty keeps plain archives, as before.
+- **Off-site copy.** The backups live on the same server, so copy them somewhere else. Two ways:
+  1. **Cron on the host (recommended).** With [rclone](https://rclone.org/install/) configured for a remote (`rclone config`, e.g. a Google Drive or S3 bucket named `offsite`), add to `crontab -e` as the user that owns the clone:
 
-  ```bash
-  ls -1t /home/ziyad/padelhub-deploy/deploy/backups/*.gz | head -1
-  ```
+     ```cron
+     15 3 * * * rclone copy /home/ziyad/padelhub-deploy/deploy/backups offsite:padelhub-backups --include 'padelhub-*.enc*' --max-age 26h && rclone delete offsite:padelhub-backups --min-age 30d
+     ```
 
-  Then on your laptop, copy that file (and its `.sha256`):
-
-  ```bash
-  scp ziyad@<server>:/home/ziyad/padelhub-deploy/deploy/backups/padelhub-<date>.archive.gz* .
-  ```
-
-  For a copy that goes to cloud storage, encrypt it first with `age` (see the README, "Maintenance" → Backups).
+     This copies the last day's encrypted archives (and checksums) every night at 03:15 and keeps 30 days off-site. Copy only `.enc` files, so nothing readable leaves the server. `rsync -a --include='*.enc*' --exclude='*' deploy/backups/ backup-host:padelhub/` works the same way for a second machine.
+  2. **Hook in the backup container.** `BACKUP_OFFSITE_CMD` runs after each successful backup with the archive's path as `$1` (and in `BACKUP_FILE`), for up to 15 minutes. It doesn't get the database password or the passphrase, and a failure is logged without touching the local archive. The `mongo` image only has bash and openssl, so it suits a script you mount yourself (e.g. `deploy/mongo/offsite.sh`, which the container sees as `/padelhub/offsite.sh`).
+- By hand, before anything risky: on the server `ls -1t /home/ziyad/padelhub-deploy/deploy/backups/padelhub-* | grep -v sha256 | head -1`, then on your laptop `scp ziyad@<server>:/home/ziyad/padelhub-deploy/deploy/backups/<that file>* .`.
 
 ### Restoring a backup
 
-Test a backup without touching the live data, by restoring it into a scratch database:
+Test a backup without touching the live data, by restoring it into a scratch database (`padelhub_restore`). `padelhub_db/restore.sh` checks the checksum, decrypts `.enc` archives, restores, compares counts and runs the integrity check. On the server it needs `uv` for the integrity check; otherwise use the commands below.
 
 ```bash
 cd /home/ziyad/padelhub-deploy/deploy
 ROOT=$(grep ^MONGO_ROOT_PASSWORD .env | cut -d= -f2)
-FILE=backups/<the file>.archive.gz
+FILE=backups/<the file>
+sha256sum -c "$FILE.sha256"
+# encrypted archives (.enc) only: decrypt to a temporary file first (asks for the passphrase)
+read -rs -p "Passphrase: " BACKUP_PASSPHRASE; export BACKUP_PASSPHRASE; echo
+openssl enc -d -aes-256-cbc -pbkdf2 -md sha256 -iter 600000 -pass env:BACKUP_PASSPHRASE -in "$FILE" -out /tmp/restore.archive.gz
+FILE=/tmp/restore.archive.gz
 docker compose exec -T mongo mongorestore \
   --uri "mongodb://root:$ROOT@localhost:27017/?directConnection=true&authSource=admin" \
   --gzip --archive --drop --nsInclude 'padelhub.*' --nsFrom 'padelhub.*' --nsTo 'padelhub_restore.*' < $FILE
+rm -f /tmp/restore.archive.gz; unset BACKUP_PASSPHRASE
 ```
 
 A real recovery restores into `padelhub` itself: the same command without `--nsFrom` and `--nsTo`. Do that only when the live data is lost, and tell the team first. The full drill and the integrity check are in [`docs/evidence/restore-drill.md`](evidence/restore-drill.md).
@@ -324,6 +330,7 @@ A real recovery restores into `padelhub` itself: the same command without `--nsF
 - [ ] `.env` is `chmod 600` and is not committed. Git ignores it already; don't force-add it.
 - [ ] Only the ports you need are open: 22 for setup A (the tunnel needs none), 22, 80 and 443 for setup B.
 - [ ] SSH uses a key, not a password, if the provider allows it.
+- [ ] `BACKUP_PASSPHRASE` is set (backups encrypted at rest), the passphrase is also kept outside the server, and an off-site copy runs (see Backups).
 - [ ] The Brevo key was shared privately, and a new key is generated once the site is live (the first one was pasted in a chat).
 - [ ] Before a real launch, set `DEMO_MODE=false` and `VITE_DEMO_MODE=false`, then `docker compose up -d --build`. This hides the demo logins and the test-card hint.
 

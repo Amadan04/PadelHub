@@ -87,7 +87,7 @@ Two layers: (1) FastAPI dependencies verify the JWT role claim and, for managers
 | Layer | Mechanism | Target |
 |---|---|---|
 | Logical backups | `mongodump --uri ... --gzip`, scheduled, stored off-site | Hourly during operating hours; 30-day retention |
-| Server backups | `backup` container: hourly `mongodump` (backup-role user), 7 days kept on the server; encrypted off-site copies | Hourly; 7-day retention |
+| Server backups | `backup` container: hourly `mongodump` (backup-role user), 7 days kept on the server, encrypted at rest with OpenSSL AES-256 when `BACKUP_PASSPHRASE` is set; off-site copy by a nightly rclone cron (30 days) or the `BACKUP_OFFSITE_CMD` hook | Hourly; 7-day retention on the server, 30 days off-site |
 | Restore | `mongorestore --drop` into staging + smoke tests | **Drill must be shown in PR2** |
 | HA | 3-node replica set, `retryWrites=true` | Continuous |
 | Audit | `audit_logs` with before/after, TTL 1 year | Continuous |

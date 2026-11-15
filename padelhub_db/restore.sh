@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
 # Restore drill: restore an archive into a scratch database, then prove it is usable.
 #
-#   padelhub_db/restore.sh <archive(.age)> [target_db]       # default target: padelhub_restore
+#   padelhub_db/restore.sh <archive(.enc|.age)> [target_db]       # default target: padelhub_restore
 #
-# Steps: verify checksum -> decrypt (age, when .age) -> mongorestore --drop into the target (namespaces renamed
+# Steps: verify checksum -> decrypt (.enc: openssl with BACKUP_PASSPHRASE; .age: age) -> mongorestore --drop into the target (namespaces renamed
 # from the source db) -> compare document counts with the source -> run check_integrity.py (ledger rebuild).
 # Restoring over the live database needs ALLOW_LIVE_RESTORE=yes.
 #
 # Environment:
 #   RESTORE_URI or MONGODB_URI  target server (default mongodb://localhost:27017/?directConnection=true)
 #   SOURCE_DB                   database name inside the archive (default: from the file name, else padelhub)
+#   BACKUP_PASSPHRASE           passphrase for .enc archives (the backup container's BACKUP_PASSPHRASE); asked for
+#                               on the terminal when unset
 #   AGE_IDENTITY                age private key file, for .age archives
+#   OPENSSL                     openssl command (default: openssl, else the compose mongo container's)
 #   MONGO_TOOLS / AGE           as in backup.sh
 set -euo pipefail
 
@@ -38,7 +41,23 @@ if [ -f "$archive.sha256" ]; then
 fi
 
 plain="$archive"
-if [[ "$archive" == *.age ]]; then
+if [[ "$archive" == *.enc ]]; then
+  if [ -z "${BACKUP_PASSPHRASE:-}" ]; then
+    read -r -s -p "Backup passphrase: " BACKUP_PASSPHRASE; echo
+  fi
+  export BACKUP_PASSPHRASE
+  if [ -z "${OPENSSL+x}" ]; then
+    if command -v openssl >/dev/null 2>&1; then OPENSSL="openssl"; else OPENSSL="docker compose exec -T -e BACKUP_PASSPHRASE mongo openssl"; fi
+  fi
+  plain="$(mktemp)"
+  trap 'rm -f "$plain"' EXIT
+  # same parameters as deploy/mongo/backup-loop.sh; a wrong passphrase fails here ("bad decrypt")
+  # shellcheck disable=SC2086
+  if ! $OPENSSL enc -d -aes-256-cbc -pbkdf2 -md sha256 -iter 600000 -pass env:BACKUP_PASSPHRASE < "$archive" > "$plain"; then
+    echo "decryption failed: wrong BACKUP_PASSPHRASE or damaged archive" >&2; exit 1
+  fi
+  echo "decrypted"
+elif [[ "$archive" == *.age ]]; then
   : "${AGE_IDENTITY:?AGE_IDENTITY (private key file) is required for .age archives}"
   plain="$(mktemp)"
   trap 'rm -f "$plain"' EXIT

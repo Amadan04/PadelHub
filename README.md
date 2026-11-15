@@ -320,22 +320,23 @@ Containers restart by themselves after a crash or a reboot (`restart: unless-sto
 ### Backups
 
 - The `backup` container runs `mongodump` of the `padelhub` database **every hour** as the `padelhub_backup` user (backup role only), writing `deploy/backups/padelhub-<UTC time>.archive.gz` plus a `.sha256` checksum. The newest **168** (7 days) are kept (`BACKUP_KEEP`). A failed dump is logged and its partial file removed.
-- The archives live on the same server. Copy the newest one off the machine regularly (daily, and before anything risky), encrypted if it goes to cloud storage:
+- **Encryption at rest:** set `BACKUP_PASSPHRASE` in `deploy/.env` (`openssl rand -hex 32`, also kept in the team's password manager) and run `docker compose up -d backup`. Archives are then encrypted with OpenSSL (AES-256-CBC, PBKDF2-SHA256 with 600 000 iterations and a random salt) and named `.archive.gz.enc`; the checksum covers the encrypted file. Unset, the backups stay plain `.archive.gz` as before.
+- **Off-site copy:** a nightly host cron job with rclone copies the encrypted archives to cloud storage and keeps 30 days there (the line to add is in [`docs/hosting-guide.md`](docs/hosting-guide.md#backups)). Or set `BACKUP_OFFSITE_CMD` to a command the backup container runs after each successful dump, with the archive's path as `$1`; it never sees the database password or the passphrase, and its failure keeps the local archive. By hand:
 
   ```bash
-  ls -1t /home/ziyad/padelhub-deploy/deploy/backups/*.gz | head -1          # on the server
-  scp ziyad@<server>:/home/ziyad/padelhub-deploy/deploy/backups/<file>* .   # on your laptop
-  age -r <age public key> < <file> > <file>.age                             # before uploading anywhere
+  ls -1t /home/ziyad/padelhub-deploy/deploy/backups/padelhub-* | grep -v sha256 | head -1   # on the server
+  scp ziyad@<server>:/home/ziyad/padelhub-deploy/deploy/backups/<file>* .                    # on your laptop
   ```
 
-- Local or ad-hoc backups: `padelhub_db/backup.sh [out_dir]` (uses local MongoDB tools, or the compose `mongo` container; set `BACKUP_ENCRYPTION_KEY` to an age public key to encrypt).
+- Local or ad-hoc backups: `padelhub_db/backup.sh [out_dir]` (uses local MongoDB tools, or the compose `mongo` container; set `BACKUP_PASSPHRASE` to encrypt like production, or `BACKUP_ENCRYPTION_KEY` to an age public key).
 
 ### Restore
 
-**Test restore (no risk to live data)** into the scratch database `padelhub_restore`, with checksum check, count comparison and the integrity check (ledger rebuild, Σ shares = price, at most one confirmed booking per court and slot, ratings = visible reviews):
+**Test restore (no risk to live data)** into the scratch database `padelhub_restore`, with checksum check, decryption, count comparison and the integrity check (ledger rebuild, Σ shares = price, at most one confirmed booking per court and slot, ratings = visible reviews):
 
 ```bash
 padelhub_db/restore.sh deploy/backups/<file>.archive.gz          # target defaults to padelhub_restore
+padelhub_db/restore.sh deploy/backups/<file>.archive.gz.enc      # encrypted: asks for the passphrase (or BACKUP_PASSPHRASE)
 ```
 
 **Real recovery on the server** (only when live data is lost; tell the team first). Restore over `padelhub` as root:
@@ -343,14 +344,21 @@ padelhub_db/restore.sh deploy/backups/<file>.archive.gz          # target defaul
 ```bash
 cd /home/ziyad/padelhub-deploy/deploy
 ROOT=$(grep ^MONGO_ROOT_PASSWORD .env | cut -d= -f2)
+FILE=backups/<file>
+sha256sum -c "$FILE.sha256"
+# only for an encrypted .enc archive: decrypt it first
+read -rs -p "Passphrase: " BACKUP_PASSPHRASE; export BACKUP_PASSPHRASE; echo
+openssl enc -d -aes-256-cbc -pbkdf2 -md sha256 -iter 600000 -pass env:BACKUP_PASSPHRASE -in "$FILE" -out /tmp/restore.archive.gz
+FILE=/tmp/restore.archive.gz
 docker compose stop app
 docker compose exec -T mongo mongorestore \
   --uri "mongodb://root:$ROOT@localhost:27017/?directConnection=true&authSource=admin" \
-  --gzip --archive --drop --nsInclude 'padelhub.*' < backups/<file>.archive.gz
+  --gzip --archive --drop --nsInclude 'padelhub.*' < "$FILE"
+rm -f /tmp/restore.archive.gz; unset BACKUP_PASSPHRASE
 docker compose up -d            # setup re-applies validators and indexes, then app starts
 ```
 
-The last drill (8 Nov 2026, local): checksum ok, counts match, integrity check passes, restore + verify in 7 s, a tampered archive is refused. See [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md). Recovery point objective: at most 1 hour of data.
+The last drill (15 Nov 2026, local, encrypted archives from the production backup loop): checksum ok, decrypted, counts match, integrity check passes, restore + verify in 4 s; a wrong passphrase and a tampered archive are refused. See [`docs/evidence/restore-drill.md`](docs/evidence/restore-drill.md). Recovery point objective: at most 1 hour of data.
 
 ### Updates
 
