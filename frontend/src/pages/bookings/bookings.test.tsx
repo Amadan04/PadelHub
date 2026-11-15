@@ -148,7 +148,7 @@ describe('My bookings', () => {
     expect(within(card).getByRole('button', { name: 'Pay remaining BHD 7.000' })).toBeInTheDocument()
 
     await user.click(
-      within(card).getByRole('button', { name: 'Ali Hasan owes BHD 7.000. Mark paid at the club' }),
+      within(card).getByRole('button', { name: /Ali Hasan owes BHD 7[.]000[.] Mark paid at the club$/ }),
     )
     const sheet = await screen.findByRole('dialog', { name: 'Mark Ali Hasan paid at the club?' })
     await user.click(within(sheet).getByRole('button', { name: 'Mark paid' }))

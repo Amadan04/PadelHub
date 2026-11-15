@@ -173,16 +173,17 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-15 | `cda9966` | docs: align spec and guides with the live setup and the code | Abdulla | shared | Spec and guide drift (hosting, security, data model, decisions) |
 | 2026-11-15 | `fbad274` | docs: fill in the commit ownership totals | Abdulla | shared | Docs |
 | 2026-11-15 | `926b2e2` | feat(db): drop the four indexes no query uses and pin the index set | Abdulla | owned | Data model: index audit (P-33) |
+| 2026-11-15 | `781c8cf` | feat(backup): encrypt backup archives when a passphrase is set and add an off-site hook | Abdulla | backup | Backup for Hussain: encrypted backups, off-site hook, restore of .enc (P-34) |
 
 ## Totals by owner
 
-Counted from the 165 rows above (up to `926b2e2`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
+Counted from the 166 rows above (up to `781c8cf`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
 
 | Owner | Owned | Backup | Shared | Total |
 |---|---|---|---|---|
-| Abdulla | 52 | 20 | 34 | 106 |
+| Abdulla | 52 | 21 | 34 | 107 |
 | Ziyad | 21 | — | — | 21 |
 | Hussain | 38 | — | — | 38 |
-| **All** | **111** | **20** | **34** | **165** |
+| **All** | **111** | **21** | **34** | **166** |
 
 "Backup" rows are Abdulla's work inside a teammate's area (spec/14 rule 5); "shared" rows are groundwork (spec, docs, CI, merges).

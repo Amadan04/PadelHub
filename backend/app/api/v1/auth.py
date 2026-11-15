@@ -66,9 +66,17 @@ async def login(body: LoginIn, request: Request, response: Response, _: object =
     return await auth_out(issued, response)
 
 
-@router.post("/refresh", response_model=AuthOut)
-async def refresh(request: Request, response: Response, _: object = Depends(public)) -> AuthOut:
+@router.post(
+    "/refresh",
+    response_model=AuthOut,
+    responses={204: {"description": "No refresh cookie was sent: a guest, nothing to refresh"}},
+)
+async def refresh(request: Request, response: Response, _: object = Depends(public)) -> AuthOut | Response:
     _check_csrf(request)
+    if not request.cookies.get(COOKIE):
+        # a logged-out visitor's start-up check: answer "no session" without an error status (no 401 logged
+        # in the browser console on every public page). A cookie that is present but invalid is still a 401.
+        return Response(status_code=204)
     try:
         issued = await svc.refresh(
             request.cookies.get(COOKIE), user_agent=request.headers.get("user-agent"), ip=client_ip(request)

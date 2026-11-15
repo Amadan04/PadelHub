@@ -38,7 +38,10 @@ describe('CourtCanvas fallback', () => {
   it('without WebGL keeps the poster, mounts no canvas, still states the summary', () => {
     expect(canUseWebGL()).toBe(false) // jsdom has no WebGL
     const { container } = render(<CourtCanvas mode="hero" summary="Padel court, four players rallying." />)
-    expect(container.querySelector('picture img')).toHaveAttribute('src', '/court-poster.webp')
+    expect(container.querySelector('picture img')).toHaveAttribute(
+      'src',
+      expect.stringMatching(/court-poster.*[.]webp$/),
+    )
     expect(container.querySelector('picture img')).toHaveAttribute('fetchpriority', 'high')
     expect(container.querySelector('source')).toHaveAttribute('type', 'image/avif')
     expect(container.querySelector('canvas')).toBeNull()
@@ -47,7 +50,10 @@ describe('CourtCanvas fallback', () => {
   it('picker mode without 3D shows the poster instead of an empty box (the court buttons still work)', () => {
     // jsdom has no WebGL, so the picker gives up on 3D straight away
     const { container } = render(<CourtCanvas mode="picker" courtStates={['free', 'booked']} />)
-    expect(container.querySelector('picture img')).toHaveAttribute('src', '/court-poster.webp')
+    expect(container.querySelector('picture img')).toHaveAttribute(
+      'src',
+      expect.stringMatching(/court-poster.*[.]webp$/),
+    )
     expect(container.querySelector('canvas')).toBeNull()
   })
   it("keeps the caller's position class (relative would override absolute and collapse the box)", () => {

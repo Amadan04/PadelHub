@@ -1,4 +1,4 @@
-import { motion, useReducedMotionConfig } from 'framer-motion'
+import { m as motion, useReducedMotionConfig } from 'framer-motion'
 import type { ReactNode } from 'react'
 import { listItemMotion } from '@/lib/motion'
 

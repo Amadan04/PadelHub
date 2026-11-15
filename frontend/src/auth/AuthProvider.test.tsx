@@ -56,6 +56,13 @@ describe('AuthProvider', () => {
     expect(screen.getByText('user: Hussain Humood')).toBeInTheDocument()
   })
 
+  it('is a guest when the refresh answers 204 (no cookie sent)', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status: 204 })))
+    renderAuth()
+    expect(await screen.findByText('status: guest')).toBeInTheDocument()
+    expect(screen.getByText('user: -')).toBeInTheDocument()
+  })
+
   it('is a guest without a session, logs in and out', async () => {
     const fetchMock = vi.fn((url: string) => {
       if (url.endsWith('/auth/refresh'))

@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotionConfig } from 'framer-motion'
+import { AnimatePresence, m as motion, useReducedMotionConfig } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toastMotion } from '@/lib/motion'
 import { ToastCtx, type ToastInput, type ToastState } from './toast-context'

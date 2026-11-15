@@ -7,7 +7,9 @@ import { bookUrl, findFree, hhmm, login, PLAYERS, projectDate } from './helpers'
 const SAAR = 'saar-padel-club'
 
 async function axeClean(page: Page) {
-  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+  const r = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze()
   const bad = r.violations.filter((v) => v.impact === 'critical' || v.impact === 'serious')
   expect(bad.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([])
 }

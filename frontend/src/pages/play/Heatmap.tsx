@@ -14,6 +14,31 @@ function title(date: string, firstColumn: string | undefined): string {
   return (firstColumn ?? '') >= '15:00' ? 'Tonight at a glance' : 'Today at a glance'
 }
 
+const PLACEHOLDER_ROWS = 5
+
+/**
+ * Roughly the loaded heatmap's height (title, header row, a typical number of clubs, footnote), so the results
+ * below don't jump down when it arrives (CLS, NFR01).
+ */
+function HeatmapPlaceholder() {
+  return (
+    <div
+      aria-hidden="true"
+      data-testid="heatmap-loading"
+      className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4"
+    >
+      <div className="h-[26px] w-48 rounded-cell bg-neutral-tint" />
+      <div className="flex flex-col gap-1 py-1">
+        <div className="h-5" />
+        {Array.from({ length: PLACEHOLDER_ROWS }, (_, i) => (
+          <div key={i} className="h-[34px] rounded-cell bg-neutral-tint opacity-60" />
+        ))}
+      </div>
+      <div className="h-4" />
+    </div>
+  )
+}
+
 /**
  * "Tonight at a glance" (design_update_play_tab §4, P-29): free courts per club for six slots around the chosen
  * time, from the same availability as the club page. Tapping a cell picks that time and opens the club there.
@@ -28,7 +53,9 @@ export function Heatmap({
   onPickTime: (time: string) => void
 }) {
   const navigate = useNavigate()
-  const glance = useGlance(date, time).data
+  const query = useGlance(date, time)
+  const glance = query.data
+  if (query.isPending) return <HeatmapPlaceholder />
   if (!glance || glance.rows.length === 0) return null
   const open = (slug: string, cell?: GlanceCell, column?: string) => {
     if (column) onPickTime(column)
@@ -62,6 +89,7 @@ export function Heatmap({
           </caption>
           <colgroup>
             <col className="w-[26%]" />
+            <col span={glance.columns.length} />
           </colgroup>
           <thead>
             <tr>
@@ -101,11 +129,12 @@ export function Heatmap({
                     return (
                       <td key={col} className="p-0">
                         <span
+                          aria-hidden="true"
                           className="grid h-[34px] place-items-center rounded-cell bg-neutral-tint text-[10px] font-semibold text-muted"
-                          aria-label={`${r.name} at ${col}: not bookable`}
                         >
                           –
                         </span>
+                        <span className="sr-only">{`${r.name} at ${col}: not bookable`}</span>
                       </td>
                     )
                   }

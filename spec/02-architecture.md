@@ -65,7 +65,7 @@ Config via environment variables only (`.env` locally and `deploy/.env` on the s
 PadelHub/
 ├─ frontend/
 │  ├─ index.html
-│  ├─ public/                 favicon, og image, court-poster.webp/.avif, hdri/ (later)
+│  ├─ public/                 favicon, og image, hdri/ (later)
 │  ├─ src/
 │  │  ├─ main.tsx, app/       router.tsx, providers.tsx, AppShell.tsx, guards.tsx
 │  │  ├─ routes/              one folder per screen (07-screens ids)
