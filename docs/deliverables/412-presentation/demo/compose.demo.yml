@@ -2,7 +2,8 @@
 # Use from the repo root (Git Bash), after `export COMPOSE_PROJECT_NAME=padelhub`:
 #   docker compose -f docker-compose.yml -f docs/deliverables/412-presentation/demo/compose.demo.yml up -d
 # Ports: every published port is bound to 127.0.0.1, so the unauthenticated dev MongoDB, the API and Mailpit
-#   cannot be reached from the room's network (needs Docker Compose 2.24 or later for !override).
+#   cannot be reached from the room's network. docker-compose.yml does this itself since 11a1994; the block
+#   below repeats it as a second safeguard (needs Docker Compose 2.24 or later for !override).
 # RATE_LIMIT_ENABLED=false: the 50-player race sends 50 requests from one IP.
 # JOBS_ENABLED=false: no background jobs write notifications during the restore drill.
 services:

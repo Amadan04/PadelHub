@@ -102,7 +102,7 @@
         <h2>50 players, one slot <span class="who A">Abdulla</span></h2>
         <p>One <code>run_txn</code> (majority read/write): bump court fence → insert booking → day counter → charge once → payment, notification, audit → commit. The court fence puts the bookings in order; the unique partial index <code>{courtId, slotStart}</code> where <code>status: "confirmed"</code> guarantees one winner.</p>
         <div class="stats"><div class="stat"><b style="color:var(--ok)">1</b><span>201 created</span></div><div class="stat"><b style="color:var(--warn)">49</b><span>409 SLOT_TAKEN</span></div><div class="stat"><b style="color:var(--court)">0</b><span>5xx errors</span></div></div>
-        <p style="font-size:20pt;color:#d6deea">Losers conflict on the court fence, are retried (263–372 retries per race), then hit E11000 → 409. 1 confirmed row; p95 1,134 ms (target 500 ms: open). Card charged once across retries. The fence also stops write skew between online bookings and blocks or schedule changes (walk-ins: fix in progress).</p>
+        <p style="font-size:20pt;color:#d6deea">Losers conflict on the court fence, are retried (263–372 retries per race), then hit E11000 → 409. 1 confirmed row; p95 1,134 ms (target 500 ms: open). Card charged once across retries. The fence also stops write skew between any booking (online or walk-in) and blocks or schedule changes.</p>
       </section>
       <section>
         <h2>Versioning and rollback <span class="who Z">Ziyad</span></h2>
@@ -149,10 +149,10 @@ reviews                     <span class="g">27</span>
       </section>
       <section>
         <h2>Who built what</h2>
-        <p><span class="who A">Abdulla</span> schema, booking transaction, payments, Docker, CI/CD · 55 owned, 23 backup, 35 shared</p>
+        <p><span class="who A">Abdulla</span> schema, booking transaction, payments, Docker, CI/CD · 59 owned, 25 backup, 38 shared</p>
         <p><span class="who Z">Ziyad</span> slot grid, availability API, club settings and versioning, k6 tests · 21 owned, hosts production</p>
         <p><span class="who H">Hussain</span> auth API, input guard, backup scripts and drill, reviews, admin · 38 owned</p>
-        <p class="cap">All commits are made under Abdulla's identity by team rule; docs/commit-ownership.md records each commit's owner (172 commits, 15 Nov 2026).</p>
+        <p class="cap">All commits are made under Abdulla's identity by team rule; docs/commit-ownership.md records each commit's owner (181 commits, 16 Nov 2026).</p>
       </section>
       <section class="lime">
         <h2>Conclusion</h2>
@@ -162,7 +162,7 @@ reviews                     <span class="g">27</span>
     </div>
   </main>
 
-  <footer><span>PadelHub · COSC 412 · Fall 2026 · Section 1</span><span>Evidence: local MongoDB 8.0 replica set, main 94f39f2, 15–16 Nov 2026</span></footer>
+  <footer><span>PadelHub · COSC 412 · Fall 2026 · Section 1</span><span>Evidence: local MongoDB 8.0 replica set, 15–16 Nov 2026 · main 2846050</span></footer>
 </div>
 </body>
 </html>

@@ -1,0 +1,33 @@
+axe-core 4.14.0 via @axe-core/playwright - https://padelhub.devziyad.top - logged out - re-run after 1.1 (16 Nov 2026 01:23-01:25 UTC+3 = 15 Nov 22:23-22:25 UTC, live merge commit 2846050)
+Tags: wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa (+ best-practice, as in the earlier runs; WCAG-tagged violations counted separately)
+
+Page                                    Viewport   Passes  Crit Serious  Mod Minor WCAG viol.
+---------------------------------------------------------------------------------------------
+/                                       desktop        33     0       0    0     0          0
+/login                                  desktop        36     0       0    0     0          0
+/register                               desktop        39     0       0    0     0          0
+/clubs/saar-padel-club                  desktop        43     0       0    0     0          0
+/play                                   desktop        45     0       0    0     0          0
+/privacy                                desktop        37     0       0    0     0          0
+/terms                                  desktop        37     0       0    0     0          0
+/play?date=2026-11-16&time=18:00        desktop        47     0       0    0     0          0
+/                                       mobile         33     0       0    0     0          0
+/login                                  mobile         36     0       0    0     0          0
+/register                               mobile         39     0       0    0     0          0
+/clubs/saar-padel-club                  mobile         41     0       0    0     0          0
+/play                                   mobile         43     0       0    0     0          0
+/privacy                                mobile         32     0       0    0     0          0
+/terms                                  mobile         32     0       0    0     0          0
+/play?date=2026-11-16&time=18:00        mobile         45     0       0    0     0          0
+
+Violations:
+  none (0 violations on all 16 page/viewport runs)
+
+/play = default (01:23, time 06:00, empty state 'No court free');
+/play?date=2026-11-16&time=18:00 = 5 club cards shown (Saar 4, Riffa 3, Amwaj 2, Juffair 2, Seef 1 free).
+
+15-16 Nov re-run (94f39f2): 0 violations on 14 runs (club cards were not on screen then).
+
+Console errors: 32 over 16 page loads
+  16 x inline script (Cloudflare JS injection) blocked by CSP
+  16 x static.cloudflareinsights.com/beacon.min.js blocked by CSP

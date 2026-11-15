@@ -1,0 +1,14 @@
+// Temporary config (scratch, not in the repo): the repo's Playwright config with one extra project that runs the
+// chromium-desktop settings in the installed Microsoft Edge (channel 'msedge').
+import base from 'C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend/playwright.config.ts'
+
+const FE = 'C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/e2e-wt/frontend'
+const chromiumDesktop = base.projects!.find((p) => p.name === 'chromium-desktop')!
+
+export default {
+  ...base,
+  testDir: `${FE}/e2e`,
+  globalSetup: `${FE}/e2e/global-setup.ts`,
+  projects: [{ name: 'msedge-desktop', use: { ...chromiumDesktop.use, channel: 'msedge' } }],
+  webServer: base.webServer ? { ...base.webServer, cwd: FE } : undefined,
+}

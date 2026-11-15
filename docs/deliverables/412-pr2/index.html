@@ -45,7 +45,7 @@
 
 <!-- ============================ 1 ============================ -->
 <h1 id="s1" style="margin-top:2pt">1. Progress since Report 1</h1>
-<p>Report 1 (27 Oct) delivered the data model on MongoDB Atlas, with mongosh scripts. The database now sits behind a working API: changes spanning several documents run in majority transactions, all 94 API operations declare an access policy, and 50 simultaneous bookings for one slot book exactly one. 241 backend tests pass against a real MongoDB replica set (89.1 % coverage).</p>
+<p>Report 1 (27 Oct) delivered the data model on MongoDB Atlas, with mongosh scripts. The database now sits behind a working API: changes spanning several documents run in majority transactions, all 94 API operations declare an access policy, and 50 simultaneous bookings for one slot book exactly one. 247 backend tests pass against a real MongoDB replica set (89.02 % coverage).</p>
 <p><b>What changed in the data model.</b> The model grew from 7 to 14 collections (sessions, tokens, notifications, avatars, a daily booking counter, idempotency keys) and from 11 to 34 secondary indexes. Four unused indexes were dropped: Report 1's 2dsphere and club text indexes, a user text index and a payments index. "Clubs near me" was dropped, and keyword search uses an escaped regular expression. The double-booking index and version-checked update from Report 1 are unchanged. The wallet became a simulated card with an append-only <code>payments</code> ledger, the embedded waitlist became its own collection, prices became time bands, reviews became one per player per booking, and the lockout went from 30 to 15 minutes.</p>
 <p><b>From Atlas to self-hosted MongoDB 8.</b> On 9 Nov the team moved production from Atlas, Vercel and Render to one Docker host we control, so that we have one platform, no third-party accounts, and the API and web app on one origin. MongoDB 8.0 runs as a single-node replica set, because transactions need a replica set. We gave up Atlas's 3-node failover, managed TLS and encryption at rest (our free M0 tier had no snapshots). In exchange we added keyFile authentication, two least-privilege users (app, backup; root only in a one-off setup container), no published database port and our own backup container. <b>FastAPI instead of Express:</b> our proposal chose FastAPI with the official async PyMongo driver. FastAPI dependencies play the role of Express middleware, and Pydantic replaces Joi or Zod.</p>
 
@@ -245,12 +245,12 @@
 <h1 id="s8">8. Critical analysis of reliability and security</h1>
 <h2>8.1 Why a fence and a unique partial index, not locks</h2>
 <p>A lock document would need leases and crash clean-up, and a bug in it double-books silently. On a 90-minute grid, overlapping bookings share <code>{courtId, slotStart}</code>, so one unique partial index is the guarantee however many API processes run.</p>
-<p><b>How the race resolves.</b> Every booking first increments the <code>fence</code> on its court, so bookings on the same court write-conflict on that one document [1]. The driver retries the loser with back-off. Once the winner has committed, the retry passes the fence and fails with E11000 on <code>uniq_confirmed_slot</code>, and the API returns 409 with alternatives. The index remains the guarantee if the fence is ever bypassed: walk-ins are not fenced yet and rely on the index alone. The C1 p95 of 1.1 s, against 112 ms for normal browsing in the 8 Nov k6 load test, comes from these retries plus each loser's alternatives lookup.</p>
+<p><b>How the race resolves.</b> Every booking first increments the <code>fence</code> on its court, so bookings on the same court write-conflict on that one document [1]. The driver retries the loser with back-off. Once the winner has committed, the retry passes the fence and fails with E11000 on <code>uniq_confirmed_slot</code>, and the API returns 409 with alternatives. The index remains the guarantee if the fence is ever bypassed: both paths that create a booking (player and manager walk-in) take the fence. The C1 p95 of 1.1 s, against 112 ms for normal browsing in the 8 Nov k6 load test, comes from these retries plus each loser's alternatives lookup.</p>
 <p><b>Cost of the fence.</b> Bookings on one court are serialised even for <i>different</i> slots: two players booking 18:00 and 21:00 on court 1 conflict, and one retries. A court has about 10–16 slots a day, and a retry costs tens of milliseconds, so at our scale this is acceptable. Other courts never wait; if it ever mattered, a fence per court and day would shrink the contention.</p>
 <p><b>Limits.</b></p>
 <ol>
   <li>Until 15 Nov the booking transaction did not write the court. A booking that committed at the same moment as a maintenance block or a schedule change was a <i>write skew</i>: neither transaction aborted. Schedule changes now write the fences too, so one of the two conflicts and re-runs.</li>
-  <li>The card charge is an external side effect inside a callback the driver may retry. It now runs through a once-per-booking wrapper: a retry reuses the first charge, and an aborted booking voids it.</li>
+  <li>The card charge is an external side effect inside a callback the driver may retry. It now runs through a once-per-booking wrapper: a retry reuses the first charge, and a refund happens only after confirming the booking really rolled back.</li>
   <li>If <code>bookings</code> were sharded, the unique index would have to start with Report 1's shard key <code>{clubId, courtId, slotStart}</code> (equivalent, as a court never changes club), and the booking transaction would span shards, becoming a distributed two-phase-commit transaction, as Report 1 anticipated.</li>
 </ol>
 <h2>8.2 Read and write concern</h2>
@@ -272,7 +272,7 @@
   <li>4 unused indexes dropped</li>
   <li>backups encrypted when a passphrase is set; off-site copy hook</li>
   <li>card charged once per booking, even if the transaction retries</li>
-  <li>court fence closes the booking write skew</li>
+  <li>court fence on both booking paths (walk-ins: 2846050)</li>
   <li>idempotency key reserved before the transaction</li>
   <li><code>restore.sh</code> restores a single collection</li>
 </ol>
@@ -281,8 +281,8 @@ Kept on purpose: no <code>--oplog</code>; it needs a whole-instance dump, which 
 
 <!-- ============================ 9 ============================ -->
 <h1 id="s9">9. Team contributions in this phase</h1>
-<p>All commits use one git identity, by team rule, and a commit-ownership ledger in the repository records the owner of each of its 172 rows: Abdulla 55 owned, 23 "backup" commits in teammates' areas and 35 shared; Hussain 38 owned; Ziyad 21 owned.</p>
-<p>Report 1 said each pull request was reviewed by a second member. None of the five merged pull requests has a review recorded on GitHub, so the record does not support that. CI gated merges instead (lint, types, 241 backend tests, image smoke test, secret scan); each pull request will now need one approving review.</p>
+<p>All commits use one git identity, by team rule, and a commit-ownership ledger in the repository records the owner of each of its 181 rows (16 Nov): Abdulla 59 owned, 25 "backup" commits in teammates' areas and 38 shared; Hussain 38 owned; Ziyad 21 owned.</p>
+<p>Report 1 said each pull request was reviewed by a second member. None of the six merged pull requests has a review recorded on GitHub, so the record does not support that. CI gated every merge instead (lint, types, 247 backend tests, image smoke test, secret scan).</p>
 <table>
 <caption>Table 9. Who did what for this report</caption>
 <tr><th>Member</th><th>Integration code</th><th>Security and reliability work</th><th>Sections</th></tr>

@@ -189,16 +189,18 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-16 | `11a1994` | build: publish the dev stack's database, mail catcher and API on loopback only | Abdulla | owned | Docker: dev ports on 127.0.0.1 |
 | 2026-11-16 | `b8292f2` | docs: deliverables after the second review, requirement statuses, deadlines and the 1.1.0 changelog | Abdulla | shared | Course deliverables, requirements, deadlines, changelog |
 | 2026-11-16 | `9acece3` | Merge the updated deliverables into the 1.1 release | Abdulla | shared | Merge |
+| 2026-11-16 | `c0ae15a` | docs: ownership rows for the 1.1 release commits | Abdulla | shared | Docs |
+| 2026-11-16 | `2846050` | Merge PR #12: 1.1 fixes and final deliverables | Abdulla | shared | Merge |
 
 ## Totals by owner
 
-Counted from the 181 rows above (up to `9acece3`, 16 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
+Counted from the 183 rows above (up to `2846050`, 16 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
 
 | Owner | Owned | Backup | Shared | Total |
 |---|---|---|---|---|
-| Abdulla | 59 | 25 | 38 | 122 |
+| Abdulla | 59 | 25 | 40 | 124 |
 | Ziyad | 21 | — | — | 21 |
 | Hussain | 38 | — | — | 38 |
-| **All** | **118** | **25** | **38** | **181** |
+| **All** | **118** | **25** | **40** | **183** |
 
 "Backup" rows are Abdulla's work inside a teammate's area (spec/14 rule 5); "shared" rows are groundwork (spec, docs, CI, merges).

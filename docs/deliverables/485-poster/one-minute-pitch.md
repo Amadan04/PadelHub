@@ -16,6 +16,8 @@ Each pitch takes about 60 seconds at a calm pace (non-technical: 136 words; tech
 
 **If they ask "can I book a real court?":** Not yet. The clubs are sample data and card payments are simulated with a test card, so no real money moves.
 
+**If they ask "isn't this Playtomic?":** Playtomic is a strong global platform with many clubs and split payments. Our proposal found its gap for small Bahraini clubs: it is international and built around its own app. PadelHub is a browser site for clubs that run on WhatsApp: WhatsApp share links, shares in BHD to the fils, governorate search, and Ramadan and holiday schedules. We don't claim to beat it; we show a prototype with a double-booking guarantee built into the database.
+
 ---
 
 ## 2. For a technical visitor
@@ -26,9 +28,9 @@ Each pitch takes about 60 seconds at a calm pace (non-technical: 136 words; tech
 >
 > Access is deny-by-default on all 94 API routes.
 >
-> Every pull request runs lint, types, 241 backend and 125 frontend tests, an image smoke test and a secret scan. After a merge to main, a runner on our server pulls the build and deploys it, with a health check and automatic rollback. Cloudflare Tunnel only carries visitor traffic.
+> Every pull request runs lint, types, 247 backend and 129 frontend tests, an image smoke test and a secret scan. After a merge to main, a runner on our server pulls the build and deploys it, with a health check and automatic rollback. Cloudflare Tunnel only carries visitor traffic.
 
-**Honest follow-up, if asked about weaknesses:** the Play page still shifts while it loads (a fix is in progress), mobile load time is just above our 2.5 s target, and usability sessions with real users are still to come.
+**Honest follow-up, if asked about weaknesses:** phone load time is 2.8–3.2 s against our 2.5 s goal, the 50-request race is correct but 95 % of answers take up to 1.1 s against a 0.5 s goal, rollback has never been triggered, and usability sessions with real users are still to come.
 
 ---
 
@@ -40,4 +42,4 @@ Each pitch takes about 60 seconds at a calm pace (non-technical: 136 words; tech
 
 ## Numbers to update after the fixes
 
-These pitches deliberately avoid quoting Lighthouse, axe or W3C values. If the test counts change, update "241 backend and 125 frontend tests" here, in poster panel 05, and in the DEMO-SCRIPT evidence table.
+These pitches deliberately avoid quoting Lighthouse, axe or W3C values. If the test counts change, update "247 backend and 129 frontend tests" here, in poster panel 05, and in the DEMO-SCRIPT evidence table.

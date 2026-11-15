@@ -1,0 +1,153 @@
+
+> padelhub-frontend@0.1.0 coverage C:\Users\abdul\AppData\Local\Temp\claude\7b60883d82b0fa68\bc1d270d-f8ec-4bae-afee-5e03dfee686d\scratchpad\wt-main\frontend
+> vitest run --coverage
+
+
+ RUN  v5.1.0 C:/Users/abdul/AppData/Local/Temp/claude/7b60883d82b0fa68/bc1d270d-f8ec-4bae-afee-5e03dfee686d/scratchpad/wt-main/frontend
+      Coverage enabled with v8
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: HTMLCanvasElement's getContext() method: without installing the @napi-rs/canvas npm package
+Not implemented: navigation to another Document
+
+ Test Files  30 passed (30)
+      Tests  129 passed (129)
+   Start at  01:40:47
+   Duration  28.80s (environment 42%, import 20%, setup 17%, tests 16%, transform 3%, worker 1%)
+
+Environment  jsdom was created 30 times · 85.23s total, 42% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   70.49 |    65.84 |   62.52 |   72.49 |                   
+ api               |   89.87 |    83.01 |   86.95 |   92.64 |                   
+  client.ts        |   95.38 |    91.66 |     100 |   98.18 | 99                
+  keys.ts          |      90 |      100 |    87.5 |      90 | 17                
+  queryClient.ts   |       0 |        0 |       0 |       0 | 6-13              
+ app               |   58.82 |    53.33 |   28.88 |   74.24 |                   
+  App.tsx          |       0 |        0 |       0 |       0 | 14-45             
+  guards.tsx       |   80.76 |    72.22 |     100 |   80.95 | 43-46             
+  router.tsx       |   56.92 |       50 |   22.22 |   88.23 | 11,14,26,280      
+  usePageTitle.ts  |     100 |       50 |     100 |     100 | 6                 
+ app/shell         |   92.59 |    90.47 |   87.09 |      94 |                   
+  AppShell.tsx     |   94.73 |    96.07 |      90 |   97.22 | 36                
+  ...ransition.tsx |      90 |    72.22 |   33.33 |      90 | 58-59             
+  UnreadToasts.tsx |    92.3 |    88.88 |     100 |   95.65 | 40                
+  nav.ts           |   91.66 |    94.11 |     100 |      90 | 29                
+  useMediaQuery.ts |   88.88 |      100 |   85.71 |    87.5 | 15                
+ auth              |   87.27 |    93.75 |   93.33 |   88.23 |                   
+  AuthProvider.tsx |   86.36 |      100 |    92.3 |   86.04 | 57-59,83-85       
+  context.ts       |    90.9 |    83.33 |     100 |     100 | 18                
+ components/ui     |   93.33 |    84.78 |    89.7 |   93.49 |                   
+  Basics.tsx       |   81.81 |    66.66 |   71.42 |   81.81 | 10,91             
+  Button.tsx       |     100 |    92.85 |     100 |     100 | 57                
+  CardInput.tsx    |     100 |    94.11 |     100 |     100 | 49                
+  Data.tsx         |     100 |     87.5 |     100 |     100 | 53-54             
+  Sheet.tsx        |     100 |    82.35 |     100 |     100 | 28,48,76          
+  Stagger.tsx      |     100 |       50 |     100 |     100 | 16                
+  Switch.tsx       |     100 |    83.33 |     100 |     100 | 25                
+  Toast.tsx        |   92.59 |     87.5 |   83.33 |    90.9 | 48,50             
+  Typography.tsx   |      20 |       20 |      25 |      20 | 16-31,59          
+  toast-context.ts |      80 |       50 |     100 |     100 | 18                
+ dev               |       0 |        0 |       0 |       0 |                   
+  DevCourt.tsx     |       0 |        0 |       0 |       0 | 14-86             
+  UiGallery.tsx    |       0 |        0 |       0 |       0 | 35-319            
+ features/admin    |   86.95 |       75 |   81.25 |   86.36 |                   
+  api.ts           |   86.95 |       75 |   81.25 |   86.36 | 114-115,119       
+ features/alerts   |   88.88 |       50 |    87.5 |   88.88 |                   
+  api.ts           |   88.88 |       50 |    87.5 |   88.88 | 60                
+ features/booking  |   71.29 |    54.79 |   64.93 |   73.95 |                   
+  CancelSheet.tsx  |   82.35 |    55.55 |      80 |   82.35 | 40-42             
+  InvitePicker.tsx |   58.97 |     45.9 |   53.57 |   60.65 | ...05-117,162-187 
+  PaymentSheet.tsx |   75.67 |    44.44 |   66.66 |   76.47 | 56-59,68-70,97-98 
+  ...akenSheet.tsx |   71.42 |    83.33 |      50 |   71.42 | 30,50             
+  ...listSheet.tsx |   73.07 |     62.5 |      60 |      76 | 34-42,60          
+  ...sAppSheet.tsx |   78.57 |    66.66 |   83.33 |   84.61 | 31,36             
+  api.ts           |   83.78 |      100 |   73.91 |   85.71 | 67,86,155-162     
+ features/clubs    |   97.61 |    74.07 |      95 |   97.56 |                   
+  ...viewSheet.tsx |   95.65 |    68.18 |   88.88 |   95.45 | 45                
+ features/manager  |   75.19 |    78.26 |      70 |   80.95 |                   
+  api.ts           |      50 |    66.66 |      75 |   54.16 | 133,147-156       
+  bands.ts         |   76.92 |       70 |     100 |     100 | 7-9,11            
+  settings.ts      |   47.05 |      100 |   30.76 |   47.05 | 108-121           
+  slots.ts         |   89.39 |    78.72 |     100 |     100 | ...33-36,44,56-73 
+ features/me       |   20.45 |    26.31 |   14.28 |   23.68 |                   
+  avatar.ts        |   20.45 |    26.31 |   14.28 |   23.68 | ...73,83-84,87-88 
+ lib               |   96.09 |    92.21 |     100 |   99.34 |                   
+  card.ts          |   97.72 |    97.29 |     100 |     100 | 20                
+  money.ts         |     100 |       80 |     100 |     100 | 4,7               
+  motion.ts        |   95.65 |    94.11 |     100 |     100 | 100               
+  password.ts      |   94.59 |    85.71 |     100 |     100 | 15,37,58,63       
+  time.ts          |     100 |    95.65 |     100 |     100 | 50                
+  ...ovingRadio.ts |   86.66 |     87.5 |     100 |      95 | 23                
+ pages             |   42.85 |      100 |      25 |   42.85 |                   
+  NotFound.tsx     |   42.85 |      100 |      25 |   42.85 | 15-29             
+ pages/admin       |   71.96 |     65.2 |   63.96 |    72.6 |                   
+  AdminPage.tsx    |     100 |    95.23 |     100 |     100 | 33                
+  AuditTab.tsx     |   73.52 |    75.47 |   61.11 |   70.96 | ...78,107-109,139 
+  ClubsTab.tsx     |   66.19 |    55.12 |   58.33 |   67.64 | ...67,292-307,321 
+  LoadMore.tsx     |   47.05 |    38.46 |   33.33 |      50 | 17-21,24-26       
+  ReviewsTab.tsx   |   80.76 |    73.91 |   69.23 |   79.16 | 24-27,63,76       
+  UsersTab.tsx     |   74.02 |    62.35 |   70.58 |      75 | ...24,245,255-260 
+ pages/alerts      |   74.32 |    74.64 |   62.96 |   73.52 |                   
+  AlertsPage.tsx   |   74.32 |    74.64 |   62.96 |   73.52 | ...76-218,241-247 
+ pages/auth        |   49.66 |    44.26 |   39.39 |   51.44 |                   
+  AccountLinks.tsx |   14.06 |     5.88 |   11.11 |      15 | 17,74-205         
+  AuthPage.tsx     |   76.19 |    57.14 |   71.42 |   79.22 | ...50,261,403-408 
+ pages/book        |   88.23 |    77.86 |   81.81 |   90.98 |                   
+  BookPage.tsx     |   92.15 |    81.18 |    82.6 |   93.61 | 301,309-321       
+  ...irmedPage.tsx |   76.47 |    66.66 |      80 |   82.14 | 22-23,47,115,138  
+ pages/bookings    |      61 |    55.49 |   51.66 |   61.74 |                   
+  BookingCard.tsx  |   69.23 |    64.51 |   55.55 |   72.22 | ...,44,50,149-180 
+  BookingsPage.tsx |   58.33 |    46.93 |      50 |    58.4 | ...27,334,336-355 
+ pages/club        |   81.25 |    81.74 |   78.84 |   84.61 |                   
+  ...ilityGrid.tsx |   96.96 |    80.48 |      90 |   96.87 | 106               
+  ClubPage.tsx     |   77.98 |    81.98 |   76.19 |   81.75 | ...52-375,449,512 
+ pages/intro       |       0 |        0 |       0 |       0 |                   
+  Intro.tsx        |       0 |        0 |       0 |       0 | 10-151            
+ pages/legal       |       0 |      100 |       0 |       0 |                   
+  Legal.tsx        |       0 |      100 |       0 |       0 | 6-87              
+ pages/manager     |   78.16 |    69.23 |   69.84 |   78.88 |                   
+  ...gerHeader.tsx |      60 |     37.5 |   66.66 |   66.66 | 20,43,61          
+  ReportsPage.tsx  |   77.41 |    75.75 |      70 |   76.66 | 60-70,182-188     
+  StatusSheet.tsx  |   71.11 |    65.67 |   52.94 |   70.73 | 37-42,58,129-188  
+  TodayPage.tsx    |   78.33 |    70.58 |      76 |   79.62 | ...88,209-230,299 
+  WalkInSheet.tsx  |   96.42 |    78.26 |    87.5 |   96.29 | 55                
+ ...s/manager/club |   42.73 |    40.22 |   37.23 |   43.84 |                   
+  BandsEditor.tsx  |   57.14 |    66.66 |      50 |   63.63 | 32,70-93          
+  ...tingsPage.tsx |   81.25 |    80.95 |   66.66 |   85.71 | 60,92             
+  ...tsSection.tsx |       0 |        0 |       0 |       0 | 23-209            
+  HoursSection.tsx |   86.27 |    73.17 |   81.81 |   86.66 | ...03-135,174-175 
+  ...ceSection.tsx |       0 |        0 |       0 |       0 | 13-210            
+  ...ngSection.tsx |   75.75 |    94.44 |   85.71 |   75.86 | 37-44,101         
+  ...leSection.tsx |   61.76 |       66 |   43.24 |   67.05 | ...90-255,296,315 
+  ...alSection.tsx |       0 |        0 |       0 |       0 | 27-261            
+  context.ts       |   83.33 |       50 |      80 |   88.88 | 37                
+  parts.tsx        |   86.95 |    75.55 |   83.33 |   89.18 | 25,48,56,155      
+ pages/me          |   71.79 |    47.22 |    62.5 |   77.88 |                   
+  AvatarPicker.tsx |   43.75 |    41.66 |   14.28 |   53.84 | 16,36-59          
+  ...teAccount.tsx |   68.75 |    38.46 |    62.5 |   73.33 | 23-25,34-37,67    
+  MePage.tsx       |   79.71 |    51.06 |   82.35 |   85.24 | ...35-136,178,236 
+ pages/play        |   87.62 |    84.35 |   80.51 |   88.26 |                   
+  FreeNow.tsx      |     100 |    88.88 |     100 |     100 | 64,96             
+  Heatmap.tsx      |   93.33 |    81.08 |    90.9 |    92.3 | 14,118            
+  Play.tsx         |   84.61 |    90.74 |   71.42 |   85.21 | ...76,405,462,502 
+  YourUsual.tsx    |   85.71 |    43.75 |     100 |   88.23 | 39-40             
+ pages/review      |   95.45 |    83.72 |   85.71 |   95.23 |                   
+  ReviewPage.tsx   |   95.45 |    83.72 |   85.71 |   95.23 | 118,196           
+ pages/share       |   91.17 |    76.47 |      75 |   90.62 |                   
+  SharePages.tsx   |   91.17 |    76.47 |      75 |   90.62 | 91,118,168        
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 70.49% ( 2287/3244 )
+Branches     : 65.84% ( 1914/2907 )
+Functions    : 62.52% ( 729/1166 )
+Lines        : 72.49% ( 2069/2854 )
+================================================================================

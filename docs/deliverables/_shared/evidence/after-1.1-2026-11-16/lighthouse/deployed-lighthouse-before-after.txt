@@ -1,0 +1,34 @@
+Lighthouse 12.6.0 on https://padelhub.devziyad.top (logged out): 15-16 Nov re-run (94f39f2) -> re-run after 1.1 (2846050), 16 Nov 2026 01:25-01:33 UTC+3
+mobile = default preset (Moto G Power, slow 4G, 4x CPU); desktop = --preset=desktop
+
+Page                             Perf      A11y   BestPr      SEO       LCP s        TBT ms            CLS
+----------------------------------------------------------------------------------------------------------
+home mobile                    88->93  100->100   93->93   91->91    2.8->2.8       263->21   0.040->0.025
+login mobile                   93->91  100->100   93->93   91->91    3.0->3.2         0->24   0.000->0.000
+club mobile                    90->91  100->100   93->93   91->91    3.1->3.1        61->59   0.016->0.015
+play-empty mobile (med 3)      70->92  100->100   93->93   91->91    3.1->3.0        29->53   0.466->0.002
+play-free mobile (med 3)       70->91  100->100   93->93   91->91    3.1->3.1        29->43   0.466->0.002
+home desktop                 100->100  100->100   93->93   91->91    0.6->0.6          0->0   0.022->0.029
+login desktop                100->100  100->100   93->93   91->91    0.6->0.6          0->0   0.005->0.005
+club desktop                  100->99  100->100   93->93   91->91    0.7->0.6          0->0   0.010->0.054
+play-empty desktop (med 3)    81->100  100->100   93->93   91->91    0.7->0.6          0->0   0.402->0.001
+play-free desktop (med 3)     81->100  100->100   93->93   91->91    0.7->0.6          0->0   0.402->0.001
+
+Individual /play runs (median taken per metric):
+  play-empty mobile r1  22:26:47 UTC  perf  92  LCP 3.0 s  TBT 42 ms  CLS 0.002
+  play-empty mobile r2  22:27:08 UTC  perf  93  LCP 3.0 s  TBT 53 ms  CLS 0.002
+  play-empty mobile r3  22:27:30 UTC  perf  87  LCP 3.0 s  TBT 62 ms  CLS 0.000
+  play-free mobile r1  22:27:52 UTC  perf  90  LCP 3.2 s  TBT 67 ms  CLS 0.002
+  play-free mobile r2  22:28:11 UTC  perf  91  LCP 3.1 s  TBT 20 ms  CLS 0.002
+  play-free mobile r3  22:28:30 UTC  perf  91  LCP 3.1 s  TBT 43 ms  CLS 0.002
+  play-empty desktop r1  22:31:16 UTC  perf 100  LCP 0.7 s  TBT 0 ms  CLS 0.001
+  play-empty desktop r2  22:31:33 UTC  perf 100  LCP 0.6 s  TBT 0 ms  CLS 0.001
+  play-empty desktop r3  22:31:50 UTC  perf 100  LCP 0.6 s  TBT 0 ms  CLS 0.001
+  play-free desktop r1  22:32:09 UTC  perf 100  LCP 0.6 s  TBT 0 ms  CLS 0.001
+  play-free desktop r2  22:32:26 UTC  perf 100  LCP 0.6 s  TBT 0 ms  CLS 0.001
+  play-free desktop r3  22:32:43 UTC  perf 100  LCP 0.6 s  TBT 0 ms  CLS 0.001
+
+play-empty = /play with no query: default time 06:00 today, "No court free" card (0 clubs at 06:00).
+play-free  = /play?date=2026-11-16&time=18:00: 5 club cards (12 courts free). Both are compared with the
+15-16 Nov /play run, which was the empty state at 23:40.
+Only 1 of 19 attempts hit NO_NAVSTART (home-mobile, first try); the retry with --headless=new passed.

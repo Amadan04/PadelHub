@@ -1,0 +1,16 @@
+W3C Nu HTML Checker (validator.w3.org/nu, out=json) - https://padelhub.devziyad.top - re-run after 1.1, 16 Nov 2026 01:25 UTC+3 (live merge commit 2846050)
+
+Document                                  Source                       Errors  Warnings  Info   15-16 Nov re-run
+----------------------------------------  ---------------------------  ------  --------  ----   ----------------
+index.html shell (served for every route) curl (server HTML)              0        0      6     0 errors, 6 info
+/                 (splash)                Playwright page.content()       0        0      0     0
+/login                                    Playwright page.content()       0        0      0     0
+/register                                 Playwright page.content()       0        0      0     0
+/clubs/saar-padel-club                    Playwright page.content()       0        0      0     0
+/privacy                                  Playwright page.content()       0        0      0     0
+/terms                                    Playwright page.content()       0        0      0     0
+/play             (empty state, 06:00)    Playwright page.content()       0        0      0     0
+/play?date=2026-11-16&time=18:00 (cards)  Playwright page.content()       0        0      0     not measured
+
+The 6 info messages on the shell are "trailing slash on void elements" (not errors).
+/play with club cards is validated for the first time on the deployed site (5 cards in the DOM).

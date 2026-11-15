@@ -1,0 +1,181 @@
+Lighthouse 12.6.0 - https://padelhub.devziyad.top (logged out). mobile = default preset (Moto G Power, slow 4G, 4x CPU); desktop = --preset=desktop
+
+Run                    URL                                  Perf  A11y    BP  SEO      FCP      LCP       TBT     CLS
+---------------------------------------------------------------------------------------------------------------------
+home-desktop           /                                     100   100    93   91    0.5 s    0.6 s      0 ms   0.029
+home-mobile            /                                      93   100    93   91    2.1 s    2.8 s     20 ms   0.025
+login-desktop          /login                                100   100    93   91    0.5 s    0.6 s      0 ms   0.005
+login-mobile           /login                                 91   100    93   91    2.3 s    3.2 s     20 ms       0
+play-empty-r1-desktop  /play                                 100   100    93   91    0.6 s    0.7 s      0 ms   0.001
+play-empty-r1-mobile   /play                                  92   100    93   91    2.2 s    3.0 s     40 ms   0.002
+play-empty-r2-desktop  /play                                 100   100    93   91    0.6 s    0.6 s      0 ms   0.001
+play-empty-r2-mobile   /play                                  93   100    93   91    2.2 s    3.0 s     50 ms   0.002
+play-empty-r3-desktop  /play                                 100   100    93   91    0.6 s    0.6 s      0 ms   0.001
+play-empty-r3-mobile   /play                                  87   100    93   91    2.2 s    3.0 s     60 ms       0
+play-free-r1-desktop   /play?date=2026-11-16&time=18:00      100   100    93   91    0.6 s    0.6 s      0 ms   0.001
+play-free-r1-mobile    /play?date=2026-11-16&time=18:00       90   100    93   91    2.4 s    3.2 s     70 ms   0.002
+play-free-r2-desktop   /play?date=2026-11-16&time=18:00      100   100    93   91    0.6 s    0.6 s      0 ms   0.001
+play-free-r2-mobile    /play?date=2026-11-16&time=18:00       91   100    93   91    2.4 s    3.1 s     20 ms   0.002
+play-free-r3-desktop   /play?date=2026-11-16&time=18:00      100   100    93   91    0.6 s    0.6 s      0 ms   0.001
+play-free-r3-mobile    /play?date=2026-11-16&time=18:00       91   100    93   91    2.3 s    3.1 s     40 ms   0.002
+club-desktop           /clubs/saar-padel-club                 99   100    93   91    0.6 s    0.6 s      0 ms   0.054
+club-mobile            /clubs/saar-padel-club                 91   100    93   91    2.4 s    3.1 s     60 ms   0.015
+
+Audits scoring below 0.9 (top 10 per run):
+  home-desktop:
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 241 KiB
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  home-mobile:
+    [performance] first-contentful-paint: First Contentful Paint - 2.1 s
+    [performance] largest-contentful-paint: Largest Contentful Paint - 2.8 s
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 233 KiB
+    [performance] largest-contentful-paint-element: Largest Contentful Paint element - 2,830 ms
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  login-desktop:
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 28 KiB
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  login-mobile:
+    [performance] first-contentful-paint: First Contentful Paint - 2.3 s
+    [performance] largest-contentful-paint: Largest Contentful Paint - 3.2 s
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] render-blocking-resources: Eliminate render-blocking resources - Est savings of 0 ms
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 77 KiB
+    [performance] largest-contentful-paint-element: Largest Contentful Paint element - 3,180 ms
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  play-empty-r1-desktop:
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 27 KiB
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  play-empty-r1-mobile:
+    [performance] first-contentful-paint: First Contentful Paint - 2.2 s
+    [performance] largest-contentful-paint: Largest Contentful Paint - 3.0 s
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 24 KiB
+    [performance] largest-contentful-paint-element: Largest Contentful Paint element - 3,000 ms
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  play-empty-r2-desktop:
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 24 KiB
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  play-empty-r2-mobile:
+    [performance] first-contentful-paint: First Contentful Paint - 2.2 s
+    [performance] largest-contentful-paint: Largest Contentful Paint - 3.0 s
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] largest-contentful-paint-element: Largest Contentful Paint element - 2,950 ms
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  play-empty-r3-desktop:
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 38 KiB
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  play-empty-r3-mobile:
+    [performance] first-contentful-paint: First Contentful Paint - 2.2 s
+    [performance] largest-contentful-paint: Largest Contentful Paint - 3.0 s
+    [performance] speed-index: Speed Index - 5.7 s
+    [performance] forced-reflow-insight: Forced reflow 
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 27 KiB
+    [performance] largest-contentful-paint-element: Largest Contentful Paint element - 3,020 ms
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+  play-free-r1-desktop:
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 27 KiB
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  play-free-r1-mobile:
+    [performance] first-contentful-paint: First Contentful Paint - 2.4 s
+    [performance] largest-contentful-paint: Largest Contentful Paint - 3.2 s
+    [performance] forced-reflow-insight: Forced reflow 
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] render-blocking-resources: Eliminate render-blocking resources - Est savings of 0 ms
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 46 KiB
+    [performance] largest-contentful-paint-element: Largest Contentful Paint element - 3,180 ms
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+  play-free-r2-desktop:
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 38 KiB
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  play-free-r2-mobile:
+    [performance] first-contentful-paint: First Contentful Paint - 2.4 s
+    [performance] largest-contentful-paint: Largest Contentful Paint - 3.1 s
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] render-blocking-resources: Eliminate render-blocking resources - Est savings of 0 ms
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 26 KiB
+    [performance] largest-contentful-paint-element: Largest Contentful Paint element - 3,100 ms
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  play-free-r3-desktop:
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  play-free-r3-mobile:
+    [performance] first-contentful-paint: First Contentful Paint - 2.3 s
+    [performance] largest-contentful-paint: Largest Contentful Paint - 3.1 s
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] render-blocking-resources: Eliminate render-blocking resources - Est savings of 150 ms
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 27 KiB
+    [performance] largest-contentful-paint-element: Largest Contentful Paint element - 3,090 ms
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  club-desktop:
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 156 KiB
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
+  club-mobile:
+    [performance] first-contentful-paint: First Contentful Paint - 2.4 s
+    [performance] largest-contentful-paint: Largest Contentful Paint - 3.1 s
+    [performance] network-dependency-tree-insight: Network dependency tree 
+    [performance] render-blocking-insight: Render blocking requests 
+    [performance] render-blocking-resources: Eliminate render-blocking resources - Est savings of 0 ms
+    [performance] unused-javascript: Reduce unused JavaScript - Est savings of 45 KiB
+    [performance] largest-contentful-paint-element: Largest Contentful Paint element - 3,110 ms
+    [best-practices] errors-in-console: Browser errors were logged to the console 
+    [best-practices] inspector-issues: Issues were logged in the `Issues` panel in Chrome Devtools 
+    [seo] robots-txt: robots.txt is not valid - 1 error found
