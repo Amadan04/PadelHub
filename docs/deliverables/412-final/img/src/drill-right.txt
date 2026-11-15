@@ -1,0 +1,24 @@
+> document counts after the restore, compared with before
+audit_logs               before     25   after     25   match
+avatars                  before      0   after      0   match
+booking_day_counters     before     18   after     18   match
+bookings                 before    176   after    176   match
+clubs                    before      7   after      7   match
+courts                   before     19   after     19   match
+idempotency_keys         before     22   after     22   match
+notifications            before    146   after    146   match
+payments                 before    179   after    179   match
+reviews                  before     27   after     27   match
+sessions                 before     95   after     95   match
+tokens                   before      0   after      0   match
+users                    before     22   after     22   match
+waitlist_entries         before      6   after      6   match
+> reviews indexes + validator restored with the collection
+indexes: _id_, uniq_booking_user, club_reviews, reported_queue
+validator: $jsonSchema present, validationLevel=strict
+> GET /api/v1/clubs/saar-padel-club/reviews
+items: 10
+> cd backend && uv run python ../padelhub_db/check_integrity.py --db padelhub
+checked 176 bookings, 125 card ledger rows, 7 clubs
+integrity OK: ledger rebuild matches every booking
+summary: backup 804 ms, restore 744 ms

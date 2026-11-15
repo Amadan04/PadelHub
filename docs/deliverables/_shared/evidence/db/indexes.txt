@@ -1,0 +1,24 @@
+> db.bookings.getIndexes()
+_id_                 {"_id":1}                                        
+uniq_confirmed_slot  {"courtId":1,"slotStart":1}                      unique  partialFilterExpression: {"status":"confirmed"}
+booker_newest        {"bookerId":1,"slotStart":-1}                    
+player_newest        {"players.userId":1,"slotStart":-1}              
+club_day             {"clubId":1,"businessDate":1,"status":1}         
+uniq_code            {"code":1}                                       unique
+status_end           {"status":1,"slotEnd":1}                         
+
+> index count per collection
+audit_logs                5  _id_, ttl_1y, actor_time, target, action_time
+avatars                   1  _id_
+booking_day_counters      2  _id_, ttl_expires
+bookings                  7  _id_, uniq_confirmed_slot, booker_newest, player_newest, club_day, uniq_code, status_end
+clubs                     5  _id_, geo_location, club_text, status_gov, uniq_slug
+courts                    2  _id_, club_active
+idempotency_keys          2  _id_, ttl_24h
+notifications             4  _id_, user_newest, user_unread, ttl_180d
+payments                  3  _id_, booking_ledger, club_ledger
+reviews                   4  _id_, uniq_booking_user, club_reviews, reported_queue
+sessions                  5  _id_, uniq_refresh, session_user, session_family, ttl_expires
+tokens                    3  _id_, uniq_token, ttl_expires
+users                     5  _id_, uniq_email, uniq_username, uniq_phone, user_text
+waitlist_entries          4  _id_, uniq_waitlist, club_slot, user_slot

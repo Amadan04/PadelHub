@@ -1,0 +1,38 @@
+# Auth security demo - 2026-11-15 21:01:24 (UTC+3) - http://localhost:8000 - RATE_LIMIT_ENABLED=true
+
+## 1. Lockout: 5 wrong passwords for fatima@padelhub.bh (per-account counter, D12)
+  1  login fatima, wrong password #1              -> 401  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  2  login fatima, wrong password #2              -> 401  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  3  login fatima, wrong password #3              -> 401  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  4  login fatima, wrong password #4              -> 401  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  5  login fatima, wrong password #5              -> 423  ACCOUNT_LOCKED       Too many attempts. Try again in 15 minutes.
+       lockUntil = 2026-11-15T18:16:25.361259+00:00
+
+   waiting 61 s so the per-IP rate limit window (5/minute) resets ...
+  6  login fatima, CORRECT password while locked  -> 423  ACCOUNT_LOCKED       Too many attempts. Try again later.
+
+## 2. Rate limit: 6 rapid logins from one IP (auth limit 5/minute;20/hour)
+  7  login unknown user, request #1               -> 401  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  8  login unknown user, request #2               -> 401  INVALID_CREDENTIALS  Email/username or password is incorrect.
+  9  login unknown user, request #3               -> 401  INVALID_CREDENTIALS  Email/username or password is incorrect.
+ 10  login unknown user, request #4               -> 401  INVALID_CREDENTIALS  Email/username or password is incorrect.
+ 11  login unknown user, request #5               -> 401  INVALID_CREDENTIALS  Email/username or password is incorrect.
+ 12  login unknown user, request #6               -> 429  RATE_LIMITED         Too many requests. Wait a moment and try again.
+       Retry-After header: None
+
+## 3. Password policy on /auth/register (server is the authority, spec BR-110)
+ 13  register, password 7 chars                   -> 422  VALIDATION_ERROR     Some fields are invalid.
+       detail: {"fields": [{"field": "password", "message": "String should have at least 8 characters.", "type": "string_too_short"}]}
+ 14  register, password no digit                  -> 422  VALIDATION_ERROR     Use at least one letter and one number.
+       detail: {"fields": [{"field": "password", "message": "Use at least one letter and one number."}]}
+ 15  register, password common password           -> 422  VALIDATION_ERROR     That password is too common. Pick something harder to guess.
+       detail: {"fields": [{"field": "password", "message": "That password is too common. Pick something harder to guess."}]}
+ 16  register, password contains username         -> 422  VALIDATION_ERROR     Don't use your username or email in your password.
+       detail: {"fields": [{"field": "password", "message": "Don't use your username or email in your password."}]}
+
+## 4. Refresh-token cookie flags on a successful login (noor@padelhub.bh)
+ 17  login noor, correct password                 -> 200  ok                   
+       Set-Cookie: ph_rt=<redacted 256-bit token>; HttpOnly; Max-Age=604800; Path=/api/v1/auth; SameSite=lax
+       body: accessToken=<JWT 256 chars, header eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9> (kept in memory by the SPA, not a cookie)
+       Cache-Control: no-store
+       Note: Secure is added when ENV is production/preview (app/api/v1/auth.py: secure=s.env in ('production','preview')); this local run is ENV=local over http.

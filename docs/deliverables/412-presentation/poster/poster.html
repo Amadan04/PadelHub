@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PadelHub · COSC 412 poster (A1)</title>
+<style>
+  @page { size: 594mm 841mm; margin: 0; }
+  :root { --ink:#0d1b2e; --court:#1f5fb8; --lime:#d7f23c; --muted:#4a5567; --rule:#d5dde8; --soft:#f3f6fa; --ok:#1e7f52; --warn:#b8661a; --term:#111827; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 594mm; height: 841mm; overflow: hidden; background: #fff; color: var(--ink);
+    font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 24pt; line-height: 1.32; }
+  .page { width: 594mm; height: 841mm; display: flex; flex-direction: column; }
+  header { background: var(--ink); color: #fff; padding: 16mm 20mm 13mm; display: grid; grid-template-columns: 1fr 70mm; gap: 12mm; align-items: center; }
+  header .uni { font-size: 18pt; color: #c3cddb; }
+  header h1 { margin: 3mm 0 2mm; font: 700 92pt/1 Arial, sans-serif; letter-spacing: -1pt; }
+  header .sub { color: var(--lime); font-size: 30pt; }
+  header .meta { margin-top: 5mm; font-size: 19pt; color: #d6deea; }
+  header .meta b { color: #fff; }
+  header .qr { background: #fff; padding: 4mm; border-radius: 4mm; text-align: center; color: var(--ink); font-size: 14pt; }
+  header .qr img { width: 100%; display: block; }
+  main { flex: 1; padding: 10mm 16mm 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9mm; }
+  .col { display: flex; flex-direction: column; gap: 8mm; min-height: 0; }
+  section { background: var(--soft); border-radius: 5mm; padding: 6mm 7mm; }
+  section.dark { background: var(--ink); color: #fff; }
+  h2 { margin: 0 0 3mm; font: 700 32pt/1.15 Arial, sans-serif; color: var(--ink); display: flex; align-items: center; gap: 4mm; }
+  section.dark h2 { color: var(--lime); }
+  .who { font: 700 15pt/1 "Segoe UI", sans-serif; padding: 2mm 4mm; border-radius: 10mm; white-space: nowrap; }
+  .A { background: var(--lime); color: var(--ink); } .Z { background: var(--court); color: #fff; } .H { background: var(--ink); color: var(--lime); border: 0.6mm solid var(--lime); }
+  p { margin: 0 0 3mm; }
+  ul { margin: 0; padding-left: 7mm; } li { margin: 0 0 1.5mm; }
+  img.fig { width: 100%; display: block; border-radius: 2mm; border: 0.4mm solid var(--rule); background: #fff; }
+  .cap { font-size: 15pt; color: var(--muted); margin-top: 2mm; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 2mm 0 3mm; }
+  .stat { background: #fff; border-radius: 3mm; text-align: center; padding: 3mm 1mm; }
+  .stat b { display: block; font: 700 54pt/1 Arial, sans-serif; }
+  .stat span { font-size: 16pt; color: var(--muted); }
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 18pt; }
+  .term { background: var(--term); color: #e6edf3; border-radius: 3mm; padding: 4mm 5mm; font: 18pt/1.4 Consolas, "Courier New", monospace; white-space: pre; }
+  .g { color: #7ee2a8; } .o { color: #f5b25c; }
+  table { width: 100%; border-collapse: collapse; font-size: 17pt; background: #fff; }
+  th { background: var(--ink); color: #fff; text-align: center; padding: 1.6mm 2mm; }
+  th:first-child, td:first-child { text-align: left; }
+  td { padding: 1.4mm 2mm; text-align: center; border-bottom: 0.3mm solid var(--rule); font-weight: 600; }
+  td.ep { font-family: Consolas, "Courier New", monospace; font-weight: 400; font-size: 15.5pt; }
+  .c2 { background: #dcf5e6; color: var(--ok); } .c3 { background: #fde8d4; color: #8a4a0e; } .c4 { background: #dce8fa; color: var(--court); font-style: italic; } .c1 { background: #eef0f3; color: var(--muted); }
+  .honest { background: #fff4e5; border-radius: 3mm; padding: 3mm 4mm; margin-top: 3mm; }
+  .honest b { color: var(--warn); }
+  footer { padding: 6mm 16mm 8mm; display: flex; justify-content: space-between; font-size: 15pt; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <div class="uni">American University of Bahrain · College of Engineering and Computing · COSC 412: Implementation of Database Systems</div>
+      <h1>PadelHub</h1>
+      <div class="sub">Multi-club padel court booking on MongoDB 8: transactions, RBAC, concurrency and recovery</div>
+      <div class="meta"><b>Abdulla Madan</b> S2400025 · <b>Ziyad Alhajri</b> F2300078 · <b>Hussain Humood</b> F2300100 · Fall 2026 · Section 1 · Poster and Project Demo, 1 Dec 2026</div>
+    </div>
+    <div class="qr"><img src="qr-live-site.svg" alt="QR code to padelhub.devziyad.top">padelhub.devziyad.top</div>
+  </header>
+
+  <main>
+    <div class="col">
+      <section>
+        <h2>The problem <span class="who Z">Ziyad</span></h2>
+        <p>Bahrain's padel clubs take bookings by WhatsApp, phone or paper: double bookings, no record of who paid, no way to compare clubs.</p>
+        <p><b>Core DB challenge:</b> a court slot must never be sold twice, even when 50 players press Book together.</p>
+        <p>Roles: <b>player</b>, <b>club manager</b> (own club only), <b>admin</b>. 5 live clubs, 14 courts, fixed 90-minute slots, BHD as Decimal128.</p>
+      </section>
+      <section>
+        <h2>Architecture <span class="who A">Abdulla</span></h2>
+        <ul>
+          <li>React SPA → Cloudflare tunnel → one FastAPI container (PyMongo async)</li>
+          <li>MongoDB 8 single-node replica set <code>rs0</code>, keyFile auth, no published port; transactions need the replica set</li>
+          <li>3 DB users: app <code>readWrite</code>, backup <code>backup</code>, root for setup and restores</li>
+          <li>Majority concerns already set: a 3-node set adds failover with no code change</li>
+        </ul>
+      </section>
+      <section style="flex:1">
+        <h2>Schema: 14 collections <span class="who A">Abdulla</span></h2>
+        <img class="fig" src="../src/img/er-core.png" alt="ER diagram of the core collections">
+        <div class="cap">Core of the ER diagram. Embed bounded data read with its parent (players[] 1–4, priceBands ≤ 30, blocks ≤ 50); reference what grows (payments ledger, reviews, waitlist, audit). Strict <code>$jsonSchema</code> on all 14: a bad insert fails with code 121.</div>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>Indexing <span class="who Z">Ziyad</span></h2>
+        <p><code>explain('executionStats')</code>: availability → <b>IXSCAN club_day</b> (5 keys, 4 docs, 1 ms); guard → <b>IXSCAN uniq_confirmed_slot</b> (1 key); My bookings → <b>IXSCAN player_newest</b>. 38 secondary indexes, 6 TTL.</p>
+        <div class="honest"><b>Honest:</b> club search is an escaped regex (IXSCAN on status, then 5 of 5 clubs filtered). 4 indexes have no query yet (2 text, 2dsphere, club_ledger).</div>
+      </section>
+      <section class="dark">
+        <h2>50 players, one slot <span class="who A">Abdulla</span></h2>
+        <p>One <code>run_txn</code> (majority read/write): insert booking → day counter → charge → payment, notification, audit → commit. The unique partial index <code>{courtId, slotStart}</code> where <code>status: "confirmed"</code> decides the winner.</p>
+        <div class="stats"><div class="stat"><b style="color:var(--ok)">1</b><span>201 created</span></div><div class="stat"><b style="color:var(--warn)">49</b><span>409 SLOT_TAKEN</span></div><div class="stat"><b style="color:var(--court)">0</b><span>5xx errors</span></div></div>
+        <p style="font-size:18pt;color:#d6deea">Exactly 1 confirmed row. No transaction retries measured (serverStatus). Limit: a real card charge inside a retried callback could repeat → authorise inside, capture after commit.</p>
+      </section>
+      <section>
+        <h2>Versioning and rollback <span class="who Z">Ziyad</span></h2>
+        <div class="term">update_one({_id, version: 1},
+  {$set, $inc: {version: 1}})
+A saves → <span class="g">200, version 2</span>
+B saves → <span class="o">409 VERSION_CONFLICT</span></div>
+        <p style="margin-top:3mm">Declined card inside the booking transaction → <b>402</b>; bookings, payments, notifications, audit, counters all unchanged; retry with a good card → 201.</p>
+      </section>
+      <section style="flex:1">
+        <h2>Scaling out <span class="who Z">Ziyad</span></h2>
+        <ul>
+          <li>Shard key must prefix every unique index: sharding bookings on <code>{clubId, slotStart}</code> means a new guard and a <code>booking_codes</code> collection for <code>uniq_code</code></li>
+          <li>Our pick: keep bookings unsharded; shard audit and notifications; 3-node replica set first</li>
+          <li>Across shards the booking transaction becomes two-phase commit</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="col">
+      <section>
+        <h2>RBAC, tested <span class="who H">Hussain</span></h2>
+        <table>
+          <tr><th>Endpoint</th><th>Guest</th><th>Player</th><th>Mgr A</th><th>Mgr B</th><th>Admin</th></tr>
+          <tr><td class="ep">POST /bookings</td><td class="c1">401</td><td class="c2">201</td><td class="c3">403</td><td class="c3">403</td><td class="c3">403</td></tr>
+          <tr><td class="ep">GET /manager/today</td><td class="c1">401</td><td class="c3">403</td><td class="c2">200</td><td class="c2">200</td><td class="c3">403</td></tr>
+          <tr><td class="ep">GET /mgr…/bookings/{A}</td><td class="c1">401</td><td class="c3">403</td><td class="c2">200</td><td class="c4">404</td><td class="c3">403</td></tr>
+          <tr><td class="ep">GET /admin/audit</td><td class="c1">401</td><td class="c3">403</td><td class="c3">403</td><td class="c3">403</td><td class="c2">200</td></tr>
+        </table>
+        <p class="cap">94 routes, 0 without a policy · user re-read every request · 404 = hidden, no existence leak</p>
+      </section>
+      <section>
+        <h2>Injection defence <span class="who H">Hussain</span></h2>
+        <p><code>{"$gt": ""}</code>, <code>$where</code>, dotted keys → <b>422</b> (input guard) · <code>role: "admin"</code> → 422 (<code>extra=forbid</code>) · regex text escaped · strict <code>$jsonSchema</code>. 13 cases, 0 server errors.</p>
+      </section>
+      <section>
+        <h2>Backup and restore drill <span class="who H">Hussain</span></h2>
+        <div class="term">mongodump --gzip + sha256   <span class="g">804 ms</span>
+db.reviews.drop()          <span class="o">0 reviews</span>
+sha256sum -c               <span class="g">OK</span>
+mongorestore --nsInclude   <span class="g">27 docs</span>
+14 / 14 counts             <span class="g">match</span></div>
+        <div class="honest"><b>Limits:</b> no <code>--oplog</code> (not point-in-time); a one-collection restore can leave rating counters stale; RPO ≤ 1 h only while the host survives.</div>
+      </section>
+      <section style="flex:1">
+        <h2>Who built what</h2>
+        <p><span class="who A">Abdulla</span> schema, booking transaction, payments, Docker, CI/CD · 51 owned, 20 backup, 33 shared</p>
+        <p><span class="who Z">Ziyad</span> slot grid, availability API, club settings and versioning, k6 tests · 21 owned, hosts production</p>
+        <p><span class="who H">Hussain</span> auth API, input guard, backup scripts and drill, reviews, admin · 38 owned</p>
+        <p class="cap">All commits are made under Abdulla's identity by team rule; docs/commit-ownership.md records each commit's owner (163 rows, 15 Nov 2026).</p>
+      </section>
+    </div>
+  </main>
+
+  <footer><span>PadelHub · COSC 412 · Fall 2026 · Section 1</span><span>Evidence: local MongoDB 8.0 replica set, 15 Nov 2026 · repository github.com/Amadan04/PadelHub (private)</span></footer>
+</div>
+</body>
+</html>

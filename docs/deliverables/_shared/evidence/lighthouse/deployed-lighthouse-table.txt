@@ -1,0 +1,13 @@
+Lighthouse 12.6.0 - https://padelhub.devziyad.top (logged out). mobile = default preset (Moto G Power, slow 4G, 4x CPU); desktop = --preset=desktop
+
+Run             URL                        Perf  A11y    BP  SEO      FCP      LCP       TBT     CLS
+----------------------------------------------------------------------------------------------------
+home-desktop    /                            68   100    93   91    0.5 s    0.9 s  1,590 ms   0.022
+home-mobile     /                            53   100    93   91    2.5 s    4.4 s  1,880 ms       0
+login-desktop   /login                      100   100    93   91    0.5 s    0.7 s      0 ms   0.005
+login-mobile    /login                       90   100    93   91    2.3 s    3.3 s      0 ms       0
+play-desktop    /play                        86   100    93   91    0.6 s    0.7 s      0 ms   0.276
+play-mobile     /play                        66   100    89   91    2.5 s    3.3 s     10 ms   0.634
+club-desktop    /clubs/saar-padel-club       70   100    93   91    0.6 s    0.9 s  1,200 ms       0
+club-mobile     /clubs/saar-padel-club       57   100    89   91    3.0 s    3.3 s  3,130 ms   0.015
+

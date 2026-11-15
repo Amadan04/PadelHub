@@ -1,0 +1,35 @@
+
+✓ main CI · 42667682374
+Triggered via push about 6 days ago
+
+JOBS
+✓ Backend (lint, types, tests) in 1m36s (ID 129335603082)
+✓ Frontend (lint, types, tests, build) in 1m29s (ID 129335603425)
+✓ Secret scan in 10s (ID 129335603892)
+✓ Production image (build + smoke test) in 1m15s (ID 129336554562)
+✓ E2E (Playwright + axe) in 24m11s (ID 129336554620)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4, astral-sh/setup-uv@v6. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Backend (lint, types, tests): .github#2
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Frontend (lint, types, tests, build): .github#2
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, gitleaks/gitleaks-action@v2. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Secret scan: .github#2
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+Production image (build + smoke test): .github#2
+
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+E2E (Playwright + axe): .github#2
+
+
+ARTIFACTS
+playwright-report
+backend-coverage
+gitleaks-results.sarif
+
+For more information about a job, try: gh run view --job=<job-id>
+View this run on GitHub: https://github.com/Amadan04/PadelHub/actions/runs/42667682374

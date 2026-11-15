@@ -1,0 +1,31 @@
+[WebServer] [plugin builtin:vite-reporter] 
+[WebServer] (!) Some chunks are larger than 500 kB after minification. Consider:
+[WebServer] - Using dynamic import() to code-split the application
+[WebServer] - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+[WebServer] - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+seeded users 22, clubs 7, courts 19, bookings 157, payments 177, notifications 6, reviews 27, waitlist_entries 4, audit_logs 4
+
+Running 19 tests using 1 worker
+
+  ok  1 [chromium-mobile] › e2e\ac01-02-discovery.spec.ts:7:3 › AC1 splash › a guest sees the poster fast, then the 3D court, and reaches /play in one tap (1.6s)
+  ok  2 [chromium-mobile] › e2e\ac01-02-discovery.spec.ts:44:3 › AC1 splash › a first visit goes through onboarding, Skip lands on /play (2.5s)
+  ok  3 [chromium-mobile] › e2e\ac01-02-discovery.spec.ts:54:3 › AC2 filters › filters change the URL, survive a reload and update results quickly (710ms)
+  ok  4 [chromium-mobile] › e2e\ac03-06-booking.spec.ts:15:1 › AC3 picking a time updates tiles, chips, grid and 3D picker; Continue waits for a free court (4.4s)
+  ok  5 [chromium-mobile] › e2e\ac03-06-booking.spec.ts:53:1 › AC4 two players race for one court: one confirms, the other gets "Slot just taken" with a working alternative (18.8s)
+  ok  6 [chromium-mobile] › e2e\ac03-06-booking.spec.ts:90:1 › AC5 BHD 14.000 split three ways is 4.668 / 4.666 / 4.666 with the leftover note (1.5s)
+  ok  7 [chromium-mobile] › e2e\ac03-06-booking.spec.ts:109:1 › AC6 card: invalid Luhn is caught before submit, 4000…0002 is declined, 4242 books (4.3s)
+  ok  8 [chromium-mobile] › e2e\ac07-08-cancel-waitlist.spec.ts:21:1 › AC7a cancelling 6 h or more before refunds the card in full (2.3s)
+  ok  9 [chromium-mobile] › e2e\ac07-08-cancel-waitlist.spec.ts:39:1 › AC7b inside the deadline: late warning, no refund; a manager cancel always refunds (2.9s)
+  ok 10 [chromium-mobile] › e2e\ac07-08-cancel-waitlist.spec.ts:93:1 › AC8 a cancellation alerts every waitlisted player; the first to book wins, the other sees "Slot just taken" (35.0s)
+  ok 11 [chromium-mobile] › e2e\ac09-reviews.spec.ts:13:1 › AC9 a completed game is reviewed once and the club rating updates immediately (1.7s)
+  ok 12 [chromium-mobile] › e2e\ac10-manager-hours.spec.ts:20:1 › AC10 a manager extends the hours, sees the preview, and players see the new slot (2.9s)
+  ok 13 [chromium-mobile] › e2e\ac11-admin-approval.spec.ts:42:1 › AC11 reject with reason, resubmit, approve: the club becomes searchable (7.5s)
+  ok 14 [chromium-mobile] › e2e\ac12-keyboard-a11y.spec.ts:24:1 › AC12 keyboard only: search, book, pay by card and cancel (4.9s)
+  ok 15 [chromium-mobile] › e2e\ac12-keyboard-a11y.spec.ts:151:1 › axe: public and auth routes (30.0s)
+  ok 16 [chromium-mobile] › e2e\ac12-keyboard-a11y.spec.ts:175:1 › axe: player routes (17.3s)
+  ok 17 [chromium-mobile] › e2e\ac12-keyboard-a11y.spec.ts:198:1 › axe: manager routes (17.9s)
+  ok 18 [chromium-mobile] › e2e\ac12-keyboard-a11y.spec.ts:210:1 › axe: admin routes (8.3s)
+  ok 19 [chromium-mobile] › e2e\smoke.spec.ts:3:1 › home page renders (642ms)
+
+  19 passed (3.0m)
+exit=0 wall=181s

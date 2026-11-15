@@ -1,0 +1,34 @@
+/* Shared print styles for the course reports (A4). The cover page is the first .cover section. */
+:root { --ink:#0d1b2e; --court:#1f5fb8; --lime:#d7f23c; --muted:#5b6573; --rule:#d9dee6; --soft:#f3f6fa; }
+* { box-sizing: border-box; }
+html { font: 10.5pt/1.45 "Segoe UI", Arial, sans-serif; color: var(--ink); }
+body { margin: 0; }
+h1, h2, h3, h4 { font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif; color: var(--ink); line-height: 1.2; break-after: avoid; }
+h1 { font-size: 17pt; margin: 0 0 8pt; padding-bottom: 4pt; border-bottom: 2.5pt solid var(--court); }
+h2 { font-size: 13pt; margin: 14pt 0 5pt; color: var(--court); }
+h3 { font-size: 11pt; margin: 10pt 0 4pt; }
+p, li { orphans: 3; widows: 3; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 6pt; padding-left: 16pt; }
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 9pt; font-size: 9pt; break-inside: auto; }
+th, td { border: 0.6pt solid var(--rule); padding: 3pt 5pt; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-weight: 600; }
+tr { break-inside: avoid; }
+code, pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 8.6pt; }
+code { background: var(--soft); padding: 0 2pt; border-radius: 2pt; }
+pre { background: var(--soft); border: 0.6pt solid var(--rule); padding: 5pt 7pt; white-space: pre-wrap; break-inside: avoid; margin: 4pt 0 8pt; }
+figure { margin: 6pt 0 10pt; break-inside: avoid; text-align: center; }
+figure img, figure svg { max-width: 100%; border: 0.6pt solid var(--rule); }
+figcaption { font-size: 8.6pt; color: var(--muted); margin-top: 3pt; }
+.cover { height: 255mm; display: flex; flex-direction: column; justify-content: center; text-align: center; break-after: page; }
+.cover .course { font-size: 12pt; color: var(--muted); }
+.cover .title { font-size: 26pt; font-weight: 700; margin: 14pt 0 4pt; }
+.cover .subtitle { font-size: 14pt; color: var(--court); margin-bottom: 26pt; }
+.cover table { width: 70%; margin: 0 auto; font-size: 10.5pt; }
+.toc { break-after: page; }
+.toc ol { list-style: none; padding: 0; }
+.toc li { display: flex; gap: 4pt; } .toc li::after { content: ""; }
+.page-break { break-before: page; }
+.callout { border-left: 3pt solid var(--court); background: var(--soft); padding: 5pt 8pt; margin: 6pt 0 9pt; }
+.small { font-size: 8.8pt; color: var(--muted); }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }

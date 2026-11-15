@@ -1,0 +1,10 @@
+# Demo override for the COSC 412 live demo (local stack only).
+# Use from the repo root:
+#   docker compose -f docker-compose.yml -f docs/deliverables/412-presentation/demo/compose.demo.yml up -d --build
+# RATE_LIMIT_ENABLED=false: the 50-player race sends 50 requests from one IP.
+# JOBS_ENABLED=false: no background jobs write notifications during the restore drill.
+services:
+  api:
+    environment:
+      RATE_LIMIT_ENABLED: "false"
+      JOBS_ENABLED: "false"

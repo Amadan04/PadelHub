@@ -1,0 +1,8 @@
+> sha256sum -c padelhub-20261115T183405Z.archive.gz.sha256
+padelhub-20261115T183405Z.archive.gz: OK
+> mongorestore --uri "mongodb://localhost:27017/?directConnection=true" --gzip --archive=/tmp/backups/padelhub-20261115T183405Z.archive.gz --nsInclude=padelhub.reviews
+2026-11-15T18:34:10.121+0000	index: &idx.IndexDocument{Options:bson.M{"name":"uniq_booking_user", "unique":true, "v":2}, Key:bson.D{bson.E{Key:"bookingId", Value:1}, bson.E{Key:"userId", Value:1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-15T18:34:10.121+0000	index: &idx.IndexDocument{Options:bson.M{"name":"club_reviews", "v":2}, Key:bson.D{bson.E{Key:"clubId", Value:1}, bson.E{Key:"status", Value:1}, bson.E{Key:"createdAt", Value:-1}}, PartialFilterExpression:(*bson.D)(nil)}
+2026-11-15T18:34:10.121+0000	index: &idx.IndexDocument{Options:bson.M{"name":"reported_queue", "v":2}, Key:bson.D{bson.E{Key:"reportCount", Value:-1}, bson.E{Key:"createdAt", Value:-1}}, PartialFilterExpression:(*bson.D)(0x27332d6a3590)}
+2026-11-15T18:34:10.242+0000	27 document(s) restored successfully. 0 document(s) failed to restore.
+restore took 744 ms

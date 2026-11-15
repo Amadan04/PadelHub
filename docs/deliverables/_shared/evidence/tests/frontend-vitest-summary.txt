@@ -1,0 +1,9 @@
+
+ Test Files  30 passed (30)
+      Tests  124 passed (124)
+   Duration  24.86s (environment 32%, import 28%, tests 22%, setup 16%, transform 1%, worker 1%)
+
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   70.13 |    65.41 |   62.17 |   72.17 |                   

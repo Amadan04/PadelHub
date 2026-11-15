@@ -1,0 +1,21 @@
+W3C Nu HTML Checker (validator.w3.org/nu, out=json) - https://padelhub.devziyad.top - 15 Nov 2026
+
+Document                                  Source                       Errors  Warnings  Info
+----------------------------------------  ---------------------------  ------  --------  ----
+index.html shell (served for every route) curl (server HTML)              0        0      6  (trailing slash on void elements)
+/                 (splash)                Playwright page.content()       0        0      0
+/login                                    Playwright page.content()       0        0      0
+/register                                 Playwright page.content()       0        0      0
+/clubs/saar-padel-club                    Playwright page.content()       0        0      0
+/privacy                                  Playwright page.content()       0        0      0
+/terms                                    Playwright page.content()       0        0      0
+/play             (logged out)            Playwright page.content()      27        0      0
+
+/play errors (all in the "Tonight at a glance" heatmap, frontend/src/pages/play/Heatmap.tsx):
+  21 x  aria-label on a <span> with no role ("Amwaj Beach Padel at 16:00: not bookable")
+   6 x  table row is 7 columns wide but <colgroup> declares 1 <col>
+
+W3C CSS Validator (jigsaw, profile css3svg) - /assets/index-Dr08XznX.css (Tailwind v4 build)
+  60 errors, 68 warnings: 45 x "@property" not recognised, 12 x parse error on cqw units /
+  :root custom properties, margin-trim, container-type - all modern CSS the validator's
+  CSS3 profile does not know yet; no typos or invalid hand-written rules found.

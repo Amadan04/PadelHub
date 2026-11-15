@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Deploy run 42986489184</title>
+<style>
+body{margin:0;padding:24px;background:#1b1f24;font-family:system-ui,'Segoe UI',sans-serif;color:#d7dde4}
+.card{background:#0d1117;border:1px solid #30363d;border-radius:12px;overflow:hidden}
+.top{padding:18px 22px;border-bottom:1px solid #30363d;background:#161b22}
+.st{display:inline-block;padding:3px 10px;border-radius:20px;font-weight:600;font-size:13px;background:#1f6f3b;color:#fff}
+h1{font-size:20px;margin:8px 0 6px} .meta{color:#8b949e;font-size:13px;line-height:1.7} code{font-family:Consolas,monospace;color:#79c0ff}
+.jobs{padding:12px 22px 18px} .job{border:1px solid #30363d;border-radius:8px;margin:10px 0;padding:10px 14px}
+.jh{display:flex;gap:10px;align-items:center} .ic{font-size:18px;font-weight:700} .jn{font-weight:600} .jd{margin-left:auto;color:#8b949e;font-size:13px}
+ul{margin:6px 0 0 28px;padding:0;list-style:none;font-size:13px;color:#b1bac4;columns:2} li{margin:2px 0}
+</style></head><body><div class="card"><div class="top"><span class="st">&#10003; success</span>
+<h1>Deploy &middot; Deploy</h1>
+<div class="meta">Run <code>#42986489184</code> &middot; branch <code>main</code> &middot; commit <code>e17f816</code>
+&middot; trigger <code>workflow_run</code><br>Started 2026-11-11 08:22:15 UTC &middot;
+finished 2026-11-11 08:40:03 UTC &middot; wall time 17m 48s<br>
+<code>https://github.com/Amadan04/PadelHub/actions/runs/42986489184</code></div></div><div class="jobs"><div class="job"><div class="jh"><span class="ic" style="color:#3fb950">&#10003;</span><span class="jn">Deploy to production</span><span class="jd">success &middot; 41s</span></div><ul><li><span style="color:#3fb950">&#10003;</span> Check out the tested commit in the deploy clone</li><li><span style="color:#3fb950">&#10003;</span> Keep the running image for rollback</li><li><span style="color:#3fb950">&#10003;</span> Validate the compose file</li><li><span style="color:#3fb950">&#10003;</span> Build and start (the setup service applies schema and indexes first)</li><li><span style="color:#3fb950">&#10003;</span> Wait for the app to be healthy</li><li><span style="color:#8b949e">&#8212;</span> Roll back to the previous image</li><li><span style="color:#3fb950">&#10003;</span> Remove dangling images</li></ul></div></div></div></body></html>

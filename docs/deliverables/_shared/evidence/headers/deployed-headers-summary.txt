@@ -1,0 +1,24 @@
+Security headers on https://padelhub.devziyad.top  (curl, 15 Nov 2026)
+
+Header                        /  (SPA)                                   /api/v1/health, /api/v1/clubs (GET)
+----------------------------  -----------------------------------------  ------------------------------------
+Strict-Transport-Security     max-age=31536000; includeSubDomains   OK   same                                OK
+Content-Security-Policy       default-src 'self'; script-src 'self';     default-src 'none'; frame-ancestors
+                              style-src 'self' 'unsafe-inline';          'none'; base-uri 'none';
+                              img-src 'self' data: blob: https:;         form-action 'none'             OK
+                              font-src 'self' data:; connect-src 'self';
+                              worker-src 'self' blob:; frame-ancestors
+                              'none'; base-uri 'self'; form-action 'self' OK
+X-Content-Type-Options        nosniff                               OK   nosniff                             OK
+X-Frame-Options               DENY                                  OK   DENY                                OK
+Referrer-Policy               strict-origin-when-cross-origin       OK   same                                OK
+Permissions-Policy            camera=(), microphone=(), geolocation=() OK same                               OK
+Cross-Origin-Opener-Policy    same-origin                           OK   same-origin                         OK
+Cache-Control                 no-cache (index.html)                 OK   (none on public GETs)
+Server                        cloudflare (no origin version leaked) OK   cloudflare                          OK
+
+HTTP -> HTTPS                 http://padelhub.devziyad.top/ -> 301 Location: https://padelhub.devziyad.top/   OK
+
+Notes
+- style-src allows 'unsafe-inline' (needed by the 3D/animation libraries' inline styles); script-src is strict 'self'.
+- HEAD requests to API routes return 404 (GET returns 200); FastAPI routes are GET-only.

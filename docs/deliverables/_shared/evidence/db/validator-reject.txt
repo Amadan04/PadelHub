@@ -1,0 +1,3 @@
+> db.bookings.insertOne({ status: 'maybe', price: 'free' })   // bypassing the API
+MongoServerError: Document failed validation
+code: 121 (DocumentValidationFailure)

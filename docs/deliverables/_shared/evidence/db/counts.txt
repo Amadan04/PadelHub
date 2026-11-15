@@ -1,0 +1,15 @@
+> document count per collection
+audit_logs                    4
+avatars                       0
+booking_day_counters          0
+bookings                    157
+clubs                         7
+courts                       19
+idempotency_keys              0
+notifications                 6
+payments                    177
+reviews                      27
+sessions                      0
+tokens                        0
+users                        22
+waitlist_entries              4

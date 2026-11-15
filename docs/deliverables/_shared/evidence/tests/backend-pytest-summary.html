@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Backend tests · pytest + coverage (218 tests)</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 24px; background: #1b1f24; font-family: 'Cascadia Mono', Consolas, 'IBM Plex Mono', monospace; }
+  .win { width: 1102px; border-radius: 10px; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.55); background: #0d1117; border: 1px solid #30363d; }
+  .bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #161b22; border-bottom: 1px solid #30363d; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .t { color: #8b949e; font-size: 13px; margin-left: 10px; font-family: system-ui, sans-serif; }
+  pre { margin: 0; padding: 16px 18px; color: #d7dde4; font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+  .cmd { color: #79c0ff; } .g { color: #3fb950; } .r { color: #ff7b72; } .y { color: #d29922; }
+</style></head><body><div class="win"><div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">Backend tests · pytest + coverage (218 tests)</span></div>
+<pre><span class="cmd">$ cd backend &amp;&amp; uv run pytest --cov=app --cov-report=term --junitxml=backend-junit.xml</span>
+platform win32 · Python 3.12.13 · pytest 9.2.0 · MongoDB 8.0 replica set (docker, db padelhub_test) · commit e17f816
+........................................................................ [ 33%]
+........................................................................ [ 66%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+
+RESULT: 218 <span class="g">passed</span>, 0 <span class="r">failed</span>, 0 errors, 0 <span class="y">skipped</span> in 68.7 s (from backend-junit.xml)
+
+Name                               Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------------------
+app\api\v1\admin.py                   48      2      0      0    96%   31, 106
+app\api\v1\auth.py                    73      3      8      1    93%   44-&gt;exit, 99-101
+app\api\v1\bookings.py               109     13      8      2    84%   59-62, 100, 154-171
+app\api\v1\clubs.py                   36      2      4      2    90%   78, 80
+app\api\v1\health.py                  14      3      2      0    69%   20-22
+app\api\v1\invitations.py             89      5     12      1    92%   64-67, 121
+app\api\v1\manager.py                 84      3      0      0    96%   59, 114-115
+app\api\v1\notifications.py           55      2      4      0    97%   50-51
+app\core\headers.py                   32      3     14      2    89%   35-36, 51
+app\core\input_guard.py               71      3     32      4    93%   21, 58, 68-&gt;85, 92
+app\core\money.py                     22      2      4      0    92%   16-17
+app\core\passwords.py                 22      1     14      2    92%   87-&gt;85, 98
+app\core\security.py                  32      2      0      0    94%   26-27
+app\core\time.py                      48      3      8      3    89%   50, 65, 71
+------------------------------------------------------------------------------
+TOTAL                               5001    <span class="y">400</span>   1284    231    89%
+
+Required test coverage of 60.0% reached. Total coverage: 88.91%
+</pre></div></body></html>
