@@ -9,7 +9,7 @@ import { bahrainYmd, dayLabel } from '@/lib/time'
 import { bandsError, normalizeBands } from '@/features/manager/bands'
 import { BandsEditor } from './BandsEditor'
 import { ConflictBookingsSheet, SectionCard } from './parts'
-import { errorText, useSettings } from './context'
+import { errorText, useHoldWhileDirty, useSettings } from './context'
 
 interface Draft {
   label: string
@@ -70,6 +70,7 @@ function SpecialSheet({ special, onClose }: { special: Special | null; onClose: 
   const [error, setError] = useState<string | null>(null)
   const [conflicts, setConflicts] = useState<ConflictBooking[] | null>(null)
   const set = (p: Partial<Draft>) => setD((x) => ({ ...x, ...p }))
+  useHoldWhileDirty(JSON.stringify(d) !== JSON.stringify(draftOf(special, club.priceBands)))
   const problems = !d.label.trim()
     ? 'Give it a name, like Ramadan.'
     : d.toDate < d.fromDate

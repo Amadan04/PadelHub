@@ -179,16 +179,19 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-15 | `eca351b` | feat(db): least-privilege role for the API user and no server-side JavaScript | Abdulla | owned | Data model / self-hosting: padelhubApp role, --noscripting (P-35, P-39) |
 | 2026-11-15 | `e48f9b3` | ci: move the GitHub Actions to versions that run on Node 24 | Abdulla | owned | CI: action versions for Node 24 |
 | 2026-11-15 | `90a5ce7` | feat(backup): one-collection restore; document the oplog choice, scaling MongoDB and the zip install | Abdulla | backup | Backup for Hussain: single-collection restore, oplog decision (P-40), scaling notes (P-41), README zip path |
+| 2026-11-15 | `52ebeac` | docs: course deliverables for COSC 412 and COSC 485 with shared evidence, diagrams and facts | Abdulla | shared | Course deliverables (both courses) |
+| 2026-11-15 | `b4ab6e3` | ci: allow the double-tap idempotency key in the booking test | Abdulla | owned | CI secret-scan allowlist (gitleaks) |
+| 2026-11-15 | `94f39f2` | Merge PR #11: rubric fixes, docs and course deliverables | Abdulla | shared | Merge PR #11 into main |
 
 ## Totals by owner
 
-Counted from the 172 rows above (up to `52ebeac`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
+Counted from the 174 rows above (up to `94f39f2`, 15 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
 
 | Owner | Owned | Backup | Shared | Total |
 |---|---|---|---|---|
-| Abdulla | 55 | 23 | 35 | 113 |
+| Abdulla | 56 | 23 | 36 | 115 |
 | Ziyad | 21 | — | — | 21 |
 | Hussain | 38 | — | — | 38 |
-| **All** | **114** | **23** | **35** | **172** |
+| **All** | **115** | **23** | **36** | **174** |
 
 "Backup" rows are Abdulla's work inside a teammate's area (spec/14 rule 5); "shared" rows are groundwork (spec, docs, CI, merges).

@@ -4,7 +4,7 @@ import { inputClass } from '@/components/ui/styles'
 import { DAYS, settingsApi, type ConflictBooking, type DayEntry } from '@/features/manager/settings'
 import { dayError, firstSlotOptions, previewLine, toMin } from '@/features/manager/slots'
 import { cn } from '@/lib/cn'
-import { errorText, useSettings } from './context'
+import { errorText, useHoldWhileDirty, useSettings } from './context'
 import { ConflictBookingsSheet, SectionCard } from './parts'
 
 interface Row {
@@ -46,6 +46,7 @@ export function HoursSection() {
   const [error, setError] = useState<string | null>(null)
   const [conflicts, setConflicts] = useState<ConflictBooking[] | null>(null)
   const dirty = JSON.stringify(payload(d)) !== JSON.stringify(payload(draftOf(club.weeklySchedule)))
+  useHoldWhileDirty(dirty)
   const invalid = d.some((e) => dayError(e))
   const set = (day: number, patch: Partial<DayEntry>) =>
     setD((rows) =>

@@ -14,6 +14,8 @@ export function SettingsProvider({ club, children }: { club: ClubSettings; child
   const toast = useToast()
   const [conflict, setConflict] = useState<ClubSettings | null>(null)
   const [generation, setGeneration] = useState(0)
+  const [held, setHeld] = useState<ClubSettings | null>(null)
+  const hold = useCallback<Ctx['hold']>((c) => setHeld((h) => (c ? (h ?? c) : null)), [])
 
   const save = useCallback<Ctx['save']>(
     async (fn, opts = {}) => {
@@ -23,6 +25,7 @@ export function SettingsProvider({ club, children }: { club: ClubSettings; child
         else await qc.invalidateQueries({ queryKey: qk.managerClub })
         void qc.invalidateQueries({ queryKey: ['manager', 'today'] })
         void qc.invalidateQueries({ queryKey: qk.availabilityAll })
+        setHeld(null)
         if (opts.toast !== false) toast(opts.toast ?? 'Saved.')
         return true
       } catch (e) {
@@ -38,7 +41,7 @@ export function SettingsProvider({ club, children }: { club: ClubSettings; child
   )
 
   return (
-    <SettingsCtx.Provider value={{ club, generation, save }}>
+    <SettingsCtx.Provider value={{ club: held ?? club, generation, save, hold }}>
       {children}
       <Sheet
         open={conflict !== null}
@@ -52,6 +55,7 @@ export function SettingsProvider({ club, children }: { club: ClubSettings; child
             if (conflict) qc.setQueryData(qk.managerClub, conflict)
             else void qc.invalidateQueries({ queryKey: qk.managerClub })
             setConflict(null)
+            setHeld(null)
             setGeneration((g) => g + 1)
           }}
         >
