@@ -134,7 +134,7 @@ About 15 minutes the first time. A longer walkthrough with troubleshooting is in
 
   Every following step is the same. The zip has no `.git` folder, so `git` commands and the GitHub Actions workflows don't apply, and nothing else changes.
 
-> **Database security in this local stack:** the development MongoDB in `docker-compose.yml` runs **without authentication** and publishes port 27017 on your machine, so the scripts and tests can connect without passwords. Use it only on your own computer. The production stack in `deploy/` turns access control on (replica-set key file, a root user used only by `setup`, the least-privilege `padelhubApp` user for the API and a backup-only user; `deploy/mongo/init.js`, spec/09) and publishes no database port.
+> **Database security in this local stack:** the development MongoDB in `docker-compose.yml` runs **without authentication**, so the scripts and tests can connect without passwords. Its port 27017 (like Mailpit and the API) is published on `127.0.0.1` only, so other machines on your network can't reach it; keep it that way and use the stack only on your own computer. The production stack in `deploy/` turns access control on (replica-set key file, a root user used only by `setup`, the least-privilege `padelhubApp` user for the API and a backup-only user; `deploy/mongo/init.js`, spec/09) and publishes no database port.
 
 **Step 3. Start the database, mail catcher and API.**
 
@@ -145,9 +145,9 @@ docker compose ps            # mongo (healthy), mailpit, api should be up
 
 | Container | What it is | Address |
 |---|---|---|
-| `mongo` | MongoDB 8, single-node replica set `rs0` (needed for transactions) | `localhost:27017` |
-| `mailpit` | Catches every email the app sends | http://localhost:8025 |
-| `api` | FastAPI backend | http://localhost:8000/api/docs |
+| `mongo` | MongoDB 8, single-node replica set `rs0` (needed for transactions) | `127.0.0.1:27017` |
+| `mailpit` | Catches every email the app sends | http://127.0.0.1:8025 |
+| `api` | FastAPI backend | http://127.0.0.1:8000/api/docs |
 
 No `.env` is needed for local runs; copy `.env.example` to `.env` only to override defaults.
 
@@ -166,7 +166,7 @@ pnpm install
 pnpm dev                     # http://127.0.0.1:5173, proxies /api to 127.0.0.1:8000
 ```
 
-**Step 6. Open http://127.0.0.1:5173** and log in with a demo account (section 6). Emails (verification links, invitations, reminders) appear in Mailpit at http://localhost:8025.
+**Step 6. Open http://127.0.0.1:5173** and log in with a demo account (section 6). Emails (verification links, invitations, reminders) appear in Mailpit at http://127.0.0.1:8025.
 
 **Stop / start again:** `docker compose stop` (and Ctrl+C in the `pnpm dev` window); later `docker compose up -d` and `pnpm dev`. Remove everything including data: `docker compose down -v`.
 
@@ -197,7 +197,7 @@ On Windows use a folder such as `C:\padelhub-mongo` for `--dbpath`, or stop the 
 
 ```bash
 cd backend
-cp ../.env.example .env      # the defaults point at mongodb://localhost:27017 and an SMTP catcher on :1025
+cp ../.env.example .env      # the defaults point at mongodb://127.0.0.1:27017 and an SMTP catcher on :1025
 uv sync                      # creates .venv with Python 3.12 and the locked packages
 uv run python -m app.cli setup-db
 uv run python -m app.cli seed --reset
