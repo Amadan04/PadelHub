@@ -4,17 +4,19 @@ All times are Bahrain time (UTC+3). Canvas deadlines are 23:59 unless noted. Sta
 
 ## Course deliverables
 
+What each open deliverable still needs from the team: `docs/deliverables/README.md`.
+
 | Date | Course | Deliverable | Course weight | Status |
 |---|---|---|---|---|
 | 11 Oct | 412 | 01–03 Project Proposal | 3% | ✅ Submitted |
 | 24 Oct | 485 | Project Proposal & SRS (Progress Report 1) | 25% of project | ✅ Submitted |
 | 27 Oct | 412 | 04 Progress Report 1: Schema & Data Modeling | 3% | ✅ Submitted |
 | Week 8 (2–8 Nov) | 485 | UI/UX Design & Interactive Prototype (Progress Report 2) | 25% of project | ✅ Submitted on Canvas (no copy kept in the repo) |
-| **19 Nov (Thu)** | 412 | **07 Progress Report 2: Integration & Security Plan** | 3% | ⏳ Next |
-| 1 Dec (Tue) | 412 | 13 Project Poster / slides (+ demo) | 3% | Open |
-| 6 Dec (Sun) | 412 | 10 Final Report + code zip + README | 3% | Open |
-| Weeks 13–14 (7–20 Dec) | 485 | Final Report & Code Submission | 25% of project | Open: report drafted in `docs/deliverables/485-final/`; code to be submitted from tag `v1.1` |
-| Weeks 13–14 (7–20 Dec) | 485 | Demo & Poster Presentation | 25% of project | Open |
+| **19 Nov (Thu)** | 412 | **07 Progress Report 2: Integration & Security Plan** | 3% | ⏳ Next: PDF ready in `docs/deliverables/412-pr2/`; team fills Table 9 owners |
+| 1 Dec (Tue) | 412 | 13 Project Poster / slides (+ demo) | 3% | Drafted: `docs/deliverables/412-presentation/` |
+| 6 Dec (Sun) | 412 | 10 Final Report + code zip + README | 3% | Drafted: `docs/deliverables/412-final/`; TODO-TEAM gaps |
+| Weeks 13–14 (7–20 Dec) | 485 | Final Report & Code Submission | 25% of project | Drafted: `docs/deliverables/485-final/`; code from tag `v1.1`; TODO-TEAM gaps |
+| Weeks 13–14 (7–20 Dec) | 485 | Demo & Poster Presentation | 25% of project | Drafted: `docs/deliverables/485-poster/` |
 
 COSC 485 late policy: −10% if late, −10% for each further day, and a maximum of 30% after 7 days.
 
