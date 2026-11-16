@@ -55,7 +55,7 @@ jobs:
       - run: uv run ruff format --check . ../padelhub_db
       - run: uv run mypy
       - run: uv run pytest --cov --cov-report=term --cov-report=xml
-      - uses: actions/upload-artifact@v6.0.0
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: backend-coverage
@@ -116,7 +116,7 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm exec playwright install --with-deps chromium firefox webkit
           pnpm e2e
-      - uses: actions/upload-artifact@v6.0.0
+      - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:
           name: playwright-report
