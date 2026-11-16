@@ -20,7 +20,7 @@ COPY frontend/ ./
 RUN pnpm build && node scripts/check-bundle.mjs
 
 # ---- 2. API + static files -------------------------------------------------------------------------------
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
