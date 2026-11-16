@@ -21,6 +21,7 @@ Team: **Abdulla Madan** (S2400025) · **Ziyad Alhajri** (F2300078) · **Hussain 
 5. [Database design](04-database-design.md): collections, indexes, transactions (from COSC 412 Progress Report 1)
 6. **[Build spec](../spec/README.md)**: the implementation source of truth (decisions, architecture, API, screens, plan)
 7. [Commit ownership log](commit-ownership.md): every commit and whose assigned work it is
+8. **[Deliverables status and handover](deliverables/README.md)**: every remaining report, slide deck and poster, and what the team still has to do before each deadline
 
 ## Per-course material
 
