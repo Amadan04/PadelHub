@@ -195,16 +195,18 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-16 | `21242cc` | Merge PR #13: final deliverables for release 1.1 | Abdulla | shared | Merge |
 | 2026-11-16 | `c62045b` | chore: keep internal review notes out of the repository | Abdulla | shared | Repo hygiene |
 | 2026-11-16 | `5f292b0` | Merge PR #14: keep internal review notes out of the repository | Abdulla | shared | Merge |
+| 2026-11-16 | `a10b7af` | docs: deliverables status and team handover list | Abdulla | shared | Course deliverables, handover |
+| 2026-11-16 | `6d6237f` | Merge PR #26: deliverables status and team handover list | Abdulla | shared | Merge |
 
 ## Totals by owner
 
-Counted from the 187 rows above (up to `5f292b0`, 16 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
+Counted from the 189 rows above (up to `6d6237f`, 16 Nov 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
 
 | Owner | Owned | Backup | Shared | Total |
 |---|---|---|---|---|
-| Abdulla | 59 | 25 | 44 | 128 |
+| Abdulla | 59 | 25 | 46 | 130 |
 | Ziyad | 21 | — | — | 21 |
 | Hussain | 38 | — | — | 38 |
-| **All** | **118** | **25** | **44** | **187** |
+| **All** | **118** | **25** | **46** | **189** |
 
 "Backup" rows are Abdulla's work inside a teammate's area (spec/14 rule 5); "shared" rows are groundwork (spec, docs, CI, merges).

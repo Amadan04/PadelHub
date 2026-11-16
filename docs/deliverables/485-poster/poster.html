@@ -255,14 +255,14 @@ footer b { color: var(--lime); }
           <li>Spec, then 8 build phases</li>
           <li>Decision log: change + why</li>
           <li>Phases merged locally,</li>
-          <li>then 6 PRs, CI on each</li>
-          <li>4 of 4 deploys green</li>
+          <li>then 8 PRs to v1.1, CI on each</li>
+          <li>6 of 6 deploys green to v1.1</li>
           <li>Tags v1.0 and v1.1</li>
           <li>Dependabot, hourly backups</li>
         </ul>
       </div>
     </div>
-    <p class="howline"><b>Findings:</b> only the database can stop double bookings; loading 3D late gave phones +40 speed points.</p>
+    <p class="howline"><b>Findings:</b> only the database can stop double bookings; late 3D loading and the 1.1 fixes took home-page phone speed from 53 to 93.</p>
   </section>
 
   <!-- 05 OUTCOMES -->
@@ -287,10 +287,10 @@ footer b { color: var(--lime); }
       <ul class="dots">
         <li><b>Lighthouse accessibility:</b> 100/100</li>
         <li><b>axe:</b> 0 violations</li>
-        <li><b>W3C HTML:</b> 0 errors, 8 public pages</li>
+        <li><b>W3C HTML:</b> 0 errors, 7 public pages (8 states)</li>
       </ul>
     </div>
-    <p class="next"><b>Still open:</b> phone load (LCP) 2.8–3.2 s, goal 2.5 s; real-user tests.</p>
+    <p class="next"><b>Still open:</b> LCP (phone load) 2.8–3.2 s, goal 2.5 s; real-user tests.</p>
   </section>
 
   <!-- 06 CHALLENGES -->
@@ -298,11 +298,11 @@ footer b { color: var(--lime); }
     <h2 class="disp"><span class="n">06</span>Challenges and how we solved them<span class="aside">cause, fix, lesson, proof</span></h2>
     <div class="chal">
       <div class="c"><span class="p">Two players book one slot at once</span><span class="s"><i class="ar"></i>A unique index inside a transaction decides, not app checks.</span><span class="l">Trade-off: at peak, answers take ~1 s.</span><span class="proof">proved: 50 requests, 1 booking</span></div>
-      <div class="c"><span class="p">GitHub can’t reach our server</span><span class="s"><i class="ar"></i>A runner on our server pulls each green build and health-checks it.</span><span class="l">Rollback is scripted but never triggered.</span><span class="proof amber">4/4 deploys green; rollback untested</span></div>
+      <div class="c"><span class="p">GitHub can’t reach our server</span><span class="s"><i class="ar"></i>A runner on our server pulls each green build and health-checks it.</span><span class="l">Rollback is scripted but never triggered.</span><span class="proof amber">6/6 deploys green to v1.1</span></div>
       <div class="c"><span class="p">Site and API on one self-hosted server</span><span class="s"><i class="ar"></i>The API serves the site at one address: the login cookie stays private.</span><span class="l">Trade-off: no preview site per PR.</span><span class="proof">proved: HTTPS smoke test in CI</span></div>
-      <div class="c"><span class="p">MongoDB 8 hung on GitHub’s CI</span><span class="s"><i class="ar"></i>Cause: a kernel bug (SERVER-121912). CI uses MongoDB 7, same transactions.</span><span class="l">Trade-off: CI and live versions differ.</span><span class="proof">proved: suite passes on 8.0.34</span></div>
+      <div class="c"><span class="p">MongoDB 8 hung on GitHub’s CI</span><span class="s"><i class="ar"></i>Cause: a MongoDB bug on GitHub’s CI servers. CI uses MongoDB 7.</span><span class="l">Trade-off: CI and live versions differ.</span><span class="proof">proved: suite passes on 8.0.34</span></div>
       <div class="c"><span class="p">Keyboard users got stuck in the pickers</span><span class="s"><i class="ar"></i>One tab stop per picker; arrow keys move.</span><span class="l">Lesson: test with a keyboard from day one.</span><span class="proof">proved: keyboard-only E2E</span></div>
-      <div class="c"><span class="p">3D pages were slow on phones</span><span class="s"><i class="ar"></i>3D now loads after the page settles.</span><span class="l">Trade-off: the court appears a moment later.</span><span class="proof">proved: phone speed 53 to 93</span></div>
+      <div class="c"><span class="p">3D pages were slow on phones</span><span class="s"><i class="ar"></i>3D now loads after the page settles.</span><span class="l">Trade-off: the court appears a moment later.</span><span class="proof">proved: phone 53 to 93 by v1.1</span></div>
     </div>
   </section>
 
@@ -323,10 +323,10 @@ footer b { color: var(--lime); }
       <div class="member">
         <h3 class="disp">Hussain Humood<small>F2300100</small></h3>
         <ul class="dots"><li>Login API, alerts, reviews, admin</li><li>3D court, keyboard access, E2E</li></ul>
-        <span class="demo">Demo: invites, keyboard, admin</span>
+        <span class="demo">Demo: keyboard, alerts, admin</span>
       </div>
     </div>
-    <p class="collab"><b>Ownership log, 16 Nov, 181 commits:</b> Abdulla 59 owned + 25 backup in teammates’ areas + 38 shared · Hussain 38 · Ziyad 21 (one Git identity, owner logged per commit). <b>What we’d change:</b> spread the work more evenly, and review each other’s PRs; all 6 were merged with 0 reviews.</p>
+    <p class="collab"><b>Ownership log, v1.1 (16 Nov), 185 commits:</b> Abdulla 59 owned + 25 backup in teammates’ areas + 42 shared · Hussain 38 · Ziyad 21 (one Git identity, owner logged per commit). <b>What we’d change:</b> spread the work more evenly, and review each other’s PRs; all 8 were merged with 0 reviews.</p>
   </section>
 </main>
 

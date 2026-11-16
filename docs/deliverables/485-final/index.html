@@ -144,7 +144,7 @@
     <li><a href="#tab-4">4. User needs to technical specifications</a><span class="pg" data-h="tab-4">9</span></li>
     <li><a href="#tab-5">5. Use cases traced</a><span class="pg" data-h="tab-5">10</span></li>
     <li><a href="#tab-6">6. Non-functional requirements</a><span class="pg" data-h="tab-6">10</span></li>
-    <li><a href="#tab-7">7. Technology stack</a><span class="pg" data-h="tab-7">11</span></li>
+    <li><a href="#tab-7">7. Technology stack</a><span class="pg" data-h="tab-7">12</span></li>
     <li><a href="#tab-8">8. Design decisions and trade-offs</a><span class="pg" data-h="tab-8">12</span></li>
     <li><a href="#tab-9">9. Security measures</a><span class="pg" data-h="tab-9">14</span></li>
     <li><a href="#tab-10">10. Test levels, tools and results</a><span class="pg" data-h="tab-10">15</span></li>
@@ -177,21 +177,21 @@
 <ul>
   <li><b>A court can never be sold twice,</b> and a failed payment leaves nothing behind (<a class="xref" href="#s6-4">§6.4</a>, <a class="xref" href="#s8-3">§8.3</a>).</li>
   <li><b>Each user can only do what their role allows, checked by the server every time</b> (<a class="xref" href="#h-7">§7</a>, <a class="xref" href="#s8-4">§8.4</a>).</li>
-  <li><b>Accessibility and HTML validity meet their automated targets.</b> After the audit-driven fixes every audited page scores 100 for accessibility, with no axe violations and no HTML errors. Phone speed now meets the Lighthouse target of 90 on every audited page (91–93); only the time to show the largest element, 2.8–3.2 s against 2.5 s, is still too slow (<a class="xref" href="#h-9">§9</a>).</li>
+  <li><b>Accessibility and HTML validity meet their automated targets.</b> After the audit-driven fixes every audited page scores 100 for accessibility, with no axe violations and no HTML errors. Phone speed now meets the Lighthouse target of 90 on every audited page (median of 3 runs ≥ 90, 91–93); only the time to show the largest element, 2.8–3.2 s against 2.5 s, is still too slow (<a class="xref" href="#h-9">§9</a>).</li>
   <li><b>Plans changed for good reasons,</b> each recorded in a decision log: own server instead of cloud hosts, simulated payments, backups in a container (<a class="xref" href="#s2-2">§2.2</a>).</li>
   <li><b>Still open:</b> a usability study with outside participants, a WAVE run, checks on real phones, the largest-element load time on phones and an uptime monitor (<a class="xref" href="#h-14">§13</a>).</li>
 </ul>
-<p class="tcap" id="tab-1">Table 1. Outcome against the seven SRS objectives (§1.4; objective 6 quoted in full, the others abridged)</p>
-<table class="tight">
-  <tr><th style="width:45%">Objective</th><th style="width:13%">Status</th><th>Evidence</th></tr>
-  <tr><td>1. A guest finds a free court across all clubs within 1 minute</td><td class="part-ok">Partly met (no user timing yet)</td><td>Browser tests AC1–AC2 complete the search in seconds; timing with real users waits for the usability study</td></tr>
+<div class="nobreak"><p class="tcap" id="tab-1">Table 1. Outcome against the seven SRS objectives (§1.4; objective 6 quoted in full, the others abridged)</p>
+<table class="xs">
+  <tr><th style="width:42%">Objective</th><th style="width:12%">Status</th><th>Evidence</th></tr>
+  <tr><td>1. A guest finds a free court across all clubs within 1 minute</td><td class="part-ok">Partly met</td><td>E2E AC1–AC2 search in seconds; no timing with real users yet (usability study)</td></tr>
   <tr><td>2. A slot is never sold twice (50 simultaneous requests → exactly 1)</td><td class="ok">Met</td><td>Race test in CI, k6, run R1 (§8.3)</td></tr>
   <tr><td>3. Invitations with automatic cost shares; a waitlist that notifies</td><td class="ok">Met</td><td>UC4, UC6 tests; E2E AC5, AC8</td></tr>
   <tr><td>4. App and email notifications; one-tap WhatsApp share</td><td class="ok">Met</td><td>UC7 tests</td></tr>
   <tr><td>5. JWT authentication, role-based authorisation for every role, server-side validation</td><td class="ok">Met</td><td>§7, §8.4</td></tr>
-  <tr><td>6. "Meet quality targets on the main pages: Lighthouse scores of 90 or more, zero critical accessibility issues (axe, WAVE), valid HTML (W3C), and support for current Chrome, Safari, Firefox and Edge."</td><td class="part-ok">Partly met</td><td>Accessibility 100 and 0 axe violations; WAVE not yet run; 0 W3C errors; E2E passes in Chromium, Firefox, WebKit (Safari engine) and Edge, real Safari not yet checked; Lighthouse performance 91–93 on phones and 99–100 on desktop on every audited page (§9)</td></tr>
+  <tr><td>6. "Meet quality targets on the main pages: Lighthouse scores of 90 or more, zero critical accessibility issues (axe, WAVE), valid HTML (W3C), and support for current Chrome, Safari, Firefox and Edge."</td><td class="part-ok">Partly met</td><td>A11y 100, 0 axe violations; WAVE not run; 0 W3C HTML errors, 60 CSS validator errors (modern CSS its profile lacks); E2E passes in Chromium, Firefox, WebKit, Edge, real Safari not checked; performance 91–93 phone, 99–100 desktop (§9)</td></tr>
   <tr><td>7. Public CI/CD deployment, automated tests (≥ 60 % backend coverage), README</td><td class="ok">Met</td><td>Live URL, auto-deploy with rollback, 89.0 %, README (§11)</td></tr>
-</table>
+</table></div>
 </section>
 
 <!-- ================= 1 INTRODUCTION ================= -->
@@ -207,7 +207,7 @@
   <tr><th style="width:23%">Item required by the brief</th><th>Where it is</th></tr>
   <tr><td>Final comprehensive report</td><td>This document, <code>COSC485-Final-Report-PadelHub.pdf</code></td></tr>
   <tr><td>Earlier progress reports</td><td>Proposal &amp; SRS: on Canvas (24 Oct) and in the zip at <code>docs/cosc485-web-engineering/submitted/Project-Proposal-and-SRS.pdf</code>; Prototype report: on Canvas. Summarised in Parts A and B</td></tr>
-  <tr><td>Code as a zip named with the group number</td><td><code>&lt;group number&gt;_PadelHub.zip</code>: the <b>full repository at release tag <code>v1.1</code> on <code>main</code></b> (<code>frontend/</code>, <code>backend/</code> with tests and k6 scripts, <code>padelhub_db/</code>, <code>deploy/</code>, <code>spec/</code>, CI workflows and <code>docs/</code>, including <code>docs/deliverables/</code> with every evidence file cited here, Appendix B)</td></tr>
+  <tr><td>Code as a zip named with the group number</td><td><code>&lt;group number&gt;_PadelHub.zip</code>: the <b>full repository at release tag <code>v1.1</code> on <code>main</code></b> (<code>5f292b0</code>: the release 1.1 code of <code>2846050</code> plus the final documents) (<code>frontend/</code>, <code>backend/</code> with tests and k6 scripts, <code>padelhub_db/</code>, <code>deploy/</code>, <code>spec/</code>, CI workflows and <code>docs/</code>, including <code>docs/deliverables/</code> with every evidence file cited here, Appendix B)</td></tr>
   <tr><td>Git repository link</td><td><a href="https://github.com/Amadan04/PadelHub">https://github.com/Amadan04/PadelHub</a>, tag <code>v1.1</code>. The repository is private: graders receive the complete code and history in the zip, and read access is granted on request. <span class="todo">[[TODO-TEAM: add the instructor as a collaborator]]</span></td></tr>
   <tr><td>Deployed application</td><td><a href="https://padelhub.devziyad.top"><b>https://padelhub.devziyad.top</b></a>; health <code>/api/v1/health</code>; API docs <code>/api/docs</code></td></tr>
   <tr><td>Automated tests</td><td><code>backend/tests/</code> (247 pytest), <code>frontend/src/**/*.test.tsx</code> (129 Vitest), <code>frontend/e2e/</code> (19 Playwright), <code>backend/load/</code> (k6); results in §8</td></tr>
@@ -216,7 +216,7 @@
 </table>
 <p><b>Demo accounts</b> (README §6): player <code>hussain@padelhub.bh</code>, manager <code>mariam@saarpadel.bh</code>, administrator <code>ziyad@padelhub.bh</code>, password <code>PadelHub2026</code> (also used to seed the live demo, README §8 step 6). Test card <code>4242 4242 4242 4242</code> is approved; any other card is declined.</p>
 <h2>1.3 Method and timeline</h2>
-<p>The team worked from a build specification (<code>spec/</code>) with a decision log (<code>spec/00-decisions.md</code>) and a phased plan: P0 scaffold, P1 backend core, P2 design tokens and UI kit, P3 3D court, P4 booking flow, P5 bookings, alerts, invitations, waitlist and reviews, P6 manager, P7 admin, P8 polish and audits. Release <code>v1.0</code> was tagged on 9 November; PRs #8–#10 (11 Nov) added team-testing fixes, the Play tab redesign and automatic deployment; PR #11, with the audit fixes, was merged and deployed on 15 November (<code>94f39f2</code>), and PR #12, with the follow-up fixes, on 16 November (<code>2846050</code>). The submission is tagged <code>v1.1</code> (<code>CHANGELOG.md</code>, 1.1.0).</p>
+<p>The team worked from a build specification (<code>spec/</code>) with a decision log (<code>spec/00-decisions.md</code>) and a phased plan: P0 scaffold, P1 backend core, P2 design tokens and UI kit, P3 3D court, P4 booking flow, P5 bookings, alerts, invitations, waitlist and reviews, P6 manager, P7 admin, P8 polish and audits. Release <code>v1.0</code> was tagged on 9 November; PRs #8–#10 (11 Nov) added team-testing fixes, the Play tab redesign and automatic deployment; PR #11, with the audit fixes, was merged and deployed on 15 November (<code>94f39f2</code>), and PR #12, with the follow-up fixes, on 16 November (<code>2846050</code>, the deployed release 1.1 code). PRs #13 and #14 then added the final documents only, and the submission is tagged <code>v1.1</code> at <code>5f292b0</code> (<code>CHANGELOG.md</code>, 1.1.0).</p>
 </section>
 
 <!-- ================= PART A ================= -->
@@ -234,7 +234,7 @@
   <tr><td>Reviews</td><td>One per booking</td><td>One per player per booking</td><td>Every player on the court can rate (D7)</td></tr>
   <tr><td>Pricing, slots</td><td>Time bands; slots from opening</td><td>Bands per 90-min slot with court override; manager-set first slot; cross-midnight business day</td><td>Clubs differ; late-night slots (D4, D5)</td></tr>
   <tr><td>Email</td><td>Gmail SMTP</td><td>Brevo SMTP relay; Mailpit locally</td><td>A relay is meant for app mail</td></tr>
-  <tr><td>CI</td><td>All tests incl. E2E on every PR</td><td>E2E by hand before releases; the rest on every PR</td><td>E2E took about 25 min per PR (P-30)</td></tr>
+  <tr><td>CI</td><td>Lint, unit and integration tests and the build on every PR; merging blocked until one review approval and green checks; Playwright E2E, accessibility and Lighthouse against the live site at the end of each sprint</td><td>Lint, unit, integration, build and secret scan on every PR; E2E (with axe) started by hand before releases, on the local stack, not each sprint against the live site; Lighthouse, axe and W3C run on the deployed site on 15–16 Nov; merges gated by convention, with no recorded reviews (§12.2)</td><td>E2E took about 25 min per run and was briefly on every PR (P-30); branch protection is not available for a private repository on the free plan, and reviews happened in team testing sessions</td></tr>
   <tr><td>Prototype tool</td><td>Figma</td><td>Clickable HTML prototype and wireframes</td><td>An HTML prototype could run the real 3D court, real interactions and one shared state across phone and desktop, which static Figma frames could not. The deviation from the brief's Figma requirement was recorded as an open question for the instructor (<code>spec/13-open-questions.md</code>, Q2)</td></tr>
 </table>
 <p class="small">The waitlist was built as the SRS promised (everyone is notified at once); only its storage changed, to a collection of its own (D2).</p>
@@ -274,7 +274,7 @@
   <div><img src="img/f4-today.png" alt="Manager Today schedule"><div class="shot-label">a. Manager <i>Today</i>: schedule per court with Completed, No-show, Checked-in and walk-in bookings; tap to check in, tap an empty slot for a walk-in (UC10, FR20)</div></div>
   <div><img src="img/f4-reports.png" alt="Manager Reports"><div class="shot-label">b. Manager <i>Reports</i>: occupancy, bookings, no-show rate with week-over-week change, peak hours, occupancy by court, CSV export (UC10, FR21)</div></div>
   <div><img src="img/f4-audit.png" alt="Admin audit log"><div class="shot-label">c. Administrator audit log: actor, action, booking or role change, written in the same transaction as the change (UC11, FR23)</div></div>
-<p class="small">Figure 4. Club manager and administrator (desktop, cropped to the working area; the pricing and club-approval screens are in <code>screenshots/</code>).</p>
+<p class="small">Figure 4. Club manager and administrator (desktop, cropped at the panel edges; the first time label in a and the last peak-hour label in b are clipped by the app's own scroll areas; the pricing and club-approval screens are in <code>screenshots/</code>).</p>
 </div>
 </section>
 
@@ -318,12 +318,12 @@
   <tr><td>NFR02 API p95 ≤ 500 ms at 50 users (availability + booking)</td><td class="part-ok">Partial</td><td>Availability reads (k6 <a class="cite" href="#ref-21">[21]</a> <code>load.js</code>, 50 virtual users, local): p95 112 ms, 0 % errors. Booking: 50 simultaneous requests for one slot (R1) have p95 1,134 ms, so the booking half is not met</td></tr>
   <tr><td>NFR03 50 requests → exactly 1</td><td class="ok">Met</td><td>pytest in CI, k6, run R1</td></tr>
   <tr><td>NFR04 0 high-risk security findings</td><td class="ok">Met (local, 8 Nov)</td><td>OWASP ZAP <a class="cite" href="#ref-6">[6]</a> baseline and API scans 0 warnings (8 Nov, v1.0-era code, not re-run since); <code>pip-audit</code> clean; <code>pnpm audit</code> no high</td></tr>
-  <tr><td>NFR05 WCAG 2.1 AA; A11y ≥ 95; 0 critical/serious axe</td><td class="ok">Met</td><td>A11y 100 on every page; axe 0 violations on 16 deployed runs (incl. level-A rules and <code>/play</code> with club cards); keyboard-only E2E passes</td></tr>
+  <tr><td>NFR05 WCAG 2.1 AA; A11y ≥ 95; 0 critical/serious axe (axe, WAVE, keyboard)</td><td class="part-ok">Met (axe, Lighthouse); WAVE pending</td><td>A11y 100 on every page; axe 0 violations on 16 deployed runs (incl. level-A rules and <code>/play</code> with club cards); keyboard-only E2E passes; the SRS also names WAVE, which has not been run yet (Table 15)</td></tr>
   <tr><td>NFR06 SUS ≥ 70, book in ≤ 2 min</td><td class="no">Not done</td><td>Protocol ready; sessions not held (§3.2)</td></tr>
   <tr><td>NFR07 Current browsers, 360–1920 px</td><td class="part-ok">Partial</td><td>95/95 on Chromium, Firefox, WebKit and Edge at phone and desktop sizes; real devices not yet checked</td></tr>
   <tr><td>NFR08 Site reachable in Weeks 12–14</td><td class="part-ok">Partial</td><td>Live; health checks, restarts, auto-rollback; no external uptime monitor yet</td></tr>
   <tr><td>NFR09 Coverage ≥ 60 / 40 %, lint, OpenAPI</td><td class="ok">Met</td><td>247 / 129 tests on 1.1, all passing; coverage 89.0 % / 72.5 % lines; Ruff, mypy, ESLint, <code>tsc</code> in CI; OpenAPI at <code>/api/docs</code></td></tr>
-  <tr><td>NFR10 0 W3C errors</td><td class="ok">Met</td><td>W3C Nu 0 errors on every audited page, incl. <code>/play</code> with club cards (16 Nov); CSS (15 Nov) only validator-profile gaps</td></tr>
+  <tr><td>NFR10 0 errors in the W3C Nu HTML Checker and CSS Validator</td><td class="part-ok">Partial: HTML met, CSS not</td><td>W3C Nu 0 errors on every audited page, incl. <code>/play</code> with club cards (16 Nov). CSS Validator on the deployed stylesheet (16 Nov): 60 errors, 80 warnings; the errors are modern CSS its CSS3 profile does not know (45 × <code>@property</code>, 12 parse errors on <code>cqw</code> units and <code>:root</code> variables, <code>container-type</code>, <code>margin-trim</code>, a custom property in <code>transition-property</code>), with no hand-written typos found, but the 0-error target is not met</td></tr>
   <tr><td>NFR11 Privacy (PDPL)</td><td class="ok">Met</td><td>Phone-scoping and account-deletion tests</td></tr>
 </table>
 <p><b>What we learned.</b> Measurable targets let us say "met" or "partial" without opinion, and they also exposed our own overstatement: NFR02 names availability <i>and</i> booking, and only the read half meets 500 ms. Some requirements were ambiguous until built: slots "from opening time" did not cover clubs open past midnight (business day, D4b); the prototype's "Hot" badge implied presence tracking we did not have (D6); "one review per booking" would let only one of four players rate a club (D7). Usability is the one requirement code cannot prove: E2E shows no built-in delay in the booking flow, but NFR06 needs real participants.</p>
@@ -377,7 +377,9 @@
 </table></div>
 <h2>6.3 Data model and API</h2>
 <p>MongoDB holds 14 collections (Figure 6): seven core collections, the append-only payment ledger among them, and seven supporting ones with TTL indexes for retention. After the audit, four indexes that no query used were removed, leaving 34 secondary indexes (plus <code>_id</code>); <code>explain()</code> shows index scans on the hot queries. The REST API has <b>94 operations in 11 routers</b>, documented with OpenAPI; every route has exactly one access policy (18 public, 25 any logged-in user, 16 player, 21 club manager, 14 admin), and errors use stable codes such as <code>SLOT_TAKEN</code> and <code>VERSION_CONFLICT</code>.</p>
-<div class="dg er" id="fig-6" style="margin:6pt 0 10pt">
+<h2 id="s6-4">6.4 The booking transaction and the double-booking guard</h2>
+<p>Because every slot is a fixed 90-minute block, two overlapping bookings for a court always share the same <code>{courtId, slotStart}</code>, so an interval-overlap problem becomes a uniqueness problem the database enforces atomically. The unique <b>partial</b> index <code>uniq_confirmed_slot</code> <a class="cite" href="#ref-8">[8]</a> applies only where <code>status = "confirmed"</code>, so a cancelled booking frees its slot. <code>POST /bookings</code> first validates the request, replays the stored response if the same <code>Idempotency-Key</code> is reused, and checks that the slot is bookable. Inside one transaction (Figure 7) it inserts the booking (which the index may refuse), increments the per-day counter, charges the simulated card if chosen, and writes payment, notifications and audit before committing. Any exception aborts every write; a duplicate on the slot index becomes <b>409 <code>SLOT_TAKEN</code></b> with the nearest free alternatives. Email is sent only after the commit. Walk-ins take the same guard and booking fence (P-38); a card is refunded only once the rollback is confirmed (P-37).</p>
+<div class="fig dg er" id="fig-6">
   <div class="grid4">
     <div class="box"><b>users</b>name; username, email, phone (unique)<br>passwordHash (bcrypt)<br>role: player | club_manager | admin<br>clubId → clubs (managers)<br>failedLogins, lockUntil, tokenVersion</div>
     <div class="box"><b>clubs</b>name, slug (unique), governorate<br>weeklySchedule[] ≤ 7, specialSchedules[] ≤ 20<br>priceBands[] ≤ 30<br>status: pending | approved | rejected | suspended<br>managerIds[] → users · <b style="display:inline;background:none;color:inherit;margin:0;padding:0">version</b></div>
@@ -391,10 +393,8 @@
   </div>
   <p class="small">Figure 6. Data model, condensed from <code>diagrams/er-diagram.png</code> (generated from <code>backend/app/db/schema.py</code>); "→" is a reference by ObjectId.</p>
 </div>
-<h2 id="s6-4">6.4 The booking transaction and the double-booking guard</h2>
-<p>Because every slot is a fixed 90-minute block, two overlapping bookings for a court always share the same <code>{courtId, slotStart}</code>, so an interval-overlap problem becomes a uniqueness problem the database enforces atomically. The unique <b>partial</b> index <code>uniq_confirmed_slot</code> <a class="cite" href="#ref-8">[8]</a> applies only where <code>status = "confirmed"</code>, so a cancelled booking frees its slot. <code>POST /bookings</code> first validates the request, replays the stored response if the same <code>Idempotency-Key</code> is reused, and checks that the slot is bookable. Inside one transaction (Figure 7) it inserts the booking (which the index may refuse), increments the per-day counter, charges the simulated card if chosen, and writes payment, notifications and audit before committing. Any exception aborts every write; a duplicate on the slot index becomes <b>409 <code>SLOT_TAKEN</code></b> with the nearest free alternatives. Email is sent only after the commit. Walk-ins take the same guard and booking fence (P-38); a card is refunded only once the rollback is confirmed (P-37).</p>
 <div class="fig" id="fig-7">
-<svg class="seq" viewBox="0 0 680 540" width="100%" xmlns="http://www.w3.org/2000/svg">
+<svg class="seq" viewBox="0 0 680 540" width="82%" style="display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg">
   <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0D1B2E"/></marker></defs>
   <style>
     .hd{fill:#0D1B2E} .ht{fill:#fff;font-size:10.5px;font-weight:700;text-anchor:middle} .hs{fill:#cfd8e3;font-size:10px;text-anchor:middle}
@@ -458,7 +458,7 @@
   <tr><td>Data and audit (A04, A09)</td><td>Card number and CVC discarded after a signed 10-minute token; admin actions audited in the same transaction with secrets dropped and phones masked; phones only for the booking club and admins</td><td><code>payments/gateway.py</code>, <code>services/audit.py</code></td></tr>
   <tr><td>Infrastructure (A02, A03)</td><td>App container read-only, all capabilities dropped, non-root, loopback-only port; MongoDB with keyFile auth, no published port; the API user has the custom <code>padelhubApp</code> role (read and write only); backups encrypted with AES-256 when <code>BACKUP_PASSPHRASE</code> is set; secrets only in the server's <code>deploy/.env</code>; <code>pip-audit</code>, <code>pnpm audit</code>, gitleaks and Dependabot in CI</td><td><code>deploy/</code>, <code>.github/</code></td></tr>
 </table></div>
-<p><b>Known limits.</b> No TLS between the app and MongoDB (internal Docker network only); no encryption at rest; CSP allows <code>'unsafe-inline'</code> styles and blocks the scripts Cloudflare injects (two console errors per page, a hosting setting); React Router stays on 6.30 with its open-redirect advisory closed in our code. <span class="todo">[[TODO-TEAM: confirm the Brevo SMTP key was rotated (hosting-guide checklist)]]</span></p>
+<p><b>Known limits.</b> No TLS between the app and MongoDB (internal Docker network only); no encryption at rest; CSP allows <code>'unsafe-inline'</code> styles and blocks the scripts Cloudflare injects (two console errors per page, a hosting setting); React Router stays on 6.30 with its open-redirect advisory closed in our code.</p>
 </section>
 
 <!-- ================= 8 TESTING ================= -->
@@ -525,7 +525,7 @@
 <!-- ================= 9 QUALITY AUDIT ================= -->
 <section>
 <h1 id="h-9">9. Quality audit and standards compliance</h1>
-<p>The <b>deployed</b> public pages were audited logged out on 15 November with Lighthouse 12.6, axe-core 4.14, the W3C Nu HTML and CSS validators and the security headers; the fixes were deployed and everything except the CSS validator was re-run on 15–16 November, and again after release 1.1 on 16 November (<code>2846050</code>). That last run measured <code>/play</code> in both states, empty and showing 5 club cards, with Lighthouse medians of 3 runs. Logged-in pages are covered by the E2E axe sweeps. Lighthouse mobile emulates a mid-range phone on slow 4G with a 4× CPU slowdown.</p>
+<p>The <b>deployed</b> public pages were audited logged out on 15 November with Lighthouse 12.6, axe-core 4.14, the W3C Nu HTML and CSS validators and the security headers; the fixes were deployed and everything except the CSS validator was re-run on 15–16 November, and again after release 1.1 on 16 November (<code>2846050</code>); the CSS validator was re-run on the deployed 1.1 stylesheet on 16 November. That last run measured <code>/play</code> in both states, empty and showing 5 club cards, with Lighthouse medians of 3 runs. Logged-in pages are covered by the E2E axe sweeps. Lighthouse mobile emulates a mid-range phone on slow 4G with a 4× CPU slowdown.</p>
 <h2>9.1 Results</h2>
 <div class="nobreak"><p class="tcap" id="tab-14">Table 14. Lighthouse on the deployed site after release 1.1, 16 Nov (performance on 15 Nov, before the fixes, in brackets)</p>
 <table class="tight">
@@ -542,7 +542,7 @@
   <tr><th style="width:23%">Check</th><th>Before the fixes (15 Nov)</th><th>After the fixes and 1.1 (15–16 Nov)</th></tr>
   <tr><td>axe-core (wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa <a class="cite" href="#ref-4">[4]</a>, best practice), 7 pages × 2 viewports</td><td>0 critical; serious <code>label-content-name-mismatch</code> on /play (11 nodes) and club (14 nodes); minor <code>empty-table-header</code></td><td class="ok">0 violations on all 16 runs (7 pages and <code>/play</code> with club cards, × 2 viewports)</td></tr>
   <tr><td>W3C Nu HTML, rendered pages</td><td>0 errors except /play: 27</td><td class="ok">0 errors on every page, incl. <code>/play</code> with club cards</td></tr>
-  <tr><td>W3C CSS validator</td><td>60 errors / 68 warnings, all modern CSS the validator profile does not know (<code>@property</code>, <code>cqw</code>, <code>container-type</code>); 0 authoring errors</td><td>Not re-run</td></tr>
+  <tr><td>W3C CSS validator</td><td>60 errors / 68 warnings, all modern CSS the validator profile does not know (<code>@property</code>, <code>cqw</code>, <code>container-type</code>); 0 authoring errors</td><td class="part-ok">Re-run on 16 Nov (<code>index-WGhhPnZz.css</code>): 60 errors / 80 warnings, the same modern-CSS gaps; not the 0 errors NFR10 asks for</td></tr>
   <tr><td>WAVE <a class="cite" href="#ref-17">[17]</a></td><td colspan="2">Not run yet: the WAVE browser extension cannot be automated in our set-up. WAVE uses WebAIM's own rule engine and reports errors, alerts, structure and contrast differently from axe-core, so the axe results above do not replace it. <span class="todo">[[TODO-TEAM: add the WAVE results (4 pages, with a screenshot)]]</span></td></tr>
   <tr><td>SEO</td><td>robots.txt invalid (25 errors)</td><td>Real <code>robots.txt</code>; 1 error left from the line Cloudflare's managed robots.txt adds, a known issue in the hosting layer</td></tr>
   <tr><td>Security headers</td><td colspan="2">HSTS, CSP, nosniff, X-Frame-Options DENY, referrer and permissions policies, COOP; http → 301 → https</td></tr>
@@ -637,7 +637,7 @@
   <dt>Problem</dt><dd>The SRS planned a 3-user test in Week 8 and one approving review per pull request; neither happened as planned.</dd>
   <dt>Analysis</dt><dd>The build ran as one intense push and prioritised Must features and automated evidence; user sessions and reviews need other people's time, which the plan did not secure early.</dd>
   <dt>Solution</dt><dd>A ready-to-run protocol and SUS form; acceptance tests as a proxy for the 2-minute target; CI gates on every merge and team testing sessions in place of recorded reviews (§12.2). Recorded as a lesson (§13).</dd>
-  <dt>Evidence</dt><dd><code>docs/evidence/usability/</code>; PRs #1, #8–#12; P-26–P-29.</dd></dl></div>
+  <dt>Evidence</dt><dd><code>docs/evidence/usability/</code>; PRs #1, #8–#14; P-26–P-29.</dd></dl></div>
 </section>
 
 <!-- ================= 11 DEPLOYMENT & MAINTENANCE ================= -->
@@ -683,11 +683,11 @@
 <section>
 <h1 id="h-13">12. Team process and contributions</h1>
 <h2>12.1 Roles and contributions</h2>
-<div class="nobreak"><p class="tcap" id="tab-19">Table 19. Roles, areas and commits per owner (<code>docs/commit-ownership.md</code>, final snapshot of 181 rows, 16 Nov)</p>
+<div class="nobreak"><p class="tcap" id="tab-19">Table 19. Roles, areas and commits per owner (<code>docs/commit-ownership.md</code>, snapshot at tag <code>v1.1</code>: 185 rows up to <code>21242cc</code>, 16 Nov)</p>
 <table class="tight">
   <tr><th style="width:14%">Member</th><th style="width:17%">Role (SRS)</th><th>Areas owned and main contributions (commit examples)</th><th style="width:15%">Commits owned / backup / shared</th></tr>
   <tr><td>Ziyad Alhajri</td><td>Team lead; backend and DB</td><td>UC2 search and availability (<code>8ea230d</code>), slot grid and pricing (<code>4e0729d</code>), UC9 settings with optimistic versioning (<code>943603d</code>), UC10 Today and Reports, Find a court and Club pages, k6 race and load (<code>1d14310</code>), E2E AC10, privacy test; hosts the production server and runner</td><td>21 / — / —</td></tr>
-  <tr><td>Abdulla Madan</td><td>Security and DevOps</td><td>UC3 booking transaction (<code>dc838d8</code>), gateway, UC4 invitations and splits, UC5 cancellation and refunds, UC6 waitlist; data model and validators, CI, Docker, self-hosting, auto-deploy (<code>fb18783</code>), security headers and ZAP, the audit and follow-up fixes (PRs #11–#12); compiles reports</td><td>59 / 25 / 38</td></tr>
+  <tr><td>Abdulla Madan</td><td>Security and DevOps</td><td>UC3 booking transaction (<code>dc838d8</code>), gateway, UC4 invitations and splits, UC5 cancellation and refunds, UC6 waitlist; data model and validators, CI, Docker, self-hosting, auto-deploy (<code>fb18783</code>), security headers and ZAP, the audit and follow-up fixes (PRs #11–#12); compiles reports</td><td>59 / 25 / 42</td></tr>
   <tr><td>Hussain Humood</td><td>Frontend and QA</td><td>UC1 auth (<code>9b303da</code>), input guard (<code>cf2e69a</code>), UC7 notifications and WhatsApp, UC8 reviews, UC11 admin (<code>e9a3c48</code>, <code>1852f4d</code>); design system, app shell and 3D court; backup/restore scripts (<code>8d3aee9</code>); E2E with axe, Lighthouse and W3C passes; usability protocol</td><td>38 / — / —</td></tr>
 </table></div>
 <p>"Backup" commits are Abdulla's work inside teammates' areas (audit logging, auth hardening, the RBAC policy test, the availability matrix, the booking-race test, E2E for AC3–AC8, account deletion, the reports API, the hours and pricing screens, encrypted backups and the Lighthouse fixes); "shared" commits are groundwork such as spec, CI and merges. Commit counts measure units of work, not effort. <span class="todo">[[TODO-TEAM: each member to confirm their contribution summary]]</span></p>
@@ -695,7 +695,7 @@
 <ul>
   <li><b>Specification first:</b> a build spec and decision log (D1–D15, T1–T17, P-01–P-42) turned the SRS and design into rules; a phased plan with an owner per item, Must items first.</li>
   <li><b>Commit ownership:</b> by team rule every commit is made under one identity (Abdulla's) and <code>docs/commit-ownership.md</code> records whose work each commit is, so GitHub shows a single contributor.</li>
-  <li><b>Pull requests and CI gates:</b> work merged through PRs (#1 v1.0, #8 team-testing fixes and Play redesign, #9 E2E by hand, #10 auto-deploy, #11 audit fixes, #12 follow-up fixes for 1.1). Branch protection is not available for this private repository on GitHub's free plan (the API answers 403 <a class="cite" href="#ref-20">[20]</a>), so the CI gates were enforced by convention: each PR was merged only after its checks passed. None of the 6 merged PRs has a recorded GitHub review; changes were reviewed in team testing sessions instead, which is a process gap we acknowledge (Challenge 10).</li>
+  <li><b>Pull requests and CI gates:</b> work merged through PRs (#1 v1.0, #8 team-testing fixes and Play redesign, #9 E2E by hand, #10 auto-deploy, #11 audit fixes, #12 follow-up fixes for 1.1, #13 and #14 final documents). Branch protection is not available for this private repository on GitHub's free plan (the API answers 403 <a class="cite" href="#ref-20">[20]</a>), so the CI gates were enforced by convention: each PR was merged only after its checks passed. None of the 8 merged PRs has a recorded GitHub review; changes were reviewed in team testing sessions instead, which is a process gap we acknowledge (Challenge 10).</li>
   <li><b>Team testing</b> produced the password policy and strength bar, profile pictures, the login-limit fix behind Cloudflare and the Play redesign (P-26–P-29).</li>
   <li><b>Communication</b> used the channels planned in SRS §4.3: a WhatsApp group, Microsoft Teams meetings, GitHub, and a shared OneDrive folder.</li>
 </ul>
@@ -784,7 +784,7 @@
 <!-- ================= APPENDIX B ================= -->
 <section class="page-break">
 <h1 id="h-appC">Appendix B. Evidence files</h1>
-<p class="small">All in the repository at tag <code>v1.1</code> (and the zip), under <code>docs/deliverables/_shared/</code> unless the path starts with <code>docs/</code> or <code>backend/</code>. "A/" = <code>evidence/after-fixes-2026-11-15/</code> (re-run on <code>94f39f2</code>); "B/" = <code>evidence/after-1.1-2026-11-16/</code> (deployed audits after 1.1); the 15 Nov originals are kept alongside as history.</p>
+<p class="small">All in the repository and the submitted zip, under <code>docs/deliverables/_shared/</code> unless the path starts with <code>docs/</code> or <code>backend/</code>. "A/" = <code>evidence/after-fixes-2026-11-15/</code> (re-run on <code>94f39f2</code>); "B/" = <code>evidence/after-1.1-2026-11-16/</code> (deployed audits after 1.1); the 15 Nov originals are kept alongside as history.</p>
 <p class="tcap" id="tab-21">Table 21. Evidence files</p>
 <table class="xs">
   <tr><th style="width:44%">File(s)</th><th>Content</th><th style="width:9%">Section</th></tr>
@@ -793,6 +793,7 @@
   <tr><td><code>A/concurrency.*</code>, <code>A/rbac-*</code>, <code>A/injection.*</code>, <code>A/rate-limit-default.*</code></td><td>Runs R1–R4, RBAC matrix and route policies, injection, rate limits</td><td>8</td></tr>
   <tr><td><code>A/db/</code>, <code>A/backup/</code></td><td>Indexes, roles, denied operations, explain plans; encrypted backup and restore drill</td><td>6, 8</td></tr>
   <tr><td><code>A/lighthouse/</code>, <code>A/axe/</code>, <code>A/w3c/</code>, <code>A/headers/</code>; <code>B/lighthouse/</code>, <code>B/axe/</code>, <code>B/w3c/</code></td><td>Deployed audits before/after the fixes and after 1.1 (incl. <code>/play</code> with club cards); headers</td><td>9</td></tr>
+  <tr><td><code>docs/deliverables/485-final/evidence/w3c-css-2026-11-16.*</code></td><td>W3C CSS validator re-run on the deployed 1.1 stylesheet (raw JSON and text)</td><td>5, 9</td></tr>
   <tr><td><code>A/ci/</code>, <code>evidence/ci/</code></td><td>CI and deploy runs</td><td>11</td></tr>
   <tr><td><code>diagrams/</code></td><td>ER diagram, booking sequence (also architecture, CI/CD, RBAC and backup, generated 15 Nov)</td><td>6</td></tr>
   <tr><td><code>docs/evidence/security.md</code>, <code>zap/</code>; <code>backend/load/</code></td><td>ZAP scans (8 Nov), dependency audits; k6 scripts and results</td><td>8</td></tr>

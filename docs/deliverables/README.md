@@ -7,12 +7,12 @@ This folder holds every remaining course deliverable for COSC 412 (Databases) an
 | Course | Deliverable | Due | File (in this folder) | Size | State |
 |---|---|---|---|---|---|
 | 412 | Progress Report 2: Integration & Security | **Thu 19 Nov** | `412-pr2/COSC412-Progress-Report-2-PadelHub.pdf` | 6 pages (brief: 5–6) | Ready once Table 9 owners are filled in (3.1) |
-| 412 | Presentation slides + live demo | Tue 1 Dec | `412-presentation/COSC412-Presentation-PadelHub.pptx` (+ `.pdf`), `DEMO-SCRIPT.md` | 17 slides, ~13½ min | Ready; group number missing |
+| 412 | Presentation slides + live demo | Tue 1 Dec | `412-presentation/COSC412-Presentation-PadelHub.pptx` (+ `.pdf`), `DEMO-SCRIPT.md` | 17 slides (+11 hidden backup), ~14 min | Ready; group number missing |
 | 412 | A1 poster (only if there is a poster event) | Tue 1 Dec | `412-presentation/COSC412-Poster-PadelHub-A1.pdf` | 1 page | Ready; group number missing |
 | 412 | Final report + code zip + README | Sun 6 Dec | `412-final/COSC412-Final-Report-PadelHub.pdf` | 20 pages | Has TODO-TEAM gaps (3.2) |
 | 485 | Final report + code | Weeks 13–14 (7–20 Dec) | `485-final/COSC485-Final-Report-PadelHub.pdf` | 25 pages | Has TODO-TEAM gaps (3.3) |
 | 485 | Poster + demo + Q&A | Weeks 13–14 (7–20 Dec) | `485-poster/COSC485-Poster-PadelHub.pdf`, `DEMO-SCRIPT.md`, `one-minute-pitch.md` | 1 page, A1 | Ready; decisions in 3.4 |
-| Both | Code zip | with each final report | Built from tag `v1.1` (`5f292b0`): `git archive --format=zip -o Group<N>-PadelHub.zip v1.1` | ~81 MB | Ready; rename with the group number |
+| Both | Code zip | with each final report | Today: tag `v1.1` (`5f292b0`). After the TODO-TEAM items are filled, tag a new release (e.g. `v1.2`) and build from it: `git archive --format=zip -o Group<N>-PadelHub.zip v1.2` | ~81 MB | Re-tag before submitting (3.5) |
 
 Already submitted, for reference: 412 Proposal, 412 PR1, 485 Proposal & SRS, 485 UI/UX Prototype (see `docs/01-deadlines.md`).
 
@@ -90,7 +90,7 @@ The deck build (`412-presentation/src/build.sh`) needs `pptxgenjs`, `react`, `re
 | 4 | Run the WAVE extension on 4 pages and add one screenshot and the error counts. | Hussain | line 546 |
 | 5 | Check the site on a real iPhone (Safari) and an Android phone, and write down what you saw. | Hussain | line 558 |
 | 6 | Set up UptimeRobot (or similar) on `/api/v1/health` for weeks 12–14 and add a screenshot. | Ziyad | line 679 |
-| 7 | Confirm that the Brevo key was rotated (same as 3.2 #6). | Ziyad | line 461 |
+| 7 | Confirm that the Brevo key was rotated (same as 3.2 #6). This is an ops check; the 485 report no longer mentions it. | Ziyad | server |
 | 8 | Each member reads and confirms their contribution summary. | All | line 693 |
 
 Rebuild: `node docs/deliverables/_shared/build-pdf.mjs docs/deliverables/485-final/index.html docs/deliverables/485-final/COSC485-Final-Report-PadelHub.pdf "COSC 485 · Final Report · PadelHub"`. Then refresh the TOC page numbers if headings moved.
@@ -105,6 +105,12 @@ Rebuild: `node docs/deliverables/_shared/build-pdf.mjs docs/deliverables/485-fin
 | 4 | Run the demo on a phone hotspot, not venue Wi-Fi, and log presenters in ahead, staggered: the login limit is 5 per minute per IP. | All | DEMO-SCRIPT "Accounts and safety" |
 | 5 | In Cloudflare, turn off the managed robots.txt and the injected scripts. They cost a few Lighthouse points and add a W3C warning. | Ziyad | Cloudflare dashboard |
 | 6 | Print the A1 poster and check the QR code with a phone. | Abdulla | `485-poster/COSC485-Poster-PadelHub.pdf` |
+
+### 3.5 Just before each final submission
+
+1. Fill every TODO-TEAM in the report, rebuild it, and merge it to `main`.
+2. Recount the numbers that grow over time and update them if they changed: commits in `docs/commit-ownership.md`, merged PRs, deploy runs. The reports quote them "at tag v1.1 (16 Nov)": 185 commits, 8 merged PRs, 6 deploys.
+3. Tag the release (e.g. `v1.2`). Update the tag named in the 412 final (Appendix A) and the 485 final (§1.3, Table 2). Build the zip from that tag.
 
 ## 4. Rules that still apply when editing
 

@@ -29,7 +29,7 @@ def build() -> SVG:
         "status: active | deactivated | deleted", "failedLogins, lockUntil, tokenVersion",
         ("prefs { emailNotifications, reduceMotion }", E), "emailVerified, avatarUpdatedAt, createdAt"], head=core)
     cb = box("clubs", 2, top, [
-        "name, slug (unique), governorate, area, address", "crNumber, location GeoJSON (2dsphere)",
+        "name, slug (unique), governorate, area, address", "crNumber, location = null (no index)",
         ("contact {}, amenities[] ≤ 12, photos[] ≤ 8", E), ("weeklySchedule[] ≤ 7 {day, open, close, firstSlot}", E),
         ("specialSchedules[] ≤ 20 {dates, hours, priceBands}", E), ("priceBands[] ≤ 30 {days[], from, price}", E),
         "status: pending | approved | rejected | suspended", "ratingSum, ratingCount ($inc)",
@@ -38,7 +38,8 @@ def build() -> SVG:
     kb = box("courts", 3, top, [
         "clubId → clubs", "name, number 1–40, indoor | outdoor, surface",
         ("priceBands[] ≤ 30 (court override)", E), ("blocks[] ≤ 50 {from, to, reason}", E),
-        "isActive", ("version (optimistic concurrency)", {"weight": 700})], head=core)
+        "isActive", ("version (optimistic concurrency)", {"weight": 700}),
+        ("fence ($inc per booking, P-38)", {"weight": 700})], head=core)
     # column 0 (supporting)
     y0 = box("sessions", 0, top, [
         "userId → users", "refreshTokenHash (SHA-256, unique)", "family (rotation chain), replacedBy",
