@@ -26,7 +26,7 @@ A complete web application solution plus a project document, poster and live dem
 | Week | Deliverable | Marks |
 |---|---|---|
 | 6 | Project Proposal & SRS (Progress Report 1) | 25% ✅ submitted 24 Oct |
-| 8 | **UI/UX Design & Interactive Prototype (Progress Report 2)** | 25% ⚠️ not on Canvas yet |
+| 8 | **UI/UX Design & Interactive Prototype (Progress Report 2)** | 25% ✅ submitted on Canvas (no copy kept in the repo) |
 | 13–14 | Final Report & Code Submission | 25% |
 | 13–14 | Demo & Poster Presentation | 25% |
 
@@ -36,7 +36,7 @@ Late policy (from the Canvas page): −10% if late, −10% for each further day,
 
 One PDF per team, with all names and IDs on the cover. It needed: a novel real-world problem, objectives, scope, deliverables · users, roles, use cases or stories, FRs and NFRs · anticipated challenges · collaboration plan (channels, meetings, tools, timeline) · tech stack, architecture diagram, deployment plan · testing, security (authn, authz, input validation) and maintenance plan · individual task allocation + a shared Git repo.
 
-## 2. Project Prototype (Progress Report 2) ⚠️ Week 8
+## 2. Project Prototype (Progress Report 2): submitted, Week 8
 
 - [ ] **Interactive prototype in Figma** that covers the user requirements and follows UI/UX principles and industry standards
   - Must show the major pages: **home, login/registration, core feature pages, profile**, plus wireframes and the navigation flow

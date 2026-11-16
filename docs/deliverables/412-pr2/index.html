@@ -40,12 +40,12 @@
   <div class="t1">PadelHub: Progress Report 2</div>
   <div class="t2">Database Integration and Security Plan · a multi-club padel court booking system</div>
   <div class="meta">Abdulla Madan (S2400025) · Ziyad Alhajri (F2300078) · Hussain Humood (F2300100) · Submitted 19 November 2026<br>
-  Live app: https://padelhub.devziyad.top · Code: github.com/Amadan04/PadelHub (private; access on request). Every result below comes from scripts and outputs in the evidence pack shipped with the code, re-run on 15–16 Nov 2026 on the deployed commit 94f39f2.</div>
+  Live app: https://padelhub.devziyad.top · Code: github.com/Amadan04/PadelHub (private; access on request). Every result below comes from the evidence pack shipped with the code, re-run 15–16 Nov 2026 on 94f39f2 and release 1.1 (2846050, live); the k6 race is from 8 Nov.</div>
 </div>
 
 <!-- ============================ 1 ============================ -->
 <h1 id="s1" style="margin-top:2pt">1. Progress since Report 1</h1>
-<p>Report 1 (27 Oct) delivered the data model on MongoDB Atlas, with mongosh scripts. The database now sits behind a working API: changes spanning several documents run in majority transactions, all 94 API operations declare an access policy, and 50 simultaneous bookings for one slot book exactly one. 247 backend tests pass against a real MongoDB replica set (89.02 % coverage).</p>
+<p>Report 1 (27 Oct) delivered the data model on MongoDB Atlas, with mongosh scripts. The database now sits behind a working API: changes spanning several documents run in majority transactions, all 94 API operations declare an access policy, and 50 simultaneous bookings for one slot book exactly one. 247 backend tests pass against a real MongoDB replica set (89.02 % coverage, release 1.1).</p>
 <p><b>What changed in the data model.</b> The model grew from 7 to 14 collections (sessions, tokens, notifications, avatars, a daily booking counter, idempotency keys) and from 11 to 34 secondary indexes. Four unused indexes were dropped: Report 1's 2dsphere and club text indexes, a user text index and a payments index. "Clubs near me" was dropped, and keyword search uses an escaped regular expression. The double-booking index and version-checked update from Report 1 are unchanged. The wallet became a simulated card with an append-only <code>payments</code> ledger, the embedded waitlist became its own collection, prices became time bands, reviews became one per player per booking, and the lockout went from 30 to 15 minutes.</p>
 <p><b>From Atlas to self-hosted MongoDB 8.</b> On 9 Nov the team moved production from Atlas, Vercel and Render to one Docker host we control, so that we have one platform, no third-party accounts, and the API and web app on one origin. MongoDB 8.0 runs as a single-node replica set, because transactions need a replica set. We gave up Atlas's 3-node failover, managed TLS and encryption at rest (our free M0 tier had no snapshots). In exchange we added keyFile authentication, two least-privilege users (app, backup; root only in a one-off setup container), no published database port and our own backup container. <b>FastAPI instead of Express:</b> our proposal chose FastAPI with the official async PyMongo driver. FastAPI dependencies play the role of Express middleware, and Pydantic replaces Joi or Zod.</p>
 
@@ -202,7 +202,7 @@
   </div>
   <div class="grid" style="grid-template-columns: 116mm 1fr;margin-top:4pt">
     <div><img class="term" src="img/db-denied.png" alt="App user denied" style="width:116mm"><div class="small" style="margin-top:1pt">(c) The API user's destructive commands are refused</div></div>
-    <figcaption style="text-align:left;margin:0">Figure 2. Database tests as captured on 16 Nov (production-style stack for c and d). Panel (d), the restore, is in Section 6.</figcaption>
+    <figcaption style="text-align:left;margin:0">Figure 2. Database tests, 16 Nov (c: production-style stack). The restore is Figure 3.</figcaption>
   </div>
 </figure>
 
@@ -214,8 +214,8 @@
   <li><b>Restore</b> (<code>padelhub_db/restore.sh</code>). The script verifies the SHA-256, which detects corruption but not tampering because the checksum lives on the same host. It then decrypts and restores into <code>padelhub_restore</code>; restoring over live data needs <code>ALLOW_LIVE_RESTORE=yes</code>. Finally it compares counts and runs <code>check_integrity.py</code>. It checks shares against prices, paid amounts against the ledger, refunds against charges, one confirmed booking per slot, and each club's rating counters against its reviews; that last check matters after a one-collection restore of <code>reviews</code>, as the counters live in <code>clubs</code>.</li>
 </ul>
 <div class="grid" style="grid-template-columns: 1fr 72mm">
-<p><b>Restore drill of a dropped collection, as promised in the proposal</b> (production-style stack, real backup service, passphrase set, 16 Nov). The encrypted archive was 23,424 bytes and took about 1.4 s; a wrong passphrase gives "bad decrypt". As <code>padelhub_app</code>, <code>db.reviews.drop()</code> is refused. As root, simulating an operator mistake, it succeeds and reviews go from 27 to 0. Then <code>COLLECTION=reviews ALLOW_LIVE_RESTORE=yes padelhub_db/restore.sh &lt;archive&gt;.enc padelhub</code> verified, decrypted and restored 27 reviews in 2.3 s in total. All 14 collection counts match, the indexes and validator are back, and the integrity check passed (Figure 2d).</p>
-<figure style="margin:0"><img class="term" src="img/db-restore.png" alt="Restore output" style="width:72mm"><figcaption>Figure 2d. <code>restore.sh</code> output, 16 Nov.</figcaption></figure>
+<p><b>Restore drill of a dropped collection, as promised in the proposal</b> (production-style stack, real backup service, passphrase set, 16 Nov). The encrypted archive was 23,424 bytes and took about 1.4 s; a wrong passphrase gives "bad decrypt". As <code>padelhub_app</code>, <code>db.reviews.drop()</code> is refused. As root, simulating an operator mistake, it succeeds and reviews go from 27 to 0. Then <code>COLLECTION=reviews ALLOW_LIVE_RESTORE=yes padelhub_db/restore.sh &lt;archive&gt;.enc padelhub</code> verified, decrypted and restored 27 reviews in 2.3 s in total. All 14 collection counts match, the indexes and validator are back, and the integrity check passed (Figure 3).</p>
+<figure style="margin:0"><img class="term" src="img/db-restore.png" alt="Restore output" style="width:72mm"><figcaption>Figure 3. <code>restore.sh</code> output, 16 Nov.</figcaption></figure>
 </div>
 
 <!-- ============================ 7 ============================ -->
@@ -266,7 +266,7 @@
 <tr><td>Dumps are not point-in-time</td><td>A booking may be captured without its payment</td><td><code>check_integrity.py</code> after restores; oplog dump before risky changes</td></tr>
 <tr><td>Account lockout as denial of service</td><td>Anyone knowing an e-mail can lock that user out [5]</td><td>Lock per account and IP, or CAPTCHA</td></tr>
 </table>
-<div class="branch"><b>Fixed after the 15 Nov evidence (deployed 15 Nov, commit 94f39f2; re-tested 16 Nov):</b>
+<div class="branch"><b>Fixed after the 15 Nov evidence (94f39f2, 15 Nov; item 5 in 2846050, 16 Nov; re-tested 16 Nov):</b>
 <ol>
   <li>app user moved to a custom role without drop; <code>mongod --noscripting</code></li>
   <li>4 unused indexes dropped</li>
@@ -281,8 +281,8 @@ Kept on purpose: no <code>--oplog</code>; it needs a whole-instance dump, which 
 
 <!-- ============================ 9 ============================ -->
 <h1 id="s9">9. Team contributions in this phase</h1>
-<p>All commits use one git identity, by team rule, and a commit-ownership ledger in the repository records the owner of each of its 181 rows (16 Nov): Abdulla 59 owned, 25 "backup" commits in teammates' areas and 38 shared; Hussain 38 owned; Ziyad 21 owned.</p>
-<p>Report 1 said each pull request was reviewed by a second member. None of the six merged pull requests has a review recorded on GitHub, so the record does not support that. CI gated every merge instead (lint, types, 247 backend tests, image smoke test, secret scan).</p>
+<p>All commits use one git identity, by team rule, and a commit-ownership ledger in the repository records the owner of each of its 185 rows (tag v1.1, 16 Nov): Abdulla 59 owned, 25 "backup" commits in teammates' areas and 42 shared; Hussain 38 owned; Ziyad 21 owned.</p>
+<p>Report 1 said each pull request was reviewed by a second member. None of the eight merged pull requests has a review recorded on GitHub, so the record does not support that. CI gated every merge instead (lint, types, 247 backend tests, image smoke test, secret scan).</p>
 <table>
 <caption>Table 9. Who did what for this report</caption>
 <tr><th>Member</th><th>Integration code</th><th>Security and reliability work</th><th>Sections</th></tr>

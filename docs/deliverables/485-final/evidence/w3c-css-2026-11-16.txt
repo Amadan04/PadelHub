@@ -1,0 +1,234 @@
+W3C CSS Validator results for https://padelhub.devziyad.top/assets/index-WGhhPnZz.css
+
+
+Sorry! We found the following errors (60)
+
+
+URI : https://padelhub.devziyad.top/assets/index-WGhhPnZz.css
+
+Line : 1 
+       Property “margin-trim” doesn't exist : 
+       block
+Line : 1 #root
+       Property “container-type” doesn't exist : 
+       inline-size
+Line : 1 .-mx-\[clamp\(16px\,3cqw\,40px\)\]
+       Parse Error
+       ,3cqw,40px))
+Line : 1 .px-\[clamp\(12px\,3cqw\,40px\)\]
+       Parse Error
+       ,3cqw,40px)
+Line : 1 .px-\[clamp\(16px\,3cqw\,40px\)\]
+       Parse Error
+       ,3cqw,40px)
+Line : 1 .px-\[clamp\(18px\,3cqw\,48px\)\]
+       Parse Error
+       ,3cqw,48px)
+Line : 1 .px-\[clamp\(24px\,5cqw\,72px\)\]
+       Parse Error
+       ,5cqw,72px)
+Line : 1 .pl-\[clamp\(16px\,5cqw\,72px\)\]
+       (Value Error : padding-left (nullbox.html#propdef-padding-left))
+       Parse Error
+Line : 1 .pl-\[clamp\(28px\,5cqw\,72px\)\]
+       (Value Error : padding-left (nullbox.html#propdef-padding-left))
+       Parse Error
+Line : 1 .transition-colors
+       “--tw-gradient-from” is not a “transition-property” value : 
+       color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to
+Line : 1 :root
+       Parse Error
+        6.6cqw, 92px)
+Line : 1 :root
+       Parse Error
+        4.4cqw, 60px)
+Line : 1 :root
+       Parse Error
+        3.6cqw, 48px)
+Line : 1 :root
+       Parse Error
+        3.4cqw, 44px)
+Line : 1 :root
+       Parse Error
+        3cqw, 40px) 40px
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+Line : 1 
+       Unrecognized at-rule “@property”
+
+
+Warnings (80)
+
+URI : https://padelhub.devziyad.top/assets/index-WGhhPnZz.css
+
+Line : 1 -  “-webkit-hyphens” is a vendor extension
+Line : 1 -  “-moz-orient” is a vendor extension
+Line : 1 -  “-webkit-text-size-adjust” is a vendor extension
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  “-webkit-tap-highlight-color” is a vendor extension
+Line : 1 -  “-webkit-text-decoration” is a vendor extension
+Line : 1 -  “-webkit-text-decoration” is a vendor extension
+Line : 1 -  “-webkit-text-decoration” is a vendor extension
+Line : 1 -  “-webkit-text-decoration” is a vendor extension
+Line : 1 -  “-webkit-text-decoration” is a vendor extension
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  “:-moz-focusring” is a vendor extended pseudo-class
+Line : 1 -  “-webkit-appearance” is a vendor extension
+Line : 1 -  “::-webkit-search-decoration” is a vendor extended pseudo-element
+Line : 1 -  “-webkit-appearance” is a vendor extension
+Line : 1 -  “::-webkit-date-and-time-value” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-datetime-edit” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-datetime-edit-fields-wrapper” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-datetime-edit” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-datetime-edit-year-field” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-datetime-edit-month-field” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-datetime-edit-day-field” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-datetime-edit-hour-field” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-datetime-edit-minute-field” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-datetime-edit-second-field” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-datetime-edit-millisecond-field” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-datetime-edit-meridiem-field” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-calendar-picker-indicator” is a vendor extended pseudo-element
+Line : 1 -  “:-moz-ui-invalid” is a vendor extended pseudo-class
+Line : 1 -  “button” is not defined by any specification as an allowed value for “appearance”, but is supported in multiple browsers
+Line : 1 -  “button” is not defined by any specification as an allowed value for “appearance”, but is supported in multiple browsers
+Line : 1 -  “::-webkit-inner-spin-button” is a vendor extended pseudo-element
+Line : 1 -  “::-webkit-outer-spin-button” is a vendor extended pseudo-element
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  “-webkit-font-smoothing” is a vendor extension
+Line : 1 -  “-moz-osx-font-smoothing” is a vendor extension
+Line : 1 -  “-webkit-text-size-adjust” is a vendor extension
+Line : 1 -  “-moz-text-size-adjust” is a vendor extension
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  “auto” is not defined by any specification as an allowed value for “pointer-events”, but is supported in multiple browsers
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  “color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events” is a vendor extension
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Due to their dynamic nature, CSS variables are currently not statically checked
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+Line : 1 -  Family names containing whitespace should be quoted. If quoting is omitted, any whitespace characters before and after the name are ignored and any sequence of whitespace characters inside the name is converted to a single space. 
+
+
+
+Valid CSS information
+

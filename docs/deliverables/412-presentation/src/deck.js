@@ -68,6 +68,15 @@ async function icon(Comp, color, size = 256) {
     slideNumber: { x: M, y: 7.0, w: 0.4, h: 0.32, fontFace: BODY, fontSize: 14, color: MUTED, align: "left" },
   });
 
+  pres.defineSlideMaster({
+    title: "PH_APPX", background: { color: WHITE },
+    objects: [
+      { placeholder: { options: { name: "title", type: "title", x: M, y: 0.5, w: 3.4, h: 2.1, fontFace: HEAD, fontSize: 26, bold: true, color: INK, align: "left", valign: "top", margin: 0 }, text: "" } },
+      { text: { text: "PadelHub · COSC 412 · Fall 2026", options: { x: 1.05, y: 7.0, w: 3.2, h: 0.32, fontFace: BODY, fontSize: 14, color: MUTED, margin: 0 } } },
+    ],
+    slideNumber: { x: M, y: 7.0, w: 0.4, h: 0.32, fontFace: BODY, fontSize: 14, color: MUTED, align: "left" },
+  });
+
   // ---------- helpers ----------
   const text = (s, t, o) => s.addText(t, { isTextBox: true, fontFace: BODY, color: INK, margin: 0, valign: "top", fontSize: BODY_PT, ...o });
   const box = (s, x, y, w, h, fill, extra = {}) =>
@@ -224,13 +233,13 @@ async function icon(Comp, color, size = 256) {
   // ======================= 4. SCHEMA + ER =======================
   {
     const s = content("Schema: 14 collections, embed vs reference", null, "A");
-    const erH = 5.3, erW = erH * (1320 / 1112);
-    s.addImage({ altText: "ER diagram of the core collections: users, clubs, courts, bookings, payments, waitlist_entries, reviews", path: path.join(IMG, "er-core-v2.png"), x: M, y: 1.18, w: erW, h: erH });
-    
-    const ex = M + erW + 0.3, ew = W - M - ex;
+    const erH = 5.3, erW = erH * (1320 / 1024);
+    s.addImage({ altText: "ER diagram of the core collections: clubs, courts and bookings, with the version and fence fields and the double-booking guard index", path: path.join(IMG, "er-core-v2.png"), x: M, y: 1.18, w: erW, h: erH });
+
+    const ex = M + erW + 0.25, ew = W - M - ex;
     const er = [
-      ["EMBED", LIME, INK, "bookings.players[] 1–4 · clubs.priceBands[] ≤ 30 · courts.blocks[] ≤ 50"],
-      ["REFERENCE", BLUE, WHITE, "payments ledger, reviews, waitlist, audit_logs: they grow or must stay immutable"],
+      ["EMBED", LIME, INK, "bookings.players[]\u00A01–4, clubs.priceBands[]\u00A0≤\u00A030, courts.blocks[]\u00A0≤\u00A050"],
+      ["REFERENCE", BLUE, WHITE, "payments, reviews, waitlist, audit_logs: they grow or must stay immutable"],
     ];
     text(s, "Embed what is bounded and read with its parent; reference what grows or must stay immutable.", { x: ex, y: 1.18, w: ew, h: 1.1, fontSize: 20, color: BLUE, italic: true });
     er.forEach(([tag, fill, col, body], i) => {
@@ -244,7 +253,7 @@ async function icon(Comp, color, size = 256) {
       { x: ex + 0.15, y: 5.5, w: ew - 0.3, h: 1.25, valign: "middle" });
     notes(s, `
       PRESENTER: Abdulla. Time: 0:45 (15-min) / 1:15 (full). (I wrote the schema validators and indexes, schema.py.)
-      The diagram shows the core of the 14 collections; the full diagram with the 7 supporting collections (sessions, tokens, notifications, audit_logs, avatars, booking_day_counters, idempotency_keys) is in the appendix.
+      The diagram shows the core of the 14 collections (clubs, courts, bookings); the referenced collections are listed on the right, and the full diagram with the 7 supporting collections (sessions, tokens, notifications, audit_logs, avatars, booking_day_counters, idempotency_keys) is in the appendix.
       Our rule: embed what is bounded and always read with its parent. A booking embeds its 1 to 4 players with each share in integer fils; a club embeds its schedule and price bands; a court embeds its maintenance blocks. Every embedded array has a cap in the validator, so a document can never grow without limit.
       Reference what grows without limit, is shared, or must stay immutable: the payments ledger is append-only, and reviews, the waitlist and the audit log are their own collections. The waitlist moved out of the court document for exactly this reason (decision D2).
       Every collection has a strict $jsonSchema validator with validationAction error and additionalProperties false; I will show a direct insert being rejected with code 121 right after slide 8.
@@ -343,7 +352,7 @@ async function icon(Comp, color, size = 256) {
     const rows = [[hd("Endpoint"), hd("Guest", "center"), hd("Player", "center"), hd("Mgr A", "center"), hd("Mgr B", "center"), hd("Admin", "center")]]
       .concat(data.map((r) => [ep(r[0])].concat(r.slice(1).map(C2))));
     s.addTable(rows, { x: M, y: 1.8, w: 8.65, colW: [3.95, 0.94, 0.94, 0.94, 0.94, 0.94], fontFace: BODY, fontSize: 18, color: INK, border: { type: "solid", color: WHITE, pt: 2 }, valign: "middle", rowH: 0.58, margin: [3, 5, 3, 5] });
-    text(s, "401 not logged in · 403 wrong role · 404 hidden, no leak · Mgr B = other club", { x: M, y: 6.0, w: 8.65, h: 0.4, fontSize: 16, color: GREY });
+    text(s, [{ text: "401 not logged in · 403 wrong role", options: { breakLine: true } }, { text: "404 hidden, no leak · Mgr B = other club" }], { x: M, y: 5.98, w: 8.65, h: 0.8, fontSize: 18, color: GREY });
     const cards = [
       ["94 routes, 0 without a policy", "A unit test fails the build if one is missing."],
       ["User re-read every request", "Deactivated → 403; role change → old token 401."],
@@ -384,7 +393,7 @@ async function icon(Comp, color, size = 256) {
       text(s, n, { x, y: 1.85, w: 1.85, h: 0.85, fontFace: HEAD, fontSize: 44, bold: true, color: c, align: "center", valign: "middle" });
       text(s, l, { x, y: 2.72, w: 1.85, h: 0.42, align: "center", color: GREY });
     });
-    term(s, 6.9, 3.4, W - M - 6.9, 1.85, "re-run after fixes · 15 Nov 2026", [
+    term(s, 6.9, 3.4, W - M - 6.9, 1.85, "(evidence run, 15–16 Nov)", [
       "confirmed rows for slot = 1",
       "p50 866 ms · p95 1,134 ms",
       [["RESULT: ", TERMTXT], ["PASS", TGREEN, true]],
@@ -405,7 +414,8 @@ async function icon(Comp, color, size = 256) {
       3. A retry also conflicts with any other loser holding the fence at that moment, so the losers pass the court document roughly one at a time.
       4. A retry that starts after the winner commits passes the fence, re-checks the rules, and only then inserts: E11000 on uniq_confirmed_slot, which the API maps to 409 SLOT_TAKEN with alternatives.
       Measured on main 94f39f2 (16 Nov, local stack, 3 runs, demo/rehearsal-race-retries.txt): serverStatus().transactions rose by 313 to 422 started, 1 committed, 312 to 421 aborted, and metrics.operation.writeConflicts by 263 to 372. So 50 requests needed 263 to 372 extra attempts, 5 to 7 per loser; every loser's last attempt aborts on E11000. Correctness is unchanged: 1 created, 49 SLOT_TAKEN, 0 server errors in every run. Race latency on this laptop ranged from p95 0.9 s to 3.5 s across runs; the evidence run is p95 1,134 ms. All are above our 500 ms target, which stays open (P-12). The time is retries through one court document plus 49 alternative searches in one API process.
-      The cost of the fence: it is per court, so bookings for different slots on the same court now serialise too. Measured: 8 players booking 8 different slots on one court at the same instant needed 22 to 28 retries; p50 was 106 to 160 ms. Acceptable because a court has about 10 bookable 90-minute slots a day and the transactions are short. The next step is a finer fence: one document per (court, business date), so different days never conflict.
+      Live laptop vs evidence: the p95 on the slide is the evidence run (15–16 Nov). The live laptop is slower: rehearsal p95 0.9–3.5 s, so if the live number is higher, say so and point at the evidence label.
+      The cost of the fence: it is per court, so bookings for different slots on the same court now serialise too. Measured (3 runs): 8 players sent 8 requests for 8 different slots on one court at the same instant; 7 bookings were created and 1 got 409 SLOT_TAKEN (one slot was already taken). Those 8 requests needed 22 to 28 retries; p50 was 106 to 160 ms. Acceptable because a court has about 10 bookable 90-minute slots a day and the transactions are short. The next step is a finer fence: one document per (court, business date), so different days never conflict.
       Majority on one node: with a single member, w: majority is acknowledged by that one node (journaled). It is correct but it is not replication; a 3-node replica set is the next step.
       Charged once (decision P-37): the charge sits inside the callback, which the driver re-runs (as the race shows, often), so the charge is wrapped in ChargeOnce, which lives outside the callback. The first run charges; a re-run for the same amount reuses that charge; if the transaction finally fails, the charge is voided (refunded). Tests: test_charge_once.py (a transient retry charges once; a charge from a rolled-back booking is refunded). Ambiguous commits (commit 6c95328): if the transaction raises although the commit may have gone through (commit result unknown after the driver's retries, or a network error after the commit), the charge is refunded only after confirming the rollback: the charge's payments row, written in the same transaction, is read back. Found: the charge stays and the request answers as a success. Not found: refunded. Unreadable: kept and logged for reconciliation, never refunded blindly. With a real gateway we would still authorise inside the transaction and capture after commit through an outbox.
       LIVE (after this slide): run the race, show the winner's document in mongosh, then a direct insert rejected with code 121. Commands: DEMO-SCRIPT.md section 3.2.
@@ -470,8 +480,8 @@ async function icon(Comp, color, size = 256) {
       [mono("?q=.*|(a+)+$"), res("200 escaped", OK)],
       [mono("<script> in a review"), res("stored as text", OK)],
     ];
-    s.addTable(rows, { x: 6.25, y: 1.8, w: W - M - 6.25, colW: [4.0, 2.48], fontFace: BODY, fontSize: 18, color: INK, border: { type: "solid", color: LINE, pt: 0.75 }, fill: { color: WHITE }, rowH: 0.56, valign: "middle", margin: [2, 8, 2, 8] });
-    text(s, "7 of 13 cases · no 5xx in any run", { x: 6.25, y: 6.3, w: 6.4, h: 0.3, fontSize: 14, color: MUTED });
+    s.addTable(rows, { x: 6.25, y: 1.8, w: W - M - 6.25, colW: [4.0, 2.48], fontFace: BODY, fontSize: 18, color: INK, border: { type: "solid", color: LINE, pt: 0.75 }, fill: { color: WHITE }, rowH: 0.54, valign: "middle", margin: [2, 8, 2, 8] });
+    text(s, "7 of 13 cases · no 5xx in any run", { x: 6.25, y: 6.17, w: 6.4, h: 0.38, fontSize: 16, color: GREY });
     live(s, "Hussain: RBAC matrix · injection · delete a review");
     notes(s, `
       PRESENTER: Hussain. Time: 0:25 + live 1:00 (15-min: do not read the table out; the live output shows it) / 1:00 + live 1:30 (full). (I wrote the input guard middleware and the reviews API.)
@@ -484,7 +494,7 @@ async function icon(Comp, color, size = 256) {
 
   // ======================= 11. BACKUP / RESTORE =======================
   {
-    const s = content("Backup and restore drill", "We dropped a collection on purpose and brought it back, verified", "H");
+    const s = content("Backup and restore drill", "We dropped a collection on purpose and brought it back, verified (evidence run, 15–16 Nov)", "H");
     const steps = [["Backup", "encrypted .enc"], ["Drop reviews", "27 → 0"], ["Verify", "sha256 OK"], ["Restore", "reviews only, 2.3 s"], ["Counts", "14 / 14 match"], ["Integrity", "27 back, OK"]];
     steps.forEach(([t, d], i) => {
       const col = i % 3, r = Math.floor(i / 3);
@@ -516,6 +526,7 @@ async function icon(Comp, color, size = 256) {
     notes(s, `
       PRESENTER: Hussain. Time: 0:30 + live 1:15 (15-min) / 1:15 + live 2:00 (full). (I wrote backup.sh, restore.sh and the first drill; this drill uses the same mongodump command as the production backup container.)
       Steps, from the re-run after the fixes on 15 Nov, on a production-style stack (access control, keyFile, --noscripting) with the real backup container: record the counts of all 14 collections; the backup container writes an encrypted archive (mongodump --gzip piped through OpenSSL AES-256-CBC with PBKDF2, 23 KB) plus a SHA-256 checksum of the encrypted file; a wrong passphrase gives "bad decrypt". Drop reviews: as padelhub_app the drop is refused (Unauthorized), so the "disaster" is done as root; reviews 27 → 0. Restore with padelhub_db/restore.sh COLLECTION=reviews: it checks the checksum first, decrypts, and restores only that collection, 2.3 s in total; reviews 27 again, with its indexes and validator; all 14 counts match; check_integrity.py: 157 bookings, 123 card ledger rows, 7 clubs, integrity OK.
+      Live laptop vs evidence: the 2.3 s on the slide is the evidence run (15–16 Nov). The live laptop is slower: in the rehearsal restore.sh took 4.1 s including the integrity check (race p95 0.9–3.5 s).
       Honest limits (be ready for these):
       1. Point in time: the hourly dump of padelhub runs without --oplog, by decision (P-40). --oplog only works on a whole-instance dump, which would put the admin users' password hashes in every archive, and --oplogReplay cannot be combined with a one-collection restore. So a dump is not point-in-time across collections: a transaction committing during the ~1 s dump can appear half (a booking without its payment), and check_integrity.py reports it after a restore. For a consistent copy before risky work, the hosting guide gives a full-instance mongodump --oplog restored into a throwaway mongod, or a volume snapshot after fsyncLock.
       2. Partial restore drift: restoring one collection from an older dump puts back old reviews while clubs.ratingSum/ratingCount keep their newer $inc values. Our drill passed because nothing was written between the dump and the drop. check_integrity.py checks "ratings = visible reviews", so it would flag the drift; the fix is to recompute the counters from the reviews with one aggregation after a partial restore, or restore related collections together.
@@ -558,7 +569,9 @@ async function icon(Comp, color, size = 256) {
     gaps.forEach((g, i) => {
       const y = 2.3 + i * 0.66;
       iconCircle(s, gx + 0.2, y + 0.05, 0.34, WARN, I.cross);
-      text(s, g, { x: gx + 0.65, y, w: W - M - gx - 0.8, h: 0.46, valign: "middle" });
+      const last = i === gaps.length - 1;
+      text(s, last ? [{ text: g, options: { breakLine: true } }, { text: "(evidence run, 15–16 Nov)", options: { fontSize: 16, color: GREY } }] : g,
+        { x: gx + 0.65, y, w: W - M - gx - 0.8, h: last ? 0.8 : 0.46, valign: last ? "top" : "middle" });
     });
     text(s, [{ text: "By decision: ", options: { bold: true, color: INK } }, { text: "--oplog stays off (P-40)", options: { color: GREY } }],
       { x: gx + 0.2, y: 5.75, w: W - M - gx - 0.4, h: 0.95, valign: "middle" });
@@ -568,7 +581,7 @@ async function icon(Comp, color, size = 256) {
       The items in blue were fixed after the 15 Nov evidence run and re-tested the same day on main 94f39f2:
       DB privileges (P-35): padelhub_app now has only the custom role padelhubApp: find, insert, update, remove, listCollections, listIndexes, collStats, dbStats, killCursors on padelhub. As padelhub_app, reviews.drop(), dropIndex("uniq_confirmed_slot"), createIndex, collMod and dropDatabase all return Unauthorized (13), and the collection, the guard index and the validator are still there afterwards. Normal reads and writes still work.
       --noscripting (P-39): no server-side JavaScript; $where fails with code 6108304 and $function with 31264, even as root. Backups (P-34): AES-256-CBC with PBKDF2, the checksum covers the encrypted file. Rate limits (P-42): the default 120 per minute per IP now applies to every API route; request 121 got 429 with Retry-After: 59, and the auth limit (5 per minute) answers 429 with Retry-After: 58. Idempotency: a duplicate Idempotency-Key sent in parallel now gets the replayed 201 (not to be confused with a duplicate-key E11000). Card charged once (P-37) and the write-skew fence (P-38) are explained on slide 8; both have integration tests among the 247 backend tests. The fence covers every booking path, online bookings and manager walk-ins, against blocks, closed days and schedule changes (walk-ins since commit 0d1d72a).
-      Still open: no TLS between the app and MongoDB (they share an internal Docker network, nothing leaves the host); no encryption at rest (the encrypted storage engine is Enterprise/Atlas only, so on Community this means disk encryption such as LUKS); the off-site copy is a documented host cron job (rclone, encrypted files only, 30 days) that our evidence does not show running; race p95 1,134 ms is still above the 500 ms target (P-12).
+      Still open: no TLS between the app and MongoDB (they share an internal Docker network, nothing leaves the host); no encryption at rest (the encrypted storage engine is Enterprise/Atlas only, so on Community this means disk encryption such as LUKS); the off-site copy is a documented host cron job (rclone, encrypted files only, 30 days) that our evidence does not show running; race p95 1,134 ms (evidence run, 15–16 Nov) is still above the 500 ms target (P-12). The live laptop is slower: rehearsal p95 0.9–3.5 s, restore 4.1 s.
       By decision, not a gap we forgot: --oplog stays off (P-40) so that one collection can be restored on its own; see slide 11.
       Hand over to slide 13: "Each of us shares one challenge."`);
   }
@@ -578,7 +591,7 @@ async function icon(Comp, color, size = 256) {
     const s = content("Challenges and insights", "One challenge each: concurrency, scaling, security", "ALL", "ALL THREE");
     const cols = [
       ["A", "Concurrency", "Two players, one slot: check-then-insert races.", "Only the database can serialise it.", "Unique partial index + court fence, one transaction."],
-      ["Z", "Scaling", "50 bookings, one slot: 263–372 retries, p95 1.1 s.", "The fence serialises a court, even other slots.", "Fence per court-day; 3-node set; shard logs."],
+      ["Z", "Scaling", "50 bookings, one slot: 263–372 retries, p95 1.1 s (evidence run).", "The fence serialises a court, even other slots.", "Fence per court-day; 3-node set; shard logs."],
       ["H", "Security", "Operator injection, mass assignment in JSON.", "Validate the shape before the meaning.", "Guard + extra=forbid + $jsonSchema + CRUD-only role."],
     ];
     cols.forEach(([k, t, prob, ins, sol], i) => {
@@ -596,9 +609,9 @@ async function icon(Comp, color, size = 256) {
     notes(s, `
       PRESENTERS: all three, left to right. Time: 0:50 (15-min: Abdulla 0:15, Ziyad 0:20, Hussain 0:15) / 2:00, 0:40 each (full).
       ABDULLA (concurrency): Checking that the slot is free and then inserting has a race window. Only the database can serialise this, so the unique partial index is the real guard and the app check is only for a friendly message. Since the fixes, the court fence also orders concurrent bookings of one court and stops write skew with blocks and schedule changes; the index is still the guarantee. Transactions need a replica set, so rs0 runs everywhere, including CI, where we had to use MongoDB 7.0 because MongoDB 8 does not start on the GitHub runner kernels.
-      ZIYAD (scaling): My k6 load test with 50 users on the normal mix gave p95 112 ms, 0 % errors. The burst of 50 bookings on one slot gave p95 1.1 s in the evidence re-run (2.2 s before the fixes); still above our 500 ms target, so it stays open. On main with the fence, serverStatus shows 263 to 372 extra transaction attempts per race: the losers wait their turn on the court document, and each then computes alternatives. Insight: the per-court fence serialises a court, even bookings for different slots (8 bookings for 8 slots: 22 to 28 retries). Next steps: a fence per (court, business date), cap or cache the alternatives, more API workers. Scaling out (slide 14, shown in the full plan): first a 3-node replica set; keep bookings unsharded at this size and shard the big append-only collections (audit_logs, notifications); a booking transaction that crossed shards would become a two-phase commit.
+      ZIYAD (scaling): My k6 load test with 50 users on the normal mix gave p95 112 ms, 0 % errors. The burst of 50 bookings on one slot gave p95 1.1 s in the evidence re-run (2.2 s before the fixes); still above our 500 ms target, so it stays open. On main with the fence, serverStatus shows 263 to 372 extra transaction attempts per race: the losers wait their turn on the court document, and each then computes alternatives. Insight: the per-court fence serialises a court, even bookings for different slots (8 requests for 8 different slots, 7 bookings because one slot was already taken: 22 to 28 retries). Next steps: a fence per (court, business date), cap or cache the alternatives, more API workers. Scaling out is the next slide (14), which I present in both plans.
       HUSSAIN (security): The NoSQL-specific risk is operator injection and mass assignment through JSON. Insight: validate the shape before the meaning. And the least-privilege lesson: the built-in readWrite role still allows dropping collections and indexes, so the app now has a custom CRUD-only role, and drop, dropIndex and collMod return Unauthorized.
-      Hand over: in the 15-min plan to slide 16 (contributions); in the full plan to slide 14.`);
+      Hand over: Ziyad stays at the laptop for slide 14 (both plans).`);
   }
 
   // ======================= 14. SCALING OUT =======================
@@ -628,15 +641,17 @@ async function icon(Comp, color, size = 256) {
       { text: "the booking transaction writes bookings, payments, notifications and audit. Across shards it becomes a two-phase commit: more round trips, more aborts. Keep it on one shard, or move notifications/audit to an outbox.", options: { color: WHITE } },
     ], { x: M + 0.2, y: 5.38, w: W - 2 * M - 0.4, h: 1.35, valign: "middle" });
     notes(s, `
-      PRESENTER: Ziyad. Time: skipped in the 15-min plan (Q&A backup) / 1:15 (full). (I wrote the k6 load and race tests.)
+      PRESENTER: Ziyad. Time: 0:40 (15-min: the two options, the cost box, and the reports line below) / 1:15 (full). (I wrote the k6 load and race tests.)
+      15-min version, say: "First a 3-node replica set. If we sharded bookings, the shard key would have to prefix the unique guard and the booking code, so our pick is to keep bookings on one shard and shard only the big append-only logs. Either way, a booking transaction across shards becomes a two-phase commit. And for analytics, the manager reports are computed live from bookings on every request: that is our warehouse substitute until the data needs a nightly club_daily_stats table."
+      (Precise, if asked: the reports endpoint reads the period's bookings with one find served by the club_day index and sums occupancy, no-shows, revenue and peak times in the API (services/manager_ops.py, _period); it is not a $group pipeline. The no-show flags on the Today screen are a $group aggregation over bookings.)
       Today: one single-node replica set. Step one is a 3-node replica set: w: majority then means 2 of 3 nodes, and we get automatic failover with no code change. Reads could go to secondaries for reports.
       Sharding rule: on a sharded collection the shard key must be a prefix of every unique index, and the shard-key index itself cannot be partial.
       Option A: shard bookings on {clubId, slotStart}. The guard must be rebuilt as {clubId, slotStart, courtId} unique with the same partial filter (confirmed only), and we need a plain, non-partial {clubId, slotStart} index for the shard key. bookings also has uniq_code {code: 1}; that cannot be enforced across shards. Fixes: a small unsharded booking_codes collection with _id = code, inserted in the same transaction (its duplicate-key error keeps the existing retry); and the code can carry a club prefix so /b/{code} lookups route to one shard.
       Option B, our pick at this size: keep bookings unsharded, because the data is small and the load is hot per club and per evening, and shard only the large append-only collections: audit_logs (hashed _id) and notifications (hashed userId).
       The cost in both options: the booking transaction writes bookings, payments, notifications and audit_logs. If those live on different shards, it becomes a distributed transaction with two-phase commit through a coordinator: extra round trips, longer lock times, more aborts. Mitigation: keep the transaction's collections on one shard (co-locate by clubId), or write notifications and audit rows to an outbox in the same shard and move them asynchronously.
       This corrects the conceptual plan in Progress Report 1, which keyed bookings on {clubId, courtId, slotStart} without dealing with uniq_code.
-      Analytics/warehousing: reports are a live $group aggregation over bookings today; the next step is a nightly $merge into club_daily_stats, read from a secondary.
-      Hand over: "Abdulla: what changed since the proposal."`);
+      Analytics/warehousing: reports are computed live from bookings today (an indexed find plus totals in the API); the next step is a nightly $merge into club_daily_stats, read from a secondary.
+      Hand over: in the 15-min plan to slide 16 ("Who built what", all three); in the full plan "Abdulla: what changed since the proposal."`);
   }
 
   // ======================= 15. CHANGES SINCE PROPOSAL =======================
@@ -649,7 +664,7 @@ async function icon(Comp, color, size = 256) {
       [g("Wallet top-ups"), "Simulated card + pay at club; ledger", "Real split checkout (D1)"],
       [g("Waitlist inside courts"), "waitlist_entries collection", "Unbounded array avoided (D2)"],
       [g("30-day off-site backups"), "Hourly, encrypted, 7 days local", "Off-site: host cron (P-34)"],
-      [g("Nightly club_daily_stats"), "Reports aggregate live", "Small data; future work"],
+      [g("Nightly club_daily_stats"), "Reports computed live", "Small data; future work"],
     ];
     s.addTable(rows, { x: M, y: 1.8, w: W - 2 * M, colW: [3.6, 4.6, 3.93], fontFace: BODY, fontSize: 18, color: INK, border: { type: "solid", color: LINE, pt: 0.75 }, fill: { color: WHITE }, rowH: 0.62, valign: "middle", margin: [3, 8, 3, 8] });
     box(s, M, 5.75, W - 2 * M, 1.05, TINT, { r: 0.08 });
@@ -660,16 +675,16 @@ async function icon(Comp, color, size = 256) {
       We planned MongoDB Atlas; on 9 November we moved to a self-hosted MongoDB 8 replica set in Docker, so the stack runs on one platform the team controls (T17). Schema, indexes and transactions are unchanged.
       We replaced the wallet with a simulated card gateway and pay-at-club (D1), which gave a real append-only ledger and multi-document transactions. The waitlist moved into its own collection because it can grow without limit, and the first player to book a freed slot wins through the same unique index (D2).
       The model grew from 7 collections and 11 indexes to 14 and 34 (after dropping 4 unused) because of refresh sessions, single-use tokens, notifications, avatars, day counters and idempotency keys.
-      Honest gaps: 7-day local retention; the 30-day off-site copy is a documented host cron job (P-34) that we have not shown running; the nightly club_daily_stats job was not built because the reports aggregate bookings live and the data volume does not need a warehouse table yet.
+      Honest gaps: 7-day local retention; the 30-day off-site copy is a documented host cron job (P-34) that we have not shown running; the nightly club_daily_stats job was not built because the reports are computed live from bookings and the data volume does not need a warehouse table yet.
       Roles: one codebase is submitted to COSC 412 and COSC 485. The build plan (spec/14) assigned work by the COSC 485 SRS use cases, where booking and checkout (UC3), invitations, cancellation and the waitlist belonged to Abdulla. So the booking transaction moved from Ziyad (412 proposal) to Abdulla; Ziyad's concurrency work became optimistic versioning in club settings (UC9) and the k6 race and load tests. Hussain kept RBAC, validation and backup/restore.
       Hand over to slide 16.`);
   }
 
   // ======================= 16. CONTRIBUTIONS =======================
   {
-    const s = content("Who built what", "Counted from the ownership log, 181 commits up to 16 Nov 2026", "ALL", "ALL THREE");
+    const s = content("Who built what", "Counted from the ownership log: 185 commits (tag v1.1, 16 Nov)", "ALL", "ALL THREE");
     const ppl = [
-      ["A", "Abdulla Madan", "59 owned · 25 backup · 38 shared", ["Schema, validators, indexes", "Booking transaction, payments", "Cancellation, waitlist", "Docker, CI/CD, headers"]],
+      ["A", "Abdulla Madan", "59 owned · 25 backup · 42 shared", ["Schema, validators, indexes", "Booking transaction, payments", "Cancellation, waitlist", "Docker, CI/CD, headers"]],
       ["Z", "Ziyad Alhajri", "21 owned · hosts production", ["FastAPI scaffold, slot grid", "Search + availability API", "Club settings, versioning", "Today, reports, k6 tests"]],
       ["H", "Hussain Humood", "38 owned", ["Auth API, input guard", "Backup/restore scripts, drill", "Reviews, notifications, admin", "E2E + accessibility tests"]],
     ];
@@ -686,7 +701,7 @@ async function icon(Comp, color, size = 256) {
       { x: M + 0.2, y: 5.75, w: W - 2 * M - 0.4, h: 1.0, valign: "middle" });
     notes(s, `
       PRESENTERS: all three; each reads only their own card. Time: 0:45, 0:15 each (15-min) / 2:00, 0:40 each (full).
-      Numbers: from the "Totals by owner" table in docs/commit-ownership.md, 181 rows up to commit 9acece3 on 16 Nov 2026: Abdulla 59 owned, 25 backup (his work inside a teammate's area), 38 shared groundwork (spec, docs, CI, merges), 122 in total; Ziyad 21 owned; Hussain 38 owned.
+      Numbers (tag v1.1, 16 Nov): from the "Totals by owner" table in docs/commit-ownership.md at tag v1.1 (release 1.1), 185 rows: Abdulla 59 owned, 25 backup (his work inside a teammate's area), 42 shared groundwork (spec, docs, CI, merges), 126 in total; Ziyad 21 owned; Hussain 38 owned. Pull requests at v1.1: 8 merged (#1, #8 to #14), none with a recorded review.
       ABDULLA: My database work is the schema validators and indexes, the transaction helper and the booking transaction, the payment ledger with splits and refunds, cancellation and the waitlist; plus Docker self-hosting, CI/CD and the security headers.
       ZIYAD: I wrote the FastAPI scaffold, the 90-minute slot grid and time-band pricing, the search and availability API and its pages, the club settings API with optimistic versioning, the Today screen and reports, and the k6 race and load tests. I also host the production server and the deploy runner, which does not show in commits.
       HUSSAIN: I wrote the authentication API with lockout, the input guard against operator injection, the backup and restore scripts and the first drill, the reviews, notifications and admin APIs, and the end-to-end and accessibility tests.
@@ -718,11 +733,17 @@ async function icon(Comp, color, size = 256) {
   }
 
   // ======================= APPENDIX (hidden; Q&A and fallback) =======================
+  // A, B and D use the whole slide height (title on the left) and are cropped to the relevant part.
   const appendix = [
-    ["Appendix A · Full ER diagram (14 collections)", path.join(IMG, "er-full.png"), 2800, 2716, "ER diagram of all 14 collections"],
-    ["Appendix B · Production architecture", path.join(IMG, "architecture.png"), 2200, 2428, "Production architecture diagram"],
+    ["Appendix A · Full ER diagram (14 collections)", path.join(IMG, "er-full.png"), 2800, 2716, "ER diagram of all 14 collections",
+      { crop: { left: 0, top: 140, width: 2800, height: 2576 }, cap: "From backend/app/db/schema.py at 94f39f2: strict $jsonSchema on every collection; 34 secondary indexes. Blue = embedded, capped by the validator." }],
+    ["Appendix A2 · ER diagram, core collections (zoom of A)", path.join(IMG, "er-full.png"), 2800, 2716, "ER diagram zoomed on users, clubs, courts, bookings, payments, waitlist_entries and reviews",
+      { crop: { left: 744, top: 160, width: 2056, height: 1940 }, cap: "The seven core collections from appendix A at a readable size, with the double-booking guard under bookings. The supporting collections (sessions, avatars, tokens, notifications, audit_logs, booking_day_counters, idempotency_keys) are on appendix A." }],
+    ["Appendix B · Production architecture", path.join(IMG, "architecture.png"), 2200, 2428, "Production architecture diagram",
+      { crop: { left: 0, top: 140, width: 2200, height: 2288 }, cap: "Checked against deploy/compose.yaml, the Dockerfile and .github/workflows (commit 94f39f2)." }],
     ["Appendix C · Concurrency, re-run after fixes", path.join(AF, "concurrency.png"), 1650, 1481, "Terminal output of the concurrency script"],
-    ["Appendix D · RBAC matrix evidence", path.join(AF, "rbac-matrix.png"), 1650, 1085, "Terminal output of the RBAC matrix"],
+    ["Appendix D · RBAC matrix evidence", path.join(AF, "rbac-matrix.png"), 1650, 1085, "Terminal output of the RBAC matrix",
+      { crop: { left: 40, top: 100, width: 1200, height: 940 }, cap: "rbac_matrix.py against the local API, 5 identities, re-run after the fixes (16 Nov, 00:18). Manager B is the Juffair club's manager; club A is Saar." }],
     ["Appendix E · Injection evidence", path.join(AF, "injection.png"), 1800, 1961, "Terminal output of the injection script"],
     ["Appendix F · Restore: counts after restore.sh", path.join(AF, "backup/5-after.png"), 1650, 689, "Terminal output of the restore counts"],
     ["Appendix G · explain() of the hot queries", path.join(AF, "db/explain-availability.png"), 1650, 660, "explain output for three queries"],
@@ -730,16 +751,29 @@ async function icon(Comp, color, size = 256) {
     ["Appendix I · Default rate limit", path.join(AF, "rate-limit-default.png"), 1650, 999, "429 RATE_LIMITED with Retry-After"],
     ["Appendix J · E2E on 5 browsers", path.join(AF, "tests/e2e-summary.png"), 1800, 689, "Playwright summary, 95 of 95 on 5 projects"],
   ];
-  appendix.forEach(([t, file, pw, ph, alt]) => {
-    const s = pres.addSlide({ masterName: "PH_CONTENT" });
-    s.hidden = true;
-    s.addText(t, { placeholder: "title", align: "left" });
-    const maxW = W - 2 * M, maxH = 5.65;
-    let w = maxW, h = (w * ph) / pw;
-    if (h > maxH) { h = maxH; w = (h * pw) / ph; }
-    s.addImage({ altText: alt, path: file, x: (W - w) / 2, y: 1.2, w, h });
-    notes(s, "Hidden backup slide for Q&A or as a demo fallback. Zoom in (Ctrl + scroll in slide show) to read details.");
-  });
+  for (const [t, file, pw, ph, alt, opt] of appendix) {
+    if (opt && opt.crop) {
+      const s = pres.addSlide({ masterName: "PH_APPX" });
+      s.hidden = true;
+      s.addText(t, { placeholder: "title", align: "left" });
+      const c = opt.crop;
+      const buf = await sharp(file).extract(c).png().toBuffer();
+      const h = 6.75, w = Math.min((h * c.width) / c.height, W - 0.4 - 4.1);
+      const hh = (w * c.height) / c.width;
+      const x = W - 0.4 - w;
+      s.addImage({ altText: alt, data: "image/png;base64," + buf.toString("base64"), x, y: 0.25 + (h - hh) / 2, w, h: hh });
+      text(s, opt.cap, { x: M, y: 2.75, w: x - M - 0.3, h: 3.6, fontSize: 18, color: GREY });
+    } else {
+      const s = pres.addSlide({ masterName: "PH_CONTENT" });
+      s.hidden = true;
+      s.addText(t, { placeholder: "title", align: "left" });
+      const maxW = W - 2 * M, maxH = 5.65;
+      let w = maxW, h = (w * ph) / pw;
+      if (h > maxH) { h = maxH; w = (h * pw) / ph; }
+      s.addImage({ altText: alt, path: file, x: (W - w) / 2, y: 1.2, w, h });
+    }
+    notes(pres.slides[pres.slides.length - 1], "Hidden backup slide for Q&A or as a demo fallback. Zoom in (Ctrl + scroll in slide show) to read details.");
+  }
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);

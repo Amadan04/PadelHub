@@ -6,7 +6,7 @@ What is in this folder:
 
 | File | What it is |
 |---|---|
-| `COSC412-Presentation-PadelHub.pptx` / `.pdf` | 17 slides plus 10 hidden appendix slides (A–J) for Q&A and fallback. Every slide has a presenter label and speaker notes; time budgets are in the notes only. The PDF contains the 17 visible slides. |
+| `COSC412-Presentation-PadelHub.pptx` / `.pdf` | 17 slides plus 11 hidden appendix slides (A, A2, B–J) for Q&A and fallback. Every slide has a presenter label and speaker notes; time budgets are in the notes only. The PDF contains the 17 visible slides. |
 | `COSC412-Poster-PadelHub-A1.pdf` | A1 portrait poster (1 page), for a college poster event. Source: `poster/poster.html`. |
 | `demo/` | Demo helpers and the rehearsal record: `compose.demo.yml`, `mongosh-demo.js`, `crud_delete_review.py`, `ui_version_conflict.mjs`, `backup_restore_drill.sh` (the drill: real `backup.sh` + `restore.sh`), `race_retries.py` (retry measurement), `rehearsal-*.txt`. |
 | `src/` | Deck source (`deck.js`, `build.sh`, `render.ps1`, images). |
@@ -52,22 +52,23 @@ What is in this folder:
 | ▶ 3.4 | **Live:** RBAC matrix · injection script · delete a review (**D**) | Hussain | 1:00 |
 | 11 | Backup and restore: encrypted backups, the DB user cannot drop | Hussain | 0:30 |
 | ▶ 3.5 | **Live:** encrypted `backup.sh` → drop `reviews` → `restore.sh COLLECTION=reviews` | Hussain | 1:15 |
-| 13 | Challenges and insights (Ziyad's card covers scaling out) | Abdulla 0:15 · Ziyad 0:20 · Hussain 0:15 | 0:50 |
+| 13 | Challenges and insights | Abdulla 0:15 · Ziyad 0:20 · Hussain 0:15 | 0:50 |
+| 14 | Scaling out: replicas, then sharding; one line on the live reports as today's warehouse substitute | Ziyad | 0:40 |
 | 16 | Who built what | All, 0:15 each | 0:45 |
 | 17 | Questions | All | — |
-| | Hand-overs: about 8 changes of driver and 4 terminal switches | | ≈ 0:50 |
+| | Hand-overs: about 9 changes of driver and 4 terminal switches | | ≈ 0:50 |
 
-Skipped in this plan and kept for Q&A: slides 12 (security checklist), 14 (scaling out), 15 (changes since the proposal) and the hidden appendix. Their key points are folded in: the DB role and `--noscripting` on slide 10, encryption on slide 11, scaling out on slide 13.
+Skipped in this plan and kept for Q&A: slides 12 (security checklist), 15 (changes since the proposal) and the hidden appendix. Their key points are folded in: the DB role and `--noscripting` on slide 10, encryption on slide 11. Slide 14 (scaling out and sharding) is shown, with one spoken line on analytics: the manager reports are computed live from bookings on every request, which is today's substitute for a warehouse table (the line is in the slide 14 notes).
 The plan still covers CRUD (all four letters live), transactions/concurrency, RBAC, injection, security and recovery.
 
-**Total ≈ 13:30** (12:40 speaking + about 0:50 hand-overs), leaving about 1:30 of slack in a 15-minute slot. Speaking time: **Abdulla 4:20 · Ziyad 4:05 · Hussain 4:15.** Hand-over rule: the next speaker is already standing at the laptop while the hand-over line is said.
+**Total ≈ 14:10** (13:20 speaking + about 0:50 hand-overs), leaving about 0:50 of slack in a 15-minute slot. Speaking time: **Abdulla 4:20 · Ziyad 4:45 · Hussain 4:15.** Hand-over rule: the next speaker is already standing at the laptop while the hand-over line is said.
 
 ### 1.2 Optional: full version (≈ 29 minutes)
 
 Same order, with all slides and longer live steps:
 - 3.1 live-site walkthrough (Ziyad, 1:00) before slide 2.
 - The UI booking as Noor inside 3.2 (Abdulla, +1:00).
-- Slides 12, 14 and 15 shown.
+- Slides 12 and 15 shown, and slide 14 at full length (1:15).
 
 Slide times are in each slide's notes (full / 15-min). Speaking time: **Abdulla ≈ 9:35 · Ziyad ≈ 10:05 · Hussain ≈ 9:20** (≈ 29 min).
 
@@ -128,7 +129,7 @@ Terminal: Git Bash at the repo root, font 18+, dark theme. **Do not create the r
 
 `https://padelhub.devziyad.top/` → **Start playing** → `/play` → **Saar Padel Club** (`/clubs/saar-padel-club`): time tiles, prices, 3D court. "Every tile here comes from the availability query on slide 5." Do not log in.
 
-### 3.2 Abdulla · race + Create in MongoDB + validator (after slide 8, 1:30)
+### 3.2 Abdulla · race + Create in MongoDB + validator (after slide 8, 1:15; full plan 2:00)
 
 *(Full plan only, first: in the browser, log in by typing `noor@padelhub.bh` / `PadelHub2026` → Play → Saar Padel Club → tomorrow → a free time → Court 1 → Continue → Pay my share by card → `4242 4242 4242 4242`, any future expiry, any CVC → Pay. Read the PH-code on the confirmation page; use it in `showBooking` below.)*
 
@@ -153,7 +154,7 @@ guard()                  // optional: the unique partial index definition
 
 Hand over: "Ziyad, sections 2 and 3 of that output are yours."
 
-### 3.3 Ziyad · Update (two windows) + Read (`explain`) (after slide 9, 1:30)
+### 3.3 Ziyad · Update (two windows) + Read (`explain`) (after slide 9, 1:15; full plan 2:00)
 
 1. (10 s) In the same terminal output, point at section 2 (the first save gets `200 new version 2`, the second `409 VERSION_CONFLICT`; which session is first varies run to run) and section 3 (`402 CARD_DECLINED`, counts unchanged, retry → 201).
 2. Windows A and B, side by side, both on **Club → Profile**:
@@ -225,7 +226,7 @@ Every live step from 3.2 to 3.5 was run on main at 94f39f2 with the commands abo
 | Step | Result | File |
 |---|---|---|
 | Fixture + race | 1 × 201, 49 × 409 SLOT_TAKEN, 0 × 5xx, 1 confirmed row, PASS. Latency on this laptop varies from run to run (p95 0.9 s to 3.5 s over 5 runs; this run p95 3.5 s); the evidence run is p95 1.1 s | `demo/rehearsal-concurrency.txt` |
-| Retries with the fence (3 runs, `demo/race_retries.py`) | per 50-player race: 313 to 422 transactions started, 1 committed, 312 to 421 aborted; `writeConflicts` +263 to +372, so 263 to 372 retries. 8 bookings for 8 different slots on one court: 22 to 28 retries, p50 106 to 160 ms | `demo/rehearsal-race-retries.txt` |
+| Retries with the fence (3 runs, `demo/race_retries.py`) | per 50-player race: 313 to 422 transactions started, 1 committed, 312 to 421 aborted; `writeConflicts` +263 to +372, so 263 to 372 retries. 8 requests for 8 different slots on one court: 7 bookings created, 1 × 409 SLOT_TAKEN (one slot was already taken) in every run; 22 to 28 retries, p50 106 to 160 ms | `demo/rehearsal-race-retries.txt` |
 | Version conflict (script) | the first save got 200 (version 2), the second 409 VERSION_CONFLICT with the latest document, PASS | `demo/rehearsal-concurrency.txt`, section 2 |
 | Rollback | 402 CARD_DECLINED; bookings 158, payments 159, notifications 7, audit 6, counters 1 all unchanged; `idempotency_keys` 50 → 51; retry with 4242 → 201, PASS | same file, section 3 |
 | Duplicate Idempotency-Key | 201, 201 (parallel, replayed), 201 (later replay), same code; 1 booking; no SLOT_TAKEN, PASS | same file, section 4 |
@@ -244,7 +245,7 @@ Every live step from 3.2 to 3.5 was run on main at 94f39f2 with the commands abo
 
 Rules:
 - Switch after 20 seconds without progress.
-- The hidden appendix slides are already in the deck: right-click → "Unhide", or type the slide number and press Enter in Slide Show. They are A: full ER, B: architecture, C: concurrency, D: RBAC matrix, E: injection, F: restore counts, G: explain, H: app DB user denied, I: default rate limit, J: E2E on 5 browsers. C to J are the re-run after the fixes (`evidence/after-fixes-2026-11-15/`).
+- The hidden appendix slides are already in the deck: right-click → "Unhide", or type the slide number and press Enter in Slide Show. They are A: full ER, A2: zoom on the core collections, B: architecture, C: concurrency, D: RBAC matrix, E: injection, F: restore counts, G: explain, H: app DB user denied, I: default rate limit, J: E2E on 5 browsers. C to J are the re-run after the fixes (`evidence/after-fixes-2026-11-15/`).
 - Other evidence paths are relative to `docs/deliverables/_shared/`.
 
 | Live step | Show instead |
@@ -291,7 +292,7 @@ The owner answers first: one sentence of context, then the fact. Code references
 
 **Why fence at all if the unique index already prevents double booking?** The index prevents two bookings for the same slot. The fence prevents a different anomaly: write skew between an online booking and a block, closed day or schedule change, where no unique key is shared. Under snapshot isolation both could commit, because neither writes what the other read. With the fence, both write the court document, so one of them is retried and sees the other.
 
-**Doesn't the per-court fence make bookings for different slots on the same court conflict? What does that cost?** Yes, they serialise per court. Measured: 8 players booking 8 different slots on one court at the same instant needed 22 to 28 retries, p50 106 to 160 ms. The cost is bounded: a court has about 10 bookable 90-minute slots a day and the transactions are short. `with_transaction` gives up after 120 s, which we never approached. The next step is a finer fence: one document per (court, business date), so bookings on different days never conflict.
+**Doesn't the per-court fence make bookings for different slots on the same court conflict? What does that cost?** Yes, they serialise per court. Measured (3 runs): 8 players sent 8 requests for 8 different slots on one court at the same instant; 7 bookings were created and 1 got 409 SLOT_TAKEN (one slot was already taken). Those 8 requests needed 22 to 28 retries, p50 106 to 160 ms. The cost is bounded: a court has about 10 bookable 90-minute slots a day and the transactions are short. `with_transaction` gives up after 120 s, which we never approached. The next step is a finer fence: one document per (court, business date), so bookings on different days never conflict.
 
 **Does a manager walk-in also take the fence?** Yes, since commit 0d1d72a (P-38). `manager_ops.add_walk_in` now takes the court fence and re-checks the rules inside its transaction, like an online booking. `tests/integration/test_write_skew.py` has 3 walk-in cases next to the 3 online ones: a block or closed special day committed during a walk-in refuses the walk-in, and a walk-in committed during a block is seen by the block. The double-booking guard covered walk-ins all along, because the unique index applies to every confirmed booking.
 
@@ -346,7 +347,7 @@ The owner answers first: one sentence of context, then the fact. Code references
 - Cost in both options: the booking transaction writes bookings, payments, notifications and audit_logs. Across shards it becomes a distributed transaction with two-phase commit, which means more round trips, locks held longer and more aborts. Keep it on one shard (co-locate by `clubId`), or write notifications and audit rows to an outbox.
 - This corrects Progress Report 1's key `{clubId, courtId, slotStart}`, which ignored `uniq_code`.
 
-**Data warehousing?** Reports run a live `$group` aggregation over bookings today; that is the Reports screen. Next step: a nightly `$merge` into `club_daily_stats`, read from a secondary once a 3-node set exists. It was not built because the volume does not need it yet.
+**Data warehousing?** Today the Reports screen is computed live from bookings on every request: one `find` on the period's bookings, served by the `club_day` index, with occupancy, no-shows, revenue and peak times summed in the API (`services/manager_ops.py`, `_period`). That is our warehouse substitute. Next step: a nightly `$merge` into `club_daily_stats`, read from a secondary once a 3-node set exists. It was not built because the volume does not need it yet.
 
 **The brief says Node/Express. Why FastAPI?** Both proposals chose FastAPI with PyMongo (decision T7). It fills the Express role: routing, middleware, auth and the DB driver.
 
@@ -378,7 +379,7 @@ Result: 13 cases, 0 × 5xx, still exactly one admin (identical in the re-run aft
 2. Run `COLLECTION=<name> padelhub_db/restore.sh <archive>.enc padelhub`: it verifies the SHA-256 first, decrypts with the passphrase, and restores only that collection (`--nsInclude`, `--drop` of that collection only); documents, indexes and the validator come back.
 3. Compare the counts and run `check_integrity.py`.
 
-Re-run result (15 Nov, production-style stack with the real backup container): reviews 27 → 0 → 27, 2.3 s in total, 14/14 counts match, "checked 157 bookings, 123 card ledger rows, 7 clubs · integrity OK". The drop itself had to be done as root, because `padelhub_app` gets Unauthorized. The restore uses an authenticated `RESTORE_URI` with the restore role.
+Re-run result (15 Nov, production-style stack with the real backup container): reviews 27 → 0 → 27, 2.3 s in total (evidence run; restore.sh took 4.1 s on the demo laptop in the rehearsal), 14/14 counts match, "checked 157 bookings, 123 card ledger rows, 7 clubs · integrity OK". The drop itself had to be done as root, because `padelhub_app` gets Unauthorized. The restore uses an authenticated `RESTORE_URI` with the restore role.
 
 **Are the backups encrypted?** Yes (P-34). With `BACKUP_PASSPHRASE` set, the backup container pipes `mongodump --gzip` through OpenSSL AES-256-CBC with PBKDF2 (600,000 iterations, random salt) into `padelhub-<time>.archive.gz.enc`; the `.sha256` covers the encrypted file. Re-run: the file starts with `Salted__`, `gzip -t` says "not in gzip format", and a wrong passphrase gives "bad decrypt".
 
@@ -399,8 +400,8 @@ Re-run result (15 Nov, production-style stack with the real backup container): r
 ### Anyone
 
 **All commits are by Abdulla, all from a few days. Who wrote what?**
-- By team rule (spec/14) every commit is made under Abdulla's identity, and `docs/commit-ownership.md` records the real owner of each commit by hash. Its "Totals by owner" table: 181 rows up to 9acece3 (16 Nov); Abdulla 59 owned + 25 backup + 38 shared = 122, Hussain 38, Ziyad 21. Ziyad also runs the production server.
-- **Did you review each other's code?** Be honest: the repository has 6 merged pull requests, and none of them has a recorded review. Coordination happened outside GitHub, and the ownership log records who wrote each commit. A required approving review on `main` is the obvious process fix.
+- By team rule (spec/14) every commit is made under Abdulla's identity, and `docs/commit-ownership.md` records the real owner of each commit by hash. Its "Totals by owner" table (tag v1.1, 16 Nov): 185 rows; Abdulla 59 owned + 25 backup + 42 shared = 126, Hussain 38, Ziyad 21. Ziyad also runs the production server.
+- **Did you review each other's code?** Be honest: at tag v1.1 (16 Nov) the repository has 8 merged pull requests (#1, #8 to #14), and none of them has a recorded review. Coordination happened outside GitHub, and the ownership log records who wrote each commit. A required approving review on `main` is the obvious process fix.
 - The repository history starts on 8 Nov. The PR1 Atlas fixtures and scripts were submitted with Progress Report 1 and are not in this repository (D13).
 - Each of us can open one of our own commits and explain it. Agree beforehand which one each person opens. [[TODO-TEAM: each member picks one owned commit to open if asked]]
 

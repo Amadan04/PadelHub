@@ -82,12 +82,12 @@
       <section>
         <h2>Schema: 14 collections <span class="who A">Abdulla</span></h2>
         <img class="fig" src="../src/img/er-core-v2.png" alt="ER diagram of clubs, courts and bookings with the double-booking guard index">
-        <div class="cap">Strict <code>$jsonSchema</code> on all 14 collections: a bad insert fails with code 121.</div>
+        <div class="cap">Referenced, not embedded: payments, reviews, waitlist_entries, audit_logs. Strict <code>$jsonSchema</code> on all 14 collections: a bad insert fails with code 121.</div>
       </section>
       <section>
         <h2>Challenges and insights</h2>
         <p class="ch"><span class="who A">Abdulla · concurrency</span><b>Only the database can serialise a race.</b>Unique partial index + court fence, one transaction.</p>
-        <p class="ch"><span class="who Z">Ziyad · scaling</span><b>The fence serialises a court, even other slots.</b>8 bookings, 8 slots: 22–28 retries. Next: fence per court-day.</p>
+        <p class="ch"><span class="who Z">Ziyad · scaling</span><b>The fence serialises a court, even other slots.</b>8 requests for 8 slots, 7 bookings (one slot was already taken): 22–28 retries. Next: fence per court-day.</p>
         <p class="ch"><span class="who H">Hussain · security</span><b>Validate the shape before the meaning.</b>Guard + extra=forbid + <code>$jsonSchema</code> + CRUD-only DB role.</p>
       </section>
     </div>
@@ -149,10 +149,10 @@ reviews                     <span class="g">27</span>
       </section>
       <section>
         <h2>Who built what</h2>
-        <p><span class="who A">Abdulla</span> schema, booking transaction, payments, Docker, CI/CD · 59 owned, 25 backup, 38 shared</p>
+        <p><span class="who A">Abdulla</span> schema, booking transaction, payments, Docker, CI/CD · 59 owned, 25 backup, 42 shared</p>
         <p><span class="who Z">Ziyad</span> slot grid, availability API, club settings and versioning, k6 tests · 21 owned, hosts production</p>
         <p><span class="who H">Hussain</span> auth API, input guard, backup scripts and drill, reviews, admin · 38 owned</p>
-        <p class="cap">All commits are made under Abdulla's identity by team rule; docs/commit-ownership.md records each commit's owner (181 commits, 16 Nov 2026).</p>
+        <p class="cap">All commits are made under Abdulla's identity by team rule; docs/commit-ownership.md records each commit's owner (185 commits, tag v1.1, 16 Nov).</p>
       </section>
       <section class="lime">
         <h2>Conclusion</h2>

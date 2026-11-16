@@ -1,6 +1,6 @@
 # PadelHub: live demo script (COSC 485 poster session)
 
-The brief says "each member demonstrates his/her own feature and answers questions on it". So every click path below shows mainly commits that `docs/commit-ownership.md` (181 rows, 16 Nov) gives to the presenter as **owned**. Where a step touches Abdulla's **backup** commits in a teammate's area, the presenter says so out loud, without being asked, using the line given in the script.
+The brief says "each member demonstrates his/her own feature and answers questions on it". So every click path below shows mainly commits that `docs/commit-ownership.md` (185 rows at v1.1, 16 Nov) gives to the presenter as **owned**. Where a step touches Abdulla's **backup** commits in a teammate's area, the presenter says so out loud, without being asked, using the line given in the script.
 
 > ## ⚠ Decide before the session: the public demo buttons
 >
@@ -31,13 +31,13 @@ There are two versions:
 
 Ziyad opens and Hussain closes, so each member talks for about the same time.
 
-**Time both versions with a stopwatch in rehearsal**, including the switches between browser profiles, and cut lines rather than speeding up. The story is one booking, end to end: Ziyad finds the court, Abdulla books and pays, and Hussain, as the invited friend, accepts the invite and then shows the admin trail.
+**Time both versions with a stopwatch in rehearsal**, including the switches between browser profiles, and cut lines rather than speeding up. The story is one booking, end to end: Ziyad finds the court, Abdulla books and pays, and Hussain shows the invite arriving in Alerts, the keyboard pickers and the admin console (in version B he also accepts the invite as the friend).
 
 ---
 
 ## Who demos what
 
-Generated from `docs/commit-ownership.md` (181 rows, 16 Nov). All 25 of Abdulla's backup commits are listed: 6 in Ziyad's area and 19 in Hussain's.
+Generated from `docs/commit-ownership.md` (185 rows at v1.1, 16 Nov; the log grows with every commit, so recount before the session). All 25 of Abdulla's backup commits are listed: 6 in Ziyad's area and 19 in Hussain's.
 
 | Presenter | Owned commits shown in the demo | Abdulla's **backup** commits in this area: say "that part was Abdulla's backup" when a step touches one |
 |---|---|---|
@@ -45,13 +45,13 @@ Generated from `docs/commit-ownership.md` (181 rows, 16 Nov). All 25 of Abdulla'
 | **Abdulla** (59 owned) | Booking transaction `dc838d8`; card gateway `51920a1`; split `035fc01`; invites and split payments `7130b89`; checkout `ed7f01a`; confirmation `b1349f2`; My bookings `a5f31ae`; cancellation and refunds `cea873a`; waitlist `f894d99`; CI, self-hosting, auto-deploy `1802dfa`, `bc085e1`, `9e260c7`, `fb18783`; security headers `c151cd5`; password policy, login limits, avatars `ab056ef` (owned, team-testing fixes) | n/a: his backup work is listed in the other two rows |
 | **Hussain** (38 owned) | Auth API `9b303da`; API client and silent refresh `3b43f30`, `49a0d75`; `$`/dot injection guard `cf2e69a`; notifications API `be6c2d8`; Alerts `83e06a7`; WhatsApp sheet `13c3ea2`; email templates `3c9cc01`; reviews `72e4611`, `d6a3d1d`, `2229753`; Me `0e2f8da`, `a7c5984`; admin API and console `e9a3c48`, `1852f4d`; 3D court and CourtScene `3860719`, `a74badd`, `5b02723`; keyboard pickers and a11y `13a0cac`, `005694c`; Lighthouse light tier `5763b57`; W3C fixes `511f3f4`, `2a5ebf5`; E2E AC1–2, AC9, AC11, AC12 + axe `dcf3f5a`, `a7cf09d`, `bec5679`, `e686af4`, `eb8a9b3`; backup and restore scripts with the 8 Nov drill `8d3aee9` | `c41ede7` audit service and email service · `f248ff5` lockout, refresh-reuse detection, auth rate limits · `7c416ed`, `e462c84` RBAC route-policy test · `24206fc` ledger rebuild and integrity check, encrypted backup workflow · `81b5c22` motion presets · `9a7600d` Sheet, Toast, CardInput · `1ccf741`, `de8ab1a` page transitions · `4095970` 3D picker and celebrate modes · `942976e`, `40c111e` CourtCanvas lazy WebGL and fallback · `e19ef7c` E2E harness + AC3–6 · `2906a0e` E2E AC7–8 · `913a944`, `122b8bc` delete account · `781c8cf` encrypted backups · `eeb1474` 3D loads late, layout shift, WCAG 2.5.3 labels, W3C, robots.txt · `90a5ce7` one-collection restore |
 
-**Commit snapshot** (the same as poster panel 07): ownership log, 16 Nov, 181 commits.
-- **Abdulla:** 59 owned + 25 backup in teammates' areas + 38 shared = 122.
+**Commit snapshot** (the same as poster panel 07): ownership log at v1.1 (16 Nov), 185 commits.
+- **Abdulla:** 59 owned + 25 backup in teammates' areas + 42 shared = 126.
 - **Hussain:** 38.
 - **Ziyad:** 21.
 - Everyone commits under one Git identity (team rule T16), and each commit's owner is logged.
 - **Not in commits:** Ziyad's server hosting and runner setup.
-- **Honest reflection** (also on the poster): the work was uneven, and all 6 merged PRs had 0 reviews. Next time we'd spread the work earlier and review each other's PRs.
+- **Honest reflection** (also on the poster): the work was uneven, and all 8 PRs merged by v1.1 (16 Nov) had 0 reviews. Next time we'd spread the work earlier and review each other's PRs.
 
 Have `docs/commit-ownership.md` open on screen.
 
@@ -77,7 +77,7 @@ Have `docs/commit-ownership.md` open on screen.
 ## Dates and slots
 
 These rules keep within:
-- **the daily limit:** at most 2 bookings per booker per business day (`DAILY_LIMIT = 2`, `services/bookings.py:27`, keyed on the slot's date);
+- **the daily limit:** at most 2 bookings per booker per business day (`DAILY_LIMIT = 2`, `services/bookings.py:28`, keyed on the slot's date);
 - **the free-cancellation window:** 6 h before the slot at the seeded clubs (`seed.py:294`);
 - **the booking horizon:** **14 days** ahead at the seeded clubs (`bookingHorizonDays: 14`, `seed.py:295`).
 
@@ -106,7 +106,7 @@ Day 0 is the session day.
    - **X:** Admin, on `/admin/audit`
 2. Make booking **B** as Noor on **D2**: a 20:30 or later slot, **Pay the full court now**, card `4242 4242 4242 4242`, any future expiry and CVC. Note its code.
 3. Open the evidence tabs:
-   - GitHub Actions → CI run **`43768490197`** and Deploy run **`43768825517`**, both on **`2846050`**, the live commit (Merge PR #12). The deploy job took 35 s.
+   - GitHub Actions → CI run **`43768490197`** and Deploy run **`43768825517`**, both on **`2846050`** (Merge PR #12), the release 1.1 app code that is still live. The deploy job took 35 s. The later deploys up to v1.1 (`43774689124`, `43775127293`) only added docs.
    - From `_shared/evidence/after-1.1-2026-11-16/`: `lighthouse/deployed-lighthouse-before-after.png`, `axe/deployed-axe-summary.png`, `w3c/w3c-summary.png`.
    - From `_shared/evidence/after-fixes-2026-11-15/`: `concurrency.png`.
    - From `_shared/evidence/after-1.1-2026-11-16/tests/e2e/`: the E2E results on 1.1.
@@ -129,7 +129,7 @@ Day 0 is the session day.
 |---|---|---|---|
 | 0:00–1:00 | **Ziyad** | Profile N: on `/play`, type `Saar`, open **Saar Padel Club**. In the date strip pick the next W date, then a time tile, then **Court 1**. Stop at the bar "Court 1 · time · BHD price". | "Booking by WhatsApp means waiting and double-bookings. I built search and this club page. Every slot is 90 minutes, and the price comes from time bands the club sets." |
 | 1:00–2:00 | **Abdulla** | **Continue** → **Who's playing?** → invite `fatima@padelhub.bh` → **Pay my share now** → **Confirm & pay** → card 4242 → **Locked in**. Then point at poster panel 05, "50 → 1". | "I built the booking. One database transaction writes the booking, the payment and the invite, and a unique index means a slot can only be sold once. Fifty requests at once gave exactly one booking." |
-| 2:00–3:00 | **Hussain** | Profile F: **Alerts** → Noor's invitation → **Accept** → **I'll pay at the club**. Then Profile X: **Audit log** shows the `booking.create` row. | "I built the alerts and the admin console. The invite flow itself is Abdulla's booking code. Fatima got the invite here, and the admin sees the booking in the audit log, though the audit service underneath was Abdulla's backup. It's a prototype with sample clubs and simulated payments; scan the QR to look around as a guest." |
+| 2:00–3:00 | **Hussain** | Profile F: **Alerts** shows "Noor invited you to play" (`83e06a7`). Don't accept it here. Switch to the Saar club page tab in Profile F: press **Tab** until focus reaches the time tiles, then use the **arrow keys** and **Home/End**; Tab into the courts and arrow across them (`13a0cac`). Then Profile X: **Admin → Pending clubs** (`1852f4d`) shows Sitra and Hamad Town with **Approve / Reject**. **Do not click.** | "I built this Alerts screen, so Fatima sees the invite as soon as it's sent. I also built this keyboard pattern: one tab stop per picker, and the arrow keys move; the 3D picker mode that highlights the court was Abdulla's backup. And I built the admin console: a new club stays pending until an admin approves it. It's a prototype with sample clubs and simulated payments; scan the QR to look around as a guest." |
 
 Then take questions, each member answering on their own part. Use a new W date for each walk-up, and keep a tally of booking codes for clean-up.
 
@@ -176,7 +176,7 @@ Then take questions, each member answering on their own part. Use a new W date f
 5. **Bookings** → booking **B** → **Cancel booking**. The sheet shows "free cancellation until 6 hours before" and the refund. Confirm, then show the toast "Cancelled. Slot released, waitlist notified." and the **Refunded** badge.
 
 **Deploy** (about 15 s): show Deploy run `43768825517`.
-> "When CI passes on main, a runner on Ziyad's server pulls the build, builds it and waits for the health check. All 4 deploys so far were healthy, so the rollback step is scripted but has never actually fired."
+> "When CI passes on main, a runner on Ziyad's server pulls the build, builds it and waits for the health check. All 6 deploys up to v1.1 were healthy, so the rollback step is scripted but has never actually fired."
 
 ### 4:00–6:00 · Hussain: the invited friend, keyboard access, admin, and close
 
@@ -228,14 +228,14 @@ Then take questions, each member answering on their own part. Use a new W date f
 | Evidence | Where | Who explains it |
 |---|---|---|
 | CI on every PR | GitHub → Actions → CI **`43768490197`** on `2846050`: Backend, Frontend, Production image + smoke test, Secret scan. E2E is run by hand (P-30). | Abdulla |
-| Auto-deploy | Actions → Deploy: **4 runs, all green**. `42986489184` and `42988784116` (`e17f816`, 11 Nov), `43758665194` (`94f39f2`, 15 Nov), **`43768825517`** (`2846050`, 16 Nov, 35 s, live now). The rollback step has never been triggered. | Abdulla |
-| Version control | PRs **#1, #8, #9, #10, #11, #12** merged, all with 0 reviews. Build phases P0–P8 were merged locally and reached GitHub in PR #1 (about 100 commits). Tags `v1.0` and `v1.1` (`5f292b0`, 16 Nov; PRs #13 and #14 added the deliverables). Ownership: `docs/commit-ownership.md`. | Abdulla |
+| Auto-deploy | Actions → Deploy, at v1.1 (16 Nov): **6 runs, all green**. `42986489184` and `42988784116` (`e17f816`, 11 Nov), `43758665194` (`94f39f2`, 15 Nov), **`43768825517`** (`2846050`, 16 Nov, 35 s: the release 1.1 app code, still live), then `43774689124` (`21242cc`) and `43775127293` (`5f292b0`, tag `v1.1`), which only added docs. The rollback step has never been triggered. | Abdulla |
+| Version control | At v1.1 (16 Nov), **8 PRs** merged (**#1, #8–#14**), all with 0 reviews. Build phases P0–P8 were merged locally and reached GitHub in PR #1 (about 100 commits). Tags `v1.0` and `v1.1` (`5f292b0`, 16 Nov). Release 1.1 app code is `2846050` (PR #12); PRs #13 and #14 added the deliverables. Ownership: `docs/commit-ownership.md`. | Abdulla |
 | Backend tests | 247 passed on 1.1 (16 Nov) | Each presenter for their own test files |
 | Frontend tests | 129 passed on 1.1 (16 Nov); live: `cd frontend && pnpm vitest run` (~25 s) | Hussain |
 | E2E | `_shared/evidence/after-1.1-2026-11-16/tests/e2e/`: on 1.1 (`2846050`, 16 Nov), 19 tests × 5 projects (Chromium desktop and mobile, Firefox, WebKit iPhone, Microsoft Edge) = 95/95. Be open about it: on the first pass Firefox lost one test to a browser tab crash during the axe scan of /play; the re-run passed 19/19 (EVIDENCE.md N-07). | Hussain (AC1–2, 9, 11, 12), Ziyad (AC10), Abdulla (AC3–8, backup) |
 | Concurrency | `concurrency.png`: 1 × 201, 49 × 409; 95 % within 1,134 ms, which misses the 0.5 s goal. The race pytest `f1f91cd` is Abdulla's backup. | Abdulla |
 | k6 | `backend/load/README.md`: browsing load with 50 users, 95 % within 112 ms, 0 % errors; race 1 created and 49 refused (local, 8 Nov) | Ziyad |
-| Lighthouse / axe / W3C | `after-1.1-2026-11-16/`. Lighthouse speed /100, phone/desktop: home 93/100, login 91/100, club 91/99, Play 92/100. Lighthouse accessibility 100. axe 0 violations on 16 runs (8 page states × 2 viewports). W3C HTML 0 errors on the 8 public pages; logged-in pages weren't W3C-checked. | Hussain |
+| Lighthouse / axe / W3C | `after-1.1-2026-11-16/`. Lighthouse speed /100, phone/desktop: home 93/100, login 91/100, club 91/99, Play 92/100. Lighthouse accessibility 100. axe 0 violations on 16 runs (8 page states × 2 viewports). W3C HTML 0 errors on 7 public pages (8 states: /play both empty and with club cards); logged-in pages weren't W3C-checked. | Hussain |
 | Backup drill | Hussain's 8 Nov drill: `docs/evidence/restore-drill.md`. The 16 Nov encrypted, one-collection drill (`after-fixes-2026-11-15/backup/`) used Abdulla's backup commits `781c8cf` and `90a5ce7`. | Hussain (scripts), Abdulla (encryption) |
 | Security headers | `curl -sI https://padelhub.devziyad.top` | Abdulla |
 
@@ -264,9 +264,9 @@ Then take questions, each member answering on their own part. Use a new W date f
 - **Money?** BHD with 3 decimals, stored as Decimal128; shares are integer fils; payments are an append-only ledger.
 - **Why a simulated card?** D1: it shows a real payment flow and the rollback without real money.
 - **Why self-host instead of Vercel, Render and Atlas?** T17: one platform we control, with no third-party accounts. The cost is that we run backups ourselves and get no preview site per PR.
-- **Has rollback ever fired?** No. All 4 deploy runs were healthy. The steps are in `deploy.yml` (retag the previous image, then `up --no-build`), but they've never been triggered; a deliberate failure test is a next step.
-- **Version control?** 6 merged PRs, all with 0 reviews; phases P0–P8 were merged locally first. That's our main process lesson.
-- **Why so many of the commits?** 59 owned, 25 backup (19 in Hussain's area, 6 in Ziyad's) and 38 shared (spec, CI, merges, docs). Every backup row is labelled in the log.
+- **Has rollback ever fired?** No. All 6 deploy runs up to v1.1 (16 Nov) were healthy. The steps are in `deploy.yml` (retag the previous image, then `up --no-build`), but they've never been triggered; a deliberate failure test is a next step.
+- **Version control?** 8 merged PRs at v1.1 (16 Nov), all with 0 reviews; phases P0–P8 were merged locally first. That's our main process lesson.
+- **Why so many of the commits?** At v1.1 (16 Nov): 59 owned, 25 backup (19 in Hussain's area, 6 in Ziyad's) and 42 shared (spec, CI, merges, docs). Every backup row is labelled in the log.
 
 ### Hussain (auth API, alerts, reviews, admin, 3D court, keyboard access, E2E, backup scripts)
 
@@ -280,10 +280,10 @@ Then take questions, each member answering on their own part. Use a new W date f
 - **Accessibility, exactly?**
   - **Mine:** the a11y fixes, including the keyboard pickers (`13a0cac`); the keyboard-only test and axe sweep (`e686af4`); the W3C fixes (`511f3f4`).
   - **Abdulla's backup (`eeb1474`, 1.1):** the WCAG 2.5.3 label fix, and adding `wcag21a` and `wcag22aa` to the sweep.
-  - **Results now:** Lighthouse accessibility 100; axe 0 violations on 16 live runs; W3C 0 errors on the 8 public pages.
+  - **Results now:** Lighthouse accessibility 100; axe 0 violations on 16 live runs; W3C 0 errors on 7 public pages (8 states).
 - **Were the 3D pages slow on phones?** Yes.
   - **Mine:** the light tier for phones (`5763b57`).
-  - **Abdulla's backup (`eeb1474`):** loading 3D after the page settles. Phone speed then went from 53 to 93 on home.
+  - **Abdulla's backup (`eeb1474`):** loading 3D after the page settles. That took home-on-phone speed from 53 to 88; the 1.1 fixes then took it to 93.
   - **Still open:** phone LCP is 2.8–3.2 s.
 - **Backups?** I wrote `backup.sh`, `restore.sh` and the 8 Nov drill (`8d3aee9`): checksum, restore into a separate database, count comparison, and a tampered archive rejected. Abdulla added encryption (`781c8cf`), one-collection restore (`90a5ce7`) and the ledger integrity check (`24206fc`) as backup. A drill on the live server is still to do.
 - **E2E?** 19 Playwright tests × 5 browser projects incl. Edge = 95/95. My specs are AC1–2, AC9, AC11 and AC12. They run by hand in CI because a run took about 25 minutes (P-30).
@@ -298,7 +298,7 @@ Then take questions, each member answering on their own part. Use a new W date f
   - We don't claim to beat Playtomic. As a course prototype, we show a database-level guarantee against double booking and a WhatsApp-first flow.
 - **How did the team work?**
   - Spec and decision log first, then 8 build phases, one owner per area, CI on every PR.
-  - Honest lessons: the work was uneven (122 / 38 / 21 commits), and our 6 PRs had no reviews.
+  - Honest lessons: the work was uneven (126 / 38 / 21 commits at v1.1, 16 Nov), and our 8 PRs to v1.1 had no reviews.
 - **What didn't go to plan?**
   - Phone LCP is 2.8–3.2 s against a 2.5 s goal.
   - Race latency is 1.1 s against a 0.5 s goal.
