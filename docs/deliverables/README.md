@@ -12,6 +12,7 @@ This folder holds every remaining course deliverable for COSC 412 (Databases) an
 | 412 | Final report + code zip + README | Sun 6 Dec | `412-final/COSC412-Final-Report-PadelHub.pdf` | 20 pages | Has TODO-TEAM gaps (3.2) |
 | 485 | Final report + code | Weeks 13–14 (7–20 Dec) | `485-final/COSC485-Final-Report-PadelHub.pdf` | 25 pages | Has TODO-TEAM gaps (3.3) |
 | 485 | Poster + demo + Q&A | Weeks 13–14 (7–20 Dec) | `485-poster/COSC485-Poster-PadelHub.pdf`, `DEMO-SCRIPT.md`, `one-minute-pitch.md` | 1 page, A1 | Ready; decisions in 3.4 |
+| **Both** | **Combined poster + demo (the one the team presents)** | Poster session | `combined-poster/PadelHub-Poster-COSC412-COSC485-A1.pdf`, `combined-poster/DEMO-SCRIPT.md` | 1 page, A1 | Ready; group number missing. Graded 14/15 (412) and 18/20 (485) before the last fixes. The two single-course posters above stay as fallbacks |
 | Both | Code zip | with each final report | Today: tag `v1.1` (`5f292b0`). After the TODO-TEAM items are filled, tag a new release (e.g. `v1.2`) and build from it: `git archive --format=zip -o Group<N>-PadelHub.zip v1.2` | ~81 MB | Re-tag before submitting (3.5) |
 
 Already submitted, for reference: 412 Proposal, 412 PR1, 485 Proposal & SRS, 485 UI/UX Prototype (see `docs/01-deadlines.md`).
@@ -104,7 +105,7 @@ Rebuild: `node docs/deliverables/_shared/build-pdf.mjs docs/deliverables/485-fin
 | 3 | Record a fallback screen video of the demo and copy it to 2 phones and a USB stick. | All | DEMO-SCRIPT TODO-TEAM 3 |
 | 4 | Run the demo on a phone hotspot, not venue Wi-Fi, and log presenters in ahead, staggered: the login limit is 5 per minute per IP. | All | DEMO-SCRIPT "Accounts and safety" |
 | 5 | In Cloudflare, turn off the managed robots.txt and the injected scripts. They cost a few Lighthouse points and add a W3C warning. | Ziyad | Cloudflare dashboard |
-| 6 | Print the A1 poster and check the QR code with a phone. | Abdulla | `485-poster/COSC485-Poster-PadelHub.pdf` |
+| 6 | Print the combined A1 poster and check the QR code with a phone. Add the group number first (header of `combined-poster/poster.html`), rebuild and run `combined-poster/check-poster.mjs`. | Abdulla | `combined-poster/PadelHub-Poster-COSC412-COSC485-A1.pdf` |
 
 ### 3.5 Just before each final submission
 

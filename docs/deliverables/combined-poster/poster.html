@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PadelHub poster · COSC 412 + COSC 485</title>
+<style>
+@font-face { font-family: "Archivo"; src: url(assets/fonts/archivo-latin-standard-normal.woff2) format("woff2-variations"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Manrope"; src: url(assets/fonts/manrope-latin-wght-normal.woff2) format("woff2-variations"); font-weight: 200 800; }
+@font-face { font-family: "Plex Mono"; src: url(assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); font-weight: 400; }
+@font-face { font-family: "Plex Mono"; src: url(assets/fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2"); font-weight: 600; }
+
+/* A1 portrait, one page. Smallest text is 24pt (same floor as the two course posters).
+   No overflow clipping: if content grows past the page, the PDF gets a 2nd page and check-poster.mjs fails. */
+@page { size: 594mm 841mm; margin: 0 }
+:root {
+  --ink: #0d1b2e; --court: #1f5fb8; --lime: #d7f23c; --db: #12613f;
+  --muted: #4a5668; --rule: #d6dde8; --soft: #eef3f9; --ok: #17703f;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  width: 594mm; height: 841mm; position: relative;
+  font-family: "Manrope", "Segoe UI", sans-serif; font-size: 24pt; line-height: 1.16; color: var(--ink);
+  background:
+    radial-gradient(260mm 220mm at 100% 40%, rgba(215,242,60,.20), transparent 70%),
+    radial-gradient(320mm 260mm at 0% 72%, rgba(31,95,184,.13), transparent 70%),
+    linear-gradient(180deg, #f6f8fb 0%, #eaf0f8 100%);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.disp { font-family: "Archivo", sans-serif; font-weight: 800; font-stretch: 78%; text-transform: uppercase; }
+.mono, code { font-family: "Plex Mono", monospace; font-size: 24pt; }
+b, strong { font-weight: 760; }
+p { margin: 0; }
+.ar { display: inline-block; width: .95em; height: .7em; background: currentColor; vertical-align: -.02em;
+  -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 14"><path d="M0 5.6h15.2L10.6 1 12 0l7 7-7 7-1.4-1 4.6-4.6H0z"/></svg>') center / contain no-repeat;
+          mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 14"><path d="M0 5.6h15.2L10.6 1 12 0l7 7-7 7-1.4-1 4.6-4.6H0z"/></svg>') center / contain no-repeat; }
+.ar.down { transform: rotate(90deg); }
+
+/* ---------- header ---------- */
+header {
+  height: 104mm; padding: 8mm 16mm 0; color: #fff; position: relative; overflow: hidden;
+  background: radial-gradient(260mm 170mm at 80% 0%, rgba(31,95,184,.85), transparent 70%),
+              linear-gradient(115deg, #0d1b2e 0%, #10264a 55%, #17407e 100%);
+  display: grid; grid-template-columns: 1fr 92mm; column-gap: 10mm;
+}
+header::before { content: ""; position: absolute; left: 270mm; top: -30mm; width: 190mm; height: 190mm; transform: skewX(-30deg); border: 1.2mm solid rgba(255,255,255,.07); }
+header > div { position: relative; z-index: 1; }
+.kicker { font-size: 27pt; font-weight: 800; color: var(--lime); line-height: 1.12; }
+.kicker .dot { color: #fff; opacity: .6; padding: 0 1.5mm; }
+.uni { font-size: 24pt; color: #c9d6ea; margin-top: 1mm; line-height: 1.12; }
+.title { display: flex; align-items: center; gap: 7mm; margin-top: 2.5mm; }
+.ball { width: 26mm; height: 26mm; border-radius: 50%; flex: none; position: relative; overflow: hidden;
+  background: radial-gradient(circle at 34% 30%, #f1fd9a 0%, #d7f23c 48%, #a8c11b 100%); }
+.ball::before, .ball::after { content: ""; position: absolute; width: 26mm; height: 26mm; border-radius: 50%; border: 1.1mm solid rgba(255,255,255,.75); top: 0; }
+.ball::before { left: -17mm; } .ball::after { left: 17mm; }
+.title h1 { margin: 0; font-size: 118pt; line-height: .84; letter-spacing: -.01em; }
+.tagline { font-size: 32pt; line-height: 1.1; font-weight: 650; margin-left: 4mm; }
+.tagline em { font-style: normal; color: var(--lime); }
+.team-line { margin-top: 3mm; font-size: 26pt; color: #c9d6ea; display: flex; flex-wrap: wrap; gap: 2mm 9mm; align-items: center; }
+.team-line b { color: #fff; }
+.todo { background: #ffd23f; color: var(--ink); font-weight: 800; border-radius: 1.6mm; padding: .2mm 2.4mm; font-size: 24pt; }
+.proto { display: inline-block; margin-top: 2.5mm; font-size: 24pt; font-weight: 700; color: var(--ink); background: var(--lime); border-radius: 2mm; padding: .5mm 3mm; }
+.qr { align-self: start; background: #fff; color: var(--ink); border-radius: 6mm; padding: 4.5mm 4.5mm 3mm; text-align: center; margin-top: 1mm;
+  box-shadow: 0 3mm 9mm rgba(0,0,0,.3); position: relative; z-index: 1; }
+.qr img { width: 68mm; height: 68mm; display: block; margin: 0 auto; }
+.qr .scan { font-size: 28pt; font-weight: 800; line-height: 1.1; margin-top: 1mm; }
+.qr .url { font-size: 24pt; color: var(--court); line-height: 1.1; font-weight: 700; white-space: nowrap; letter-spacing: -.01em; }
+
+/* ---------- grid ---------- */
+main { padding: 5mm 16mm 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3mm; }
+.panel { background: rgba(255,255,255,.96); border-radius: 5mm; padding: 3mm 5.5mm 3.4mm; box-shadow: 0 .8mm 2.4mm rgba(13,27,46,.08); border: .4mm solid var(--rule); }
+.panel h2 { margin: 0 0 2mm; font-size: 38pt; line-height: .95; display: flex; align-items: center; gap: 3mm; }
+.panel h2 .n { font-family: "Plex Mono", monospace; font-weight: 600; font-size: 24pt; color: #fff; background: var(--court); border-radius: 2mm; padding: .5mm 2mm; line-height: 1.1; }
+.panel h2 .aside { margin-left: auto; font-family: "Manrope"; text-transform: none; font-stretch: 100%; font-weight: 650; font-size: 24pt; color: var(--muted); letter-spacing: 0; }
+.tag { font-family: "Manrope"; text-transform: none; font-stretch: 100%; font-size: 24pt; font-weight: 800; border-radius: 2mm; padding: .3mm 2.2mm; letter-spacing: 0; }
+.tag.db { background: #d8f0e2; color: var(--db); } .tag.web { background: #dce8fa; color: var(--court); } .tag.both { background: var(--lime); color: var(--ink); }
+.panel.dark { background: linear-gradient(150deg, #0d1b2e, #183660); color: #fff; border: none; }
+.panel.green { background: linear-gradient(150deg, #0f4d33, #12613f); color: #fff; border: none; }
+.panel.blue { background: linear-gradient(150deg, #1f5fb8, #163f7c); color: #fff; border: none; }
+.panel.dark .n, .panel.blue .n, .panel.green .n { background: var(--lime); color: var(--ink); }
+.panel.dark h2 .aside, .panel.blue h2 .aside, .panel.green h2 .aside { color: #c9e6d4; }
+.span2 { grid-column: span 2; } .span3 { grid-column: span 3; } .span4 { grid-column: span 4; } .span6 { grid-column: span 6; }
+ul.dots { list-style: none; margin: 0; padding: 0; }
+ul.dots li { padding-left: 6.5mm; position: relative; margin-bottom: 1.1mm; line-height: 1.13; }
+ul.dots li::before { content: ""; position: absolute; left: 0; top: 2.7mm; width: 3.2mm; height: 3.2mm; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 .5mm var(--ink) inset; }
+.panel.dark ul.dots li::before, .panel.blue ul.dots li::before, .panel.green ul.dots li::before { box-shadow: none; }
+.lead { font-size: 27pt; line-height: 1.1; font-weight: 700; margin-bottom: 2mm; }
+.muted { color: var(--muted); }
+.rule { margin-top: 2mm; padding-top: 2mm; border-top: .4mm solid var(--rule); line-height: 1.13; }
+.green .rule, .dark .rule, .blue .rule { border-top-color: rgba(255,255,255,.22); }
+.hl { color: var(--lime); }
+
+/* 01 problem */
+.roles { display: grid; gap: 1.6mm; margin-top: 2mm; }
+.role { display: grid; grid-template-columns: 37mm 1fr; gap: 3mm; align-items: start; line-height: 1.12; }
+.role .rt { font-family: "Plex Mono", monospace; font-weight: 600; font-size: 24pt; background: var(--soft); color: var(--court); border: .4mm solid #c9d8ee; border-radius: 2mm; padding: .3mm 1mm; text-align: center; }
+.core { margin-top: 2.5mm; background: #e6f3eb; border-left: 2mm solid var(--db); padding: 1.5mm 3mm; border-radius: 0 2mm 2mm 0; line-height: 1.12; }
+
+/* 02 solution tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm 5mm; }
+.tile { margin: 0; }
+.tile figcaption { font-weight: 760; line-height: 1.05; margin-bottom: 1.2mm; display: flex; gap: 2mm; align-items: baseline; }
+.tile figcaption .k { font-family: "Archivo"; font-weight: 800; font-stretch: 78%; font-size: 30pt; color: var(--court); }
+.tile .crop { position: relative; width: 100%; aspect-ratio: 2.6; border-radius: 3mm; overflow: hidden; border: .8mm solid var(--ink); box-shadow: 0 1.2mm 3mm rgba(13,27,46,.2); background: #fff; }
+.tile .crop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.callout { position: absolute; background: var(--lime); color: var(--ink); font-weight: 800; border-radius: 2mm; padding: .4mm 2.4mm; box-shadow: 0 .6mm 1.6mm rgba(0,0,0,.25); }
+.callout.tr { top: 2mm; right: 2mm; } .callout.bl { bottom: 1.5mm; left: 2mm; } .callout.tl { top: 2mm; left: 2mm; }
+
+/* 03 method */
+.build { display: grid; grid-template-columns: 1fr 1.05fr; gap: 5mm; }
+.build h3 { margin: 0 0 1.2mm; font-size: 27pt; color: var(--court); }
+.box { border-radius: 3mm; padding: 1mm 2.6mm; border: .5mm solid var(--ink); background: #fff; line-height: 1.08; }
+.box b { display: block; }
+.box.ink { background: var(--ink); color: #fff; }
+.box.cf { background: #f2801f; color: #fff; border-color: #c4630f; }
+.box.blue { background: var(--soft); border-color: var(--court); }
+.box.green { background: #e6f3eb; border-color: var(--db); }
+.arrow { color: var(--court); height: 6.5mm; display: grid; place-items: center; }
+.stack { line-height: 1.12; color: var(--muted); margin-bottom: 2mm; } .stack b { color: var(--court); }
+
+/* 04 data model */
+.dm { display: grid; grid-template-columns: 128mm 1fr; gap: 5mm; align-items: start; }
+.dm img { width: 100%; display: block; border-radius: 2mm; border: .4mm solid var(--rule); background: #fff; }
+.dm .cap { line-height: 1.1; margin-top: 1.2mm; color: var(--muted); }
+
+/* DB core band */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 2mm 0; }
+.stat { background: rgba(255,255,255,.1); border: .4mm solid rgba(255,255,255,.25); border-radius: 3mm; text-align: center; padding: 1.2mm .5mm; line-height: 1.05; }
+.stat b { display: block; font-family: "Archivo"; font-weight: 800; font-stretch: 78%; font-size: 54pt; line-height: .95; }
+.chain { font-weight: 700; line-height: 1.12; color: #fff; }
+.chain .ar { color: var(--lime); margin: 0 .6mm; }
+table.rbac { width: 100%; border-collapse: collapse; line-height: 1.02; margin: 1mm 0 2mm; }
+table.rbac th, table.rbac td { padding: .9mm .8mm; text-align: center; border-bottom: .35mm solid rgba(255,255,255,.18); font-weight: 750; }
+table.rbac th { color: #c9e6d4; font-weight: 700; }
+table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: #fff; font-weight: 650; }
+.ok2 { color: #8fe3a9; } .no3 { color: #ffc46b; } .no1 { color: #b9c7dc; } .hid { color: #9cc3ff; font-style: italic; }
+.term { background: #07140e; color: #e6edf3; border-radius: 3mm; padding: 1.8mm 3mm; font: 24pt/1.22 "Plex Mono", monospace; white-space: pre; margin: 1.5mm 0 2mm; }
+.term .g { color: #8fe3a9; } .term .o { color: #ffc46b; }
+.limit { background: rgba(255,196,107,.14); border: .4mm solid rgba(255,196,107,.55); border-radius: 2.5mm; padding: 1.2mm 2.6mm; line-height: 1.12; margin-top: 2mm; }
+.limit b { color: #ffc46b; }
+
+/* outcomes */
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2mm 5mm; }
+.nums .num { font-family: "Archivo"; font-weight: 800; font-stretch: 78%; font-size: 52pt; line-height: .88; color: var(--lime); white-space: nowrap; }
+.nums .lbl { line-height: 1.06; margin-top: .6mm; }
+.nums .lbl small { display: block; font-size: 24pt; color: #b9c7dc; }
+.audit-wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5mm; margin-top: 2.6mm; padding-top: 2.4mm; border-top: .4mm solid rgba(255,255,255,.2); }
+table.audit { width: 100%; border-collapse: collapse; line-height: 1.02; }
+table.audit th, table.audit td { padding: .7mm 1mm; text-align: center; border-bottom: .35mm solid rgba(255,255,255,.15); }
+table.audit th { font-weight: 700; color: #b9c7dc; }
+table.audit td:first-child, table.audit th:first-child { text-align: left; }
+table.audit th.cap { text-align: left; color: var(--lime); font-weight: 800; padding-bottom: 1mm; }
+.sc-good { color: #8fe3a9; font-weight: 800; } .sc-mid { color: #ffc46b; font-weight: 800; } .sc-poor { color: #ff9b8f; font-weight: 800; }
+.next { margin-top: 2.4mm; padding: 1.2mm 3mm; border-radius: 2.5mm; background: rgba(215,242,60,.14); border: .4mm solid rgba(215,242,60,.5); line-height: 1.12; }
+.next b { color: var(--lime); }
+
+/* analysis */
+.an { display: grid; gap: 2mm; }
+.an .q { border-left: 2mm solid var(--db); padding-left: 3mm; line-height: 1.12; }
+.an .q b { display: block; }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+.steps li { counter-increment: s; padding-left: 9mm; position: relative; margin-bottom: 1mm; line-height: 1.12; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: .3mm; width: 6.4mm; height: 6.4mm; border-radius: 50%; background: var(--db); color: #fff; font-weight: 800; font-size: 24pt; line-height: 6.4mm; text-align: center; }
+
+/* challenges */
+.chal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm 6mm; }
+.c { border-top: .8mm solid var(--ink); padding-top: 1.3mm; line-height: 1.1; }
+.c .p { display: flex; gap: 2mm; align-items: baseline; font-weight: 800; margin-bottom: .6mm; }
+.c .s { display: block; }
+.c .s .ar { color: var(--court); margin-right: 1.2mm; }
+.c .l { display: block; color: var(--muted); font-style: italic; margin-top: .5mm; }
+.c .proof { display: table; margin-top: .9mm; font-family: "Plex Mono"; font-weight: 600; font-size: 24pt; color: var(--ok); background: #e6f3eb; border-radius: 1.6mm; padding: .1mm 2mm; line-height: 1.12; }
+.c .proof.amber { color: #8a4300; background: #fff1df; }
+
+/* team */
+.team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; }
+.member { background: rgba(255,255,255,.08); border: .4mm solid rgba(255,255,255,.22); border-radius: 4mm; padding: 2.4mm 4mm 3mm; }
+.member h3 { margin: 0; font-size: 32pt; line-height: 1; }
+.member h3 small { font-family: "Plex Mono"; font-weight: 400; text-transform: none; font-size: 24pt; color: var(--lime); font-stretch: 100%; margin-left: 2mm; }
+.member .role-l { color: #dfe8f6; font-weight: 700; margin: .8mm 0 1.2mm; line-height: 1.08; }
+.member .ln { line-height: 1.1; margin-bottom: 1mm; }
+.member .ln .tag { margin-right: 1.5mm; }
+.member .demo { margin-top: 1mm; background: var(--lime); color: var(--ink); font-weight: 800; border-radius: 2mm; padding: .4mm 2.6mm; display: inline-block; line-height: 1.1; }
+.collab { margin-top: 2.6mm; line-height: 1.13; color: #e3ebf7; }
+.collab b { color: var(--lime); }
+
+footer { position: absolute; left: 16mm; right: 16mm; bottom: 5mm; height: 11mm; display: flex; justify-content: space-between; align-items: center;
+  padding: 0 5mm; border-radius: 3mm; background: var(--ink); color: #dfe7f3; font-size: 24pt; line-height: 1; }
+footer b { color: var(--lime); }
+
+/* v2 layout */
+body { line-height: 1.1; }
+header { height: 82mm; padding-top: 6mm; grid-template-columns: 1fr 76mm; }
+.qr { padding: 3mm 3mm 2mm; } .qr img { width: 56mm; height: 56mm; } .qr .scan { font-size: 24pt; } .qr .url { font-size: 24pt; letter-spacing: -.03em; }
+.title h1 { font-size: 112pt; }
+.tagline { font-size: 30pt; }
+main { gap: 4mm; padding-top: 4mm; }
+.tiles { grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+.tile .crop { aspect-ratio: 2.3; }
+.flowrow { display: flex; align-items: center; gap: 1.5mm; margin-bottom: 2.4mm; }
+.flowrow .box { flex: 1; min-height: 22mm; }
+.flowrow .ar { color: var(--court); flex: none; }
+.cols2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5mm; }
+.dm { grid-template-columns: 118mm 1fr; }
+.nums { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+.nums .num { font-size: 48pt; }
+.chal { gap: 2.4mm 6mm; }
+
+/* v3 */
+header { height: 90mm; grid-template-columns: 1fr 66mm; }
+.qr img { width: 50mm; height: 50mm; } .qr .url { font-size: 24pt; letter-spacing: -.04em; }
+.qr { padding: 3mm 2mm 2mm; }
+.term-line { margin-top: 1.5mm; font-size: 24pt; color: #c9d6ea; font-weight: 650; }
+.term-line .todo { font-size: 24pt; }
+.team-line { margin-top: 2mm; }
+.er { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 1.5mm; align-items: center; }
+.ent { border: .6mm solid var(--ink); border-radius: 2.5mm; overflow: hidden; background: #fff; line-height: 1.08; }
+.ent h4 { margin: 0; background: var(--ink); color: #fff; font: 800 26pt/1.1 "Archivo"; font-stretch: 85%; padding: .6mm 2.4mm; }
+.ent.bk h4 { background: var(--court); }
+.ent p { padding: 0 2.4mm; font-family: "Plex Mono"; font-size: 24pt; letter-spacing: -.04em; white-space: nowrap; }
+.ent p:last-child { padding-bottom: .8mm; }
+.ent p.emb, .embk { color: var(--court); font-weight: 600; }
+.rel { font-weight: 800; color: var(--muted); text-align: center; line-height: 1; }
+.rel .ar { display: block; margin: 1mm auto 0; color: var(--ink); }
+.idx { margin: 2mm 0 2mm; background: var(--lime); border-radius: 2.5mm; padding: .8mm 3mm; line-height: 1.1; }
+.idx b { font-family: "Plex Mono"; }
+
+/* v4 */
+header { grid-template-columns: 1fr 88mm; }
+.qr img { width: 58mm; height: 58mm; } .qr .scan { font-size: 26pt; } .qr .url { letter-spacing: -.02em; }
+.an .q b { display: inline; }
+.ent p { font-family: "Manrope"; letter-spacing: 0; }
+.c .l2 { display: block; color: var(--muted); line-height: 1.05; margin-top: .4mm; }
+.c .proof + .l2 { margin-top: .4mm; }
+
+.qr .url { font-family: "Archivo"; font-stretch: 78%; font-weight: 800; font-size: 25pt; letter-spacing: 0; }
+
+/* v5: plain-language line under the dense panels, numbered scaling plan */
+header { grid-template-columns: 1fr 94mm; }
+.plain { font-weight: 700; line-height: 1.1; margin-bottom: 1.6mm; color: var(--court); }
+.panel.green .plain { color: var(--lime); }
+.steps li { padding-left: 9.5mm; }
+.steps li::before { content: counter(s) "."; width: auto; height: auto; border-radius: 0; background: none; color: var(--db); line-height: inherit; text-align: left; top: 0; }
+.plan { font-weight: 760; margin: 1.6mm 0 .6mm; }
+.legend { margin-top: 1mm; color: #c9e6d4; line-height: 1.1; }
+.flowrow .box { flex: 1 1 auto; white-space: nowrap; }
+main { gap: 3.2mm; }
+.member h3 { margin-bottom: 1.2mm; }
+.crud { margin-top: 1.6mm; padding-top: 1.6mm; border-top: .4mm solid rgba(255,255,255,.22); line-height: 1.12; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="kicker">COSC 412 Implementation of Database Systems<span class="dot">·</span>COSC 485 Web Engineering</div>
+    <div class="uni">American University of Bahrain · College of Engineering and Computing</div>
+    <div class="title"><div class="ball" aria-hidden="true"></div><h1 class="disp">PadelHub</h1>
+      <p class="tagline">Book a padel court in seconds, split the cost, <em>never get double-booked</em>.</p></div>
+    <div class="team-line"><span><b>Abdulla Madan</b> S2400025</span><span><b>Ziyad Alhajri</b> F2300078</span><span><b>Hussain Humood</b> F2300100</span></div>
+    <div class="term-line">Fall 2026 · Section 1 · <span class="todo">Group [[TODO-TEAM: group number]]</span> · Poster and live demo</div>
+  </div>
+  <div class="qr">
+    <img src="assets/qr-padelhub.svg" alt="QR code linking to https://padelhub.devziyad.top">
+    <div class="scan">Scan · try it live</div>
+    <div class="url">padelhub.devziyad.top</div>
+  </div>
+</header>
+
+<main>
+  <!-- 01 PROBLEM -->
+  <section class="panel span2">
+    <h2 class="disp"><span class="n">01</span>The problem</h2>
+    <p class="lead">Padel clubs in Bahrain still book by WhatsApp, phone or paper.</p>
+    <ul class="dots">
+      <li>Courts given away twice</li>
+      <li>Hours waiting for a reply</li>
+      <li>One player pays for all four</li>
+    </ul>
+    <p class="core"><b>For the database:</b> never sell a slot twice, even to 50 players at once.</p>
+  </section>
+
+  <!-- 02 SOLUTION -->
+  <section class="panel span4">
+    <h2 class="disp"><span class="n">02</span>The solution<span class="aside">prototype: sample clubs, simulated card payments</span></h2>
+    <div class="tiles">
+      <figure class="tile"><figcaption><span class="k">1</span>Find a court</figcaption><div class="crop"><img src="assets/crops/1-find.png" alt="Play page cards: Saar Padel Club, 4 courts free"><span class="callout bl">all clubs</span></div></figure>
+      <figure class="tile"><figcaption><span class="k">2</span>Pick a slot</figcaption><div class="crop"><img src="assets/crops/2-pick.png" alt="Club page: 3D court picker and time tiles"><span class="callout bl">3D court</span></div></figure>
+      <figure class="tile"><figcaption><span class="k">3</span>Split the cost</figcaption><div class="crop"><img src="assets/crops/3-split.png" alt="Cost split: BHD 4.000 each for three players"><span class="callout bl">BHD 4 each</span></div></figure>
+      <figure class="tile"><figcaption><span class="k">4</span>Locked in</figcaption><div class="crop"><img src="assets/crops/4-locked.png" alt="Booking confirmed: code PH-8PN7, your share BHD 4.000"></div></figure>
+    </div>
+    <p class="rule"><b>Players:</b> every club on one site, invites by WhatsApp. <b>Club managers:</b> a live schedule, walk-ins, reports. <b>Admins:</b> approve clubs, read the audit log.</p>
+  </section>
+
+  <!-- 03 METHOD -->
+  <section class="panel span3">
+    <h2 class="disp"><span class="n">03</span>How we built it, and why</h2>
+    <p class="stack"><b>Stack:</b> React 18, TypeScript, Vite, three.js · FastAPI (Python 3.12) · MongoDB 8 · Docker · GitHub Actions</p>
+    <div class="flowrow">
+      <div class="box ink"><b>Browser</b>no install</div><i class="ar"></i>
+      <div class="box cf"><b>Tunnel</b>no open ports</div><i class="ar"></i>
+      <div class="box blue"><b>One address</b>site + API</div><i class="ar"></i>
+      <div class="box green"><b>MongoDB 8</b>replica set</div>
+    </div>
+    <ul class="dots cols2">
+      <li>Spec, decision log, 8 phases</li>
+      <li>Pull requests, CI on each</li>
+      <li>Green builds auto-deploy</li>
+      <li>Every deploy green</li>
+    </ul>
+    <p class="rule"><b>Why:</b> one address keeps the login cookie private; Pydantic checks all input. <b>Maintain:</b> Dependabot, hourly backups, scripted rollback. <b>Changed:</b> Atlas, Vercel, Render → our own server.</p>
+  </section>
+
+  <!-- 04 DATA MODEL -->
+  <section class="panel span3">
+    <h2 class="disp"><span class="n">04</span>Data model and indexes</h2>
+    <p class="plain">A booking belongs to a court, a court to a club.</p>
+    <div class="er">
+      <div class="ent bk"><h4>bookings</h4><p>courtId</p><p>slotStart, status</p><p class="emb">players[] 1–4</p><p>price (exact BHD)</p></div>
+      <div class="rel">N:1<i class="ar"></i></div>
+      <div class="ent"><h4>courts</h4><p>clubId</p><p class="emb">blocks[] ≤ 50</p><p><b>version, fence</b></p></div>
+      <div class="rel">N:1<i class="ar"></i></div>
+      <div class="ent"><h4>clubs</h4><p>slug (unique)</p><p class="emb">weeklySchedule[]</p><p class="emb">priceBands[]</p><p><b>version</b></p></div>
+    </div>
+    <div class="idx"><b>uniq_confirmed_slot</b>: no slot sold twice</div>
+    <ul class="dots cols2">
+      <li><span class="embk">Embed</span> what is read together</li>
+      <li><b>Reference</b> payments, audit</li>
+      <li>Strict <code>$jsonSchema</code>, all 14</li>
+      <li>34 indexes; hot queries use one</li>
+    </ul>
+  </section>
+
+  <!-- 05 TRANSACTION -->
+  <section class="panel green span2">
+    <h2 class="disp"><span class="n">05</span>50 players, one slot</h2>
+    <p class="plain">50 people tap Book at once; exactly one gets the court.</p>
+    <p class="chain">All or nothing: fence<i class="ar"></i>book<i class="ar"></i>pay<i class="ar"></i>log</p>
+    <div class="stats"><div class="stat"><b class="ok2">1</b>booked</div><div class="stat"><b class="no3">49</b>told “taken”</div><div class="stat"><b class="hl">0</b>errors</div></div>
+    <ul class="dots">
+      <li>Unique index lets the first one in</li>
+      <li>Fence: a clashing write retries</li>
+      <li>Card declined: no booking, no charge</li>
+    </ul>
+  </section>
+
+  <!-- 06 RBAC -->
+  <section class="panel green span2">
+    <h2 class="disp"><span class="n">06</span>Who may do what</h2>
+    <p class="plain">Each role sees only its own data.</p>
+    <table class="rbac">
+      <tr><th></th><th>Guest</th><th>Player</th><th>Mgr A</th><th>Mgr B</th><th>Admin</th></tr>
+      <tr><td>Book</td><td class="no1">401</td><td class="ok2">201</td><td class="no3">403</td><td class="no3">403</td><td class="no3">403</td></tr>
+      <tr><td>A’s data</td><td class="no1">401</td><td class="no3">403</td><td class="ok2">200</td><td class="hid">404</td><td class="no3">403</td></tr>
+      <tr><td>Audit</td><td class="no1">401</td><td class="no3">403</td><td class="no3">403</td><td class="no3">403</td><td class="ok2">200</td></tr>
+    </table>
+    <p class="legend">401 log in · 403 refused · 404 hidden</p>
+    <p class="crud"><b>CRUD</b> (create, read, update, delete) over 94 deny-by-default API routes: 37 POST, 39 GET, 11 PUT/PATCH, 7 DELETE.</p>
+    <p class="crud"><b>DB:</b> the app’s login can’t drop a collection.</p>
+  </section>
+
+  <!-- 07 INJECTION + RECOVERY -->
+  <section class="panel green span2">
+    <h2 class="disp"><span class="n">07</span>Attacks, recovery</h2>
+    <p class="plain">Attacks refused; lost data restored.</p>
+    <p>Query commands hidden in input (<code>$gt</code>), extra fields: refused. <b>13 attacks, 0 errors.</b></p>
+    <div class="term">backup  <span class="g">AES-256, sha256</span>
+drop    reviews <span class="o">27 → 0</span>
+restore reviews <span class="g">27, 2.3 s</span>
+14/14 counts, integrity <span class="g">OK</span></div>
+    <p>Encrypted backup; one collection restored alone, the rest untouched.</p>
+  </section>
+
+  <!-- 08 OUTCOMES -->
+  <section class="panel dark span3">
+    <h2 class="disp"><span class="n">08</span>Testing and outcomes</h2>
+    <div class="nums">
+      <div><div class="num">247</div><div class="lbl">backend tests<small>89 % coverage</small></div></div>
+      <div><div class="num">129</div><div class="lbl">frontend tests<small>Vitest</small></div></div>
+      <div><div class="num">95/95</div><div class="lbl">E2E, 5 browsers<small>one Firefox re-run</small></div></div>
+      <div><div class="num">1/50</div><div class="lbl">booked of 50<small>race test, in CI</small></div></div>
+    </div>
+    <div class="audit-wrap">
+      <table class="audit" id="lh">
+        <thead><tr><th>Lighthouse, live</th><th>Phone</th><th>Desk</th></tr></thead>
+        <tbody>
+          <tr><td>Home</td><td class="score">93</td><td class="score">100</td></tr>
+          <tr><td>Login</td><td class="score">91</td><td class="score">100</td></tr>
+          <tr><td>Club</td><td class="score">91</td><td class="score">99</td></tr>
+          <tr><td>Play</td><td class="score">92</td><td class="score">100</td></tr>
+        </tbody>
+      </table>
+      <ul class="dots">
+        <li><b>Accessibility</b> 100/100</li>
+        <li><b>axe:</b> 0 violations</li>
+        <li><b>W3C:</b> 0 errors, 7 public pages (8 states)</li>
+      </ul>
+    </div>
+    <p class="next" style="background:none;border-color:rgba(255,255,255,.25)"><b>Speed (k6, local):</b> 95 % in 0.11 s, goal 0.5 s; 50 on one slot: 1.1 s</p>
+    <p class="next"><b>Open:</b> phone load time (LCP) 2.8–3.2 s, goal 2.5 s; user tests</p>
+  </section>
+
+  <!-- 09 ANALYSIS -->
+  <section class="panel span3">
+    <h2 class="disp"><span class="n">09</span>Trade-offs and scaling</h2>
+    <div class="an">
+      <p class="q"><b>The fence queues a whole court:</b> 8 requests for 8 slots, 7 bookings (one slot already taken), 22–28 retries. Next: a fence per court-day.</p>
+      <p class="q"><b>Backups:</b> not point-in-time (so one collection can be restored); up to 1 h lost.</p>
+    </div>
+    <p class="plan">Scaling plan:</p>
+    <ol class="steps">
+      <li>3-node replica set: failover, no code change</li>
+      <li>Shard audit and alerts; keep bookings whole (a shard key must prefix every unique index)</li>
+      <li>Reports are computed live from bookings; a nightly roll-up is next</li>
+    </ol>
+  </section>
+
+  <!-- 10 CHALLENGES -->
+  <section class="panel span6">
+    <h2 class="disp"><span class="n">10</span>Challenges and how we solved them<span class="aside">problem, fix, lesson, proof</span></h2>
+    <div class="chal">
+      <div class="c"><span class="p">Two players book one slot</span><span class="s"><i class="ar"></i>A unique index in a transaction decides.</span><span class="l">App checks alone lose races.</span><span class="proof">50 requests, 1 booking</span></div>
+      <div class="c"><span class="p">Least privilege broke setup</span><span class="s"><i class="ar"></i>Root sets up schema; app reads, writes.</span><span class="l">The refusal was right.</span><span class="proof">drop as app: Unauthorized</span></div>
+      <div class="c"><span class="p">MongoDB 8 hung on GitHub CI</span><span class="s"><i class="ar"></i>A bug on GitHub’s servers: CI uses 7.</span><span class="l">Trade-off: CI and live differ.</span><span class="proof">suite passes on 8.0.34</span></div>
+      <div class="c"><span class="p">GitHub can’t reach our server</span><span class="s"><i class="ar"></i>A runner on it pulls green builds.</span><span class="l">Rollback scripted, never triggered.</span><span class="proof amber">every deploy green</span></div>
+      <div class="c"><span class="p">Keyboard users got stuck</span><span class="s"><i class="ar"></i>One tab stop per picker; arrow keys move.</span><span class="l">Test by keyboard from day one.</span><span class="proof">keyboard-only E2E test</span></div>
+      <div class="c"><span class="p">3D pages slow on phones</span><span class="s"><i class="ar"></i>3D loads after the page settles.</span><span class="l">The court appears a moment later.</span><span class="proof">phone 53 to 93 (with 1.1)</span></div>
+    </div>
+  </section>
+
+  <!-- 11 TEAM -->
+  <section class="panel blue span6">
+    <h2 class="disp"><span class="n">11</span>Team: each of us demos what we built</h2>
+    <div class="team">
+      <div class="member">
+        <h3 class="disp">Abdulla Madan<small>S2400025</small></h3>
+        <p class="ln"><span class="tag db">DB</span>schema, indexes, booking transaction</p>
+        <p class="ln"><span class="tag web">web</span>checkout, refunds, waitlist, CI/CD</p>
+        <p class="ln"><span class="tag both">backup</span>encryption, 1-collection restore</p>
+        <span class="demo">Demo: the race, book and pay</span>
+      </div>
+      <div class="member">
+        <h3 class="disp">Ziyad Alhajri<small>F2300078</small></h3>
+        <p class="ln"><span class="tag db">DB</span>availability API, versioning, k6 load</p>
+        <p class="ln"><span class="tag web">web</span>search, club page, Today, reports</p>
+        <p class="ln"><span class="tag both">ops</span>runs the live server and runner</p>
+        <span class="demo">Demo: find a court, run a club</span>
+      </div>
+      <div class="member">
+        <h3 class="disp">Hussain Humood<small>F2300100</small></h3>
+        <p class="ln"><span class="tag db">DB</span>input guard, backup.sh, restore.sh</p>
+        <p class="ln"><span class="tag web">web</span>login, alerts, reviews, admin, 3D</p>
+        <p class="ln"><span class="tag both">QA</span>accessibility, E2E tests</p>
+        <span class="demo">Demo: RBAC, restore, admin</span>
+      </div>
+    </div>
+    <p class="collab"><b>185 commits at v1.1:</b> Abdulla 59 owned + 25 backup + 42 shared · Hussain 38 · Ziyad 21; every commit’s owner is logged in <span style="white-space:nowrap">docs/commit-ownership.md</span>.</p>
+  </section>
+</main>
+
+<footer>
+  <span><b>Code:</b> github.com/Amadan04/PadelHub (private; code zip submitted with the report)</span>
+  <span><b>Live:</b> padelhub.devziyad.top</span>
+  <span>COSC 412 + 485 · Fall 2026</span>
+</footer>
+
+<script>
+  // Colour each Lighthouse score from its value: >= 90 good, 50-89 needs work, < 50 poor.
+  document.querySelectorAll('#lh td.score').forEach((td) => {
+    const v = parseFloat(td.textContent)
+    td.classList.add(v >= 90 ? 'sc-good' : v >= 50 ? 'sc-mid' : 'sc-poor')
+  })
+</script>
+</body>
+</html>
