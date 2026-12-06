@@ -201,16 +201,18 @@ A commit can't contain its own hash, so each commit adds the rows for the commit
 | 2026-11-16 | `78bdb4e` | Merge PR #27: deliverable fixes from the third rubric review | Abdulla | shared | Merge |
 | 2026-12-06 | `a66f180` | docs: one combined poster and demo script for both courses | Abdulla | shared | Course deliverables: poster |
 | 2026-12-06 | `16d48a7` | Merge PR #28: one combined poster and demo script for both courses | Abdulla | shared | Merge |
+| 2026-12-06 | `463dc96` | docs: trifold 48x36 in poster for the CEC poster session, offline demo script | Abdulla | shared | Course deliverables: poster |
+| 2026-12-06 | `6c8f32d` | Merge PR #29: trifold poster and offline demo script | Abdulla | shared | Merge |
 
 ## Totals by owner
 
-Counted from the 193 rows above (up to `16d48a7`, 6 Dec 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
+Counted from the 195 rows above (up to `6c8f32d`, 6 Dec 2026). The commit that adds these totals is listed by the next commit, so recount when you add rows.
 
 | Owner | Owned | Backup | Shared | Total |
 |---|---|---|---|---|
-| Abdulla | 59 | 25 | 50 | 134 |
+| Abdulla | 59 | 25 | 52 | 136 |
 | Ziyad | 21 | — | — | 21 |
 | Hussain | 38 | — | — | 38 |
-| **All** | **118** | **25** | **50** | **193** |
+| **All** | **118** | **25** | **52** | **195** |
 
 "Backup" rows are Abdulla's work inside a teammate's area (spec/14 rule 5); "shared" rows are groundwork (spec, docs, CI, merges).

@@ -21,7 +21,7 @@
 html, body { margin: 0; padding: 0; }
 body {
   width: 48in; height: 36in; position: relative; overflow: hidden;
-  font-family: "Manrope", "Segoe UI", sans-serif; font-size: 28pt; line-height: 1.12; color: var(--ink);
+  font-family: "Manrope", "Segoe UI", sans-serif; font-size: 28pt; line-height: 1.2; color: var(--ink);
   background: linear-gradient(180deg, #f6f8fb 0%, #e9eff8 100%);
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
@@ -36,18 +36,16 @@ p { margin: 0; }
 .ar.down { transform: rotate(90deg); }
 
 /* ---------- the three panels of the trifold ---------- */
-.wing { position: absolute; top: .5in; height: 35in; display: flex; flex-direction: column; gap: .22in; }
+.wing { position: absolute; top: .5in; height: 35in; display: flex; flex-direction: column; gap: .3in; }
 #left   { left: .5in;  width: 11in; }
 #centre { left: 12.5in; width: 23in; }
-#problem, #tech, #arch { flex-grow: 0; }
-#solution { justify-content: space-between; }
-#right  { left: 36.5in; width: 11in; gap: .18in; }
+#right  { left: 36.5in; width: 11in; gap: .26in; }
 .fold { position: absolute; top: .35in; bottom: .35in; width: 0; border-left: .03in dashed rgba(13,27,46,.22); }
 .fold.f1 { left: 12in; } .fold.f2 { left: 36in; }
 
-.panel { background: rgba(255,255,255,.97); border-radius: .28in; padding: .22in .32in .24in; border: .02in solid var(--rule);
+.panel { background: rgba(255,255,255,.97); border-radius: .28in; padding: .3in .38in .32in; border: .02in solid var(--rule);
   box-shadow: 0 .04in .12in rgba(13,27,46,.08); flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
-.panel h2 { margin: 0 0 .12in; font-size: 64pt; line-height: .92; display: flex; align-items: baseline; gap: .18in; white-space: nowrap; }
+.panel h2 { margin: 0 0 .2in; font-size: 64pt; line-height: .92; display: flex; align-items: baseline; gap: .18in; white-space: nowrap; }
 .panel h2 .big { margin-left: auto; font-size: 64pt; color: var(--court); white-space: nowrap; }
 .panel.dark  { background: linear-gradient(150deg, #0d1b2e, #183660); color: #fff; border: none; }
 .panel.green { background: linear-gradient(150deg, #0f4d33, #12613f); color: #fff; border: none; }
@@ -63,39 +61,50 @@ p { margin: 0; }
 .dark .fig-cap, .green .fig-cap, .blue .fig-cap { color: #c9d6ea; }
 
 /* ---------- LEFT: problem ---------- */
-.pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: .18in; margin: .2in 0; }
-.pain { background: var(--soft); border-radius: .16in; padding: .14in .16in; line-height: 1.06; font-weight: 700; border-top: .1in solid #e2564f; }
+.pains { display: grid; grid-template-columns: repeat(3, 1fr); gap: .2in; margin: .26in 0; }
+.pain { background: var(--soft); border-radius: .16in; padding: .16in .18in; line-height: 1.12; font-weight: 700; border-top: .1in solid #e2564f; }
 .roles { margin-bottom: .18in; display: flex; gap: .14in; flex-wrap: wrap; align-items: center; }
 .role { font-family: "Plex Mono"; font-weight: 600; font-size: 28pt; background: var(--soft); color: var(--court); border: .02in solid #c9d8ee; border-radius: .1in; padding: .02in .14in; }
-.core { margin-top: auto; background: #e6f3eb; border-left: .12in solid var(--db); padding: .1in .18in; border-radius: 0 .12in .12in 0; line-height: 1.1; }
+.core { margin-top: auto; background: #e6f3eb; border-left: .12in solid var(--db); padding: .14in .2in; border-radius: 0 .12in .12in 0; line-height: 1.1; }
 
 /* LEFT: solution screens */
-.screens { display: grid; grid-template-columns: 3.75in minmax(0, 1fr); gap: .26in; align-items: start; margin-top: .06in; }
-.screens .stackd { display: grid; gap: .2in; }
+.screens { display: grid; grid-template-columns: 5.4in minmax(0, 1fr); gap: .26in; align-items: start; margin-top: .06in; }
+.screens .stackd { display: grid; gap: .34in; }
 .shot { margin: 0; }
 .shot .lbl { font-weight: 800; line-height: 1.05; margin-bottom: .06in; }
 .shot .lbl .k { color: var(--court); }
 .desk { width: 100%; aspect-ratio: 1440 / 830; border-radius: .14in; overflow: hidden; border: .05in solid var(--ink); background: #fff; box-shadow: 0 .06in .16in rgba(13,27,46,.2); }
 .desk img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
-.proto { display: inline-block; margin-top: .14in; font-weight: 700; color: var(--ink); background: var(--lime); border-radius: .1in; padding: .03in .16in; line-height: 1.1; }
+.proto { display: block; margin-top: .06in; font-weight: 700; color: var(--ink); background: var(--lime); border-radius: .1in; padding: .03in .16in; line-height: 1.1; }
 
-/* phones (left wing + hero) */
-.phone { background: #0d1b2e; border-radius: .42in; padding: .11in; box-shadow: 0 .1in .3in rgba(13,27,46,.35); }
-.phone .scr { border-radius: .32in; overflow: hidden; aspect-ratio: 780 / 1688; background: #fff; }
-.phone .scr img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+/* phones (left wing + hero): iPhone-style frame (titanium rim, black bezel, Dynamic Island, side buttons).
+   Sizes scale with the phone's width through container units (cqw). */
+.phone { position: relative; container-type: inline-size; padding: 3.4%; border-radius: 15% / 7%;
+  background: linear-gradient(135deg, #9aa1ab 0%, #e3e6ea 18%, #6d737c 50%, #d4d8dd 82%, #8b919a 100%);
+  box-shadow: 0 .12in .34in rgba(13,27,46,.38); }
+.phone::before, .phone::after { content: ""; position: absolute; width: 1px; border-radius: .03in; }
+.phone::before { right: 0; top: 24%; height: 12%; box-shadow: 1.6cqw 0 0 .3cqw #868c95; }                        /* side button */
+.phone::after  { left: 0;  top: 18%; height: 7%; box-shadow: -1.6cqw 0 0 .3cqw #868c95, -1.6cqw 9cqw 0 .3cqw #868c95, -1.6cqw 22cqw 0 .3cqw #868c95; } /* action + volume */
+.phone .bz { background: #050608; border-radius: 12.5cqw; padding: 2.6cqw; }
+.phone .scr { position: relative; border-radius: 10cqw; overflow: hidden; background: #fff; }
+.phone .scr::before { content: "9:41"; display: block; height: 11cqw; padding: 3.6cqw 0 0 10cqw; box-sizing: border-box;
+  font: 700 5.2cqw/1 "Manrope", sans-serif; color: #0d1b2e; background: #fff; }
+.phone .scr::after { content: ""; position: absolute; top: 2.8cqw; left: 50%; transform: translateX(-50%);
+  width: 30cqw; height: 8.4cqw; border-radius: 5cqw; background: #050608; }
+.phone .scr img { width: 100%; aspect-ratio: 780 / 1688; object-fit: cover; object-position: top; display: block; }
 
 /* LEFT: technologies */
-.tech { display: grid; grid-template-columns: 1fr 1fr; gap: .14in .2in; }
-.t { border-left: .1in solid var(--court); padding: .02in 0 .02in .16in; line-height: 1.07; }
+.tech { display: grid; grid-template-columns: 1fr 1fr; gap: .24in .24in; }
+.t { border-left: .1in solid var(--court); padding: .02in 0 .02in .16in; line-height: 1.15; }
 .t b { display: block; font-size: 32pt; }
 .t span { color: var(--muted); }
 .t.db { border-color: var(--db); }
-.changed { margin-top: auto; padding-top: .14in; border-top: .02in solid var(--rule); line-height: 1.1; }
+.changed { margin-top: auto; padding-top: .18in; line-height: 1.1; }
 
 /* LEFT: architecture */
 .arch { display: grid; grid-template-columns: 4.6in 1fr; gap: .3in; align-items: stretch; }
 .flow { display: flex; flex-direction: column; align-items: stretch; }
-.box { border-radius: .14in; padding: .08in .16in; border: .03in solid var(--ink); background: #fff; line-height: 1.05; }
+.box { border-radius: .14in; padding: .1in .18in; border: .03in solid var(--ink); background: #fff; line-height: 1.05; }
 .box b { display: block; font-size: 32pt; }
 .box.ink { background: var(--ink); color: #fff; }
 .box.cf { background: #f2801f; color: #fff; border-color: #c4630f; }
@@ -106,7 +115,7 @@ p { margin: 0; }
 .git { background: var(--ink); color: #fff; border-radius: .18in; padding: .16in .2in; display: flex; flex-direction: column; }
 .git h3 { margin: 0 0 .1in; font-size: 40pt; color: var(--lime); line-height: 1; }
 .git ol { margin: 0; padding: 0; list-style: none; counter-reset: g; }
-.git li { counter-increment: g; position: relative; padding-left: .5in; margin-bottom: .1in; line-height: 1.06; }
+.git li { counter-increment: g; position: relative; padding-left: .5in; margin-bottom: .16in; line-height: 1.12; }
 .git li::before { content: counter(g); position: absolute; left: 0; top: .02in; width: .38in; height: .38in; border-radius: 50%; background: var(--lime); color: var(--ink); font-weight: 800; font-size: 28pt; line-height: .38in; text-align: center; }
 .git .green-pill { margin-top: auto; align-self: flex-start; background: #8fe3a9; color: var(--ink); font-weight: 800; border-radius: .1in; padding: .02in .16in; }
 
@@ -114,21 +123,24 @@ p { margin: 0; }
 .titleband { flex: none; border-radius: .3in; color: #fff; position: relative; overflow: hidden; padding: .3in .45in .32in;
   background: linear-gradient(115deg, #0d1b2e 0%, #10264a 50%, #1f5fb8 100%); }
 .titleband > * { position: relative; }
-.kicker { font-size: 38pt; font-weight: 800; color: var(--lime); line-height: 1.1; }
-.kicker .dot { color: #fff; opacity: .6; padding: 0 .12in; }
-.uni { font-size: 32pt; color: #c9d6ea; line-height: 1.1; margin-top: .04in; }
-.title { display: flex; align-items: center; gap: .35in; margin-top: .14in; }
+/* title band: row 1 courses + term, row 2 name + tagline, row 3 team + university */
+.tb-top { display: flex; align-items: center; gap: .25in; white-space: nowrap; }
+.cchip { font-size: 30pt; font-weight: 700; line-height: 1.1; border: .03in solid rgba(215,242,60,.55); border-radius: .12in; padding: .05in .2in; color: #fff; }
+.cchip b { color: var(--lime); margin-right: .12in; }
+.tb-term { margin-left: auto; font-size: 30pt; font-weight: 700; color: #c9d6ea; }
+.title { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .5in; margin: .32in 0 .3in; }
+.brand { display: flex; align-items: center; gap: .32in; }
 .ball { width: 1.9in; height: 1.9in; border-radius: 50%; flex: none; position: relative; overflow: hidden;
   background: radial-gradient(circle at 34% 30%, #f1fd9a 0%, #d7f23c 48%, #a8c11b 100%); }
 .ball::before, .ball::after { content: ""; position: absolute; width: 1.9in; height: 1.9in; border-radius: 50%; border: .08in solid rgba(255,255,255,.75); top: 0; }
 .ball::before { left: -1.25in; } .ball::after { left: 1.25in; }
 .title h1 { margin: 0; font-size: 184pt; line-height: .8; letter-spacing: -.01em; }
-.tagline { font-size: 44pt; line-height: 1.05; font-weight: 700; flex: 1; }
-.tagline em { font-style: normal; color: var(--lime); }
-.team-line { margin-top: .2in; font-size: 40pt; color: #c9d6ea; display: flex; flex-wrap: wrap; gap: .1in .5in; align-items: baseline; }
-.team-line b { color: #fff; }
-.term-line { margin-top: .12in; font-size: 36pt; color: #c9d6ea; font-weight: 650; display: flex; gap: .3in; align-items: center; white-space: nowrap; }
-.todo { background: #ffd23f; color: var(--ink); font-weight: 800; border-radius: .1in; padding: .04in .2in; font-size: 36pt; border: .05in solid #fff3b0; }
+.tagline { font-size: 42pt; line-height: 1.1; font-weight: 700; border-left: .08in solid var(--lime); padding-left: .4in; }
+.tagline em { font-style: normal; color: var(--lime); white-space: nowrap; }
+.tb-bottom { display: grid; grid-template-columns: repeat(3, auto) minmax(0, 1fr); gap: .55in; align-items: end; border-top: .03in solid rgba(255,255,255,.25); padding-top: .2in; }
+.who { font-size: 38pt; font-weight: 800; line-height: 1.05; }
+.who span { display: block; font-family: "Plex Mono"; font-weight: 400; font-size: 30pt; color: var(--lime); }
+.uni { text-align: right; font-size: 30pt; color: #c9d6ea; line-height: 1.15; }
 
 /* CENTRE: hero */
 .hero h2 .sub { font-family: "Manrope"; text-transform: none; font-stretch: 100%; font-weight: 650; font-size: 32pt; color: var(--muted); letter-spacing: 0; }
@@ -141,24 +153,25 @@ p { margin: 0; }
 .flowphones > .ar { color: var(--court); width: .45in; height: .4in; }
 
 /* CENTRE: database core */
-.dbcore { flex: 1 1 auto; display: grid; grid-template-columns: 10.4in minmax(0, 1fr); gap: .25in; min-height: 0; }
-.dbcol { display: flex; flex-direction: column; gap: .25in; min-height: 0; }
+#model ul.dots li { margin-bottom: .14in; }
+.dbcore { flex: 1 1 auto; display: grid; grid-template-columns: 10.8in minmax(0, 1fr); gap: .3in; min-height: 0; }
+.dbcol { display: flex; flex-direction: column; gap: .3in; min-height: 0; }
 .plain { font-weight: 700; line-height: 1.12; margin: 0 0 .1in; }
 .dbhead { font-size: 28pt; font-weight: 800; color: var(--db); text-transform: uppercase; letter-spacing: .06em; }
 .er { width: 100%; height: auto; flex: 0 0 auto; display: block; margin: .06in 0 .1in; }
-.idx { background: var(--lime); border-radius: .12in; padding: .06in .18in; line-height: 1.1; margin-bottom: .14in; }
+.idx { background: var(--lime); border-radius: .12in; padding: .12in .2in; line-height: 1.15; margin-top: .14in; }
 .idx b { font-family: "Plex Mono"; }
 ul.dots { list-style: none; margin: 0; padding: 0; }
-ul.dots li { padding-left: .34in; position: relative; margin-bottom: .06in; line-height: 1.08; }
+ul.dots li { padding-left: .34in; position: relative; margin-bottom: .1in; line-height: 1.15; }
 ul.dots li::before { content: ""; position: absolute; left: 0; top: .16in; width: .17in; height: .17in; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 .03in var(--ink) inset; }
 .dark ul.dots li::before, .green ul.dots li::before, .blue ul.dots li::before { box-shadow: none; }
 .cols2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: .3in; }
 
-.race { display: grid; grid-template-columns: minmax(0, 1fr) 4in; gap: .3in; align-items: center; }
+.race { display: grid; grid-template-columns: minmax(0, 1fr) 3.7in; gap: .3in; align-items: center; }
 .dots50 { display: grid; grid-template-columns: repeat(10, 1fr); gap: .07in; }
 .dots50 i { aspect-ratio: 1; border-radius: 50%; background: #ffc46b; }
 .dots50 i.win { background: #8fe3a9; box-shadow: 0 0 0 .05in #fff; }
-.chain { font-weight: 750; line-height: 1.1; }
+.chain { font-weight: 750; line-height: 1.15; }
 .chain .ar { color: var(--lime); margin: 0 .04in; }
 .legend { display: flex; gap: .2in; margin-top: .08in; white-space: nowrap; }
 .legend span::before { content: ""; display: inline-block; width: .26in; height: .26in; border-radius: 50%; margin-right: .1in; vertical-align: -.02in; background: var(--c); }
@@ -182,34 +195,34 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
 .bignum small { display: block; font-size: 40pt; color: #fff; line-height: 1.05; }
 
 /* ---------- RIGHT: outcomes ---------- */
-.nums { display: grid; grid-template-columns: 1fr 1fr; gap: .1in .3in; }
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: .14in .3in; }
 .num { font-family: "Archivo"; font-weight: 800; font-stretch: 78%; font-size: 72pt; line-height: .86; color: var(--lime); white-space: nowrap; }
 .nlbl { line-height: 1.04; }
 .nlbl small { display: block; font-size: 28pt; color: #b9c7dc; }
-.lhfig { margin-top: .14in; padding-top: .12in; border-top: .02in solid rgba(255,255,255,.22); }
+.lhfig { margin-top: .12in; padding-top: .14in; border-top: .02in solid rgba(255,255,255,.22); }
 .lhimg { background: #fff; border-radius: .14in; padding: .04in .1in; margin-top: .06in; }
 .lhimg img { width: 78% !important; margin: 0 auto; }
 .lhimg img { width: 100%; display: block; }
-.bars { display: grid; grid-template-columns: 1.15in 1fr 1fr; gap: .07in .16in; align-items: center; margin-top: .1in; }
+.bars { display: grid; grid-template-columns: 1.15in 1fr 1fr; gap: .1in .16in; align-items: center; margin-top: .1in; }
 .bars .hd { font-weight: 800; color: #c9d6ea; }
 .bars .pg { font-weight: 700; }
 .bars .pair { display: grid; gap: .04in; }
 .bar { height: .4in; border-radius: .06in; display: flex; align-items: center; justify-content: flex-end; padding-right: .1in; font-weight: 800; font-size: 28pt; color: var(--ink); }
 .bar.ph { background: #8fe3a9; } .bar.dk { background: #cfe0f7; }
-.audits { margin-top: .1in; line-height: 1.1; }
+.audits { margin-top: auto; padding-top: .16in; line-height: 1.1; }
 .audits b { color: var(--lime); }
 .speed { margin-top: .1in; padding: .08in .18in; border-radius: .12in; background: rgba(215,242,60,.14); border: .02in solid rgba(215,242,60,.5); line-height: 1.1; }
 .speed b { color: var(--lime); }
 
 /* RIGHT: analysis */
-.q { border-left: .12in solid var(--db); padding-left: .18in; line-height: 1.1; margin-bottom: .12in; }
+.q { border-left: .12in solid var(--db); padding-left: .18in; line-height: 1.15; margin-bottom: .18in; }
 .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
-.steps li { counter-increment: s; padding-left: .46in; position: relative; margin-bottom: .06in; line-height: 1.08; }
+.steps li { counter-increment: s; padding-left: .46in; position: relative; margin-bottom: .1in; line-height: 1.15; }
 .steps li::before { content: counter(s) "."; position: absolute; left: 0; top: 0; color: var(--db); font-weight: 800; }
 
 /* RIGHT: challenges */
-.chal { display: grid; gap: .1in; }
-.ch { display: grid; grid-template-columns: 1fr auto; gap: 0 .16in; border-top: .03in solid var(--ink); padding: .06in 0 .06in; line-height: 1.1; }
+.chal { display: grid; gap: .16in; }
+.ch { display: grid; grid-template-columns: 1fr auto; gap: .04in .16in; border-top: .03in solid var(--ink); padding: .1in 0 0; line-height: 1.15; }
 .ch .p { font-weight: 800; }
 .ch .s { grid-column: 1 / -1; color: var(--muted); }
 .ch .s .ar { color: var(--court); margin-right: .06in; }
@@ -217,17 +230,17 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
 .ch .proof.amber { color: #8a4300; background: #fff1df; }
 
 /* RIGHT: team */
-.team { display: grid; gap: .1in; }
-.member { background: rgba(255,255,255,.09); border: .02in solid rgba(255,255,255,.24); border-radius: .18in; padding: .07in .2in .1in; }
-.member h3 { margin: 0; font-size: 38pt; line-height: 1; }
+.team { display: grid; gap: .12in; }
+.member { background: rgba(255,255,255,.09); border: .02in solid rgba(255,255,255,.24); border-radius: .18in; padding: .1in .22in .12in; }
+.member h3 { margin: 0 0 .06in; font-size: 38pt; line-height: 1; }
 .member h3 small { font-family: "Plex Mono"; font-weight: 400; text-transform: none; font-size: 30pt; color: var(--lime); font-stretch: 100%; margin-left: .12in; }
-.member .ln { line-height: 1.08; }
-.tag { font-family: "Plex Mono"; font-size: 28pt; font-weight: 600; border-radius: .08in; padding: 0 .1in; margin-right: .1in; }
+.member .ln { display: flex; align-items: baseline; gap: .14in; line-height: 1.15; margin-top: .08in; }
+.tag { flex: none; width: 1in; text-align: center; font-family: "Plex Mono"; font-size: 28pt; font-weight: 600; border-radius: .08in; padding: .02in 0; line-height: 1.1; }
 .tag.db { background: #d8f0e2; color: var(--db); } .tag.web { background: #dce8fa; color: var(--court); }
-.commits { margin-top: .12in; }
+.commits { margin-top: auto; padding-top: .2in; }
 .cbar { display: flex; height: .62in; border-radius: .1in; overflow: hidden; }
 .cbar span { display: grid; place-items: center; font-weight: 800; font-size: 28pt; color: var(--ink); white-space: nowrap; overflow: hidden; }
-.ckey { margin-top: .08in; line-height: 1.1; color: #e3ebf7; }
+.ckey { margin-top: .1in; line-height: 1.15; color: #e3ebf7; }
 
 /* RIGHT: conclusion + QR */
 .concl { display: grid; grid-template-columns: 1fr 4.3in; gap: .25in; align-items: center; }
@@ -249,32 +262,26 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
     <p class="lead">Padel clubs in Bahrain still book by WhatsApp, phone or paper.</p>
     <div class="pains">
       <div class="pain">Courts given away twice</div>
-      <div class="pain">Hours waiting for a reply</div>
+      <div class="pain">Hours waiting for replies</div>
       <div class="pain">One player pays for all four</div>
     </div>
     <div class="roles"><span class="muted">Users:</span><span class="role">players</span><span class="role">club managers</span><span class="role">admins</span></div>
-    <p class="core"><b>Database goal:</b> never sell a slot twice, even to 50 players at once.</p>
+    <p class="core"><b>Database goal:</b> never sell a slot twice.</p>
   </section>
 
   <section class="panel" id="solution">
     <h2 class="disp">One site, three roles <span class="big">3</span></h2>
     <div class="screens">
       <figure class="shot"><div class="lbl"><span class="k">Players</span> book</div>
-        <div class="phone"><div class="scr"><img src="../_shared/screenshots/90-deployed-home-mobile.png" alt="PadelHub home on a phone: Book the court. Bring the four."></div></div></figure>
+        <div class="phone"><div class="bz"><div class="scr"><img src="../_shared/screenshots/90-deployed-home-mobile.png" alt="PadelHub home on a phone: Book the court. Bring the four."></div></div></div></figure>
       <div class="stackd">
         <figure class="shot"><div class="lbl"><span class="k">Managers</span> run the day</div>
           <div class="desk"><img src="../_shared/screenshots/20-manager-daily-schedule.png" alt="Manager Today screen: live courts, bookings today 12, checked in 2"></div></figure>
         <figure class="shot"><div class="lbl"><span class="k">Admins</span> approve, audit</div>
           <div class="desk"><img src="../_shared/screenshots/31-admin-audit.png" alt="Admin console audit log: booking.create, pricing.update, club.approve"></div></figure>
+        <p class="proto">Prototype: sample clubs, simulated card payments</p>
       </div>
     </div>
-    <p style="margin-top:auto"><span class="proto">Prototype: sample clubs, simulated card payments</span></p>
-  </section>
-
-  <section class="panel" id="indexes">
-    <h2 class="disp">Indexes <span class="big">34</span></h2>
-    <p class="q">Every index serves a named query; an audit dropped <b>4 unused</b> ones.</p>
-    <p class="q"><b>explain()</b>, availability search: index <code>club_day</code>, <b>5 keys read for 4 bookings</b>, no full scan.</p>
   </section>
 
   <section class="panel" id="tech">
@@ -282,12 +289,12 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
     <div class="tech">
       <div class="t"><b>React 18 + TypeScript</b><span>typed screens, Vite build</span></div>
       <div class="t"><b>three.js</b><span>3D court picker</span></div>
-      <div class="t"><b>FastAPI + Pydantic</b><span>Python 3.12; checks all input</span></div>
+      <div class="t"><b>FastAPI + Pydantic</b><span>checks every input</span></div>
       <div class="t db"><b>MongoDB 8</b><span>replica set: transactions</span></div>
       <div class="t"><b>Docker</b><span>one image: site + API</span></div>
       <div class="t"><b>GitHub Actions</b><span>CI on every pull request</span></div>
     </div>
-    <p class="changed"><b>Changed:</b> Atlas, Vercel, Render <i class="ar"></i> our own server, one address.</p>
+    <p class="changed"><b>Changed:</b> Atlas, Vercel, Render → our own server.</p>
   </section>
 
   <section class="panel" id="arch">
@@ -300,16 +307,16 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
         <div class="down"><i class="ar down"></i></div>
         <div class="box blue"><b>One address</b>React site + /api/v1</div>
         <div class="down"><i class="ar down"></i></div>
-        <div class="box green"><b>MongoDB 8</b>replica set, hourly backup</div>
+        <div class="box green"><b>MongoDB 8</b>hourly backup</div>
       </div>
       <div class="git">
         <h3 class="disp">Built with Git</h3>
         <ol>
-          <li>Spec, decision log, 9 phases (P0–P8)</li>
+          <li>Spec, 9 phases (P0–P8)</li>
           <li>Branch, pull request</li>
-          <li>CI: tests, types, image, secrets</li>
+          <li>CI: tests, types, secrets</li>
           <li>Green build <i class="ar"></i> main</li>
-          <li>Our runner deploys; rollback scripted</li>
+          <li>Our runner deploys</li>
         </ol>
         <span class="green-pill">Every deploy green</span>
       </div>
@@ -320,31 +327,40 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
 <!-- ======================= CENTRE ======================= -->
 <div class="wing" id="centre">
   <header class="titleband">
-    <div class="kicker">COSC 412 Implementation of Database Systems<span class="dot">·</span>COSC 485 Web Engineering</div>
-    <div class="uni">American University of Bahrain (AUBH) · College of Engineering and Computing</div>
-    <div class="title"><div class="ball" aria-hidden="true"></div><h1 class="disp">PadelHub</h1>
-      <p class="tagline">Book a padel court in seconds, split the cost, <em>never get double-booked</em>.</p></div>
-    <div class="team-line"><span><b>Abdulla Madan</b> S2400025</span><span><b>Ziyad Alhajri</b> F2300078</span><span><b>Hussain Humood</b> F2300100</span></div>
-    <div class="term-line"><span>Fall 2026 · Section 1</span><span class="todo">Group [[TODO-TEAM: group number]]</span></div>
+    <div class="tb-top">
+      <span class="cchip"><b>COSC 412</b>Implementation of Database Systems</span>
+      <span class="cchip"><b>COSC 485</b>Web Engineering</span>
+      <span class="tb-term">Fall 2026 · Section 1</span>
+    </div>
+    <div class="title">
+      <div class="brand"><div class="ball" aria-hidden="true"></div><h1 class="disp">PadelHub</h1></div>
+      <p class="tagline">Book a padel court in seconds, split the cost, <em>never get double-booked</em>.</p>
+    </div>
+    <div class="tb-bottom">
+      <div class="who">Abdulla Madan<span>S2400025</span></div>
+      <div class="who">Ziyad Alhajri<span>F2300078</span></div>
+      <div class="who">Hussain Humood<span>F2300100</span></div>
+      <div class="uni">American University of Bahrain (AUBH)<br>College of Engineering and Computing</div>
+    </div>
   </header>
 
   <section class="panel hero" id="hero">
     <h2 class="disp">Booking, on a phone<span class="big">BHD 4 each</span></h2>
     <div class="flowphones">
       <figure class="step" style="margin:0"><div class="cap"><span class="k">1</span>Find a court</div>
-        <div class="phone"><div class="scr"><img src="../_shared/screenshots/04-play-mobile.png" alt="Find a court: clubs with free courts tonight"></div></div><span class="note">all clubs</span></figure>
+        <div class="phone"><div class="bz"><div class="scr"><img src="../_shared/screenshots/04-play-mobile.png" alt="Find a court: clubs with free courts tonight"></div></div></div><span class="note">all clubs</span></figure>
       <i class="ar"></i>
       <figure class="step" style="margin:0"><div class="cap"><span class="k">2</span>Pick a slot</div>
-        <div class="phone"><div class="scr"><img src="../_shared/screenshots/07-slot-selected-mobile.png" alt="Club page: 3D court picker, court 1 selected, 07:00"></div></div><span class="note">3D court</span></figure>
+        <div class="phone"><div class="bz"><div class="scr"><img src="../_shared/screenshots/07-slot-selected-mobile.png" alt="Club page: 3D court picker, court 1 selected, 07:00"></div></div></div><span class="note">3D court</span></figure>
       <i class="ar"></i>
       <figure class="step" style="margin:0"><div class="cap"><span class="k">3</span>Invite, split</div>
-        <div class="phone"><div class="scr"><img src="../_shared/screenshots/08-checkout-invites-cost-split-mobile.png" alt="Who's playing: invite friends, cost split BHD 4.000 each"></div></div><span class="note">cost split</span></figure>
+        <div class="phone"><div class="bz"><div class="scr"><img src="../_shared/screenshots/08-checkout-invites-cost-split-mobile.png" alt="Who's playing: invite friends, cost split BHD 4.000 each"></div></div></div><span class="note">cost split</span></figure>
       <i class="ar"></i>
       <figure class="step" style="margin:0"><div class="cap"><span class="k">4</span>Pay a share</div>
-        <div class="phone"><div class="scr"><img src="../_shared/screenshots/09-checkout-card-sheet-mobile.png" alt="Card sheet: pay BHD 4.000, test mode"></div></div><span class="note">test card</span></figure>
+        <div class="phone"><div class="bz"><div class="scr"><img src="../_shared/screenshots/09-checkout-card-sheet-mobile.png" alt="Card sheet: pay BHD 4.000, test mode"></div></div></div><span class="note">test card</span></figure>
       <i class="ar"></i>
       <figure class="step" style="margin:0"><div class="cap"><span class="k">5</span>Locked in</div>
-        <div class="phone"><div class="scr"><img src="../_shared/screenshots/10-booking-confirmed-mobile.png" alt="Booking confirmed: code PH-8PN7, share to WhatsApp"></div></div><span class="note">WhatsApp</span></figure>
+        <div class="phone"><div class="bz"><div class="scr"><img src="../_shared/screenshots/10-booking-confirmed-mobile.png" alt="Booking confirmed: code PH-8PN7, share to WhatsApp"></div></div></div><span class="note">WhatsApp</span></figure>
     </div>
   </section>
 
@@ -353,12 +369,15 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
       <h2 class="disp">Data model <span class="big">14</span></h2>
       <p class="dbhead">The booking core · 3 of 14 collections · COSC 412</p>
       <img class="er" src="assets/er-core-v2.png" alt="Core data model: clubs, courts and bookings, with the unique partial index that stops double booking">
-      <ul class="dots cols2">
+      <ul class="dots">
         <li><b>Embed</b> what is read together</li>
         <li><b>Reference</b> payments, audit</li>
-        <li>Strict <code>$jsonSchema</code>, all 14</li>
-        <li>34 indexes; hot queries use one</li>
+        <li>Strict <code>$jsonSchema</code> on all 14</li>
+        <li><b>34 indexes</b>, 4 unused dropped</li>
+        <li><b>Money</b> as Decimal128, BHD to 3 decimals</li>
+        <li><b>Times</b> in UTC, shown in Bahrain time</li>
       </ul>
+      <p class="idx"><b>explain()</b> availability search: index <code>club_day</code>, 5 keys read for 4 bookings, no full scan</p>
     </section>
 
     <div class="dbcol">
@@ -366,7 +385,7 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
         <h2 class="disp">50-player race <span class="big">1 of 50</span></h2>
         <div class="race">
           <div>
-            <p class="chain">All or nothing: fence<i class="ar"></i>book<i class="ar"></i>pay<i class="ar"></i>log</p>
+            <p class="chain">Atomic: fence<i class="ar"></i>book<i class="ar"></i>pay<i class="ar"></i>log</p>
             <ul class="dots" style="margin-top:.1in">
               <li>Unique index lets the first one in</li>
               <li>Fence: a clashing write retries</li>
@@ -382,8 +401,8 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
       </section>
 
       <section class="panel green" id="rbac">
-        <h2 class="disp">Who may do what <span class="big">94 routes</span></h2>
-        <p class="plain">Each role sees only its own data. 401 = log in first, 403 = not allowed, 404 = hidden.</p>
+        <h2 class="disp">Who does what <span class="big">94 routes</span></h2>
+        <p class="plain">Each role sees only its own data.</p>
         <table class="rbac">
           <tr><th></th><th>Guest</th><th>Player</th><th>Manager A</th><th>Manager B</th><th>Admin</th></tr>
           <tr><td>Book a court</td><td class="no1">401</td><td class="ok2">201</td><td class="no3">403</td><td class="no3">403</td><td class="no3">403</td></tr>
@@ -397,7 +416,7 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
             <span style="flex:37;background:#8fe3a9">37 POST</span><span style="flex:39;background:#cfe0f7">39 GET</span><span style="flex:11;background:#ffc46b">11</span><span style="flex:7;background:#ff9b8f">7</span>
           </div>
         </div>
-        <p class="fig-cap">Deny by default · 11 PUT/PATCH · 7 DELETE</p>
+        <p class="fig-cap">401 log in · 403 not allowed · 404 hidden · deny by default</p>
       </section>
 
       <section class="panel green" id="attacks">
@@ -405,7 +424,7 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
         <div class="attacks">
           <div>
             <div class="bignum">13 <small>attacks refused</small></div>
-            <p style="margin-top:.12in">13 hacking tricks tried (hidden database commands, extra fields): all blocked.</p>
+            <p style="margin-top:.16in">Hidden database commands, extra fields: all blocked.</p>
           </div>
           <div>
 <div class="term"><span class="c">backup </span> <span class="g">AES-256, sha256</span>
@@ -431,8 +450,7 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
       <div><div class="num">1/50</div><div class="nlbl">booked of 50<small>race test, in CI</small></div></div>
     </div>
     <div class="lhfig">
-      <p><b class="hl">Lighthouse, live site, phone:</b> home page</p>
-      <div class="lhimg"><img src="assets/trifold/lighthouse-home-mobile.png" alt="Lighthouse gauges for the live home page on a phone: Performance 93, Accessibility 100, Best Practices 93, SEO 91"></div>
+      <p><b class="hl">Lighthouse, live site</b> · accessibility 100</p>
       <div class="bars" id="lhbars" aria-label="Lighthouse performance score, phone and desktop">
         <span class="hd">Perf.</span><span class="hd">phone</span><span class="hd">desktop</span>
         <span class="pg">Home</span><div class="bar ph" style="width:93%">93</div><div class="bar dk" style="width:100%">100</div>
@@ -441,7 +459,7 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
         <span class="pg">Play</span><div class="bar ph" style="width:92%">92</div><div class="bar dk" style="width:100%">100</div>
       </div>
     </div>
-    <p class="audits"><b>axe:</b> 0 violations · <b>W3C:</b> 0 errors, 7 public pages (8 states)</p>
+    <p class="audits"><b>axe:</b> 0 violations · <b>W3C:</b> 0 errors</p>
   </section>
 
   <section class="panel" id="tradeoffs">
@@ -450,8 +468,8 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
     <p class="q"><b>Backups:</b> not point-in-time; up to 1 h lost.</p>
     <ol class="steps">
       <li><b>Scale:</b> 3-node replica set for failover</li>
-      <li>Shard audit, alerts; bookings stay whole</li>
-      <li><b>Warehouse</b> (tested, not built): report 1.0 s → 23 ms</li>
+      <li>Shard audit and alerts</li>
+      <li><b>Warehouse</b> (tested): report 1.0 s → 23 ms</li>
     </ol>
   </section>
 
@@ -460,7 +478,6 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
     <div class="chal">
       <div class="ch"><span class="p">Two players, one slot</span><span class="proof">1 of 50</span><span class="s"><i class="ar"></i>unique index inside a transaction</span></div>
       <div class="ch"><span class="p">Least privilege broke setup</span><span class="proof">drop: refused</span><span class="s"><i class="ar"></i>root sets schema; app reads, writes</span></div>
-      <div class="ch"><span class="p">GitHub can’t reach our server</span><span class="proof amber">all green</span><span class="s"><i class="ar"></i>a runner on it pulls green builds</span></div>
       <div class="ch"><span class="p">Keyboard users got stuck</span><span class="proof">keyboard E2E</span><span class="s"><i class="ar"></i>one tab stop per picker, arrow keys</span></div>
       <div class="ch"><span class="p">3D slow on phones</span><span class="proof">phone 53 → 93</span><span class="s"><i class="ar"></i>3D loads late, plus the 1.1 fixes</span></div>
     </div>
@@ -470,20 +487,20 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
     <h2 class="disp">Team <span class="big">185 commits</span></h2>
     <div class="team">
       <div class="member"><h3 class="disp">Abdulla Madan<small>S2400025</small></h3>
-        <p class="ln"><span class="tag db">DB</span>schema, indexes, booking transaction; backup encryption, one-collection restore</p>
+        <p class="ln"><span class="tag db">DB</span>schema, indexes, transaction, backup</p>
         <p class="ln"><span class="tag web">web</span>checkout, refunds, waitlist, CI/CD</p></div>
       <div class="member"><h3 class="disp">Ziyad Alhajri<small>F2300078</small></h3>
         <p class="ln"><span class="tag db">DB</span>availability API, versioning, k6 load</p>
-        <p class="ln"><span class="tag web">web</span>search, club page, Today, reports; runs the server</p></div>
+        <p class="ln"><span class="tag web">web</span>search, club page, reports, server</p></div>
       <div class="member"><h3 class="disp">Hussain Humood<small>F2300100</small></h3>
         <p class="ln"><span class="tag db">DB</span>input guard, backup.sh, restore.sh</p>
-        <p class="ln"><span class="tag web">web</span>login, alerts, reviews, admin, 3D, E2E</p></div>
+        <p class="ln"><span class="tag web">web</span>login, reviews, admin, 3D, E2E</p></div>
     </div>
     <div class="commits">
       <div class="cbar" aria-label="185 commits at v1.1">
         <span style="flex:59;background:var(--lime)">59</span><span style="flex:25;background:#eaf89a">25</span><span style="flex:42;background:#c9d6ea">42</span><span style="flex:38;background:#8fe3a9">38</span><span style="flex:21;background:#ffc46b">21</span>
       </div>
-      <p class="ckey">v1.1: Abdulla 59 + 25 backup + 42 shared · Hussain 38 · Ziyad 21. One Git identity; owners logged.</p>
+      <p class="ckey">Abdulla 59 + 25 backup + 42 shared · Hussain 38 · Ziyad 21 (v1.1)</p>
     </div>
   </section>
 
@@ -491,8 +508,8 @@ table.rbac td:first-child, table.rbac th:first-child { text-align: left; color: 
     <div class="concl">
       <div>
         <h2 class="disp">Conclusion</h2>
-        <p class="lead" style="font-size:32pt">A live app whose database refuses double bookings, tested on every change.</p>
-        <p class="muted" style="margin-top:.08in">Next: phone load time, user tests.</p>
+        <p class="lead" style="font-size:32pt">A live app that never double-books, tested on every change.</p>
+        <p class="muted" style="margin-top:.12in">Next: user tests.</p>
       </div>
       <div class="qr"><img src="assets/qr-padelhub.svg" alt="QR code linking to https://padelhub.devziyad.top"><div class="scan">Scan · try it live</div><div class="url">padelhub.devziyad.top</div></div>
     </div>
