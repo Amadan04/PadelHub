@@ -11,6 +11,8 @@ Run on 8 Nov 2026 against the local stack (production build on `vite preview`, A
 
 - `react-router` < 7.18 (GHSA-wrjc-x8rr-h8h6, open redirect via backslash paths in `<Link>`/`useNavigate`). **This affected us:** the post-login `?next=` check let `/\evil.com` through, and browsers read that as `//evil.com`. Fixed in our code with `lib/safeNext.ts`: a single leading `/`, no backslash or control characters anywhere. It's used by the login page and the guest-only route guard, with unit tests. The fixed version needs React Router 7, a major upgrade that is tracked in Dependabot.
 - `react-router` (GHSA-337j-9hxr-rhxg, SSR `deserializeErrors`): not applicable. The app renders on the client and never passes hydration data.
+- `react-router` (GHSA-x8j4-g9rr-8j87, slow pattern matching in `matchPath`/`matchRoutes` on very long paths, high) and GHSA-7m2v-44vx-v55w (tab character in `redirect()` paths, moderate), reported on 6 Dec 2026. The first is accepted for now and listed in `frontend/package.json` under `pnpm.auditConfig.ignoreGhsas` so `pnpm audit` in CI stays meaningful. It runs only in the visitor's own browser on the path they typed, so it cannot slow the server or other users. We do not use `redirect()` (no data routers or loaders). Both are fixed only in React Router 7, the same major upgrade tracked in Dependabot.
+- `cross-spawn` < 7.1.1 (GHSA-ghv9-86vm-4v8m and two more, Windows command injection), pulled in by `@react-three/drei` through `cross-env`, a build-time tool. Pinned to 7.1.x with `pnpm.overrides` in `frontend/package.json`.
 - `minimatch` < 11.0.1 (GHSA-g3hv-75wg-m249, ReDoS): a dev-only dependency of the TypeScript ESLint parser. It isn't in the shipped bundle.
 
 ## Headers

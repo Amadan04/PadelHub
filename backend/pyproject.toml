@@ -31,6 +31,8 @@ dev = [
 [tool.ruff]
 line-length = 120
 target-version = "py312"
+# One-off evidence and demo scripts (kept as run, not part of the app)
+extend-exclude = ["../padelhub_db/evidence", "../padelhub_db/demo"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "RUF", "SIM", "PT"]
