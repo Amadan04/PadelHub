@@ -4,6 +4,14 @@ All notable changes, by build phase (P0–P8). Dates are Bahrain time.
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-06
+
+No change to the application. Repository prepared for the final submissions.
+
+- **README:** what the app does, team and courses, quick start, a Configure section and the latest test results.
+- **Database scripts:** `padelhub_db/evidence/` (concurrency, RBAC, injection, rate-limit, backup/restore, scale and warehouse measurements) and `padelhub_db/demo/` (the live database demo).
+- **History:** each commit is authored by the member who did the work; course reports and internal notes are kept out of the repository.
+
 ## [1.1.0] — 2026-11-16
 
 Everything merged after 1.0.0: team-testing fixes and the Play tab (PR #8), browser tests started by hand (PR #9), automatic deployment (PR #10), the audit fixes (PR #11, deployed 15 Nov at `14033e7`) and the follow-up fixes (PR #12, deployed 16 Nov at `789dc90`).

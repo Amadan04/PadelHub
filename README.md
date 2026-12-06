@@ -78,7 +78,7 @@ Log in with `hussain@padelhub.bh` / `PadelHub2026` (player), `mariam@saarpadel.b
 | `frontend/` | React 18 + Vite + TypeScript single-page app (Tailwind CSS v4, React Router 6, TanStack Query 5, React Hook Form + Zod, Radix, framer-motion, three.js via React Three Fiber). Vitest unit tests in `src/`, Playwright acceptance tests in `e2e/` |
 | `backend/` | FastAPI (Python 3.12) REST API under `/api/v1`: Pydantic v2, PyMongo async, slowapi, bcrypt, PyJWT. Pytest suites in `tests/`, k6 scripts in `load/` |
 | `backend/app/db/schema.py` | The MongoDB schema: 14 collections with strict `$jsonSchema` validators and 34 indexes, applied by `python -m app.cli setup-db` |
-| `padelhub_db/` | Database scripts: `setup_db.py` and `seed.py` (wrappers around the app's CLI), `check_integrity.py` (ledger and invariant checks), `backup.sh` and `restore.sh` (backup and restore drill); `evidence/` holds the scripts that measure concurrency, RBAC, injection, backup/restore and scale |
+| `padelhub_db/` | Database scripts: `setup_db.py` and `seed.py` (wrappers around the app's CLI), `check_integrity.py` (ledger and invariant checks), `backup.sh` and `restore.sh` (backup and restore drill); `evidence/` holds the scripts that measure concurrency, RBAC, injection, backup/restore and scale; `demo/` holds the live database demo (mongosh CRUD and validator queries, race retries, version conflict, restore drill) |
 | `deploy/` | The production stack: `compose.yaml` (app, MongoDB replica set, setup, hourly backup, optional Caddy), `.env.example`, MongoDB entrypoint and backup loop |
 | `Dockerfile` | The production image: builds the frontend, then serves it and the API from one FastAPI process |
 | `docker-compose.yml` | The local development stack (MongoDB replica set, Mailpit, API) |
@@ -183,7 +183,7 @@ About 15 minutes the first time. A longer walkthrough with troubleshooting is in
 
   ```bash
   unzip <submitted-zip-name>.zip -d PadelHub     # or your file manager's "Extract"
-  cd PadelHub                        # the folder with docker-compose.yml
+  cd PadelHub/code                   # the code/ folder, which holds docker-compose.yml
   ```
 
   Every following step is the same. The zip has no `.git` folder, so `git` commands and the GitHub Actions workflows don't apply, and nothing else changes.
