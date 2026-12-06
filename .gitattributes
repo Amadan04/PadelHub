@@ -11,4 +11,3 @@
 
 # Design handoff is reference material only: keep it byte-for-byte as delivered
 # (no line-ending conversion) and leave it out of GitHub's language stats.
-design_handoff_padelhub/** -text linguist-vendored

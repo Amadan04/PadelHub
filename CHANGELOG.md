@@ -1,12 +1,12 @@
 # Changelog
 
-All notable changes, by build phase (`spec/11-build-plan.md`). Dates are Bahrain time.
+All notable changes, by build phase (P0–P8). Dates are Bahrain time.
 
 ## [Unreleased]
 
 ## [1.1.0] — 2026-11-16
 
-Everything merged after 1.0.0: team-testing fixes and the Play tab (PR #8), browser tests started by hand (PR #9), automatic deployment (PR #10), the audit fixes (PR #11, deployed 15 Nov at `94f39f2`) and the follow-up fixes (PR #12, deployed 16 Nov at `2846050`).
+Everything merged after 1.0.0: team-testing fixes and the Play tab (PR #8), browser tests started by hand (PR #9), automatic deployment (PR #10), the audit fixes (PR #11, deployed 15 Nov at `14033e7`) and the follow-up fixes (PR #12, deployed 16 Nov at `789dc90`).
 
 ### Audit fixes (PR #11)
 - **Performance:** 3D loads after the page settles, a smaller first bundle, a prerendered static shell and pre-baked textures; the hero poster is a hashed asset with a 1-year cache. Mobile Lighthouse Performance on the deployed site: home 53 → 88, club page 57 → 90, login 90 → 93 (P-36).
@@ -15,7 +15,7 @@ Everything merged after 1.0.0: team-testing fixes and the Play tab (PR #8), brow
 - **Database:** four unused indexes dropped (34 secondary indexes, pinned by a test, P-33); the API user has the custom `padelhubApp` role with no drop, index or schema rights; server-side JavaScript disabled with `--noscripting` (P-35, P-39).
 - **Backups:** archives are encrypted with AES-256 when `BACKUP_PASSPHRASE` is set, with an off-site hook and single-collection restore (P-34, P-40).
 - **CI:** GitHub Actions moved to Node 24 versions; a gitleaks allowlist for the test idempotency key.
-- **Docs:** README install guide, traceability of every UC, FR and NFR, course deliverables with shared evidence.
+- **Docs:** README install guide, traceability of every UC, FR and NFR.
 
 ### Follow-up fixes (PR #12)
 - **Club settings keep unsaved edits** when the club data refetches in the background.

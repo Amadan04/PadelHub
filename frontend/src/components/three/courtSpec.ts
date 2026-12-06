@@ -1,6 +1,6 @@
 /**
  * Every dimension and colour of the 3D court, in metres (spec/08-3d.md, ported from
- * design_handoff_padelhub/design/padel-court.js, theme "padelpro"). Keep values in sync with the prototype.
+ * the design prototype's padel-court.js, theme "padelpro"). Keep values in sync with the prototype.
  */
 
 export const COURT = {

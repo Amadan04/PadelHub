@@ -26,6 +26,5 @@ Thumbs.db
 backups/
 
 # Deliverable review notes (internal) and demo scratch files
-docs/deliverables/**/REVIEW*.md
-docs/deliverables/**/TEAM-NOTES.md
 fixture.json
+docs/deliverables/

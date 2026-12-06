@@ -97,7 +97,6 @@ PadelHub/
 ├─ padelhub_db/               setup_db.py, seed.py (wrappers around app.cli), check_integrity.py, backup.sh, restore.sh
 ├─ spec/                      this folder
 ├─ docs/                      course docs, evidence/ (test and audit outputs)
-├─ design_handoff_padelhub/   reference only
 ├─ deploy/                    self-hosted production: compose.yaml (mongo, setup, app, caddy, backup), Caddyfile, mongo/
 ├─ Dockerfile                 production image: built SPA + API
 ├─ docker-compose.yml         local dev: mongo (replica set), mailpit, api

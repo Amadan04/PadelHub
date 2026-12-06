@@ -8,7 +8,7 @@ import type { SearchOut } from '@/features/clubs/api'
 import { shortClubName, type Glance, type Usual } from '@/features/play/api'
 import Play from './Play'
 
-// Play tab modules (design_update_play_tab, P-29): free-now carousel, Your usual, at-a-glance heatmap
+// Play tab modules (Play tab design update, P-29): free-now carousel, Your usual, at-a-glance heatmap
 
 const club = (id: string, name: string, free: number) => ({
   id,

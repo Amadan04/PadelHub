@@ -10,7 +10,6 @@
 .git
 docs
 spec
-design_handoff_padelhub
 padelhub_db
 deploy
 backups

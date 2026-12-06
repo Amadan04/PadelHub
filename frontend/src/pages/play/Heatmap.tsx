@@ -40,7 +40,7 @@ function HeatmapPlaceholder() {
 }
 
 /**
- * "Tonight at a glance" (design_update_play_tab §4, P-29): free courts per club for six slots around the chosen
+ * "Tonight at a glance" (Play tab design update §4, P-29): free courts per club for six slots around the chosen
  * time, from the same availability as the club page. Tapping a cell picks that time and opens the club there.
  */
 export function Heatmap({

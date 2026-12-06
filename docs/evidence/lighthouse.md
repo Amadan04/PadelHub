@@ -2,7 +2,7 @@
 
 ## 16 Nov 2026: /play layout shift in the empty and signed-in states
 
-The live audit of 15 Nov (`docs/deliverables/_shared/evidence/after-fixes-2026-11-15/lighthouse/`) ran late at night, when no club had a free court: /play scored CLS 0.466 mobile / 0.402 desktop (Performance 70 / 81), all of it on `div.page`. Reproduced locally (same Lighthouse 12.6.0 presets, production build served by the API, seed v2) with `/play?date=…&time=06:00` on a day where nothing is open yet ("0 clubs"), and with `?time=19:00` the next day for seeded results; signed in as `ali@` (has a "Your usual" card and a next game) and `noor@`.
+The live audit of 15 Nov ran late at night, when no club had a free court: /play scored CLS 0.466 mobile / 0.402 desktop (Performance 70 / 81), all of it on `div.page`. Reproduced locally (same Lighthouse 12.6.0 presets, production build served by the API, seed v2) with `/play?date=…&time=06:00` on a day where nothing is open yet ("0 clubs"), and with `?time=19:00` the next day for seeded results; signed in as `ali@` (has a "Your usual" card and a next game) and `noor@`.
 
 Causes, from the layout-shift sources:
 
@@ -24,7 +24,7 @@ Fixes: with no free court the carousel keeps its height with one card-sized "No 
 
 ## 15 Nov 2026: after the performance pass (decision P-36)
 
-Lighthouse 12.6.0 in headless Chrome on the development laptop, default mobile preset (Moto G Power, simulated slow 4G, 4× CPU slowdown) and `--preset=desktop`. Both builds were served the way production serves them: by the API process (`STATIC_DIR`, `backend/app/core/spa.py`) with its headers and caching, against a local MongoDB with seed v2, logged out. "Before" is the `deliverables` build (`fbad274`), compressed with Brotli as Cloudflare does for the live site; its scores match the live-site audit of the same day (home 53/68, play 66/86, club 57/70, login 90/100).
+Lighthouse 12.6.0 in headless Chrome on the development laptop, default mobile preset (Moto G Power, simulated slow 4G, 4× CPU slowdown) and `--preset=desktop`. Both builds were served the way production serves them: by the API process (`STATIC_DIR`, `backend/app/core/spa.py`) with its headers and caching, against a local MongoDB with seed v2, logged out. "Before" is the build before the fix, compressed with Brotli as Cloudflare does for the live site; its scores match the live-site audit of the same day (home 53/68, play 66/86, club 57/70, login 90/100).
 
 | Page | Before mobile | **After mobile** | Before desktop | **After desktop** |
 |---|---|---|---|---|

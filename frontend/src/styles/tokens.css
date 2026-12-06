@@ -1,4 +1,4 @@
-/* Design tokens (spec/06-frontend.md, design_handoff_padelhub/README.md). Colours only via these tokens. */
+/* Design tokens (spec/06-frontend.md, design prototype). Colours only via these tokens. */
 @theme {
   --color-*: initial;
   --color-bg: #f4f6f9;
@@ -15,7 +15,7 @@
   --color-court-tint: #e4eefa;
   --color-court-deep: #1b437d;
   --color-neutral-tint: #eceff3;
-  /* Play tab update (design_update_play_tab): heatmap mid step, text on court blue / ink, net details */
+  /* Play tab update (Play tab design update): heatmap mid step, text on court blue / ink, net details */
   --color-court-mist: #bfd3ee;
   --color-on-court: #dce8f8;
   --color-on-ink: #c9d4e3;

@@ -1,10 +1,62 @@
 # PadelHub
 
-Multi-club padel court booking for Bahrain. Players find a free court, book a fixed 90-minute slot, split the price with friends to the fils, and get alerted when a court frees up. Club managers run their day and their settings. Administrators approve clubs and moderate. One codebase submitted to two AUBH courses: COSC 412 (Databases) and COSC 485 (Web Engineering).
+**Book a padel court in Bahrain in seconds, split the cost with your friends, and never get double-booked.**
 
-**Live site: https://padelhub.devziyad.top** (health check: [`/api/v1/health`](https://padelhub.devziyad.top/api/v1/health), API docs: [`/api/docs`](https://padelhub.devziyad.top/api/docs))
+PadelHub is a web app for padel clubs in Bahrain. Players find a free court across all clubs, book a fixed 90-minute slot, invite friends and split the price to the fils, and get an alert when a full court frees up. Club managers run their day, their courts and their prices. Administrators approve new clubs and see an audit log of every important action.
 
-Team: Abdulla Madan (S2400025) · Ziyad Alhajri (F2300078) · Hussain Humood (F2300100)
+**Live site: https://padelhub.devziyad.top** · API docs: [`/api/docs`](https://padelhub.devziyad.top/api/docs) · health check: [`/api/v1/health`](https://padelhub.devziyad.top/api/v1/health)
+
+<p align="center">
+  <img src="docs/images/04-play-mobile.png" alt="Find a court: clubs with free courts tonight" width="19%">
+  <img src="docs/images/07-slot-selected-mobile.png" alt="Club page with the 3D court picker" width="19%">
+  <img src="docs/images/08-checkout-invites-cost-split-mobile.png" alt="Invite friends and split the cost" width="19%">
+  <img src="docs/images/10-booking-confirmed-mobile.png" alt="Booking confirmed with a share code" width="19%">
+</p>
+<p align="center">
+  <img src="docs/images/20-manager-daily-schedule.png" alt="Club manager: today's courts and bookings" width="48%">
+  <img src="docs/images/31-admin-audit.png" alt="Administrator: audit log" width="48%">
+</p>
+
+## Team and courses
+
+| Member | Student ID | Main areas |
+|---|---|---|
+| Abdulla Madan | S2400025 | Data model and indexes, booking transaction, payments, invites and cost split, cancellations and waitlist, CI/CD and self-hosting |
+| Ziyad Alhajri | F2300078 | Search and availability, club page, manager Today, reports and club settings, concurrency and k6 load tests, the production server |
+| Hussain Humood | F2300100 | Login and security, design system and 3D court, notifications, reviews, admin console, backup and restore scripts, end-to-end tests |
+
+Every commit is authored by the member who did it, so each person's work is visible in the Git history.
+
+One codebase, submitted to two courses at the American University of Bahrain (Fall 2026):
+
+| Course | Focus |
+|---|---|
+| **COSC 412** Implementation of Database Systems | MongoDB schema, indexes, transactions, security, backup and recovery |
+| **COSC 485** Web Engineering | Requirements, UI/UX, frontend and backend, testing, deployment |
+
+## What it does
+
+| Role | Can do |
+|---|---|
+| **Player** | Search clubs by area and time, pick a slot on a 3D court, invite up to 3 friends, pay a share (simulated card) or pay at the club, cancel with a refund before the deadline, join a waitlist, get in-app and email alerts, review clubs |
+| **Club manager** | See today's courts live, add walk-ins and check players in, set courts, opening hours, slot times and price bands, close courts for maintenance, weekly reports with CSV export |
+| **Administrator** | Approve or reject new clubs, suspend accounts, moderate reviews, read the audit log |
+
+How the database keeps it safe: a unique index on `{courtId, slotStart}` for confirmed bookings means two players can never hold the same court at the same time, even when 50 try at once (tested: exactly 1 succeeds). Every booking, payment and cancellation runs in one MongoDB transaction, so it happens completely or not at all.
+
+## Quick start
+
+You need [Docker Desktop](https://docs.docker.com/get-started/get-docker/), [Node.js 22](https://nodejs.org/en/download) and [pnpm](https://pnpm.io/installation). Then:
+
+```bash
+git clone https://github.com/Amadan04/PadelHub.git && cd PadelHub
+docker compose up -d --build                                  # MongoDB (replica set), Mailpit, API
+docker compose exec -T api python -m app.cli setup-db         # collections, validators, indexes
+docker compose exec -T api python -m app.cli seed --reset     # demo clubs, users and bookings
+cd frontend && pnpm install && pnpm dev                       # open http://127.0.0.1:5173
+```
+
+Log in with `hussain@padelhub.bh` / `PadelHub2026` (player), `mariam@saarpadel.bh` (club manager) or `ziyad@padelhub.bh` (administrator); all demo accounts use the same local password. The test card is `4242 4242 4242 4242`. Full steps, without Docker too, are in [section 4](#4-install-and-run-locally-with-docker-recommended).
 
 ## Contents
 
@@ -26,12 +78,14 @@ Team: Abdulla Madan (S2400025) · Ziyad Alhajri (F2300078) · Hussain Humood (F2
 | `frontend/` | React 18 + Vite + TypeScript single-page app (Tailwind CSS v4, React Router 6, TanStack Query 5, React Hook Form + Zod, Radix, framer-motion, three.js via React Three Fiber). Vitest unit tests in `src/`, Playwright acceptance tests in `e2e/` |
 | `backend/` | FastAPI (Python 3.12) REST API under `/api/v1`: Pydantic v2, PyMongo async, slowapi, bcrypt, PyJWT. Pytest suites in `tests/`, k6 scripts in `load/` |
 | `backend/app/db/schema.py` | The MongoDB schema: 14 collections with strict `$jsonSchema` validators and 34 indexes, applied by `python -m app.cli setup-db` |
-| `padelhub_db/` | Database scripts: `setup_db.py` and `seed.py` (wrappers around the app's CLI), `check_integrity.py` (ledger and invariant checks), `backup.sh` and `restore.sh` (backup and restore drill) |
+| `padelhub_db/` | Database scripts: `setup_db.py` and `seed.py` (wrappers around the app's CLI), `check_integrity.py` (ledger and invariant checks), `backup.sh` and `restore.sh` (backup and restore drill); `evidence/` holds the scripts that measure concurrency, RBAC, injection, backup/restore and scale |
 | `deploy/` | The production stack: `compose.yaml` (app, MongoDB replica set, setup, hourly backup, optional Caddy), `.env.example`, MongoDB entrypoint and backup loop |
 | `Dockerfile` | The production image: builds the frontend, then serves it and the API from one FastAPI process |
 | `docker-compose.yml` | The local development stack (MongoDB replica set, Mailpit, API) |
+| `.env.example` | Every setting with a safe local default (see [Configure](#configure)); real secrets are never committed |
 | `.github/workflows/` | `ci.yml` (tests, image smoke test, secret scan), `deploy.yml` (automatic deployment), `release.yml` (image to GHCR on `v*` tags) |
-| `spec/`, `docs/` | Build spec and decision log; course requirements, database design, guides, evidence |
+| `spec/` | Build spec: architecture, business rules, data model, API, screens, security, testing, decision log, traceability |
+| `docs/` | Requirements, database design, guides, challenges, test and quality evidence |
 
 ## 2. Architecture
 
@@ -118,7 +172,7 @@ About 15 minutes the first time. A longer walkthrough with troubleshooting is in
 
 **Step 2. Get the code**, either way:
 
-- **Clone** (the repository is private; ask to be added as a collaborator):
+- **Clone:**
 
   ```bash
   git clone https://github.com/Amadan04/PadelHub.git
@@ -149,7 +203,7 @@ docker compose ps            # mongo (healthy), mailpit, api should be up
 | `mailpit` | Catches every email the app sends | http://127.0.0.1:8025 |
 | `api` | FastAPI backend | http://127.0.0.1:8000/api/docs |
 
-No `.env` is needed for local runs; copy `.env.example` to `.env` only to override defaults.
+No `.env` is needed for local runs; copy `.env.example` to `.env` only to override defaults (see [Configure](#configure)).
 
 **Step 4. Create the schema and load the demo data.**
 
@@ -173,6 +227,21 @@ pnpm dev                     # http://127.0.0.1:5173, proxies /api to 127.0.0.1:
 > **The API container has no source mount.** After changing backend code run `docker compose up -d --build api`, or the browser keeps talking to the old code.
 
 > **Linux kernel 6.19 to 7.0.13:** MongoDB 8.0 refuses to start (MongoDB bug SERVER-121912). Use `MONGO_IMAGE=mongo:7.0 docker compose up -d`; every test passes on 7.0.
+
+### Configure
+
+All settings come from environment variables; [`.env.example`](.env.example) lists every one with a safe local default. Copy it to `.env` (Docker) or `backend/.env` (without Docker) only when you want to change something.
+
+| Setting | Default | What it does |
+|---|---|---|
+| `MONGODB_URI`, `MONGODB_DB` | `mongodb://127.0.0.1:27017/?directConnection=true`, `padelhub` | Where the database is. It must be a replica set (transactions) |
+| `JWT_SECRET`, `CARD_TOKEN_SECRET` | placeholders | Signing keys; in production each is a fresh `openssl rand -hex 32` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_STARTTLS`, `MAIL_FROM` | Mailpit on `localhost:1025` | Outgoing email |
+| `APP_BASE_URL` | `http://localhost:5173` | Public address used in emails, share links and calendar files |
+| `DEMO_MODE`, `VITE_DEMO_MODE` | `true` | One-click demo logins and the test-card hint; set both to `false` for a real launch |
+| `RATE_LIMIT_ENABLED` | `true` | Set `false` only for load and end-to-end test runs |
+
+Production settings (database users, backups, Cloudflare client IP) are in [`deploy/.env.example`](deploy/.env.example) and section 8. `.env` files are git-ignored and the CI secret scan (gitleaks) fails on any committed key.
 
 ### Run the production stack on your machine (optional)
 
@@ -230,12 +299,12 @@ Payments are simulated (decision D1); no real money moves. Test card **`4242 424
 
 Backend tests need a MongoDB replica set on `localhost:27017` (the Docker stack from section 4, or the one from section 5). They use a separate `padelhub_test` database.
 
-| Suite | Command | Last result (15–16 Nov 2026, commit 94f39f2) |
+| Suite | Command | Last result (16 Nov 2026, release 1.1) |
 |---|---|---|
 | Backend: format, lint, types | `cd backend && uv run ruff format --check . && uv run ruff check . && uv run mypy app` | clean |
-| Backend: unit + integration (pytest) | `cd backend && uv run pytest --cov=app --cov-report=term-missing` | 241 passed, coverage 89 % (CI fails below 60 %) |
+| Backend: unit + integration (pytest) | `cd backend && uv run pytest --cov=app --cov-report=term-missing` | 247 passed, coverage 89 % (CI fails below 60 %) |
 | Frontend: format, types, lint | `cd frontend && pnpm format:check && pnpm typecheck && pnpm lint --max-warnings 0` | clean |
-| Frontend: unit (Vitest) | `cd frontend && pnpm coverage` (or `pnpm test` without coverage) | 125 passed in 30 files (threshold 40 % statements) |
+| Frontend: unit (Vitest) | `cd frontend && pnpm coverage` (or `pnpm test` without coverage) | 129 passed in 30 files (threshold 40 % statements) |
 | Frontend: production build + bundle budget | `cd frontend && pnpm build && node scripts/check-bundle.mjs` | within budget (170 KB initial, 300 KB 3D, gzip) |
 | End-to-end (Playwright + axe) | see below | 19 tests × 5 browsers (4 projects + Microsoft Edge), 95/95 |
 | Booking race + load (k6) | see [`backend/load/README.md`](backend/load/README.md) | race: 1 × 201, 49 × 409; load: p95 112 ms at 50 users (8 Nov) |
@@ -255,23 +324,23 @@ cd .. && docker compose up -d api                    # rate limits back on
 
 **In CI** (`.github/workflows/ci.yml`), every pull request and push runs the backend job (lint, types, tests on MongoDB 7.0), the frontend job (lint, types, tests, build), a production-image smoke test and a gitleaks secret scan. The E2E job runs only when started by hand (Actions → CI → Run workflow; decision P-30).
 
-Evidence (coverage, accessibility and W3C validation, Lighthouse, E2E, security scans, restore drill, usability kit) is in [`docs/evidence/`](docs/evidence/).
+Quality checks on the live site (release 1.1): Lighthouse 91–93 on phones and 99–100 on desktop with accessibility 100, axe 0 violations, W3C HTML validator 0 errors. Evidence (coverage, accessibility and W3C validation, Lighthouse, E2E, security scans, restore drill, usability kit) is in [`docs/evidence/`](docs/evidence/).
 
-**Re-running the report evidence scripts** (`docs/deliverables/_shared/evidence/scripts/`). They run against the **local** Docker stack from section 4 only (they refuse any other address), after `setup-db` and `seed --reset`. Run them from the repository root; each prints the table that went into the reports.
+**Re-running the evidence scripts** (`padelhub_db/evidence/`). They run against the **local** Docker stack from section 4 only (they refuse any other address), after `setup-db` and `seed --reset`. Run them from the repository root; each prints the table that went into the course reports.
 
 | Evidence | Command | Needs |
 |---|---|---|
-| Concurrency and transactions (50 parallel bookings of one slot, idempotent replay) | `docker compose exec -T api python -m app.cli load-fixture --users 50 > fixture.json` then `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/concurrency.py ../fixture.json` | API with `RATE_LIMIT_ENABLED=false` (see E2E above) |
-| RBAC matrix (every role × representative endpoints → HTTP status) | `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/rbac_matrix.py` | API with `RATE_LIMIT_ENABLED=false` |
-| Route policies (every API route and its declared access rule) | `cd backend && ENV=test PYTHONPATH=. uv run python ../docs/deliverables/_shared/evidence/scripts/route_policies.py` | nothing running |
-| Injection and input validation | `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/injection.py` | API with `RATE_LIMIT_ENABLED=false` |
-| Auth security (lockout, rate limits, refresh reuse) | `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/auth_security.py` | API with rate limits **on** (`docker compose up -d api`) |
-| Backup and restore drill (dump, drop `reviews`, restore one collection, verify indexes, validator and invariants) | `bash docs/deliverables/_shared/evidence/scripts/backup_restore_drill.sh` | the `mongo` container |
-| Default rate limit (an undecorated route: 120 × 200, then 429 with `Retry-After`) | `cd backend && uv run python ../docs/deliverables/_shared/evidence/scripts/rate_limit_default.py` | API with rate limits **on** |
-| Database facts (collections, validators, indexes, `explain()`, counts, sample booking) | `docker cp docs/deliverables/_shared/evidence/scripts/db_evidence.js padelhub-mongo-1:/tmp/ && docker compose exec -T mongo mongosh --quiet padelhub --file /tmp/db_evidence.js` | the `mongo` container |
-| Production-style database checks (users and roles, `padelhubApp` refused drop/dropIndex/collMod, `--noscripting`) | `docker exec -i <project>-mongo-1 bash -s < docs/deliverables/_shared/evidence/scripts/db_prod_evidence.sh` | a throwaway stack from `deploy/compose.yaml` with random secrets (see the script header) |
-| Encrypted backup and one-collection restore on that stack | `bash docs/deliverables/_shared/evidence/scripts/backup_restore_prod.sh` with `DC`, `ENV_FILE` and `BACKUP_DIR` set (see the script header) | the same throwaway stack |
-| Scale and warehouse measurements (COSC 412 report §10) | `mongosh` scripts in `docs/deliverables/412-final/evidence/` (`stats.js`, `scale.js`, `dw.js`, `dw2.js`); run on a throwaway database only, they replace its bookings | a throwaway MongoDB |
+| Concurrency and transactions (50 parallel bookings of one slot, idempotent replay) | `docker compose exec -T api python -m app.cli load-fixture --users 50 > fixture.json` then `cd backend && uv run python ../padelhub_db/evidence/concurrency.py ../fixture.json` | API with `RATE_LIMIT_ENABLED=false` (see E2E above) |
+| RBAC matrix (every role × representative endpoints → HTTP status) | `cd backend && uv run python ../padelhub_db/evidence/rbac_matrix.py` | API with `RATE_LIMIT_ENABLED=false` |
+| Route policies (every API route and its declared access rule) | `cd backend && ENV=test PYTHONPATH=. uv run python ../padelhub_db/evidence/route_policies.py` | nothing running |
+| Injection and input validation | `cd backend && uv run python ../padelhub_db/evidence/injection.py` | API with `RATE_LIMIT_ENABLED=false` |
+| Auth security (lockout, rate limits, refresh reuse) | `cd backend && uv run python ../padelhub_db/evidence/auth_security.py` | API with rate limits **on** (`docker compose up -d api`) |
+| Backup and restore drill (dump, drop `reviews`, restore one collection, verify indexes, validator and invariants) | `bash padelhub_db/evidence/backup_restore_drill.sh` | the `mongo` container |
+| Default rate limit (an undecorated route: 120 × 200, then 429 with `Retry-After`) | `cd backend && uv run python ../padelhub_db/evidence/rate_limit_default.py` | API with rate limits **on** |
+| Database facts (collections, validators, indexes, `explain()`, counts, sample booking) | `docker cp padelhub_db/evidence/db_evidence.js padelhub-mongo-1:/tmp/ && docker compose exec -T mongo mongosh --quiet padelhub --file /tmp/db_evidence.js` | the `mongo` container |
+| Production-style database checks (users and roles, `padelhubApp` refused drop/dropIndex/collMod, `--noscripting`) | `docker exec -i <project>-mongo-1 bash -s < padelhub_db/evidence/db_prod_evidence.sh` | a throwaway stack from `deploy/compose.yaml` with random secrets (see the script header) |
+| Encrypted backup and one-collection restore on that stack | `bash padelhub_db/evidence/backup_restore_prod.sh` with `DC`, `ENV_FILE` and `BACKUP_DIR` set (see the script header) | the same throwaway stack |
+| Scale and warehouse measurements (COSC 412 report §10) | `mongosh` scripts in `padelhub_db/evidence/` (`stats.js`, `scale.js`, `dw.js`, `dw2.js`); run on a throwaway database only, they replace its bookings | a throwaway MongoDB |
 
 `BASE_URL` (default `http://localhost:8000`) and `MONGO_URI` (default `mongodb://localhost:27017/?directConnection=true`) override the addresses. They change data: run `docker compose exec -T api python -m app.cli seed --reset` afterwards for a clean demo.
 
@@ -444,10 +513,11 @@ Keep a copy of `deploy/.env` in a password manager: without it nobody can log in
 |---|---|
 | [`docs/getting-started.md`](docs/getting-started.md) | Local setup walkthrough and troubleshooting |
 | [`docs/hosting-guide.md`](docs/hosting-guide.md) | Server setup: tunnel, runner, `.env`, backups, restore |
-| [`spec/README.md`](spec/README.md) | Build spec; [`spec/00-decisions.md`](spec/00-decisions.md) overrides everything |
 | [`docs/03-requirements.md`](docs/03-requirements.md) | Use cases, FR01–FR24, NFR01–NFR11 traced to code and tests |
 | [`spec/12-traceability.md`](spec/12-traceability.md) | Requirement → business rule → API → screen → test |
 | [`docs/04-database-design.md`](docs/04-database-design.md) | MongoDB design as submitted for COSC 412 |
+| [`spec/README.md`](spec/README.md) | Build spec; [`spec/00-decisions.md`](spec/00-decisions.md) records every design decision and why |
 | [`docs/challenges.md`](docs/challenges.md) | Problems hit and how they were solved |
-| [`docs/commit-ownership.md`](docs/commit-ownership.md) | Every commit and whose assigned work it is |
+| [`docs/evidence/`](docs/evidence/) | Test, accessibility, Lighthouse, security and restore-drill results |
+| [`docs/README.md`](docs/README.md) | Index of all documentation |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release notes |

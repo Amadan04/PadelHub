@@ -1,6 +1,6 @@
 # Usability test: results (NFR06)
 
-**Not run yet.** The sessions need 3+ outside participants (see [`protocol.md`](protocol.md) and spec/13-open-questions.md). Fill in this table after each session.
+**Not run yet.** The sessions need 3+ outside participants (see [`protocol.md`](protocol.md)). Fill in this table after each session.
 
 | Participant | Device | T1 time (≤ 2:00) | T1 | T2 | T3 | T4 | SUS |
 |---|---|---|---|---|---|---|---|

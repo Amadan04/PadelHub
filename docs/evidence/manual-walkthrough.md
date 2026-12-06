@@ -22,10 +22,10 @@
 
 | # | Problem | Fix |
 |---|---|---|
-| 1 | Registering with a reserved domain (`@example.test`) showed the raw validator text "value is not a valid email address: The part after the @-sign is a special-use…" | Field errors are now plain sentences ("Enter a valid email address."). Test `test_field_errors_read_as_plain_sentences` (`51f6354`) |
-| 2 | At night the time defaults to 06:00, when no club is open, and the empty state said "Try 'All' governorates or clear the search" although both were already set | When the filters are already at their widest, it says "No club is open at 06:00 that day. Try a later time." (P-24, `9777631`) |
-| 5 | After a full refund, the cancelled booking said "You · Owes" and "Ali · Invited · owes" | The API returns each player's refunded amount for cancelled bookings; the card shows "Refunded BHD 5.250" and never "owes" (`850f027`) |
-| 6 | The "Next game" panel on Find a court showed the game that had just been cancelled | The panel uses the first *confirmed* upcoming game (`9777631`) |
+| 1 | Registering with a reserved domain (`@example.test`) showed the raw validator text "value is not a valid email address: The part after the @-sign is a special-use…" | Field errors are now plain sentences ("Enter a valid email address."). Test `test_field_errors_read_as_plain_sentences` (`bfcaa29`) |
+| 2 | At night the time defaults to 06:00, when no club is open, and the empty state said "Try 'All' governorates or clear the search" although both were already set | When the filters are already at their widest, it says "No club is open at 06:00 that day. Try a later time." (P-24, `b479454`) |
+| 5 | After a full refund, the cancelled booking said "You · Owes" and "Ali · Invited · owes" | The API returns each player's refunded amount for cancelled bookings; the card shows "Refunded BHD 5.250" and never "owes" (`9477192`) |
+| 6 | The "Next game" panel on Find a court showed the game that had just been cancelled | The panel uses the first *confirmed* upcoming game (`b479454`) |
 
 Withdrawn after checking:
 - **#3, the time row lost the selected chip.** My own scroll-wheel action over the row caused it; a scripted re-check keeps 19:00 in view.

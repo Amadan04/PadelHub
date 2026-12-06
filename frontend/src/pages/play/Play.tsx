@@ -295,7 +295,7 @@ function ClubResult({
 }
 
 /**
- * 1d Find a court: filters live in the URL (shareable, reload-safe). Layout from design_update_play_tab: a blue
+ * 1d Find a court: filters live in the URL (shareable, reload-safe). Layout from Play tab design update: a blue
  * court band (header, free-now carousel, your usual) with the net on its edge, then filters, the at-a-glance
  * heatmap and the results.
  */

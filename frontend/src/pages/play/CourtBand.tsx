@@ -23,7 +23,7 @@ function Net() {
 }
 
 /**
- * Play tab header band (design_update_play_tab §1–2): full-bleed court blue with stripes and a top-down court
+ * Play tab header band (Play tab design update §1–2): full-bleed court blue with stripes and a top-down court
  * drawing, its height set by its content, and the net on its bottom edge. On phones it also covers the 50 px
  * top spacer so the blue runs to the top of the screen.
  */

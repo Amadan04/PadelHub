@@ -1,6 +1,6 @@
 # Test coverage
 
-Measured 15 Nov 2026 on commit `e17f816` (`main`). The first measurement (8 Nov, release branch: 192 backend tests at 89 %, 112 frontend tests at 70.0 % statements) is kept at the end for comparison.
+Measured 15 Nov 2026 on commit `478fa4d` (`main`). The first measurement (8 Nov, release branch: 192 backend tests at 89 %, 112 frontend tests at 70.0 % statements) is kept at the end for comparison.
 
 | Suite | Command | Result | Target |
 |---|---|---|---|

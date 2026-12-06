@@ -1,6 +1,6 @@
 # 06 · Frontend System
 
-Source of visual truth: `design_handoff_padelhub/` (README tokens + `design/PadelHub Padel Pro.dc.html`). This file turns it into code-level rules. **High fidelity: colours, type, spacing, radii, copy and motion are final.**
+Source of visual truth: the team's design prototype (its tokens and the high-fidelity screens). This file turns it into code-level rules. **High fidelity: colours, type, spacing, radii, copy and motion are final.**
 
 ## Tokens (`src/styles/tokens.css`, Tailwind v4 `@theme`)
 

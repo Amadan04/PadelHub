@@ -11,7 +11,7 @@ function joinNames(names: string[]): string {
 }
 
 /**
- * "Your usual" (design_update_play_tab §1.3, P-29): the player's most frequent completed game (same club,
+ * "Your usual" (Play tab design update §1.3, P-29): the player's most frequent completed game (same club,
  * weekday, time and crew, 3+ times). The button opens "Who's playing?" for the next free date with the crew
  * already invited. Hidden when there is no repeat pattern.
  */

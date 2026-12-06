@@ -53,7 +53,7 @@ function NoneFree({ failed }: { failed: boolean }) {
 }
 
 /**
- * "Free at {time} · right now" (design_update_play_tab §1.2): clubs with at least one free court at the chosen
+ * "Free at {time} · right now" (Play tab design update §1.2): clubs with at least one free court at the chosen
  * date and time, most free courts first. Ignores the area/type/search filters on purpose: it is the island-wide
  * view. Tapping a card opens the club with that time picked. While loading it holds the cards' space, and with no
  * free court it keeps that space with one "No court free" card, so the band's height never changes after the
