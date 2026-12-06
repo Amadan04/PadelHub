@@ -13,10 +13,10 @@ What each open deliverable still needs from the team: `docs/deliverables/README.
 | 27 Oct | 412 | 04 Progress Report 1: Schema & Data Modeling | 3% | ✅ Submitted |
 | Week 8 (2–8 Nov) | 485 | UI/UX Design & Interactive Prototype (Progress Report 2) | 25% of project | ✅ Submitted on Canvas (no copy kept in the repo) |
 | **19 Nov (Thu)** | 412 | **07 Progress Report 2: Integration & Security Plan** | 3% | ⏳ Next: PDF ready in `docs/deliverables/412-pr2/`; team fills Table 9 owners |
-| 1 Dec (Tue) | 412 | 13 Project Poster / slides (+ demo) | 3% | Drafted: `docs/deliverables/412-presentation/` |
+| **Thu 10 Dec** (PDF) · **Sun 13 Dec 12:00–14:00** (CEC Poster Session) | 412 | 13 Project Poster (+ demo): **trifold**, visuals over text, all report sections; print ≥ 3 days before | 3% | One shared poster: `docs/deliverables/combined-poster/` (trifold 48×36 in) |
 | 6 Dec (Sun) | 412 | 10 Final Report + code zip + README | 3% | Drafted: `docs/deliverables/412-final/`; TODO-TEAM gaps |
 | Weeks 13–14 (7–20 Dec) | 485 | Final Report & Code Submission | 25% of project | Drafted: `docs/deliverables/485-final/`; code from tag `v1.1`; TODO-TEAM gaps |
-| Weeks 13–14 (7–20 Dec) | 485 | Demo & Poster Presentation | 25% of project | Drafted: `docs/deliverables/485-poster/` |
+| **Thu 10 Dec 23:59** (PDF) · **Sun 13 Dec 12:00–14:00** (CEC Poster Session) | 485 | Demo & Poster Presentation: **36×48 in**, names + IDs + group number; live demo on a laptop **without internet**; all members attend | 25% of project | Same shared poster; demo plan `docs/deliverables/combined-poster/DEMO-SCRIPT.md` |
 
 COSC 485 late policy: −10% if late, −10% for each further day, and a maximum of 30% after 7 days.
 
