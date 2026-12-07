@@ -47,7 +47,7 @@ jobs:
             echo "::error::MongoDB replica set did not start"; docker logs rs | tail -50; exit 1
           fi
           echo "MONGODB_URI=mongodb://localhost:27017/?directConnection=true" >> "$GITHUB_ENV"
-      - uses: astral-sh/setup-uv@v7.6.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - run: uv sync --frozen
