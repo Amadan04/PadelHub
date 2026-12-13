@@ -13,6 +13,7 @@ from app.core.time import local_today
 from app.db import collections as C
 from app.db.client import get_db
 from app.seed import DEMO_PASSWORD, Seeder, seed
+from app.seed_bahrain import BahrainSeeder
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "padelhub_db"))
 from check_integrity import check as check_integrity
@@ -73,10 +74,33 @@ async def test_seed_loads_and_keeps_invariants(api: AsyncClient) -> None:
         await seed(reset=False)
 
 
-def test_seed_is_deterministic() -> None:
-    a, b = Seeder("x" * 8), Seeder("x" * 8)
+@pytest.mark.parametrize("cls", [Seeder, BahrainSeeder])
+def test_seed_is_deterministic(cls: type[Seeder]) -> None:
+    a, b = cls("x" * 8), cls("x" * 8)
     a.now = b.now
     a.build()
     b.build()
     assert [x["code"] for x in a.bookings] == [x["code"] for x in b.bookings]
     assert [x["_id"] for x in a.bookings] == [x["_id"] for x in b.bookings]
+
+
+async def test_bahrain_seed_loads_and_keeps_invariants(api: AsyncClient) -> None:
+    counts = await seed(reset=True, password=DEMO_PASSWORD, dataset="bahrain")
+    assert counts["clubs"] == 14
+    assert await C.clubs().count_documents({"status": "pending"}) == 2
+    async for club in C.clubs().find({"status": "approved"}):
+        assert club["photos"], club["slug"]
+        assert all(p["url"].startswith("https://upload.wikimedia.org/") for p in club["photos"])
+        assert club["location"]["type"] == "Point"
+        assert club["contact"] == {"phone": None, "email": None}  # never a made-up number for a real club
+        assert club["ratingCount"] > 0
+
+    r = await api.post("/api/v1/auth/login", json={"identifier": "hasan@padelhub.bh", "password": DEMO_PASSWORD})
+    assert r.status_code == 200, r.text
+    mine = await api.get("/api/v1/bookings", headers={"Authorization": f"Bearer {r.json()['accessToken']}"})
+    assert "Let's Padel" in [b["club"]["name"] for b in mine.json()["items"]]
+    page = await api.get("/api/v1/clubs/lets-padel")
+    assert page.status_code == 200
+    assert page.json()["photos"][0]["alt"].startswith("Representative photo")
+
+    assert await check_integrity(get_db()) == []

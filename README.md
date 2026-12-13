@@ -53,6 +53,7 @@ git clone https://github.com/Amadan04/PadelHub.git && cd PadelHub
 docker compose up -d --build                                  # MongoDB (replica set), Mailpit, API
 docker compose exec -T api python -m app.cli setup-db         # collections, validators, indexes
 docker compose exec -T api python -m app.cli seed --reset     # demo clubs, users and bookings
+docker compose exec -T api python -m app.cli seed --reset --dataset bahrain   # or: 12 real Bahraini clubs with photos
 cd frontend && pnpm install && pnpm dev                       # open http://127.0.0.1:5173
 ```
 

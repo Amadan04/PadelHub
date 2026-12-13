@@ -338,6 +338,21 @@ export default function ClubPage() {
                 ))}
               </ul>
             )}
+            {c && c.photos.length > 0 && (
+              <ul aria-label="Photos" className="m-0 flex list-none gap-2 overflow-x-auto p-0 pb-0.5">
+                {c.photos.map((p) => (
+                  <li key={p.url} className="flex-none">
+                    <img
+                      src={p.url}
+                      alt={p.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="block h-[120px] w-[180px] rounded-card border border-border bg-fill object-cover"
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
 
             <div role="group" aria-label="Date" className="flex gap-1.5 overflow-x-auto pb-0.5">
               {days.map((d) => {

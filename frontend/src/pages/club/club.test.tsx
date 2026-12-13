@@ -35,7 +35,7 @@ const club: ClubDetail = {
   address: 'x',
   type: 'Indoor',
   amenities: ['Parking', 'Showers'],
-  photos: [],
+  photos: [{ url: 'https://example.com/court.jpg', alt: 'Glass court at night' }],
   hoursLabel: '07:00–01:00',
   peakLabel: 'Peak from 20:30',
   rating: 4.8,
@@ -215,6 +215,13 @@ describe('Club page', () => {
     await user.click(within(sheet).getByRole('button', { name: 'Show more reviews' }))
     expect(await within(sheet).findByText('Review 5')).toBeInTheDocument()
     expect(within(sheet).queryByRole('button', { name: 'Show more reviews' })).not.toBeInTheDocument()
+  })
+
+  it("shows the club's photos with their alt text", async () => {
+    setup('/clubs/saar-padel-club?date=2099-01-01')
+    const photos = await screen.findByRole('list', { name: 'Photos' })
+    const img = within(photos).getByRole('img', { name: 'Glass court at night' })
+    expect(img).toHaveAttribute('src', 'https://example.com/court.jpg')
   })
 
   it('the grid keeps one tab stop when it shrinks', async () => {

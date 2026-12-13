@@ -2,6 +2,7 @@
 
 python -m app.cli setup-db             validators + indexes + the app user's role (idempotent)
 python -m app.cli seed --reset         demo dataset (D13); refuses in production unless --password is given
+python -m app.cli seed --reset --dataset bahrain   real Bahraini clubs with photos (app/seed_bahrain.py)
 """
 
 import argparse
@@ -12,7 +13,7 @@ from app.core.config import get_settings
 from app.db.client import close_client, get_client, get_db
 from app.db.roles import ensure_app_role
 from app.db.schema import apply_schema
-from app.seed import DEMO_PASSWORD, seed
+from app.seed import DATASETS, DEMO_PASSWORD, seed
 
 
 async def _setup() -> None:
@@ -21,11 +22,11 @@ async def _setup() -> None:
     print(await ensure_app_role(get_client(), get_settings().mongodb_db))
 
 
-async def _seed(reset: bool, password: str | None) -> None:
+async def _seed(reset: bool, password: str | None, dataset: str) -> None:
     settings = get_settings()
     if settings.is_production and not password:
         raise SystemExit("Production seeds need --password (or SEED_PASSWORD); the demo password is not allowed.")
-    counts = await seed(reset=reset, password=password or DEMO_PASSWORD)
+    counts = await seed(reset=reset, password=password or DEMO_PASSWORD, dataset=dataset)
     print("seeded " + ", ".join(f"{k} {v}" for k, v in counts.items()))
 
 
@@ -99,6 +100,9 @@ def main(argv: list[str] | None = None) -> None:
     p_seed = sub.add_parser("seed", help="load the demo dataset")
     p_seed.add_argument("--reset", action="store_true", help="empty every collection first")
     p_seed.add_argument("--password", default=os.environ.get("SEED_PASSWORD"), help="password for every seeded user")
+    p_seed.add_argument(
+        "--dataset", choices=DATASETS, default="demo", help="demo: the design's story; bahrain: real Bahraini clubs"
+    )
     p_load = sub.add_parser("load-fixture", help="users + tokens + a free slot for the k6 race test (JSON)")
     p_load.add_argument("--users", type=int, default=50)
     args = parser.parse_args(argv)
@@ -110,7 +114,7 @@ def main(argv: list[str] | None = None) -> None:
             elif args.cmd == "load-fixture":
                 await _load_fixture(args.users)
             else:
-                await _seed(args.reset, args.password)
+                await _seed(args.reset, args.password, args.dataset)
         finally:
             await close_client()
 

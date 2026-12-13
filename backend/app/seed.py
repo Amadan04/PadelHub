@@ -11,6 +11,7 @@ The same seed always produces the same documents for the same day (fixed RNG, no
 """
 
 import random
+import re
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from typing import Any
@@ -19,7 +20,7 @@ from bson import ObjectId
 
 from app.core.money import to_d128
 from app.core.security import hash_password
-from app.core.time import at_minutes, fmt_when, local_today, parse_hhmm, utcnow
+from app.core.time import at_minutes, fmt_when, local_today, parse_hhmm, to_local, utcnow
 from app.db import collections as C
 from app.db.client import get_db
 from app.db.schema import apply_schema
@@ -47,6 +48,17 @@ class ClubSpec:
     rating: tuple[int, ...]  # star ratings of the seeded reviews
     manager: tuple[str, str]
     full_evening: bool = False
+    status: str = "approved"
+    created_days_ago: int = 0  # pending clubs: when the application came in
+    # A real business (dataset "bahrain"): no invented phone, email or CR number, address defaults to the area.
+    listed: bool = False
+    address: str = ""
+    location: tuple[float, float] | None = None  # (lat, lng)
+    photos: tuple[tuple[str, str], ...] = ()  # (url, alt)
+
+    @property
+    def slug(self) -> str:
+        return re.sub(r"[^a-z0-9]+", "-", self.name.lower().replace("'", "")).strip("-")
 
 
 CLUBS = [
@@ -133,8 +145,28 @@ CLUBS = [
     ),
 ]
 PENDING = [
-    ("sitra", "Sitra Padel Yard", "Sitra", "Capital", 3, ("Jaffar Ebrahim", "jaffar@sitrapadel.bh"), 0),
-    ("hamad", "Hamad Town Courts", "Hamad Town", "Northern", 2, ("Latifa Saleh", "latifa@hamadcourts.bh"), 1),
+    ClubSpec(
+        key,
+        name,
+        area,
+        gov,
+        "indoor",
+        courts,
+        10000,
+        10000,
+        ("Parking",),
+        "08:00",
+        "23:30",
+        "08:00",
+        (),
+        manager,
+        status="pending",
+        created_days_ago=days_ago,
+    )
+    for key, name, area, gov, courts, manager, days_ago in [
+        ("sitra", "Sitra Padel Yard", "Sitra", "Capital", 3, ("Jaffar Ebrahim", "jaffar@sitrapadel.bh"), 0),
+        ("hamad", "Hamad Town Courts", "Hamad Town", "Northern", 2, ("Latifa Saleh", "latifa@hamadcourts.bh"), 1),
+    ]
 ]
 PLAYERS = [
     ("hussain", "Hussain Humood", "hussain@padelhub.bh"),
@@ -182,7 +214,27 @@ def _local_dt(d: date, hhmm: str) -> datetime:
     return at_minutes(d, m + (1440 if m < 6 * 60 else 0))
 
 
+def _in_hours(spec: ClubSpec, hhmm: str) -> bool:
+    """Does a 90-minute slot starting at hhmm fit in the club's hours? (close may be after midnight)"""
+    open_, close, first, start = (parse_hhmm(x) for x in (spec.open, spec.close, spec.first, hhmm))
+    close += 1440 if close <= open_ else 0
+    start += 1440 if start < 360 else 0
+    return first <= start and start + 90 <= close
+
+
 class Seeder:
+    """The demo dataset (D13). Subclasses swap the class-level data and `story`/`extras` (app/seed_bahrain.py)."""
+
+    SPECS: list[ClubSpec] = CLUBS + PENDING
+    PLAYERS = PLAYERS
+    ADMIN = ADMIN
+    REVIEW_TEXTS = REVIEW_TEXTS
+    # background bookings: chance per free evening slot (future, past), Thu/Fri multiplier, cancel rate, party sizes
+    RATES = (0.07, 0.02)
+    WEEKEND_BOOST = 1.0
+    CANCEL_RATE = 0.12
+    PARTY: tuple[int, ...] = (0, 1, 3)
+
     def __init__(self, password: str, today: date | None = None, now: datetime | None = None) -> None:
         self.rng = random.Random(20261110)  # noqa: S311 - deterministic demo data, not security
         self.today = today or local_today()
@@ -200,6 +252,8 @@ class Seeder:
         self.taken: set[tuple[ObjectId, datetime]] = set()
         self.codes: set[str] = {"PH-3XR8"}
         self.oid_n = 0
+        self.specs = {s.key: s for s in self.SPECS}
+        self.approved = [s for s in self.SPECS if s.status == "approved"]
 
     # ---------------------------------------------------------------------------------------- helpers
     def oid(self) -> ObjectId:
@@ -236,72 +290,56 @@ class Seeder:
 
     # ---------------------------------------------------------------------------------------- people + clubs
     def people_and_clubs(self) -> None:
-        for n, (key, name, email) in enumerate(PLAYERS):
+        for n, (key, name, email) in enumerate(self.PLAYERS):
             self.user(key, name, email, "player", n)
-        self.user(ADMIN[0], ADMIN[1], ADMIN[2], "admin", 40)
-        for n, spec in enumerate(CLUBS):
+        self.user(*self.ADMIN, "admin", 40)
+        for n, spec in enumerate(self.SPECS):
             club_id = self.oid()
             mkey = f"mgr_{spec.key}"
-            self.user(mkey, spec.manager[0], spec.manager[1], "club_manager", 20 + n, club_id)
-            self.clubs[spec.key] = self.club_doc(
-                club_id, spec.key, spec.name, spec.area, spec.gov, n, "approved", [self.users[mkey]["_id"]], spec
-            )
+            self.user(mkey, *spec.manager, "club_manager", 100 + n, club_id)
+            self.clubs[spec.key] = self.club_doc(club_id, n, [self.users[mkey]["_id"]], spec)
             self.courts[spec.key] = [self.court_doc(club_id, i, spec.kind) for i in range(spec.courts)]
-        for n, (key, name, area, gov, courts, mgr, days_ago) in enumerate(PENDING):
-            club_id = self.oid()
-            mkey = f"mgr_{key}"
-            self.user(mkey, mgr[0], mgr[1], "club_manager", 30 + n, club_id)
-            doc = self.club_doc(club_id, key, name, area, gov, 10 + n, "pending", [self.users[mkey]["_id"]], None)
-            doc["createdAt"] = self.now - timedelta(days=days_ago, hours=2)
-            self.clubs[key] = doc
-            self.courts[key] = [self.court_doc(club_id, i, "indoor") for i in range(courts)]
 
-    def club_doc(
-        self,
-        club_id: ObjectId,
-        key: str,
-        name: str,
-        area: str,
-        gov: str,
-        n: int,
-        status: str,
-        managers: list[ObjectId],
-        spec: ClubSpec | None,
-    ) -> dict[str, Any]:
-        open_, close, first = (spec.open, spec.close, spec.first) if spec else ("08:00", "23:30", "08:00")
-        base, peak = (spec.base, spec.peak) if spec else (10000, 10000)
-        bands = [{"days": list(range(7)), "from": "00:00", "price": to_d128(base)}]
-        if peak != base:
-            bands.append({"days": list(range(7)), "from": "20:30", "price": to_d128(peak)})
-        ratings = spec.rating if spec else ()
+    def club_doc(self, club_id: ObjectId, n: int, managers: list[ObjectId], spec: ClubSpec) -> dict[str, Any]:
+        bands = [{"days": list(range(7)), "from": "00:00", "price": to_d128(spec.base)}]
+        if spec.peak != spec.base:
+            bands.append({"days": list(range(7)), "from": "20:30", "price": to_d128(spec.peak)})
+        approved = spec.status == "approved"
         return {
             "_id": club_id,
-            "name": name,
-            "slug": name.lower().replace(" ", "-"),
-            "governorate": gov,
-            "area": area,
-            "address": f"Building {100 + n * 7}, Road {2000 + n * 13}, {area}",
-            "location": None,
-            "contact": {"phone": f"+9731770{n:04d}", "email": f"hello@{key}padel.bh"},
-            "crNumber": f"{150000 + n * 1013}-1",
-            "amenities": list(spec.amenities) if spec else ["Parking"],
-            "photos": [],
+            "name": spec.name,
+            "slug": spec.slug,
+            "governorate": spec.gov,
+            "area": spec.area,
+            "address": spec.address
+            or (spec.area if spec.listed else f"Building {100 + n * 7}, Road {2000 + n * 13}, {spec.area}"),
+            "location": {"type": "Point", "coordinates": [spec.location[1], spec.location[0]]}
+            if spec.location
+            else None,
+            "contact": {"phone": None, "email": None}
+            if spec.listed
+            else {"phone": f"+9731770{n:04d}", "email": f"hello@{spec.key}padel.bh"},
+            "crNumber": f"SEED-{n + 1:04d}" if spec.listed else f"{150000 + n * 1013}-1",
+            "amenities": list(spec.amenities),
+            "photos": [{"url": url, "alt": alt} for url, alt in spec.photos],
             "weeklySchedule": [
-                {"day": d, "closed": False, "open": open_, "close": close, "firstSlot": first} for d in range(7)
+                {"day": d, "closed": False, "open": spec.open, "close": spec.close, "firstSlot": spec.first}
+                for d in range(7)
             ],
             "specialSchedules": [],
             "priceBands": bands,
             "cancellationDeadlineHours": 6,
             "bookingHorizonDays": 14,
-            "status": status,
+            "status": spec.status,
             "rejection": None,
-            "ratingSum": sum(ratings),
-            "ratingCount": len(ratings),
+            "ratingSum": sum(spec.rating),
+            "ratingCount": len(spec.rating),
             "managerIds": managers,
             "version": 1,
-            "createdAt": self.now - timedelta(days=90 - n),
+            "createdAt": self.now
+            - (timedelta(days=90 - n) if approved else timedelta(days=spec.created_days_ago, hours=2)),
             "updatedAt": None,
-            "approvedAt": self.now - timedelta(days=80 - n) if status == "approved" else None,
+            "approvedAt": self.now - timedelta(days=80 - n) if approved else None,
         }
 
     def court_doc(self, club_id: ObjectId, i: int, kind: str) -> dict[str, Any]:
@@ -322,7 +360,7 @@ class Seeder:
 
     # ---------------------------------------------------------------------------------------- bookings
     def price(self, key: str, hhmm: str) -> int:
-        spec = next(s for s in CLUBS if s.key == key)
+        spec = self.specs[key]
         return spec.peak if parse_hhmm(hhmm) >= parse_hhmm("20:30") or parse_hhmm(hhmm) < 360 else spec.base
 
     def book(
@@ -521,10 +559,13 @@ class Seeder:
         )
 
     # ---------------------------------------------------------------------------------------- story
+    def game_day(self) -> date:
+        """The demo player's 19:00 game: today if it's before 17:00 in Bahrain, else tomorrow."""
+        return self.today if to_local(self.now).hour < 17 else self.today + timedelta(days=1)
+
     def story(self) -> None:
         """The demo player's screens: PH-3XR8 at Juffair, Ali's invite at Riffa, an Amwaj game to review."""
-        now_local_min = (self.now + timedelta(hours=3)).hour * 60 + (self.now + timedelta(hours=3)).minute
-        game_day = self.today if now_local_min < parse_hhmm("17:00") else self.today + timedelta(days=1)
+        game_day = self.game_day()
         b = self.book(
             "juffair",
             1,
@@ -640,57 +681,63 @@ class Seeder:
             self.book("saar", 0, self.today - timedelta(days=days_ago), "17:30", "khalid", ["omar"], status="no_show")
 
     def background(self) -> None:
-        keys = [k for k, *_ in PLAYERS]
-        for spec in CLUBS:
+        """Random bookings on every approved club's evenings, four weeks back and one week ahead."""
+        keys = [k for k, *_ in self.PLAYERS]
+        for spec in self.approved:
+            evening = [(ti, hhmm) for ti, hhmm in enumerate(EVENING) if _in_hours(spec, hhmm)]
             for offset in range(-28, 8):
                 day = self.today + timedelta(days=offset)
+                boost = self.WEEKEND_BOOST if day.weekday() in (3, 4) else 1.0  # Thursday and Friday evenings
                 for c in range(spec.courts):
-                    for ti, hhmm in enumerate(EVENING):
-                        if spec.key == "riffa" and hhmm == "23:30":
-                            continue  # Riffa closes at midnight
+                    for ti, hhmm in evening:
                         full = spec.full_evening and 2 <= ti <= 4 and offset >= 0
-                        p = 1.0 if full else (0.07 if offset >= 0 else 0.02)
+                        p = 1.0 if full else self.RATES[offset < 0] * boost
                         if self.rng.random() >= p:
                             continue
                         booker = self.rng.choice(keys)
-                        others = self.rng.sample([k for k in keys if k != booker], self.rng.choice([0, 1, 3]))
+                        others = self.rng.sample([k for k in keys if k != booker], self.rng.choice(self.PARTY))
                         mode = self.rng.choice(["at_club", "at_club", "full_card", "share_card"])
-                        status = None
-                        if offset < 0 and self.rng.random() < 0.12:
-                            status = "cancelled"
+                        status = "cancelled" if offset < 0 and self.rng.random() < self.CANCEL_RATE else None
                         self.book(spec.key, c, day, hhmm, booker, others, mode=mode, status=status)
 
-    def extras(self) -> None:
-        seef = self.clubs["seef"]
-        for hhmm, n in (("20:30", 3), ("22:00", 1)):
-            start = _local_dt(self.today + timedelta(days=1), hhmm)
-            for key in ("hussain", "noor", "sayed", "fatima")[:n]:
+    def add_waitlist(self, club_key: str, day: date, groups: list[tuple[str, tuple[str, ...]]]) -> None:
+        for hhmm, keys in groups:
+            for key in keys:
                 self.waitlist.append(
                     {
                         "_id": self.oid(),
-                        "clubId": seef["_id"],
+                        "clubId": self.clubs[club_key]["_id"],
                         "courtId": None,
-                        "slotStart": start,
-                        "businessDate": (self.today + timedelta(days=1)).isoformat(),
+                        "slotStart": _local_dt(day, hhmm),
+                        "businessDate": day.isoformat(),
                         "userId": self.users[key]["_id"],
                         "createdAt": self.now - timedelta(hours=5),
                         "notifiedAt": None,
                     }
                 )
+
+    def add_reviews(self, demo_key: str, reported: tuple[str, str, str, str]) -> None:
+        """Each approved club's spec.rating as reviews of its completed games, one per (game, player).
+
+        `demo_key`'s games stay unreviewed (they have one to review); `reported` = (club key, comment, reporter
+        key, reason) turns that club's second review into the one in the moderation queue.
+        """
+        demo = self.users[demo_key]["_id"]
+        r_club, r_text, r_by, r_reason = reported
         completed = [b for b in self.bookings if b["status"] == "completed" and b["bookerId"]]
-        for spec in CLUBS:
+        for spec in self.approved:
             club = self.clubs[spec.key]
             games = [b for b in completed if b["clubId"] == club["_id"]]
-            demo = self.users["hussain"]["_id"]  # the demo player still has the Amwaj game to review
-            # one review per (game, player) pair (BR: each player reviews a game once), spread across games
-            pairs = [
+            pairs = (
                 (g, p["userId"])
                 for k in range(4)
                 for g in games
                 if k < len(g["players"]) and (p := g["players"][k])["userId"] not in (None, demo)
-            ]
+            )
+            given = []
             for n, (stars, (b, reviewer)) in enumerate(zip(spec.rating, pairs, strict=False)):
-                reported = spec.key == "juffair" and n == 1
+                flagged = spec.key == r_club and n == 1
+                given.append(stars)
                 self.reviews.append(
                     {
                         "_id": self.oid(),
@@ -698,41 +745,27 @@ class Seeder:
                         "bookingId": b["_id"],
                         "userId": reviewer,
                         "rating": stars,
-                        "comment": REVIEW_TEXTS[n % len(REVIEW_TEXTS)]
-                        if not reported
-                        else "Overpriced and the manager was rude. Avoid.",
+                        "comment": r_text if flagged else self.REVIEW_TEXTS[n % len(self.REVIEW_TEXTS)],
                         "reports": [
                             {
-                                "userId": self.users["ali"]["_id"],
-                                "reason": "abusive",
+                                "userId": self.users[r_by]["_id"],
+                                "reason": r_reason,
                                 "note": None,
                                 "at": self.now - timedelta(hours=6),
                             }
                         ]
-                        if reported
+                        if flagged
                         else [],
-                        "reportCount": 1 if reported else 0,
+                        "reportCount": 1 if flagged else 0,
                         "status": "visible",
                         "createdAt": b["slotEnd"] + timedelta(hours=3),
                         "updatedAt": None,
                     }
                 )
-            club["ratingSum"] = sum(r["rating"] for r in self.reviews if r["clubId"] == club["_id"])
-            club["ratingCount"] = sum(1 for r in self.reviews if r["clubId"] == club["_id"])
-        z, m = self.users["ziyad"], self.users["mgr_saar"]
-        entries = [
-            (z, "club.approve", "clubs", self.clubs["riffa"]["_id"], "Riffa Rally House", 9),
-            (m, "pricing.update", "clubs", self.clubs["saar"]["_id"], "Saar Padel Club · weekend evenings", 8),
-            (
-                None,
-                "waitlist.notify",
-                "waitlist_entries",
-                self.clubs["seef"]["_id"],
-                "Seef Glass Courts · 4 players",
-                6,
-            ),
-            (z, "user.role", "users", self.users["khalid"]["_id"], "Khalid Ahmed → Player", 3),
-        ]
+            club["ratingSum"], club["ratingCount"] = sum(given), len(given)
+
+    def add_audit(self, entries: list[tuple[dict[str, Any] | None, str, str, ObjectId, str, int]]) -> None:
+        """(actor or None for the system, action, collection, document id, summary, hours ago)."""
         for actor, action, coll, doc_id, summary, hours in entries:
             self.audit.append(
                 {
@@ -750,6 +783,28 @@ class Seeder:
                 }
             )
 
+    def extras(self) -> None:
+        self.add_waitlist(
+            "seef", self.today + timedelta(days=1), [("20:30", ("hussain", "noor", "sayed")), ("22:00", ("hussain",))]
+        )
+        self.add_reviews("hussain", ("juffair", "Overpriced and the manager was rude. Avoid.", "ali", "abusive"))
+        z, m = self.users["ziyad"], self.users["mgr_saar"]
+        self.add_audit(
+            [
+                (z, "club.approve", "clubs", self.clubs["riffa"]["_id"], "Riffa Rally House", 9),
+                (m, "pricing.update", "clubs", self.clubs["saar"]["_id"], "Saar Padel Club · weekend evenings", 8),
+                (
+                    None,
+                    "waitlist.notify",
+                    "waitlist_entries",
+                    self.clubs["seef"]["_id"],
+                    "Seef Glass Courts · 4 players",
+                    6,
+                ),
+                (z, "user.role", "users", self.users["khalid"]["_id"], "Khalid Ahmed → Player", 3),
+            ]
+        )
+
     def build(self) -> None:
         self.people_and_clubs()
         self.story()
@@ -758,13 +813,31 @@ class Seeder:
         self.extras()
 
 
-async def seed(*, reset: bool, password: str = DEMO_PASSWORD, today: date | None = None) -> dict[str, int]:
-    """Write the dataset. With `reset`, every collection is emptied first (validators and indexes stay)."""
+DATASETS = ("demo", "bahrain")
+
+
+def seeder_class(dataset: str) -> type[Seeder]:
+    if dataset == "bahrain":
+        from app.seed_bahrain import BahrainSeeder  # imported here: it subclasses Seeder
+
+        return BahrainSeeder
+    if dataset != "demo":
+        raise ValueError(f"Unknown dataset {dataset!r}; pick one of {', '.join(DATASETS)}")
+    return Seeder
+
+
+async def seed(
+    *, reset: bool, password: str = DEMO_PASSWORD, today: date | None = None, dataset: str = "demo"
+) -> dict[str, int]:
+    """Write the dataset. With `reset`, every collection is emptied first (validators and indexes stay).
+
+    `dataset` "demo" is the design's story (D13); "bahrain" is real Bahraini clubs (app/seed_bahrain.py).
+    """
+    s = seeder_class(dataset)(password, today=today)
     db = get_db()
     await apply_schema(db)
     if not reset and await C.users().count_documents({}, limit=1):
         raise RuntimeError("The database already has data. Run with --reset to replace it.")
-    s = Seeder(password, today=today)
     s.build()
     if reset:
         for name in await db.list_collection_names():

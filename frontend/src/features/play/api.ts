@@ -57,11 +57,15 @@ export function useUsual(enabled: boolean) {
   })
 }
 
-/** "Saar Padel Club" → "Saar", "Juffair Smash Arena" → "Juffair": short names for the heatmap rows. */
+/**
+ * Short names for the heatmap rows: "Saar Padel Club" → "Saar", "The Padel Warehouse" → "Warehouse",
+ * "Padel Kingdom Bahrain" → "Kingdom". Falls back to the full name when what's left says nothing on its own
+ * ("The Padel Club" → "The", "House of Padel" → "of", "Padel B In" → "B In").
+ */
 export function shortClubName(name: string): string {
   const short = name
-    .replace(/\b(padel club|smash arena|padel|club|arena|house|centre|center)\b/gi, '')
+    .replace(/^the\s+|\s+bahrain$|\b(padel club|smash arena|padel|club|arena|house|centre|center)\b/gi, '')
     .replace(/\s{2,}/g, ' ')
     .trim()
-  return short || name
+  return !short || /^(of|and)$/i.test(short) || short.split(' ').some((w) => w.length < 2) ? name : short
 }
